@@ -29,7 +29,7 @@ requirements:
   verification_method:
   - test
 - object_key: SR_3
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   component: faults
   object_text: 'in every size, build in a missing object: a link that names an object the data set does
     not hold'
@@ -37,11 +37,11 @@ requirements:
   - ARC_129@2.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_4
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   component: faults
   object_text: 'in every size, build in a missing link: requirements without a link to the level above
     them, alike to their siblings in all else'
@@ -49,11 +49,11 @@ requirements:
   - ARC_129@2.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_5
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   component: faults
   object_text: 'in every size, build in an unknown value: a field whose value is unknown, distinct from
     zero, empty or passed'
@@ -61,11 +61,11 @@ requirements:
   - ARC_129@2.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_6
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   component: faults
   object_text: 'in every size, build in a spelling that differs: the same value written in two
     spellings'
@@ -73,11 +73,11 @@ requirements:
   - ARC_129@2.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_7
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   component: faults
   object_text: 'in every size, build in a missing implementation: requirements of the design level
     that no source code implements'
@@ -85,11 +85,11 @@ requirements:
   - ARC_129@2.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_8
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   component: faults
   object_text: 'in every size, build in a missing test result: test cases that ran on the first
     platform and have no result on the second'
@@ -97,11 +97,11 @@ requirements:
   - ARC_129@2.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_9
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   component: hand-over
   object_text: hand the data set to the storage as one complete tree of the model, objects and links,
     carrying the sizes it was generated with
@@ -109,6 +109,6 @@ requirements:
   - ARC_129@2.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
