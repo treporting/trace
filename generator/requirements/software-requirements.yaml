@@ -34,10 +34,10 @@ requirements:
   object_text: 'in every size, build in a missing object: a link that names an object the data set does
     not hold'
   source_ids:
-  - ARC_129@1.1.1
+  - ARC_129@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_4
@@ -46,10 +46,10 @@ requirements:
   object_text: 'in every size, build in a missing link: requirements without a link to the level above
     them, alike to their siblings in all else'
   source_ids:
-  - ARC_129@1.1.1
+  - ARC_129@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_5
@@ -58,10 +58,10 @@ requirements:
   object_text: 'in every size, build in an unknown value: a field whose value is unknown, distinct from
     zero, empty or passed'
   source_ids:
-  - ARC_129@1.1.1
+  - ARC_129@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_6
@@ -70,10 +70,10 @@ requirements:
   object_text: 'in every size, build in a spelling that differs: the same value written in two
     spellings'
   source_ids:
-  - ARC_129@1.1.1
+  - ARC_129@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_7
@@ -82,10 +82,10 @@ requirements:
   object_text: 'in every size, build in a missing implementation: requirements of the design level
     that no source code implements'
   source_ids:
-  - ARC_129@1.1.1
+  - ARC_129@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_8
@@ -94,10 +94,10 @@ requirements:
   object_text: 'in every size, build in a missing test result: test cases that ran on the first
     platform and have no result on the second'
   source_ids:
-  - ARC_129@1.1.1
+  - ARC_129@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_9
@@ -106,9 +106,9 @@ requirements:
   object_text: hand the data set to the storage as one complete tree of the model, objects and links,
     carrying the sizes it was generated with
   source_ids:
-  - ARC_129@1.1.1
+  - ARC_129@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
