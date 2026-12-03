@@ -184,6 +184,6 @@ requirements:
   - ARC_55@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
