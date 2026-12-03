@@ -8,13 +8,14 @@ requirements:
 - object_key: SR_1
   object_version: '1.1.1'
   component: sizes
-  object_text: generate a data set in the size named - tiny, small or medium; for a name it does not
-    know, generate tiny and say that the name is unknown
+  object_text: generate a data set in the size named, e.g. small or big, with the values the
+    configuration file gives that size; for a name the file does not hold, generate tiny and say that
+    the name is unknown
   source_ids:
-  - ARC_291@1.1.1
+  - ARC_291@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_2
@@ -22,10 +23,10 @@ requirements:
   component: sizes
   object_text: generate the same data for the same size on every run, every value and every date alike
   source_ids:
-  - ARC_291@1.1.1
+  - ARC_291@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_3
