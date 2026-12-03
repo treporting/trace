@@ -77,10 +77,10 @@ requirements:
   verification_method:
   - test
 - object_key: SR_7
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   component: faults
-  object_text: 'in every size, build in a missing implementation: requirements of the design level
-    that no source code implements'
+  object_text: 'in every size, build in a missing implementation: requirements of the last
+    requirement level that no source code implements'
   source_ids:
   - ARC_129@2.1.1
   priority: 'medium'
