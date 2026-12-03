@@ -14,6 +14,15 @@ The requirements themselves - ids `SR_n` - are in
 holds what explains them. The field `component` groups them by the part of the generator that
 realizes them: `sizes`, `faults` and `hand-over`.
 
+## Sizes
+
+The sizes come from a configuration file, so that a size of one's own needs no change of the code
+(SR_1). The generator reads the file named on its command line, and `generator/sizes.yaml` where
+none is named; it is delivered with the generator and holds tiny, small, medium, large and big. Its
+form is given by [sizes.schema.json](../schemas/sizes.schema.json): per size the organizations,
+rprojects, lprojects, releases, libraries per release, functions, features, streams, components,
+units per component and requirements per unit.
+
 ## Faults
 
 The generator builds faults into the data on purpose, so that the report has something to find and
@@ -25,3 +34,4 @@ fault it looks for.
 | Version | Date | Change | Reason | By |
 |---|---|---|---|---|
 | 1.1.1 | 2026-12-02 | - | #53 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 2.1.1 | 2026-12-04 | Sizes: the configuration file of the sizes and its schema | #63 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
