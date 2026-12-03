@@ -23,7 +23,7 @@ written for whoever builds and tests the reporter.
 | plausibility | analyses a data set against the rules of plausibility | SR_101, SR_102 |
 | provenance | answers its revision, its data set and its completeness, a value unknown as unknown, and the same answer for the same data set | SR_48 to SR_55 |
 | export | answers tables as JSON or CSV, and makes reports | SR_69 to SR_73 |
-| refusals | refuses a request it cannot answer, with the reason | SR_62 to SR_65 |
+| refusals | refuses a request it cannot answer, with the reason, and reads exactly the keys the REST API names | SR_62 to SR_65, SR_109 |
 | access | answers a request only for an identified user and only what their role grants | SR_74 to SR_77 |
 | audit | records reports and what users did | SR_78 to SR_80 |
 | licence | checks the licence of a feature and answers which are licensed | SR_95, SR_96 |
@@ -54,3 +54,4 @@ report. audit records what was reported and by whom.
 | Version | Date | Change | Reason | By |
 |---|---|---|---|---|
 | 1.1.1 | 2026-11-24 | - | #34 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 2.1.1 | 2026-12-03 | refusals: the keys of the REST API, SR_109 | treporting/specs-and-deploy-product#107 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
