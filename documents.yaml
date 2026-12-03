@@ -83,9 +83,9 @@ documents:
 - name: generator/requirements/software-requirements.md
   type: explanation
   level: r5
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   object_hash: '4714da1'
-  status: approved
+  status: draft
   verification_method: [review]
 - name: sbom/sbom.md
   type: document

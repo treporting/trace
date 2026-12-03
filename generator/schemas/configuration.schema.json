@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/treporting/trace/blob/main/generator/schemas/configuration.schema.json",
+  "title": "Configuration of the generator",
+  "description": "What the generator builds: the sizes, the dates, the revisions, the launches, the cut of a subsystem, the stores and the levels, and the shares and counts the software requirements name.",
+  "type": "object",
+  "required": ["schema", "sizes", "start", "release_days", "library_days", "other_lproject_libraries",
+    "function_weights", "later_features", "priorities", "shared_sys2", "revisions", "launches",
+    "components", "stores", "levels", "safety_classes", "safety_ranking"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "description": "the path of this schema, relative to the root of trace",
+      "const": "generator/schemas/configuration.schema.json"
+    },
+    "sizes": {
+      "description": "the sizes, each under its name, e.g. small or big (SR_1)",
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "$ref": "#/$defs/size" }
+    },
+    "start": { "description": "the first day of the first release, in quotes so that YAML keeps it a date, e.g. '2024-01-08' (SR_10)", "type": "string", "format": "date" },
+    "release_days": { "$ref": "#/$defs/count", "description": "the days a release spans (SR_10)" },
+    "library_days": { "$ref": "#/$defs/count", "description": "the days a library spans where they fit into its release (SR_10)" },
+    "other_lproject_libraries": { "$ref": "#/$defs/count", "description": "the libraries per release of every lproject but the first of the first rproject (SR_12)" },
+    "function_weights": {
+      "description": "the weight of the features of function n, the first entry for function 1; 1.0 past the list (SR_13)",
+      "type": "array",
+      "items": { "type": "number", "exclusiveMinimum": 0 }
+    },
+    "later_features": {
+      "description": "the features added from a later release on (SR_14)",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["function", "from_release", "launches"],
+        "additionalProperties": false,
+        "properties": {
+          "function": { "$ref": "#/$defs/count" },
+          "from_release": { "$ref": "#/$defs/count" },
+          "launches": { "$ref": "#/$defs/launches" }
+        }
+      }
+    },
+    "priorities": {
+      "description": "the shares in ten of the priorities of the SYS.1 (SR_26)",
+      "type": "object",
+      "required": ["high", "medium", "low"],
+      "additionalProperties": false,
+      "properties": {
+        "high": { "$ref": "#/$defs/tenths" },
+        "medium": { "$ref": "#/$defs/tenths" },
+        "low": { "$ref": "#/$defs/tenths" }
+      }
+    },
+    "shared_sys2": {
+      "description": "the SYS.2 that hang under more than one SYS.1 (SR_34)",
+      "type": "object",
+      "required": ["share_in_ten", "parents_min", "parents_max"],
+      "additionalProperties": false,
+      "properties": {
+        "share_in_ten": { "$ref": "#/$defs/tenths" },
+        "parents_min": { "$ref": "#/$defs/count" },
+        "parents_max": { "$ref": "#/$defs/count" }
+      }
+    },
+    "revisions": {
+      "description": "what each revision holds, the first entry for release 1; the last entry for every release past the list (SR_28, SR_36, SR_38, SR_40)",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["sys1_per_feature", "test_cases_per_requirement", "runs_per_test_case", "draft", "review", "approved", "failed"],
+        "additionalProperties": false,
+        "properties": {
+          "sys1_per_feature": { "$ref": "#/$defs/count" },
+          "test_cases_per_requirement": { "$ref": "#/$defs/count" },
+          "runs_per_test_case": { "type": "integer", "minimum": 0 },
+          "draft": { "$ref": "#/$defs/share" },
+          "review": { "$ref": "#/$defs/share" },
+          "approved": { "$ref": "#/$defs/share" },
+          "failed": { "$ref": "#/$defs/share" }
+        }
+      }
+    },
+    "launches": {
+      "description": "the launches of the SYS.1 of each release, the first entry for release 1; the last entry for every release past the list (SR_23)",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/launches" }
+    },
+    "components": {
+      "description": "how a subsystem is cut, the first entry for subsystem 1; the last entry for every subsystem past the list (SR_31)",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["components", "units_min", "units_max"],
+        "additionalProperties": false,
+        "properties": {
+          "components": { "$ref": "#/$defs/count" },
+          "units_min": { "$ref": "#/$defs/count" },
+          "units_max": { "$ref": "#/$defs/count" }
+        }
+      }
+    },
+    "stores": {
+      "description": "the stores, each under its name, e.g. s-1, with its category, e.g. DOORS (SR_18)",
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["category"],
+        "additionalProperties": false,
+        "properties": { "category": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "levels": {
+      "description": "the levels, from the top down (SR_18, SR_19, SR_27, SR_35)",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/level" }
+    },
+    "safety_classes": {
+      "description": "the classes the hazards of a release take in turn (SR_44)",
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "safety_ranking": {
+      "description": "the classes from the lowest to the highest (SR_44)",
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    }
+  },
+  "$defs": {
+    "count": { "type": "integer", "minimum": 1 },
+    "tenths": { "type": "integer", "minimum": 0, "maximum": 10 },
+    "share": { "type": "number", "minimum": 0, "maximum": 1 },
+    "launches": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/count" } },
+    "size": {
+      "type": "object",
+      "required": ["organizations", "rprojects", "lprojects", "releases", "libraries_per_release",
+        "functions", "features", "streams", "components", "units_per_component", "requirements_per_unit",
+        "standards", "clauses_per_standard"],
+      "additionalProperties": false,
+      "properties": {
+        "organizations": { "$ref": "#/$defs/count", "description": "the organizations" },
+        "rprojects": { "$ref": "#/$defs/count", "description": "the rprojects of an organization" },
+        "lprojects": { "$ref": "#/$defs/count", "description": "the lprojects of an rproject" },
+        "releases": { "$ref": "#/$defs/count", "description": "the releases of an rproject" },
+        "libraries_per_release": {
+          "description": "the libraries an lproject delivers in each release, the first entry for the first release; the last entry for every release past the list",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/count" }
+        },
+        "functions": { "$ref": "#/$defs/count", "description": "the functions" },
+        "features": { "$ref": "#/$defs/count", "description": "the features of a function" },
+        "streams": { "$ref": "#/$defs/count", "description": "the streams, one per platform" },
+        "components": { "$ref": "#/$defs/count", "description": "the most components a subsystem is cut into" },
+        "units_per_component": { "$ref": "#/$defs/count", "description": "the most units of a component" },
+        "requirements_per_unit": { "$ref": "#/$defs/count", "description": "the requirements of the lowest level per unit" },
+        "standards": { "$ref": "#/$defs/count", "description": "the standards of a project (SR_45)" },
+        "clauses_per_standard": { "$ref": "#/$defs/count", "description": "the clauses of a standard (SR_45)" },
+        "repeat_runs": { "type": "boolean", "default": false, "description": "whether every run is kept as a test result of its own (SR_36, SR_37)" }
+      }
+    },
+    "level": {
+      "type": "object",
+      "required": ["name", "key", "category", "path", "module"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "description": "e.g. SYS.2" },
+        "key": { "type": "string", "pattern": "^[a-z]+[0-9]+[a-z]*$", "description": "e.g. r2, r2tc" },
+        "under": { "type": "string", "description": "the name of the level it hangs under; left out at the top" },
+        "per_parent": { "$ref": "#/$defs/count", "description": "how many per parent; left out where a software requirement gives the count" },
+        "orphans": { "$ref": "#/$defs/count", "description": "how many per release hang under no parent (SR_4)" },
+        "per": { "enum": ["platform", "stream"], "description": "a test level run once per platform or per stream; left out for every other level" },
+        "full": { "$ref": "#/$defs/count", "description": "the platform or stream that runs every test case (SR_35); 1 where left out" },
+        "per_library": { "type": "boolean", "default": false, "description": "whether the level is built anew in every library (SR_30)" },
+        "store": { "type": "string", "minLength": 1, "description": "the store it is kept in, e.g. s-1 (SR_18)" },
+        "store_per_platform": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 }, "description": "the store per platform, the first entry for platform-1; in place of store" },
+        "module": { "type": "string", "minLength": 1, "description": "the module, e.g. module-r2 (SR_19)" },
+        "path": { "type": "string", "minLength": 1, "description": "the path of its artifact, e.g. requirements/specification/Systempflichtenheft (SR_19)" },
+        "category": { "type": "string", "minLength": 1, "description": "the category of its artifact, e.g. Requirement (SR_19)" }
+      },
+      "oneOf": [
+        { "required": ["store"], "not": { "required": ["store_per_platform"] } },
+        { "required": ["store_per_platform"], "not": { "required": ["store"] } }
+      ]
+    }
+  }
+}
