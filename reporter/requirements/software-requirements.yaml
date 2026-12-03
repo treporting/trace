@@ -1241,7 +1241,7 @@ requirements:
   verification_method:
   - test
 - object_key: SR_108
-  object_version: '1.1.2'
+  object_version: '2.1.1'
   component: filters
   object_text: answer PUT /configuration with release `*` with the newest release of the project, and a
     request with library `*` from the newest library each lproject delivered in that release
@@ -1249,7 +1249,7 @@ requirements:
   - ARC_56@3.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_109
@@ -1262,6 +1262,6 @@ requirements:
   - ARC_11@2.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test

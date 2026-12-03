@@ -1869,22 +1869,22 @@ testcases:
   verification_method:
   - review
 - object_key: TC_196
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   object_text: 'PUT /configuration with release `*`: the reporter answers with the newest release of
     the project; a request with library `*`: from the newest library each lproject delivered in that
     release'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_108@1.1.2
-  status: draft
+  - SR_108@2.1.1
+  status: approved
   verification_method:
   - review
 - object_key: TC_197
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a request that names a release: the reporter answers from that release'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_108@1.1.2
-  status: draft
+  - SR_108@2.1.1
+  status: approved
   verification_method:
   - review
