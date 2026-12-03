@@ -59,7 +59,7 @@ requirements:
   - ARC_80@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_6
@@ -70,7 +70,7 @@ requirements:
   - ARC_80@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_7
@@ -104,7 +104,7 @@ requirements:
   - ARC_65@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_10
@@ -116,7 +116,7 @@ requirements:
   - ARC_65@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_11
@@ -128,7 +128,7 @@ requirements:
   - ARC_65@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_12
@@ -162,7 +162,7 @@ requirements:
   - ARC_68@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_15
@@ -174,7 +174,7 @@ requirements:
   - ARC_68@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_16
@@ -186,7 +186,7 @@ requirements:
   - ARC_68@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_17
@@ -198,7 +198,7 @@ requirements:
   - ARC_69@3.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_18
@@ -209,7 +209,7 @@ requirements:
   - ARC_69@3.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_19
@@ -220,7 +220,7 @@ requirements:
   - ARC_70@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_20
@@ -232,7 +232,7 @@ requirements:
   - ARC_71@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_21
