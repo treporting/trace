@@ -41,7 +41,7 @@ requirements:
   verification_method:
   - test
 - object_key: SR_4
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   component: faults
   object_text: 'in every size, build in a missing link: requirements without a link to the level above
     them, and so without function, feature, priority and safety, e.g. three SYS.2 of each rproject and
@@ -50,7 +50,7 @@ requirements:
   - ARC_129@2.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_5
@@ -90,7 +90,7 @@ requirements:
   verification_method:
   - test
 - object_key: SR_8
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   component: faults
   object_text: 'in every size, build in a missing test result: test cases with no result, e.g. those of
     the first release'
@@ -98,7 +98,7 @@ requirements:
   - ARC_129@2.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_9
