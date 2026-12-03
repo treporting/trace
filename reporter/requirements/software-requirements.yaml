@@ -1241,12 +1241,25 @@ requirements:
   verification_method:
   - test
 - object_key: SR_108
-  object_version: '1.1.2'
+  object_version: '2.1.1'
   component: filters
-  object_text: answer a request that names no release (`*`) from the newest release of the project and
-    the newest library that release delivered
+  object_text: answer PUT /configuration with release `*` with the newest release of the project, and a
+    request with library `*` from the newest library each lproject delivered in that release
   source_ids:
-  - ARC_56@2.1.1
+  - ARC_56@3.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
+- object_key: SR_109
+  object_version: '1.1.1'
+  component: refusals
+  object_text: offer exactly the operations of the REST API (ARC_11, rest-api.json), each reading
+    exactly the query keys it names there - no key read that it does not name, none named that it
+    does not read
+  source_ids:
+  - ARC_11@2.1.1
   priority: 'medium'
   safety: ''
   status: approved

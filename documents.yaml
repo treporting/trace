@@ -20,8 +20,8 @@ documents:
 - name: reporter/architecture/software-architecture.md
   type: explanation
   level: r6
-  object_version: '1.1.1'
-  object_hash: 'b3ce4b0'
+  object_version: '2.1.1'
+  object_hash: 'a15eac6'
   status: approved
   verification_method: [review]
 - name: storage/requirements/software-requirements.md
