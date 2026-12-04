@@ -233,10 +233,11 @@ requirements:
   verification_method:
   - test
 - object_key: SR_19
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: names
-  object_text: give an object of a level the module and its artifact the path, the name and the
-    category the configuration file gives that level, e.g. module-r2 and
+  object_text: give an object of a level the module and its artifact the path, as its module path
+    with its text left empty, the name and the category the configuration file gives that level, e.g.
+    module-r2 and
     requirements/specification/Systempflichtenheft for SYS.2; a SYS.1 the module of its function,
     e.g. module-r1:function-4; fill the placeholders with where the object stands, {unit} with the
     name of its unit without the extension and {unit_ext}, {test_ext} and {source_ext} with the
@@ -615,10 +616,11 @@ requirements:
   verification_method:
   - test
 - object_key: SR_47
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: normatives
   object_text: deliver a standard once, in the first release, as an artifact in revision 0.1, and the
-    hazard log in every release, one revision on from the release before
+    hazard log in every release as one artifact of the level of the hazards, h1, e.g. Hazards h1, in
+    revision 0.r, r its release, the measures in the same module having no artifact of their own
   source_ids:
   - ARC_129@2.1.1
   priority: 'medium'
