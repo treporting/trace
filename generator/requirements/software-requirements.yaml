@@ -289,12 +289,13 @@ requirements:
   verification_method:
   - test
 - object_key: SR_23
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: attributes
   object_text: give the SYS.1 of a release the launches the configuration file gives that release,
     the last entry for every release past the list, as the mapped value alone, one line for
-    platform-1 and one for platform-2, e.g. platform-1=1_branch-1,2_branch-1; the original stays
-    empty
+    platform-1 and one for platform-2 in every size, also in a size of one stream, the launch n of
+    platform p written n_branch-p, e.g. platform-1=1_branch-1,2_branch-1 and
+    platform-2=1_branch-2,2_branch-2; the original stays empty
   source_ids:
   - ARC_129@2.1.1
   priority: 'medium'
@@ -492,10 +493,12 @@ requirements:
   verification_method:
   - test
 - object_key: SR_38
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: tests
-  object_text: write the verdict of a test result as the source does, pass or fail, and map it to
-    passed or failed, failing the share the revision of its library gives
+  object_text: 'write the verdict of a test result as the source does, pass or fail, and map it to
+    passed or failed, failing the share the revision of its library gives among the results of each
+    run in each library on its own: the n-th result fails when n times the share passes a whole
+    number, n counted from r for run r'
   source_ids:
   - ARC_129@2.1.1
   priority: 'medium'
@@ -666,6 +669,19 @@ requirements:
     organization, project, store, module, release, library, revision, id and version
   source_ids:
   - ARC_292@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
+- object_key: SR_52
+  object_version: '1.1.1'
+  component: tree
+  object_text: hang the SWE.2 of an lproject and release, 20 and one per component, one each under
+    the first 20 + C SWE.1 that have a parent, in the order of their running number (SR_35), C the
+    components of the lproject; the other SWE.1 and every SWE.1 without a parent none
+  source_ids:
+  - ARC_129@2.1.1
   priority: 'medium'
   safety: ''
   status: approved
