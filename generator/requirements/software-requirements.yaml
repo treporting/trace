@@ -275,12 +275,12 @@ requirements:
   verification_method:
   - test
 - object_key: SR_22
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: names
   object_text: name a component component-rp-lp-c and a unit unit-rp-lp-c-u, of the language its
     component is written in - the first of the two languages of the configuration file for the
     first half of the components of a subsystem, rounded down, the second for the rest, e.g. .c and
-    .m
+    .m, the two languages told apart by the extension of their units
   source_ids:
   - ARC_129@2.1.1
   priority: 'medium'
