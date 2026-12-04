@@ -26,7 +26,7 @@ with the generator and holds tiny, small, medium, large and big. Its form is giv
 [configuration.schema.json](../schemas/configuration.schema.json): the sizes; the start, the days of
 a release and of a library; the weights and the later features of the functions; the shares of the
 priorities and of the shared SYS.2; the revisions, the launches and the cut of a subsystem; the
-stores and the levels; the safety classes.
+languages; the stores and the levels; the safety classes.
 
 The file holds what the requirements take from it. What else the generator needs of a level, e.g.
 the label `SYS 1.` that the text of SR_21 is built from, stays in the code and is matched to a level
@@ -102,7 +102,9 @@ table the last row.
 The levels run from SYS.1 at the top to the source code at the bottom. A test case hangs under the
 requirement it verifies, a result under its test case. In module and path a placeholder stands in braces: `{rp}` the number of the rproject, `{lp}` of
 the lproject in it, `{p}` of the platform, `{s}` of the stream, `{f}` of the function, `{standard}` of
-the standard; `{component}` and `{unit}` the name of the component and the unit (SR_22).
+the standard; `{component}` the name of the component, `{unit}` that of the unit without its
+extension, and `{unit_ext}`, `{test_ext}` and `{source_ext}` the extensions of the unit, of its tests
+and of its source code, e.g. `.m`, `.tpt` and `.c` (SR_19, SR_22).
 
 | Level | Key | Under | Per parent | Per | Per library | Store | Module | Path of the artifact | Category |
 |---|---|---|---|---|---|---|---|---|---|
@@ -121,9 +123,9 @@ the standard; `{component}` and `{unit}` the name of the component and the unit 
 | SWE.6 TC | r5tc | SWE.1 | 1 | stream, full: stream-1 | yes | s-3 | subsystem-{lp}_stream-{s}.cpp | system/system-{rp}/subsystem/subsystem-{lp}/implementation/subsystem-{lp}_stream-{s}.cpp | Testspecification |
 | SWE.6 TR PiL | r5tr | SWE.6 TC | the runs | stream | yes | s-7 | subsystem-{lp}_stream-{s}.xml | system/system-{rp}/subsystem/subsystem-{lp}/implementation/subsystem-{lp}_stream-{s}.xml | Testreport |
 | SWE.2 | r6 | SWE.1 | 20 and one per component, per lproject and release | - | no | s-2 | module-r6:project-{lp} | system/system-{rp}/subsystem/subsystem-{lp}/architecture/Architecture | Requirement |
-| SWE.3 | r7 | SWE.1 | SR_33 | - | yes | s-3 | {unit} | .../implementation/components/{component}/units/{unit} | Requirement |
-| SC | sc1 | SWE.3 | one per two SWE.3 (SR_48) | - | yes | s-3 | src/{unit} | .../implementation/components/{component}/units/{unit} | Sourcecode |
-| SWE.4 TC | r7tc | SWE.3 | 1 | stream, full: stream-1 | yes | s-3 | {unit}_stream-{s}.cpp, a .m unit {unit}_stream-{s}.tpt | .../components/{component}/units/{unit}_stream-{s}.cpp | Testprocedure |
+| SWE.3 | r7 | SWE.1 | SR_33 | - | yes | s-3 | {unit}{unit_ext} | .../implementation/components/{component}/units/{unit}{unit_ext} | Requirement |
+| SC | sc1 | SWE.3 | one per two SWE.3 (SR_48) | - | yes | s-3 | src/{unit}{source_ext} | .../implementation/components/{component}/units/{unit}{unit_ext} | Sourcecode |
+| SWE.4 TC | r7tc | SWE.3 | 1 | stream, full: stream-1 | yes | s-3 | {unit}_stream-{s}{test_ext} | .../components/{component}/units/{unit}_stream-{s}{test_ext} | Testprocedure |
 | SWE.4 TR MiL | r7tr | SWE.4 TC | the runs | stream | yes | s-7 | {unit}_stream-{s}.xml | .../components/{component}/units/{unit}_stream-{s}.xml | Testreport |
 | SWE.5 TC | r6tc | SWE.2 that describes a component | 5 | stream, full: stream-1 | yes | s-3 | {component}_stream-{s}.cpp | .../components/{component}/{component}_stream-{s}.cpp | Testprocedure |
 | SWE.5 TR SiL | r6tr | SWE.5 TC | the runs | stream | yes | s-7 | {component}_stream-{s}.xml | .../components/{component}/{component}_stream-{s}.xml | Testreport |
@@ -185,3 +187,4 @@ fault it looks for.
 | 2.1.1 | 2026-12-04 | Sizes: the configuration file of the sizes and its schema | #63 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 3.1.1 | 2026-12-04 | SR_10 to SR_51: the content of the data set; Configuration: one file for all the generator builds; tables as an example of it | #62 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 4.1.1 | 2026-12-04 | Configuration: placeholders in braces, what of a level stays in the code | #67 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 5.1.1 | 2026-12-04 | Configuration: the languages; table levels: the file names of a unit from placeholders | #69 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
