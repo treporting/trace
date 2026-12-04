@@ -2,11 +2,11 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/treporting/trace/blob/main/generator/schemas/configuration.schema.json",
   "title": "Configuration of the generator",
-  "description": "What the generator builds: the sizes, the dates, the revisions, the launches, the cut of a subsystem, the stores and the levels, and the shares and counts the software requirements name.",
+  "description": "What the generator builds: the sizes, the dates, the revisions, the launches, the cut of a subsystem, the languages, the stores and the levels, and the shares and counts the software requirements name.",
   "type": "object",
   "required": ["schema", "sizes", "start", "release_days", "library_days", "other_lproject_libraries",
     "function_weights", "later_features", "priorities", "shared_sys2", "revisions", "launches",
-    "components", "stores", "levels", "safety_classes", "safety_ranking"],
+    "components", "languages", "stores", "levels", "safety_classes", "safety_ranking"],
   "additionalProperties": false,
   "properties": {
     "schema": {
@@ -104,6 +104,22 @@
         }
       }
     },
+    "languages": {
+      "description": "the two languages a component is written in, the first for the first half of the components of a subsystem, each with the extensions of its unit, of its tests and of its source code, e.g. {unit: .m, test: .tpt, source: .c} (SR_19, SR_22)",
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["unit", "test", "source"],
+        "additionalProperties": false,
+        "properties": {
+          "unit": { "$ref": "#/$defs/extension" },
+          "test": { "$ref": "#/$defs/extension" },
+          "source": { "$ref": "#/$defs/extension" }
+        }
+      }
+    },
     "stores": {
       "description": "the stores, each under its name, e.g. s-1, with its category, e.g. DOORS (SR_18)",
       "type": "object",
@@ -139,11 +155,12 @@
     "tenths": { "type": "integer", "minimum": 0, "maximum": 10 },
     "share": { "type": "number", "minimum": 0, "maximum": 1 },
     "launches": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/count" } },
+    "extension": { "type": "string", "pattern": "^\\.[A-Za-z0-9]+$" },
     "template": {
-      "description": "a text with placeholders in braces: {rp} the number of the rproject, {lp} of the lproject in it, {p} of the platform, {s} of the stream, {f} of the function, {standard} of the standard; {component} and {unit} the name of the component and the unit",
+      "description": "a text with placeholders in braces: {rp} the number of the rproject, {lp} of the lproject in it, {p} of the platform, {s} of the stream, {f} of the function, {standard} of the standard; {component} the name of the component, {unit} that of the unit without its extension, {unit_ext}, {test_ext} and {source_ext} the extensions of the unit, of its tests and of its source code",
       "type": "string",
       "minLength": 1,
-      "pattern": "^([^{}]|\\{(rp|lp|p|s|f|standard|component|unit)\\})+$"
+      "pattern": "^([^{}]|\\{(rp|lp|p|s|f|standard|component|unit|unit_ext|test_ext|source_ext)\\})+$"
     },
     "size": {
       "type": "object",

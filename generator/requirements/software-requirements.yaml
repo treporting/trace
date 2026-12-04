@@ -230,17 +230,20 @@ requirements:
   verification_method:
   - test
 - object_key: SR_19
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: names
   object_text: give an object of a level the module and its artifact the path, the name and the
     category the configuration file gives that level, e.g. module-r2 and
     requirements/specification/Systempflichtenheft for SYS.2; a SYS.1 the module of its function,
-    e.g. module-r1:function-4
+    e.g. module-r1:function-4; fill the placeholders with where the object stands, {unit} with the
+    name of its unit without the extension and {unit_ext}, {test_ext} and {source_ext} with the
+    extensions of the unit's language, e.g. unit-1-1-1-1_stream-1.cpp for a test case of
+    unit-1-1-1-1.c
   source_ids:
   - ARC_129@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_20
@@ -272,16 +275,17 @@ requirements:
   verification_method:
   - test
 - object_key: SR_22
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: names
   object_text: name a component component-rp-lp-c and a unit unit-rp-lp-c-u, of the language its
-    component is written in - .c for the first half of the components of a subsystem, rounded down,
-    .m for the rest
+    component is written in - the first of the two languages of the configuration file for the
+    first half of the components of a subsystem, rounded down, the second for the rest, e.g. .c and
+    .m
   source_ids:
   - ARC_129@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_23
@@ -600,15 +604,15 @@ requirements:
   verification_method:
   - test
 - object_key: SR_48
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: code
   object_text: implement the SWE.3 of a unit two to a function, by their number in the unit, in the
-    file src/ and the unit's name, a .m unit as .c
+    file the configuration file gives the source code (SR_19)
   source_ids:
   - ARC_129@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_49
