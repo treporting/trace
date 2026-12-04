@@ -28,6 +28,10 @@ a release and of a library; the weights and the later features of the functions;
 priorities and of the shared SYS.2; the revisions, the launches and the cut of a subsystem; the
 stores and the levels; the safety classes.
 
+The file holds what the requirements take from it. What else the generator needs of a level, e.g.
+the label `SYS 1.` that the text of SR_21 is built from, stays in the code and is matched to a level
+of the file by its name.
+
 ## Known content
 
 A test of the reporter has to know what the data holds before it asks for it: which names, how
@@ -96,35 +100,36 @@ table the last row.
 **Table levels** - e.g. the levels as delivered (SR_18, SR_19, SR_27, SR_35)
 
 The levels run from SYS.1 at the top to the source code at the bottom. A test case hangs under the
-requirement it verifies, a result under its test case. `rp` is the number of the rproject, `lp` of
-the lproject in it, `p` of the platform, `s` of the stream, `f` of the function.
+requirement it verifies, a result under its test case. In module and path a placeholder stands in braces: `{rp}` the number of the rproject, `{lp}` of
+the lproject in it, `{p}` of the platform, `{s}` of the stream, `{f}` of the function, `{standard}` of
+the standard; `{component}` and `{unit}` the name of the component and the unit (SR_22).
 
 | Level | Key | Under | Per parent | Per | Per library | Store | Module | Path of the artifact | Category |
 |---|---|---|---|---|---|---|---|---|---|
-| SYS.1 | r1 | - | the revision | - | no | s-1 | module-r1:function-f | system/system-rp/requirements/stakeholder-specification/KuFu-f | Requirement |
-| VAL.1 TC | r1tc | SYS.1 | 1 | platform, full: platform-2 | no | s-4 | module-r1tc:platform-p | system/system-rp/testcases/vehicle/KuFu | Testprocedure |
-| VAL.1 TR | r1tr | VAL.1 TC | the runs | platform | no | s-5, s-6 | module-r1tr:platform-p | system/system-rp/testresults/vehicle/KuFu_platform-p | Testreport |
-| SYS.2 | r2 | SYS.1 | 2, and 3 without a parent | - | no | s-1 | module-r2 | system/system-rp/requirements/specification/Systempflichtenheft | Requirement |
-| SYS.5 TC | r2tc | SYS.2 | 1 | platform, full: platform-2 | no | s-4 | module-r2tc:platform-p | system/system-rp/testcases/system/S-HiL | Testprocedure |
-| SYS.5 TR | r2tr | SYS.5 TC | the runs | platform | no | s-5, s-6 | module-r2tr:platform-p | system/system-rp/testresults/system/S-HiL_platform-p | Testreport |
-| SYS.3 | r3 | SYS.2 | 2 per lproject | - | no | s-1 | module-r3:project-lp | system/system-rp/requirements/subsystem/Lastenheft-lp | Requirement |
-| SYS.4 TC | r3tc | SYS.3 | 1 | platform, full: platform-2 | no | s-4 | module-r3tc:platform-p | system/system-rp/testcases/integration/G-HiL | Testprocedure |
-| SYS.4 TR HiL | r3tr | SYS.4 TC | the runs | platform | no | s-5, s-6 | module-r3tr:platform-p | system/system-rp/testresults/integration/G-HiL_platform-p | Testreport |
-| SYS.3=SWE.1 | r4 | SYS.3 | 1 | - | no | s-2 | module-r4:project-lp | system/system-rp/subsystem/subsystem-lp/requirements/Lastenheft | Requirement |
-| SWE.1 | r5 | SYS.3=SWE.1 | 2, and 5 without a parent | - | no | s-2 | module-r5:project-lp | system/system-rp/subsystem/subsystem-lp/requirements/Pflichtenheft | Requirement |
-| SWE.6 TP | r5tp | SWE.1 | 1 | - | yes | s-4 | module-r5tp:project-lp | system/system-rp/subsystem/subsystem-lp/testprocedures/Software-Qualification | Testprocedure |
-| SWE.6 TC | r5tc | SWE.1 | 1 | stream, full: stream-1 | yes | s-3 | subsystem-lp_stream-s.cpp | system/system-rp/subsystem/subsystem-lp/implementation/subsystem-lp_stream-s.cpp | Testspecification |
-| SWE.6 TR PiL | r5tr | SWE.6 TC | the runs | stream | yes | s-7 | subsystem-lp_stream-s.xml | system/system-rp/subsystem/subsystem-lp/implementation/subsystem-lp_stream-s.xml | Testreport |
-| SWE.2 | r6 | SWE.1 | 20 and one per component, per lproject and release | - | no | s-2 | module-r6:project-lp | system/system-rp/subsystem/subsystem-lp/architecture/Architecture | Requirement |
-| SWE.3 | r7 | SWE.1 | SR_33 | - | yes | s-3 | the unit's file | .../implementation/components/component/units/unit | Requirement |
-| SC | sc1 | SWE.3 | one per two SWE.3 (SR_48) | - | yes | s-3 | src/ and the unit's file | .../implementation/components/component/units/unit | Sourcecode |
-| SWE.4 TC | r7tc | SWE.3 | 1 | stream, full: stream-1 | yes | s-3 | unit_stream-s.cpp, a .m unit unit_stream-s.tpt | .../components/component/units/unit_stream-s.cpp | Testprocedure |
-| SWE.4 TR MiL | r7tr | SWE.4 TC | the runs | stream | yes | s-7 | unit_stream-s.xml | .../components/component/units/unit_stream-s.xml | Testreport |
-| SWE.5 TC | r6tc | SWE.2 that describes a component | 5 | stream, full: stream-1 | yes | s-3 | component_stream-s.cpp | .../components/component/component_stream-s.cpp | Testprocedure |
-| SWE.5 TR SiL | r6tr | SWE.5 TC | the runs | stream | yes | s-7 | component_stream-s.xml | .../components/component/component_stream-s.xml | Testreport |
+| SYS.1 | r1 | - | the revision | - | no | s-1 | module-r1:function-{f} | system/system-{rp}/requirements/stakeholder-specification/KuFu-{f} | Requirement |
+| VAL.1 TC | r1tc | SYS.1 | 1 | platform, full: platform-2 | no | s-4 | module-r1tc:platform-{p} | system/system-{rp}/testcases/vehicle/KuFu | Testprocedure |
+| VAL.1 TR | r1tr | VAL.1 TC | the runs | platform | no | s-5, s-6 | module-r1tr:platform-{p} | system/system-{rp}/testresults/vehicle/KuFu_platform-{p} | Testreport |
+| SYS.2 | r2 | SYS.1 | 2, and 3 without a parent | - | no | s-1 | module-r2 | system/system-{rp}/requirements/specification/Systempflichtenheft | Requirement |
+| SYS.5 TC | r2tc | SYS.2 | 1 | platform, full: platform-2 | no | s-4 | module-r2tc:platform-{p} | system/system-{rp}/testcases/system/S-HiL | Testprocedure |
+| SYS.5 TR | r2tr | SYS.5 TC | the runs | platform | no | s-5, s-6 | module-r2tr:platform-{p} | system/system-{rp}/testresults/system/S-HiL_platform-{p} | Testreport |
+| SYS.3 | r3 | SYS.2 | 2 per lproject | - | no | s-1 | module-r3:project-{lp} | system/system-{rp}/requirements/subsystem/Lastenheft-{lp} | Requirement |
+| SYS.4 TC | r3tc | SYS.3 | 1 | platform, full: platform-2 | no | s-4 | module-r3tc:platform-{p} | system/system-{rp}/testcases/integration/G-HiL | Testprocedure |
+| SYS.4 TR HiL | r3tr | SYS.4 TC | the runs | platform | no | s-5, s-6 | module-r3tr:platform-{p} | system/system-{rp}/testresults/integration/G-HiL_platform-{p} | Testreport |
+| SYS.3=SWE.1 | r4 | SYS.3 | 1 | - | no | s-2 | module-r4:project-{lp} | system/system-{rp}/subsystem/subsystem-{lp}/requirements/Lastenheft | Requirement |
+| SWE.1 | r5 | SYS.3=SWE.1 | 2, and 5 without a parent | - | no | s-2 | module-r5:project-{lp} | system/system-{rp}/subsystem/subsystem-{lp}/requirements/Pflichtenheft | Requirement |
+| SWE.6 TP | r5tp | SWE.1 | 1 | - | yes | s-4 | module-r5tp:project-{lp} | system/system-{rp}/subsystem/subsystem-{lp}/testprocedures/Software-Qualification | Testprocedure |
+| SWE.6 TC | r5tc | SWE.1 | 1 | stream, full: stream-1 | yes | s-3 | subsystem-{lp}_stream-{s}.cpp | system/system-{rp}/subsystem/subsystem-{lp}/implementation/subsystem-{lp}_stream-{s}.cpp | Testspecification |
+| SWE.6 TR PiL | r5tr | SWE.6 TC | the runs | stream | yes | s-7 | subsystem-{lp}_stream-{s}.xml | system/system-{rp}/subsystem/subsystem-{lp}/implementation/subsystem-{lp}_stream-{s}.xml | Testreport |
+| SWE.2 | r6 | SWE.1 | 20 and one per component, per lproject and release | - | no | s-2 | module-r6:project-{lp} | system/system-{rp}/subsystem/subsystem-{lp}/architecture/Architecture | Requirement |
+| SWE.3 | r7 | SWE.1 | SR_33 | - | yes | s-3 | {unit} | .../implementation/components/{component}/units/{unit} | Requirement |
+| SC | sc1 | SWE.3 | one per two SWE.3 (SR_48) | - | yes | s-3 | src/{unit} | .../implementation/components/{component}/units/{unit} | Sourcecode |
+| SWE.4 TC | r7tc | SWE.3 | 1 | stream, full: stream-1 | yes | s-3 | {unit}_stream-{s}.cpp, a .m unit {unit}_stream-{s}.tpt | .../components/{component}/units/{unit}_stream-{s}.cpp | Testprocedure |
+| SWE.4 TR MiL | r7tr | SWE.4 TC | the runs | stream | yes | s-7 | {unit}_stream-{s}.xml | .../components/{component}/units/{unit}_stream-{s}.xml | Testreport |
+| SWE.5 TC | r6tc | SWE.2 that describes a component | 5 | stream, full: stream-1 | yes | s-3 | {component}_stream-{s}.cpp | .../components/{component}/{component}_stream-{s}.cpp | Testprocedure |
+| SWE.5 TR SiL | r6tr | SWE.5 TC | the runs | stream | yes | s-7 | {component}_stream-{s}.xml | .../components/{component}/{component}_stream-{s}.xml | Testreport |
 | Hazard | h1 | - | SR_43 | - | no | s-9 | module-hazard-log | risks/hazard-log | Hazard |
 | Measure | h2 | Hazard | SR_43 | - | no | s-9 | module-hazard-log | risks/hazard-log | Hazard |
-| Clause | n1 | - | the clauses of a standard | - | no | s-8 | module-n1:standard-s | standards/standard-s | Normative |
+| Clause | n1 | - | the clauses of a standard | - | no | s-8 | module-n1:standard-{standard} | standards/standard-{standard} | Normative |
 
 On a test level the count per parent is that of the table times the test cases per requirement of
 the revision. A SWE.6 result hangs under its test case and is carried by the test procedure that
@@ -179,3 +184,4 @@ fault it looks for.
 | 1.1.1 | 2026-12-02 | - | #53 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 2.1.1 | 2026-12-04 | Sizes: the configuration file of the sizes and its schema | #63 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 3.1.1 | 2026-12-04 | SR_10 to SR_51: the content of the data set; Configuration: one file for all the generator builds; tables as an example of it | #62 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 4.1.1 | 2026-12-04 | Configuration: placeholders in braces, what of a level stays in the code | #67 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

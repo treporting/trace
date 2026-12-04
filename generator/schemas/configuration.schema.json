@@ -139,6 +139,12 @@
     "tenths": { "type": "integer", "minimum": 0, "maximum": 10 },
     "share": { "type": "number", "minimum": 0, "maximum": 1 },
     "launches": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/count" } },
+    "template": {
+      "description": "a text with placeholders in braces: {rp} the number of the rproject, {lp} of the lproject in it, {p} of the platform, {s} of the stream, {f} of the function, {standard} of the standard; {component} and {unit} the name of the component and the unit",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^([^{}]|\\{(rp|lp|p|s|f|standard|component|unit)\\})+$"
+    },
     "size": {
       "type": "object",
       "required": ["organizations", "rprojects", "lprojects", "releases", "libraries_per_release",
@@ -182,8 +188,14 @@
         "per_library": { "type": "boolean", "default": false, "description": "whether the level is built anew in every library (SR_30)" },
         "store": { "type": "string", "minLength": 1, "description": "the store it is kept in, e.g. s-1 (SR_18)" },
         "store_per_platform": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 }, "description": "the store per platform, the first entry for platform-1; in place of store" },
-        "module": { "type": "string", "minLength": 1, "description": "the module, e.g. module-r2 (SR_19)" },
-        "path": { "type": "string", "minLength": 1, "description": "the path of its artifact, e.g. requirements/specification/Systempflichtenheft (SR_19)" },
+        "module": { "$ref": "#/$defs/template", "description": "the module, e.g. module-r2 or module-r1:function-{f} (SR_19)" },
+        "module_revisions": {
+          "description": "the revisions of the module of each function, the first entry for function 1; one more for each function past the list, e.g. 5, 6, 7 for SYS.1 (SR_50)",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/count" }
+        },
+        "path": { "$ref": "#/$defs/template", "description": "the path of its artifact, e.g. requirements/specification/Systempflichtenheft or testresults/vehicle/KuFu_platform-{p} (SR_19)" },
         "category": { "type": "string", "minLength": 1, "description": "the category of its artifact, e.g. Requirement (SR_19)" }
       },
       "oneOf": [
