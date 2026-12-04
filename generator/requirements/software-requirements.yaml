@@ -687,3 +687,17 @@ requirements:
   status: approved
   verification_method:
   - test
+- object_key: SR_53
+  object_version: '1.1.1'
+  component: faults
+  object_text: 'in every size, build in a key given twice: in every release, the SYS.1 of function-2
+    with the highest running number (SR_35) carries as its key the key of the first SYS.1 of
+    function-1, e.g. R1F1:1 in module-r1:function-2, its id and everything else unchanged, in place of
+    SR_20 there; two objects in two modules then share one key'
+  source_ids:
+  - ARC_129@2.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
