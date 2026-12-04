@@ -441,12 +441,15 @@ requirements:
   verification_method:
   - test
 - object_key: SR_34
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: tree
-  object_text: hang the share of SYS.2 the configuration file gives, e.g. three in ten, under as many
-    SYS.1 as it gives, e.g. two to four, another function first, a shared SYS.2 taking the features,
-    functions and launches of all its parents and the highest of their priorities and safety classes,
-    and handing them down
+  object_text: share a SYS.2 that has a parent when its running number (SR_35) modulo 10 is below the
+    share in ten the configuration file gives, e.g. three; hang it under min - 1 + (number mod (max -
+    min + 1)) more SYS.1 of its release, min and max the parents the file gives, e.g. two to four in
+    all, taken from the SYS.1 of the release in the order they are built, starting at the number
+    modulo their count, first those of a function it does not carry yet and then any other; a shared
+    SYS.2 taking the features, functions and launches of all its parents and the highest of their
+    priorities and safety classes, and handing them down
   source_ids:
   - ARC_129@2.1.1
   priority: 'medium'
