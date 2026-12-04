@@ -315,28 +315,31 @@ requirements:
   verification_method:
   - test
 - object_key: SR_25
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: attributes
-  object_text: hand feature and function of a requirement down to every requirement, test case and
-    test result below it, and its launch to every requirement below it
+  object_text: give a SYS.1 the function and the feature of its tree as the original and the mapped
+    value, e.g. function-1 and feature-1.2, and hand both down as the mapped value alone to every
+    requirement, test case and test result below it, and its launch to every requirement below it
   source_ids:
   - ARC_129@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_26
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: attributes
   object_text: give the SYS.1 of a release the priorities high, medium and low at the shares in ten
     the configuration file gives, e.g. three, five and two, in the order they are generated, and
-    every requirement and test case below the priority of its parent
+    every requirement and test case below the priority of its parent; a requirement and a test case
+    write their priority as the original Priority = priority and the mapped priority, e.g. Priority
+    = high and high, a test result the mapped priority of its test case alone
   source_ids:
   - ARC_129@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_27
@@ -376,41 +379,48 @@ requirements:
   verification_method:
   - test
 - object_key: SR_30
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: tree
   object_text: deliver an object of a level per library in every library of its release from the one
-    it enters on, the objects new in a release entering the libraries one at a time in turn, those of
-    the release before in all of them
+    it enters on; an object is new when its number among the objects of its level in the rproject in
+    that release is beyond the count of that level in the release before, the k-th new one entering
+    library ((k-1) mod L)+1 of its lproject, L the libraries of the release; those of the release
+    before stand in all of them, and an object below an object of a level per library in every
+    library its parent stands in
   source_ids:
   - ARC_129@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_31
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: tree
   object_text: cut a subsystem into components of units as the configuration file gives for its
     number in the rproject, at most as many as its size, every component and unit built anew in each
-    release
+    release; every component and unit at the level of SWE.3, r7, with the mapped state in use, and a
+    unit with the text component/unit, e.g. component-1-1-1/unit-1-1-1-1.c
   source_ids:
   - ARC_129@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_32
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: tree
-  object_text: let one SWE.2 of a subsystem describe each component, and give every SWE.3 a component
-    and a unit of it, component n taking n shares, every unit at least one SWE.3
+  object_text: 'let one SWE.2 of a subsystem describe each component, and give every SWE.3 a
+    component and a unit of it by its running number (SR_35), the same in every library and release:
+    of C components, component n holds n of the C(C+1)/2 remainders of the number, e.g. remainder 0
+    component 1, remainders 1 and 2 component 2, and the unit is the number divided by C(C+1)/2,
+    modulo the units of the component, plus one; every unit at least one SWE.3'
   source_ids:
   - ARC_129@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_33
@@ -441,15 +451,19 @@ requirements:
   verification_method:
   - test
 - object_key: SR_35
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: tests
   object_text: run every test case of a test level on the full stream the configuration file gives
-    that level and, on every further stream, half of those of the stream before
+    that level and, on the stream d further from it, those whose requirement's running number is a
+    multiple of 2^d, about half of those of the stream before and the same in every library and
+    release, a size of one stream running all of them; the running number counted from 1 over all
+    objects in the order they are first generated, and kept by the project and the text of the
+    object (SR_21)
   source_ids:
   - ARC_129@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_36
@@ -490,16 +504,16 @@ requirements:
   verification_method:
   - test
 - object_key: SR_39
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: tests
   object_text: let the i-th SWE.6 test procedure of a requirement carry the i-th SWE.6 test case of
     every stream in its library, the results hanging from the procedure and each test case taking
-    back those of its own stream
+    back those of its own stream; the test procedure itself on stream-1
   source_ids:
   - ARC_129@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_40
@@ -628,18 +642,21 @@ requirements:
   verification_method:
   - test
 - object_key: SR_50
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: hand-over
-  object_text: count the revision of a module 0.n, one on per release it is built in, and per library
-    for a level per library, never going back, one revision of a module per baseline; a SYS.1 module
-    runs through the revisions the configuration file gives its function, e.g. five for function-1
-    and one more for each further function, spread over the releases; a hazard and a clause carry
-    revision-n, n their release
+  object_text: count the revision of a module 0.n, one on per release it is built in, and per
+    library for a level per library, never going back, one revision of a module per baseline; a
+    SYS.1 module runs through the revisions the configuration file gives its function, e.g. five for
+    function-1 and one more for each further function, reaching in release r of R the revision
+    round(M·r/R), M its revisions, and at least one on from the release before; every revision it
+    passes in a release an artifact, the first of them in the release's baseline and the others in
+    none, e.g. seven over five releases end at 0.1, 0.3, 0.4, 0.6 and 0.7, and release 2 holds 0.2
+    in its baseline and 0.3 in none; a hazard and a clause carry revision-n, n their release
   source_ids:
   - ARC_292@1.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_51
