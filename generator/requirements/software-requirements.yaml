@@ -67,15 +67,18 @@ requirements:
   verification_method:
   - test
 - object_key: SR_6
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   component: faults
-  object_text: 'in every size, build in a spelling that differs: the same value written in two
-    spellings'
+  object_text: 'in every size, build in a spelling that differs: in every release, the SYS.2 with
+    exactly one parent and the highest running number (SR_35) writes the priority it takes from its
+    parent with a capital first letter, e.g. Priority = High and High where its parent has high, and
+    hands it down so, in place of SR_26 there; the value is known in its other spelling, unlike the
+    unknown value of SR_5'
   source_ids:
   - ARC_129@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_7
