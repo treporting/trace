@@ -254,17 +254,18 @@ requirements:
   verification_method:
   - test
 - object_key: SR_20
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: names
   object_text: key an object PREFIX:ID - the prefix its level key with the tag of its module and, on
     a level per stream, the stream, upper case without - and _; the id counted from 1 in each module
-    of a project without gaps and kept by its path in every library and release; a hazard and a
-    measure HL:n, n counted in the hazard log of its release, and clause c of standard s N1Ss:c
+    of a project, without gaps over all its libraries and releases, and kept by its path in every
+    library and release, so a single library or release may skip ids; a hazard and a measure HL:n, n
+    counted in the hazard log of its release, and clause c of standard s N1Ss:c
   source_ids:
   - ARC_129@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_21
@@ -296,18 +297,20 @@ requirements:
   verification_method:
   - test
 - object_key: SR_23
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: attributes
   object_text: give the SYS.1 of a release the launches the configuration file gives that release,
     the last entry for every release past the list, as the mapped value alone, one line for
     platform-1 and one for platform-2 in every size, also in a size of one stream, the launch n of
     platform p written n_branch-p, e.g. platform-1=1_branch-1,2_branch-1 and
-    platform-2=1_branch-2,2_branch-2; the original stays empty
+    platform-2=1_branch-2,2_branch-2; the original stays empty; a SYS.1 of a feature the
+    configuration file adds from a later release on carries the launches of that feature instead,
+    written the same way
   source_ids:
   - ARC_129@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_24
@@ -433,16 +436,18 @@ requirements:
   verification_method:
   - test
 - object_key: SR_33
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: tree
-  object_text: give the SWE.1 of a subsystem in each release SWE.3 from its units times the
-    requirements per unit of the size, shared evenly among its feature trees, two to a SWE.1 while
-    the share of its tree lasts and then one, so that every SWE.1 has at least one
+  object_text: give the SWE.1 of a subsystem in each release SWE.3, two to a SWE.1, or the one left,
+    while the share of its feature tree lasts and then one, the share its units times the
+    requirements per unit of the size divided evenly among its feature trees, rounded up; every
+    SWE.1 has at least one, so a subsystem may hold more SWE.3 than its units times the requirements
+    per unit
   source_ids:
   - ARC_129@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_34
