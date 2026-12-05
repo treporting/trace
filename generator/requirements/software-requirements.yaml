@@ -222,16 +222,17 @@ requirements:
   verification_method:
   - test
 - object_key: SR_18
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: names
   object_text: keep each level in the store the configuration file assigns it, of the category the
     file gives that store, e.g. SYS.1 in s-1 of the category DOORS, the text of a store naming the
-    levels it holds, e.g. SYS.1, SYS.2, SYS.3; a store that holds nothing in a size is left out
+    levels it holds by the names the configuration file gives them, e.g. SYS.1, SYS.2, SYS.3 for s-1
+    and HARA, Safety Goal for s-9; a store that holds nothing in a size is left out
   source_ids:
   - ARC_129@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_19

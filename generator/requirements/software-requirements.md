@@ -129,9 +129,9 @@ and of its source code, e.g. `.m`, `.tpt` and `.c` (SR_19, SR_22).
 | SWE.4 TR MiL | r7tr | SWE.4 TC | the runs | stream | yes | s-7 | {unit}_stream-{s}.xml | .../components/{component}/units/{unit}_stream-{s}.xml | Testreport |
 | SWE.5 TC | r6tc | SWE.2 that describes a component | 5 | stream, full: stream-1 | yes | s-3 | {component}_stream-{s}.cpp | .../components/{component}/{component}_stream-{s}.cpp | Testprocedure |
 | SWE.5 TR SiL | r6tr | SWE.5 TC | the runs | stream | yes | s-7 | {component}_stream-{s}.xml | .../components/{component}/{component}_stream-{s}.xml | Testreport |
-| Hazard | h1 | - | SR_43 | - | no | s-9 | module-hazard-log | risks/hazard-log | Hazard |
-| Measure | h2 | Hazard | SR_43 | - | no | s-9 | module-hazard-log | risks/hazard-log | Hazard |
-| Clause | n1 | - | the clauses of a standard | - | no | s-8 | module-n1:standard-{standard} | standards/standard-{standard} | Normative |
+| HARA | h1 | - | SR_43 | - | no | s-9 | module-hazard-log | risks/hazard-log | Hazard |
+| Safety Goal | h2 | HARA | SR_43 | - | no | s-9 | module-hazard-log | risks/hazard-log | Hazard |
+| Standards | n1 | - | the clauses of a standard | - | no | s-8 | module-n1:standard-{standard} | standards/standard-{standard} | Normative |
 
 On a test level the count per parent is that of the table times the test cases per requirement of
 the revision. A SWE.6 result hangs under its test case and is carried by the test procedure that
@@ -189,3 +189,4 @@ fault it looks for.
 | 4.1.1 | 2026-12-04 | Configuration: placeholders in braces, what of a level stays in the code | #67 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 5.1.1 | 2026-12-04 | Configuration: the languages; table levels: the file names of a unit from placeholders | #69 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 6.1.1 | 2026-12-04 | Table levels: SWE.6 TP on stream-1 | #73 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 7.1.1 | 2026-12-05 | Table levels: h1, h2 and n1 named as the head of the process names them, HARA, Safety Goal and Standards | #93 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
