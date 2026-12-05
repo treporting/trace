@@ -471,14 +471,14 @@ requirements:
   verification_method:
   - test
 - object_key: SR_35
-  object_version: '3.1.1'
+  object_version: '4.1.1'
   component: tests
   object_text: run every test case of a test level on the full stream the configuration file gives
     that level and, on the stream d further from it, those whose requirement's running number is a
     multiple of 2^d, about half of those of the stream before and the same in every library and
-    release, a size of one stream running all of them; the running number one count from 1 over the
-    objects of every level, project and organization together, in the order they are first generated,
-    and kept by the project and the text of the object (SR_21)
+    release, a size of one stream running all of them; the running number counted from 1 over the
+    objects of its level in its project, in the order they are first generated, and kept by the
+    project and the text of the object (SR_21)
   source_ids:
   - ARC_129@3.1.1
   priority: 'medium'
