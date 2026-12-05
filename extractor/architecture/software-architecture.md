@@ -1,9 +1,9 @@
-# Software architecture of extractor-content (r6)
+# Software architecture of extractor-trace (r6)
 
-The components of extractor-content, the interfaces between them, and how they work together. A
-software requirement of extractor-content names in `component` the component that meets it; the
+The components of extractor-trace, the interfaces between them, and how they work together. A
+software requirement of extractor-trace names in `component` the component that meets it; the
 requirements are in [software-requirements.yaml](../requirements/software-requirements.yaml). The
-document is written for whoever builds and tests extractor-content.
+document is written for whoever builds and tests extractor-trace.
 
 ## Components
 
@@ -42,3 +42,4 @@ keeps count of what was read and what was not.
 | Version | Date | Change | Reason | By |
 |---|---|---|---|---|
 | 1.1.1 | 2026-11-24 | - | #34 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 2.1.1 | 2026-12-05 | extractor-content becomes extractor-trace, in the folder extractor | #91 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
