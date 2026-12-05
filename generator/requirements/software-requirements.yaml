@@ -403,17 +403,18 @@ requirements:
   verification_method:
   - test
 - object_key: SR_31
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: tree
   object_text: cut a subsystem into components of units as the configuration file gives for its
-    number in the rproject, at most as many as its size, every component and unit built anew in each
-    release; every component and unit at the level of SWE.3, r7, with the mapped state in use, and a
-    unit with the text component/unit, e.g. component-1-1-1/unit-1-1-1-1.c
+    number in the rproject, at most as many as its size, every component and unit built
+    anew in each release; every component and unit at the level of SWE.3, r7, of the
+    category component or unit, with the mapped state in use, and a unit with the text
+    component/unit, e.g. component-1-1-1/unit-1-1-1-1.c
   source_ids:
   - ARC_129@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_32
@@ -596,16 +597,17 @@ requirements:
   verification_method:
   - test
 - object_key: SR_45
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: normatives
   object_text: give a project the standards of its size, e.g. three in small and fifteen in medium,
-    of the clauses per standard of its size, e.g. five, clause c of standard s addressed by 1 + (s+c)
-    mod 2 requirements, every level from r1 to r7 among them
+    of the clauses per standard of its size, e.g. five, built in every release, clause c
+    of standard s addressed by 1 + (s+c) mod 2 requirements of that release, every level
+    from r1 to r7 among them
   source_ids:
   - ARC_129@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_46
