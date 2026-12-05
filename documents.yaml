@@ -70,15 +70,15 @@ documents:
   type: explanation
   level: r5
   object_version: '3.1.1'
-  object_hash: '71fab7f'
-  status: draft
+  object_hash: 'ddfea60'
+  status: approved
   verification_method: [review]
 - name: extractor/architecture/software-architecture.md
   type: explanation
   level: r6
   object_version: '2.1.1'
-  object_hash: 'e772e00'
-  status: draft
+  object_hash: '21242f3'
+  status: approved
   verification_method: [review]
 - name: generator/requirements/software-requirements.md
   type: explanation
