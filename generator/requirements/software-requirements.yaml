@@ -471,14 +471,14 @@ requirements:
   verification_method:
   - test
 - object_key: SR_35
-  object_version: '2.2.1'
+  object_version: '3.1.1'
   component: tests
   object_text: run every test case of a test level on the full stream the configuration file gives
     that level and, on the stream d further from it, those whose requirement's running number is a
     multiple of 2^d, about half of those of the stream before and the same in every library and
-    release, a size of one stream running all of them; the running number counted from 1 over all
-    objects in the order they are first generated, and kept by the project and the text of the
-    object (SR_21)
+    release, a size of one stream running all of them; the running number one count from 1 over the
+    objects of every level, project and organization together, in the order they are first generated,
+    and kept by the project and the text of the object (SR_21)
   source_ids:
   - ARC_129@3.1.1
   priority: 'medium'
@@ -643,10 +643,12 @@ requirements:
   verification_method:
   - test
 - object_key: SR_48
-  object_version: '2.2.1'
+  object_version: '3.1.1'
   component: code
-  object_text: implement the SWE.3 of a unit two to a function, by their number in the unit, in the
-    file the configuration file gives the source code (SR_19)
+  object_text: implement the SWE.3 of a unit two to a function, those with the ids 2n-1 and 2n in the
+    unit (SR_20) to function n, so a function implements the same SWE.3 in every library and one alone
+    where the other does not stand there, in the file the configuration file gives the source code
+    (SR_19)
   source_ids:
   - ARC_129@3.1.1
   priority: 'medium'
