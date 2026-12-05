@@ -84,8 +84,8 @@ documents:
   type: explanation
   level: r5
   object_version: '7.1.1'
-  object_hash: '4aa78df'
-  status: draft
+  object_hash: '1d40756'
+  status: approved
   verification_method: [review]
 - name: sbom/sbom.md
   type: document
