@@ -220,11 +220,11 @@ requirements:
   verification_method:
   - test
 - object_key: SR_18
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: names
   object_text: keep each level in the store the configuration file assigns it, of the category the
-    file gives that store, e.g. SYS.1 in s-1 of the category DOORS; a store that holds nothing in a
-    size is left out
+    file gives that store, e.g. SYS.1 in s-1 of the category DOORS, the text of a store naming the
+    levels it holds, e.g. SYS.1, SYS.2, SYS.3; a store that holds nothing in a size is left out
   source_ids:
   - ARC_129@2.1.1
   priority: 'medium'
@@ -500,12 +500,13 @@ requirements:
   verification_method:
   - test
 - object_key: SR_38
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: tests
   object_text: 'write the verdict of a test result as the source does, pass or fail, and map it to
-    passed or failed, failing the share the revision of its library gives among the results of each
-    run in each library on its own: the n-th result fails when n times the share passes a whole
-    number, n counted from r for run r'
+    passed or failed, failing the share of its library among the results of each run in each library
+    on its own, the first library of a release at the share of the revision of its release, the last
+    at that of the next, the ones between in proportion: the n-th result fails when n times the share
+    passes a whole number, n counted from r for run r'
   source_ids:
   - ARC_129@2.1.1
   priority: 'medium'
@@ -702,6 +703,32 @@ requirements:
     with the highest running number (SR_35) carries as its key the key of the first SYS.1 of
     function-1, e.g. R1F1:1 in module-r1:function-2, its id and everything else unchanged, in place of
     SR_20 there; two objects in two modules then share one key'
+  source_ids:
+  - ARC_129@2.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
+- object_key: SR_54
+  object_version: '1.1.1'
+  component: hand-over
+  object_text: hand over the links from above, e.g. a requirement naming its children and its test
+    cases, a test case its results and the requirement it tests, and leave the links back from a
+    result to its test case and from a requirement to its parents empty, for the storage to set as it
+    writes
+  source_ids:
+  - ARC_292@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
+- object_key: SR_55
+  object_version: '1.1.1'
+  component: tree
+  object_text: mark every requirement that no requirement has as a child as a root, e.g. every SYS.1
+    and the requirements without a parent of SR_4
   source_ids:
   - ARC_129@2.1.1
   priority: 'medium'
