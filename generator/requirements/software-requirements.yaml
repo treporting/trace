@@ -30,16 +30,17 @@ requirements:
   verification_method:
   - test
 - object_key: SR_3
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: faults
   object_text: 'in every size, build in a missing object: in every release, the SYS.3 with the highest
-    running number (SR_35) names in its source ids the key its parent would have with the id 0, e.g.
-    R2:0, which the data set does not hold; every other object leaves its source ids empty'
+    running number (SR_35) below a SYS.2 that has a parent and outside the tree of the SYS.2 of SR_6
+    names in its source ids the key its parent would have with the id 0, e.g. R2:0, which the data set
+    does not hold; every other object leaves its source ids empty'
   source_ids:
   - ARC_129@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_4
