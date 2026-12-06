@@ -497,11 +497,11 @@ requirements:
   verification_method:
   - test
 - object_key: SR_36
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   component: tests
   object_text: give the test cases of a release the runs the revision of that release gives, e.g.
-    none in release 1, one in release 2 and two from release 3 on, of which only the last is kept
-    unless repeated runs are switched on
+    none in release 1, one in release 2 and two from release 3 on, of which only the last is kept, as
+    run 1, unless repeated runs are switched on
   source_ids:
   - ARC_129@3.1.1
   priority: 'medium'
@@ -551,7 +551,7 @@ requirements:
   verification_method:
   - test
 - object_key: SR_40
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: states
   object_text: give the requirements, test cases and hazards of a library the states draft, review
     and approved at the shares the revisions give, the first library at those of its release, the
@@ -559,7 +559,7 @@ requirements:
     requirements, the test cases with the test procedures and the hazards of a library three groups,
     the levels and projects together, those of no library one of the release; each object in the
     order they are generated (SR_27) taking the state furthest behind its share, those SR_41 approves
-    left out
+    left out, a test procedure drawing its state too before its change replaces it (SR_42)
   source_ids:
   - ARC_129@3.1.1
   priority: 'medium'
@@ -579,13 +579,14 @@ requirements:
   verification_method:
   - test
 - object_key: SR_42
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: states
   object_text: 'write the state of a requirement, test case, test procedure, hazard and clause as the
     original Status = state and the mapped state alone, the state of a test procedure being its
-    change against the library before - new, changed or unchanged - and of source code only that
-    change, mapped: changed where its function differs from the one in the revision before, as it
-    does from the library the second SWE.3 it implements enters in (SR_48)'
+    change against the library before - new, changed or unchanged, changed where the requirement it
+    tests reads otherwise - and of source code only that change, mapped: changed where its function
+    differs from the one in the revision before, as it does from the library the second SWE.3 it
+    implements enters in (SR_48)'
   source_ids:
   - ARC_129@3.1.1
   priority: 'medium'
