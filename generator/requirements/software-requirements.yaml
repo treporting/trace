@@ -391,19 +391,19 @@ requirements:
   verification_method:
   - test
 - object_key: SR_30
-  object_version: '2.2.1'
+  object_version: '3.1.1'
   component: tree
   object_text: deliver an object of a level per library in every library of its release from the one
-    it enters on; an object is new when its number among the objects of its level in the rproject in
-    that release is beyond the count of that level in the release before, the k-th new one entering
-    library ((k-1) mod L)+1 of its lproject, L the libraries of the release; those of the release
-    before stand in all of them, and an object below an object of a level per library in every
-    library its parent stands in
+    it enters on; an object is new when the release before holds no object of its project with its
+    text (SR_21), the k-th new one of its level in the rproject, in the order they are generated,
+    entering library ((k-1) mod L)+1 of its lproject, L the libraries of the release; those of the
+    release before stand in all of them, and an object below an object of a level per library in
+    every library its parent stands in
   source_ids:
   - ARC_129@3.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_31
