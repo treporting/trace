@@ -270,31 +270,33 @@ requirements:
   verification_method:
   - test
 - object_key: SR_21
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   component: names
   object_text: write as the text of an object of the tree its path - the text of its parent, _, the
-    label of its level and its number under that parent, e.g. SYS 1.1_SYS 2.2, a root numbered within
+    label of its level and its number under that parent, counted over its level on every stream and
+    platform, the i-th of each stream in stream order before the (i+1)-th, e.g. SYS 1.1_SYS 2.2,
+    SYS 1.10_VAL.1 TC.1 on platform-1 and SYS 1.10_VAL.1 TC.2 on platform-2, a root numbered within
     its release; as the text of a hazard Hazard Ff.h, of a measure Measure Ff.h.m, of a clause
     Standard s clause c and of source code SC.file.n
   source_ids:
   - ARC_129@3.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_22
-  object_version: '3.2.1'
+  object_version: '4.1.1'
   component: names
-  object_text: name a component component-rp-lp-c and a unit unit-rp-lp-c-u, of the language its
-    component is written in - the first of the two languages of the configuration file for the
-    first half of the components of a subsystem, rounded down, the second for the rest, e.g. .c and
-    .m, the two languages told apart by the extension of their units
+  object_text: name a component component-rp-lp-c and a unit unit-rp-lp-c-u followed by the extension
+    of the language its component is written in, e.g. unit-1-1-1-1.c - the first of the two
+    languages of the configuration file for the first half of the components of a subsystem, rounded
+    down, the second for the rest, e.g. .c and .m
   source_ids:
   - ARC_129@3.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_23
@@ -407,18 +409,19 @@ requirements:
   verification_method:
   - test
 - object_key: SR_31
-  object_version: '3.2.1'
+  object_version: '4.1.1'
   component: tree
   object_text: cut a subsystem into components of units as the configuration file gives for its
     number in the rproject, at most as many as its size, every component and unit built
     anew in each release; every component and unit at the level of SWE.3, r7, of the
     category component or unit, with the mapped state in use, and a unit with the text
-    component/unit, e.g. component-1-1-1/unit-1-1-1-1.c
+    component/unit, e.g. component-1-1-1/unit-1-1-1-1.c; a component or unit linked to no
+    requirement
   source_ids:
   - ARC_129@3.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_32
