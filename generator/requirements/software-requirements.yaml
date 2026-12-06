@@ -57,15 +57,15 @@ requirements:
   verification_method:
   - test
 - object_key: SR_5
-  object_version: '1.3.1'
+  object_version: '2.1.1'
   component: faults
-  object_text: 'in every size, build in an unknown value: a field whose value is unknown, distinct from
-    zero, empty or passed'
+  object_text: 'in every size, build in an unknown value: the first test result of every release that
+    holds results writes its verdict as unknown and maps it to unknown'
   source_ids:
   - ARC_129@3.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_6
@@ -357,16 +357,18 @@ requirements:
   verification_method:
   - test
 - object_key: SR_27
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   component: tree
   object_text: build the levels the configuration file gives, each under the level it names and as
     many per parent as it gives, on a test level times the test cases per requirement of the
-    revision, and in every release the requirements without a parent of SR_4
+    revision, and in every release the requirements without a parent of SR_4; generated tree by
+    tree, first the features by function and feature, then the requirements without a parent, then
+    the later features of SR_14
   source_ids:
   - ARC_129@3.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_28
@@ -425,35 +427,38 @@ requirements:
   verification_method:
   - test
 - object_key: SR_32
-  object_version: '2.2.1'
+  object_version: '3.1.1'
   component: tree
-  object_text: 'let one SWE.2 of a subsystem describe each component, and give every SWE.3 a
-    component and a unit of it by its running number (SR_35), the same in every library and release:
-    of C components, component n holds n of the C(C+1)/2 remainders of the number, e.g. remainder 0
-    component 1, remainders 1 and 2 component 2, and the unit is the number divided by C(C+1)/2,
-    modulo the units of the component, plus one; every unit at least one SWE.3'
+  object_text: 'let the first C SWE.2 of a subsystem generated in a release (SR_27) describe
+    components 1 to C, C its components, and give every SWE.3 a component and a unit of it by its
+    running number (SR_35), the same in every library and release: of C components, component n holds
+    n of the C(C+1)/2 remainders of the number, e.g. remainder 0 component 1, remainders 1 and 2
+    component 2, and the unit is the number divided by C(C+1)/2, modulo the units of the component,
+    plus one; every unit at least one SWE.3'
   source_ids:
   - ARC_129@3.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_33
-  object_version: '3.1.1'
+  object_version: '4.1.1'
   component: tree
   object_text: give the SWE.1 of a subsystem in each release SWE.3, two to a SWE.1, or the one left,
     while the share of its feature tree lasts and then one, the share its units times the
-    requirements per unit of the size divided evenly among its feature trees, rounded up, the trees
-    taken by function and feature; every SWE.3 counts against the share of its tree and against the
-    units times the requirements per unit of the subsystem, the single ones too, so a tree finds
-    nothing left once the trees before it have used that up; every SWE.1 has at least one, so a
-    subsystem may hold more SWE.3 than its units times the requirements per unit
+    requirements per unit of the size divided evenly among the features of the size (SR_13), those of
+    SR_14 not counted, rounded up, the trees taken in the order they are generated (SR_27), each with
+    a share, the trees of the later features and of the requirements without a parent too; every
+    SWE.3 counts against the share of its tree and against the units times the requirements per unit
+    of the subsystem, the single ones too, so a tree finds nothing left once the trees before it have
+    used that up; every SWE.1 has at least one, so a subsystem may hold more SWE.3 than its units
+    times the requirements per unit
   source_ids:
   - ARC_129@3.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_34
