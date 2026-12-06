@@ -173,6 +173,14 @@ Component n of a subsystem has min + (n-1) mod (max-min+1) units, so subsystem 1
 6, 7, 8, 6 and 7 units. A size smaller than the table caps both counts: tiny has two components of
 one unit each.
 
+## Changes
+
+Source code and a test procedure are not reviewed and approved the way a requirement is; what a
+reader of them asks is what moved. So their state is their change against their last revision -
+new, changed or unchanged - as
+[attributes.md](https://github.com/treporting/specs-and-deploy-product/blob/main/architecture/attributes.md)
+of specs-and-deploy-product defines it under Code, status (SR_42).
+
 ## Faults
 
 The generator builds faults into the data on purpose, so that the report has something to find and
@@ -190,3 +198,4 @@ fault it looks for.
 | 5.1.1 | 2026-12-04 | Configuration: the languages; table levels: the file names of a unit from placeholders | #69 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 6.1.1 | 2026-12-04 | Table levels: SWE.6 TP on stream-1 | #73 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 7.1.1 | 2026-12-05 | Table levels: h1, h2 and n1 named as the head of the process names them, HARA, Safety Goal and Standards | #93 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 8.1.1 | 2026-12-06 | Changes: the state of source code and of test procedures, its change against the last revision | #119 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
