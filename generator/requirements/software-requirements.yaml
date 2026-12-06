@@ -522,14 +522,15 @@ requirements:
   verification_method:
   - test
 - object_key: SR_38
-  object_version: '4.1.1'
+  object_version: '5.1.1'
   component: tests
   object_text: 'write the verdict of a test result as the source does, pass or fail, and map it to
     passed or failed, failing the share of its library among the results of each run in each library
     on its own, the levels and projects together and those of no library one group of the release,
     the first library of a release at the share of the revision of its release, the last at that of
-    the next, the ones between in proportion: the n-th result in the order they are generated (SR_27)
-    fails when n times the share passes a whole number, n counted from r for run r'
+    the next, the ones between in proportion, every share computed exactly: the n-th result in the
+    order they are generated (SR_27) fails when n times the share passes a whole number, n counted
+    from r for run r'
   source_ids:
   - ARC_129@3.1.1
   priority: 'medium'
@@ -551,15 +552,16 @@ requirements:
   verification_method:
   - test
 - object_key: SR_40
-  object_version: '3.1.1'
+  object_version: '4.1.1'
   component: states
   object_text: give the requirements, test cases and hazards of a library the states draft, review
     and approved at the shares the revisions give, the first library at those of its release, the
-    last at those of the next, the ones between in proportion, each share met to within one; the
-    requirements, the test cases with the test procedures and the hazards of a library three groups,
-    the levels and projects together, those of no library one of the release; each object in the
-    order they are generated (SR_27) taking the state furthest behind its share, those SR_41 approves
-    left out, a test procedure drawing its state too before its change replaces it (SR_42)
+    last at those of the next, the ones between in proportion, every share computed exactly and met
+    to within one; the requirements, the test cases with the test procedures and the hazards of a
+    library three groups, the levels and projects together, those of no library one of the release;
+    each object in the order they are generated (SR_27) taking the state furthest behind its share, a
+    tie going to draft before review before approved, those SR_41 approves left out, a test procedure
+    drawing its state too before its change replaces it (SR_42)
   source_ids:
   - ARC_129@3.1.1
   priority: 'medium'
@@ -579,12 +581,12 @@ requirements:
   verification_method:
   - test
 - object_key: SR_42
-  object_version: '3.1.1'
+  object_version: '4.1.1'
   component: states
   object_text: 'write the state of a requirement, test case, test procedure, hazard and clause as the
     original Status = state and the mapped state alone, the state of a test procedure being its
     change against the library before - new, changed or unchanged, changed where the requirement it
-    tests reads otherwise - and of source code only that change, mapped: changed where its function
+    tests has another text - and of source code only that change, mapped: changed where its function
     differs from the one in the revision before, as it does from the library the second SWE.3 it
     implements enters in (SR_48)'
   source_ids:
