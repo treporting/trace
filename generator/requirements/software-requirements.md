@@ -176,18 +176,10 @@ one unit each.
 ## Changes
 
 Source code and a test procedure are not reviewed and approved the way a requirement is; what a
-reader of them asks is what moved since the delivery before. So their state is their change against
-the library before, which for the first library of a release is the last of the release before
-(SR_42).
-
-New is what that library does not hold, also where an earlier library held it; changed is what it
-holds otherwise - for source code a function that differs from the one in the revision before, for a
-test procedure a requirement it tests with another text; unchanged is the rest.
-
-A function or test procedure lives from library to library: new where it first stands, then changed
-or unchanged; missing from a library it is deleted there, and where it stands again it is new again.
-Deleted is no state in the data - an object that is missing carries none; it says why the object is
-new again.
+reader of them asks is what moved. So their state is their change against their last revision -
+new, changed or unchanged - as
+[attributes.md](https://github.com/treporting/specs-and-deploy-product/blob/main/architecture/attributes.md)
+of specs-and-deploy-product defines it under Code, status (SR_42).
 
 ## Faults
 
@@ -206,4 +198,4 @@ fault it looks for.
 | 5.1.1 | 2026-12-04 | Configuration: the languages; table levels: the file names of a unit from placeholders | #69 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 6.1.1 | 2026-12-04 | Table levels: SWE.6 TP on stream-1 | #73 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 7.1.1 | 2026-12-05 | Table levels: h1, h2 and n1 named as the head of the process names them, HARA, Safety Goal and Standards | #93 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
-| 8.1.1 | 2026-12-06 | Changes: what new, changed and unchanged of source code and test procedures tell, against which library | #119 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 8.1.1 | 2026-12-06 | Changes: the state of source code and of test procedures, its change against the last revision | #119 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
