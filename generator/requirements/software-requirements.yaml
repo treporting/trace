@@ -270,13 +270,14 @@ requirements:
   verification_method:
   - test
 - object_key: SR_21
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: names
   object_text: write as the text of an object of the tree its path - the text of its parent, _, the
     label of its level and its number under that parent, counted over its level on every stream and
-    platform, the i-th of each stream in stream order before the (i+1)-th, e.g. SYS 1.1_SYS 2.2,
-    SYS 1.10_VAL.1 TC.1 on platform-1 and SYS 1.10_VAL.1 TC.2 on platform-2, a root numbered within
-    its release; as the text of a hazard Hazard Ff.h, of a measure Measure Ff.h.m, of a clause
+    platform, the i-th of each stream in stream order before the (i+1)-th, e.g. SYS 1.1_SYS 2.2, SYS
+    1.10_VAL.1 TC.1 on platform-1 and SYS 1.10_VAL.1 TC.2 on platform-2, a root numbered within its
+    release over all its lprojects, e.g. SWE 1.6 for the first SWE.1 of the second lproject when the
+    first holds five; as the text of a hazard Hazard Ff.h, of a measure Measure Ff.h.m, of a clause
     Standard s clause c and of source code SC.file.n
   source_ids:
   - ARC_129@3.1.1
