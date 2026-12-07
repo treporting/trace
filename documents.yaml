@@ -83,8 +83,8 @@ documents:
 - name: generator/requirements/software-requirements.md
   type: explanation
   level: r5
-  object_version: '8.1.1'
-  object_hash: '2aa8250'
+  object_version: '9.1.1'
+  object_hash: 'e65dbc3'
   status: approved
   verification_method: [review]
 - name: sbom/sbom.md

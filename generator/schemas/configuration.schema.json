@@ -65,12 +65,12 @@
       }
     },
     "revisions": {
-      "description": "what each revision holds, the first entry for release 1; the last entry for every release past the list (SR_28, SR_36, SR_38, SR_40)",
+      "description": "what each revision holds, the first entry for release 1; the last entry for every release past the list (SR_28, SR_36, SR_38, SR_40, SR_42)",
       "type": "array",
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["sys1_per_feature", "test_cases_per_requirement", "runs_per_test_case", "draft", "review", "approved", "failed"],
+        "required": ["sys1_per_feature", "test_cases_per_requirement", "runs_per_test_case", "draft", "review", "approved", "failed", "changed"],
         "additionalProperties": false,
         "properties": {
           "sys1_per_feature": { "$ref": "#/$defs/count" },
@@ -79,7 +79,8 @@
           "draft": { "$ref": "#/$defs/share" },
           "review": { "$ref": "#/$defs/share" },
           "approved": { "$ref": "#/$defs/share" },
-          "failed": { "$ref": "#/$defs/share" }
+          "failed": { "$ref": "#/$defs/share" },
+          "changed": { "$ref": "#/$defs/share" }
         }
       }
     },

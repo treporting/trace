@@ -83,16 +83,16 @@ its number also says the order it was delivered in.
 Both platforms carry the same launches, each under its own branch: release 3 writes
 `platform-1=1_branch-1,2_branch-1` and `platform-2=1_branch-2,2_branch-2`.
 
-**Table revisions** - e.g. what each revision holds as delivered (SR_28, SR_36, SR_38, SR_40)
+**Table revisions** - e.g. what each revision holds as delivered (SR_28, SR_36, SR_38, SR_40, SR_42)
 
-| Revision | SYS.1 per feature | Test cases per requirement | Runs per test case | Draft | Review | Approved | Failed |
-|---|---|---|---|---|---|---|---|
-| 1 | 3 | 1 | 0 | 1.0 | 0 | 0 | 0.5 |
-| 2 | 4 | 1 | 1 | 0.8 | 0.2 | 0 | 0.5 |
-| 3 | 5 | 2 | 2 | 0.4 | 0.3 | 0.3 | 0.5 |
-| 4 | 6 | 2 | 2 | 0.2 | 0.2 | 0.6 | 0.1 |
-| 5 | 7 | 2 | 2 | 0.1 | 0.1 | 0.8 | 0.05 |
-| 6 | 8 | 2 | 2 | 0.02 | 0.03 | 0.95 | 0.02 |
+| Revision | SYS.1 per feature | Test cases per requirement | Runs per test case | Draft | Review | Approved | Failed | Changed |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 3 | 1 | 0 | 1.0 | 0 | 0 | 0.5 | 0.1 |
+| 2 | 4 | 1 | 1 | 0.8 | 0.2 | 0 | 0.5 | 0.1 |
+| 3 | 5 | 2 | 2 | 0.4 | 0.3 | 0.3 | 0.5 | 0.1 |
+| 4 | 6 | 2 | 2 | 0.2 | 0.2 | 0.6 | 0.1 | 0.1 |
+| 5 | 7 | 2 | 2 | 0.1 | 0.1 | 0.8 | 0.05 | 0.1 |
+| 6 | 8 | 2 | 2 | 0.02 | 0.03 | 0.95 | 0.02 | 0.1 |
 
 A release follows the revision of its number: release 1 revision 1, and every release past the
 table the last row.
@@ -199,3 +199,4 @@ fault it looks for.
 | 6.1.1 | 2026-12-04 | Table levels: SWE.6 TP on stream-1 | #73 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 7.1.1 | 2026-12-05 | Table levels: h1, h2 and n1 named as the head of the process names them, HARA, Safety Goal and Standards | #93 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 8.1.1 | 2026-12-06 | Changes: the state of source code and of test procedures, its change against the last revision | #119 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 9.1.1 | 2026-12-07 | Table revisions: the share of changed test procedures | #123 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
