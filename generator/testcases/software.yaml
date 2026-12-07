@@ -1,0 +1,1178 @@
+# Test cases of the software requirements of the generator (r5tc).
+# Format: formats.md of specs-and-deploy-process, section Test cases
+schema: schemas/test-cases.schema.json
+type: testcases
+level: r5tc
+testcases:
+- object_key: TC_1
+  object_version: '1.1.1'
+  object_text: 'a size the configuration file holds, e.g. tiny, small or medium: a data set of the
+    organizations, rprojects, releases and components the file gives that size, carrying those
+    sizes'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_1@2.1.1
+  - SR_9@1.3.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_2
+  object_version: '1.1.1'
+  object_text: 'the size big, the largest of the file: a data set of the organizations, rprojects,
+    releases and components it gives'
+  design_technique: boundary value analysis
+  target_ids:
+  - SR_1@2.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_3
+  object_version: '1.1.1'
+  object_text: 'a size the configuration file does not hold: the data set of tiny, and that the name
+    is unknown said'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_1@2.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_4
+  object_version: '1.1.1'
+  object_text: 'a size generated alone and again after another size: both data sets alike in every
+    value and every date'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_2@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_5
+  object_version: '1.1.1'
+  object_text: 'a start of 2024-01-08 and releases of 30 days in the file: the first release from
+    2024-01-08 to 2024-02-06, the next from the day after'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_10@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_6
+  object_version: '1.1.1'
+  object_text: 'six libraries of 14 days in a release of 90 days: the libraries follow each other
+    from its first day, the last ending inside the release'
+  design_technique: boundary value analysis
+  target_ids:
+  - SR_10@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_7
+  object_version: '1.1.1'
+  object_text: 'more libraries of the days the file gives than fit into their release: each library
+    the days of the release divided by its libraries, the last ending inside the release'
+  design_technique: boundary value analysis
+  target_ids:
+  - SR_10@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_8
+  object_version: '1.1.1'
+  object_text: 'a size of three lprojects: the first rproject of an organization one lproject, every
+    later rproject three'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_11@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_9
+  object_version: '1.1.1'
+  object_text: 'a size with libraries per release, e.g. two and three: the first lproject of the
+    first rproject delivers that many in each release, the last entry in every release past the
+    list'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_12@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_10
+  object_version: '1.1.1'
+  object_text: 'every other lproject: in each release the libraries the configuration file gives,
+    e.g. six'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_12@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_11
+  object_version: '1.1.1'
+  object_text: 'the weights 1.5, 1.0 and 0.5 and a size of two features: function 1 three features,
+    function 2 two, function 3 one, a function past the list two'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_13@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_12
+  object_version: '1.1.1'
+  object_text: 'a weight whose product with the features rounds to zero: the function one feature'
+  design_technique: boundary value analysis
+  target_ids:
+  - SR_13@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_13
+  object_version: '1.1.1'
+  object_text: 'a feature the file adds to function 1 from release 3 on with launches 2 and 3: no
+    SYS.1 of it before release 3, and from release 3 on its SYS.1 in function 1'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_14@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_14
+  object_version: '1.1.1'
+  object_text: 'every release of a size: one SYS.3 below a SYS.2 with a parent, outside the tree of
+    SR_6, names in its source ids the key of its parent with the id 0, e.g. R2:0; no other object
+    names a source id'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_3@3.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_15
+  object_version: '1.1.1'
+  object_text: 'every release: the requirements without a parent the file gives per level, e.g.
+    three SYS.2 of each rproject and five SWE.1 of each lproject, each without function, feature,
+    priority and safety'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_4@2.2.1
+  - SR_27@3.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_16
+  object_version: '1.1.1'
+  object_text: 'every release that holds results: its first test result has the verdict unknown,
+    mapped to unknown, in every library it stands in; no other result'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_5@2.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_17
+  object_version: '1.1.1'
+  object_text: 'a release that holds no result, e.g. release 1: its test cases without a result, and
+    no verdict unknown'
+  design_technique: boundary value analysis
+  target_ids:
+  - SR_5@2.1.1
+  - SR_8@2.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_18
+  object_version: '1.1.1'
+  object_text: 'every release: the SYS.2 with exactly one parent and the highest running number
+    writes the priority of its parent with a capital first letter, e.g. Priority = High and High,
+    and everything below it takes that spelling; no object outside that tree'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_6@2.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_19
+  object_version: '1.1.1'
+  object_text: 'each lproject and release: one SWE.3 implemented by no source code, in every library
+    it stands in, and the function it would share implementing the other SWE.3 alone'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_7@3.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_20
+  object_version: '1.1.1'
+  object_text: 'every release: the last SYS.1 of function-2 carries the key of the first SYS.1 of
+    function-1, e.g. R1F1:1, in its own module and with its own id'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_53@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_21
+  object_version: '1.1.1'
+  object_text: 'every release and library: one baseline, a release under its rproject and a library
+    under its lproject, the release naming its libraries'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_49@1.2.1
+  - SR_51@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_22
+  object_version: '1.1.1'
+  object_text: 'the artifacts of a module: no baseline names two revisions of one module, and a
+    revision no release labels in no baseline'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_50@2.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_23
+  object_version: '1.1.1'
+  object_text: 'the objects of a module in one baseline: all at the same revision, one per library
+    where the module is delivered per library'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_50@2.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_24
+  object_version: '1.1.1'
+  object_text: 'a level delivered per library: each library a revision on, its objects at the
+    revision its artifact names'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_50@2.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_25
+  object_version: '1.1.1'
+  object_text: 'a SYS.1 module of seven revisions over five releases: 0.1, 0.3, 0.4, 0.6 and 0.7 in
+    the baselines of the releases, release 2 holding 0.2 in its baseline and 0.3 in none'
+  design_technique: boundary value analysis
+  target_ids:
+  - SR_50@2.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_26
+  object_version: '1.1.1'
+  object_text: 'a hazard and a clause of release r: revision-r'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_50@2.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_27
+  object_version: '1.1.1'
+  object_text: 'the same organization, project, store, baseline and artifact added twice: one of
+    each'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_51@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_28
+  object_version: '1.1.1'
+  object_text: 'the runs of a test case: never two in the same artifact at the same revision in the
+    same store'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_51@1.2.1
+  - SR_37@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_29
+  object_version: '1.1.1'
+  object_text: 'a requirement and a test case: the links to their children, test cases and results
+    handed; the links back from a result to its test case and from a requirement to its parents
+    empty'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_54@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_30
+  object_version: '1.1.1'
+  object_text: 'a component: the link to its units handed, none from a unit back to it'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_54@1.2.1
+  - SR_31@4.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_31
+  object_version: '1.1.1'
+  object_text: 'the second rproject of the first organization: rproject-1.2, its third lproject
+    lproject-1.2.3, a library counted over all releases of its lproject, e.g. library-1.1.1.20'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_15@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_32
+  object_version: '1.1.1'
+  object_text: 'function 2 with three features: function-2 and feature-2.1 to feature-2.3'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_16@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_33
+  object_version: '1.1.1'
+  object_text: 'a size of two streams: platform-1, platform-2, stream-1 and stream-2'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_17@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_34
+  object_version: '1.1.1'
+  object_text: 'each level: in the store the file assigns it, of the category of that store, e.g.
+    SYS.1 in s-1 of the category DOORS, the text of the store naming its levels, e.g. SYS.1, SYS.2,
+    SYS.3'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_18@3.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_35
+  object_version: '1.1.1'
+  object_text: 'the standards and the hazard log: each in a store of its own, the standards in s-8
+    and the hazard log in s-9'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_18@3.2.1
+  - SR_47@2.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_36
+  object_version: '1.1.1'
+  object_text: 'a size whose data holds nothing of a store: that store left out'
+  design_technique: boundary value analysis
+  target_ids:
+  - SR_18@3.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_37
+  object_version: '1.1.1'
+  object_text: 'every artifact: the module and the path the file gives its level, every placeholder
+    filled with where the object stands'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_19@3.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_38
+  object_version: '1.1.1'
+  object_text: 'every artifact: the name and the category the file gives its level, e.g.
+    Requirements SYS.1'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_19@3.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_39
+  object_version: '1.1.1'
+  object_text: 'a SWE.3: the module of its unit, and the artifact the path of the unit'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_19@3.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_40
+  object_version: '1.1.1'
+  object_text: 'a test case of unit-1-1-1-1.c on stream-1: the path unit-1-1-1-1_stream-1.cpp; a
+    test case of a unit of the second language: the extension of its tests, e.g. .tpt'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_19@3.2.1
+  - SR_22@4.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_41
+  object_version: '1.1.1'
+  object_text: 'a test result: its file naming its stream once'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_19@3.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_42
+  object_version: '1.1.1'
+  object_text: 'five functions, more than the three SYS.1 modules of the file: every function its
+    SYS.1 in a module of its own, e.g. module-r1:function-4'
+  design_technique: boundary value analysis
+  target_ids:
+  - SR_19@3.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_43
+  object_version: '1.1.1'
+  object_text: 'the objects of a module: ids 1 to n without a gap, the key unique in its project and
+    kept in every library and release; the three SYS.1 modules and every unit counting from 1'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_20@2.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_44
+  object_version: '1.1.1'
+  object_text: 'an artifact: the prefix of the objects in its module'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_20@2.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_45
+  object_version: '1.1.1'
+  object_text: 'a hazard, a measure and clause c of standard s: HL:n counted in the hazard log of
+    its release, and N1Ss:c'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_20@2.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_46
+  object_version: '1.1.1'
+  object_text: 'the test cases of one level under one requirement: numbered 1 to n over every stream
+    and platform, no two with the same text'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_21@3.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_47
+  object_version: '1.1.1'
+  object_text: 'the roots of one level in two lprojects of a release: numbered over both, e.g. SWE
+    1.6 for the first of the second when the first holds five'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_21@3.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_48
+  object_version: '1.1.1'
+  object_text: 'a hazard, a measure, a clause and source code: the texts Hazard Ff.h, Measure
+    Ff.h.m, Standard s clause c and SC.file.n'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_21@3.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_49
+  object_version: '1.1.1'
+  object_text: 'a unit: its name names its component, e.g. unit-1-1-1-1.c of component-1-1-1'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_22@4.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_50
+  object_version: '1.1.1'
+  object_text: 'a subsystem of five components and the languages .c and .m: two components in .c and
+    three in .m'
+  design_technique: boundary value analysis
+  target_ids:
+  - SR_22@4.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_51
+  object_version: '1.1.1'
+  object_text: 'the five releases of small: the SYS.1 one launch in releases 1 and 2, two in 3 and
+    4, three in 5, one line per platform, e.g. platform-1=1_branch-1,2_branch-1, the original empty'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_23@3.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_52
+  object_version: '1.1.1'
+  object_text: 'the SYS.1 of a feature added from a later release on: the launches of that feature,
+    e.g. 2 and 3'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_23@3.2.1
+  - SR_14@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_53
+  object_version: '1.1.1'
+  object_text: 'a size of one stream: the SYS.1 still one line for platform-1 and one for
+    platform-2'
+  design_technique: boundary value analysis
+  target_ids:
+  - SR_23@3.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_54
+  object_version: '1.1.1'
+  object_text: 'releases 1 and 2 with one launch, 3 and 4 with two, 5 with three: version-1,
+    version-2 and version-3, on the requirements and on their tests alike'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_24@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_55
+  object_version: '1.1.1'
+  object_text: 'every requirement below a SYS.1 down to SWE.1: the feature of its tree'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_25@2.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_56
+  object_version: '1.1.1'
+  object_text: 'every requirement below a SYS.1: the launches of its parents, the union where it has
+    several'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_25@2.2.1
+  - SR_34@2.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_57
+  object_version: '1.1.1'
+  object_text: 'every test case of the six test levels: the function, the feature and the priority
+    of the requirement it tests'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_25@2.2.1
+  - SR_26@2.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_58
+  object_version: '1.1.1'
+  object_text: 'the SYS.1 of a release: high, medium and low at three, five and two in ten, in the
+    order generated'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_26@2.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_59
+  object_version: '1.1.1'
+  object_text: 'every requirement and test case below a SYS.1: the priority of its parent, as
+    Priority = high and high'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_26@2.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_60
+  object_version: '1.1.1'
+  object_text: 'a test result: the mapped priority of its test case alone'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_26@2.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_61
+  object_version: '1.1.1'
+  object_text: 'two priorities, each high, medium, low, none or unknown: the higher of the two, high
+    before medium before low, none where neither is known'
+  design_technique: decision table testing
+  target_ids:
+  - SR_26@2.2.1
+  - SR_34@2.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_62
+  object_version: '1.1.1'
+  object_text: 'the file giving the verification method test and the design technique equivalence
+    partitioning: every requirement the method, every test case the technique, a test procedure, a
+    test result and a hazard none'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_56@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_63
+  object_version: '1.1.1'
+  object_text: 'the levels of the file: every level with a count per parent above zero built, as
+    many as the count times its parents, a level with zero none'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_27@3.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_64
+  object_version: '1.1.1'
+  object_text: 'a test level: per requirement the test cases and per test case the results the
+    revision of its release gives, one count per library'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_27@3.1.1
+  - SR_36@2.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_65
+  object_version: '1.1.1'
+  object_text: 'the levels below SWE.3 and SWE.2: more unit tests than integration tests'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_27@3.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_66
+  object_version: '1.1.1'
+  object_text: 'a release: the trees generated first by function and feature, then the requirements
+    without a parent, then the later features, each depth first'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_27@3.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_67
+  object_version: '1.1.1'
+  object_text: 'a revision giving n SYS.1 per feature: every feature n SYS.1 in its release; a
+    release past the list of revisions the last revision'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_28@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_68
+  object_version: '1.1.1'
+  object_text: 'an rproject of three lprojects: SYS.3 and the levels below in each lproject, each
+    carrying it as its project, the levels above in the rproject'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_29@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_69
+  object_version: '1.1.1'
+  object_text: 'an object the release before holds: in every library of this release; one it does
+    not hold: from the library it enters on'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_30@4.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_70
+  object_version: '1.1.1'
+  object_text: 'a test case under a requirement of a level per library: one object with one key and
+    one text in every library its requirement stands in'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_30@4.1.1
+  - SR_21@3.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_71
+  object_version: '1.1.1'
+  object_text: 'a test case and its results: in the library of the requirement it tests'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_30@4.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_72
+  object_version: '1.1.1'
+  object_text: 'a new test procedure: from the first library a test case it carries enters, so in
+    every library each SWE.6 test case has its procedure and each procedure a test case'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_30@4.1.1
+  - SR_39@2.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_73
+  object_version: '1.1.1'
+  object_text: 'a subsystem: cut into the components the file gives, each into its units, built anew
+    in each release, each component under a subsystem that exists'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_31@4.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_74
+  object_version: '1.1.1'
+  object_text: 'every component and unit: level SWE.3, category component or unit, no stream, a unit
+    with the text component/unit'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_31@4.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_75
+  object_version: '1.1.1'
+  object_text: 'a component and a unit: linked to no requirement'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_31@4.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_76
+  object_version: '1.1.1'
+  object_text: 'a size of one component per subsystem: every SWE.3 in that component'
+  design_technique: boundary value analysis
+  target_ids:
+  - SR_31@4.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_77
+  object_version: '1.1.1'
+  object_text: 'the SWE.3 of a subsystem of C components: component n holding n of C(C+1)/2, within
+    one turn of the pattern'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_32@3.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_78
+  object_version: '1.1.1'
+  object_text: 'a SWE.3 over libraries and releases: the same component and unit in every one'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_32@3.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_79
+  object_version: '1.1.1'
+  object_text: 'every unit of every component: at least one SWE.3'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_32@3.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_80
+  object_version: '1.1.1'
+  object_text: 'every component a requirement names: one the data holds'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_32@3.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_81
+  object_version: '1.1.1'
+  object_text: 'the levels: every SWE.3 and the first C SWE.2 of a subsystem name a component, the
+    other SWE.2 and every other level none'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_32@3.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_82
+  object_version: '1.1.1'
+  object_text: 'the SWE.2 of a subsystem and release: C describing a component and tested by
+    integration tests, 20 describing none and tested by none'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_32@3.1.1
+  - SR_52@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_83
+  object_version: '1.1.1'
+  object_text: 'the SWE.1 of a subsystem: two SWE.3 each while the share of its tree lasts, then
+    one, every SWE.1 at least one'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_33@4.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_84
+  object_version: '1.1.1'
+  object_text: 'the SYS.2 with a parent: three in ten hang under two to four SYS.1'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_34@2.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_85
+  object_version: '1.1.1'
+  object_text: 'a shared SYS.2: the feature of each of its parents, at most one per parent'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_34@2.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_86
+  object_version: '1.1.1'
+  object_text: 'the parents of a shared SYS.2: from more than one function'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_34@2.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_87
+  object_version: '1.1.1'
+  object_text: 'a shared SYS.2 whose parents ask for different priorities: the highest of them,
+    handed down'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_34@2.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_88
+  object_version: '1.1.1'
+  object_text: 'an lproject of C components in a release: 20 + C SWE.2, one each under the first 20
+    + C SWE.1 with a parent; the other SWE.1 and the SWE.1 without a parent none'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_52@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_89
+  object_version: '1.1.1'
+  object_text: 'every SYS.1, also one a clause names or a measure controls, and every requirement
+    without a parent: marked as a root; a requirement with a parent not'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_55@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_90
+  object_version: '1.1.1'
+  object_text: 'a test level of two streams: on the full stream every test case, on the other those
+    whose requirement has an even running number, the same in every library and release'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_35@4.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_91
+  object_version: '1.1.1'
+  object_text: 'the MiL results: on both platforms, the second about half of the first'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_35@4.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_92
+  object_version: '1.1.1'
+  object_text: 'every test level: test cases and results on both platforms'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_35@4.1.1
+  - SR_17@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_93
+  object_version: '1.1.1'
+  object_text: 'a size of one stream: every test case run on it'
+  design_technique: boundary value analysis
+  target_ids:
+  - SR_35@4.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_94
+  object_version: '1.1.1'
+  object_text: 'the runs of the revisions, e.g. none in release 1, one in 2 and two from 3 on,
+    repeated runs off: one result per test case, the last run, as run 1'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_36@2.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_95
+  object_version: '1.1.1'
+  object_text: 'repeated runs on: as many results per test case as the revision gives, each one
+    revision on from the run before'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_37@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_96
+  object_version: '1.1.1'
+  object_text: 'repeated runs on: only the last run in the library of its test case, the earlier in
+    none'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_37@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_97
+  object_version: '1.1.1'
+  object_text: 'a test result: the verdict pass or fail as the original, mapped to passed or failed'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_38@5.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_98
+  object_version: '1.1.1'
+  object_text: 'the delivered runs of the libraries of a release: failed at the share of the
+    library, from that of its revision in the first library towards that of the next in the last'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_38@5.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_99
+  object_version: '1.1.1'
+  object_text: 'the last library of a release at a share of 0.1: exactly every tenth result failed,
+    n times the share reaching the whole number'
+  design_technique: boundary value analysis
+  target_ids:
+  - SR_38@5.1.1
+  - SR_40@4.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_100
+  object_version: '1.1.1'
+  object_text: 'two runs of a test case: not the same verdicts on the same test cases'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_38@5.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_101
+  object_version: '1.1.1'
+  object_text: 'a SWE.6 test procedure: carries the test cases of every stream, holds their results,
+    each test case taking back those of its own stream'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_39@2.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_102
+  object_version: '1.1.1'
+  object_text: 'every revision of the file: its shares of draft, review and approved adding to one'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_40@4.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_103
+  object_version: '1.1.1'
+  object_text: 'the items of a revision at the shares of its states, e.g. 0.4, 0.3 and 0.3: each
+    state at its share, within one'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_40@4.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_104
+  object_version: '1.1.1'
+  object_text: 'the libraries of a release: the states move from those of its revision towards those
+    of the next, library by library'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_40@4.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_105
+  object_version: '1.1.1'
+  object_text: 'tiny, the smallest size: a settled state among its test cases, and passed and failed
+    results'
+  design_technique: boundary value analysis
+  target_ids:
+  - SR_40@4.1.1
+  - SR_38@5.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_106
+  object_version: '1.1.1'
+  object_text: 'the last release: every SYS.1, SYS.2 and SYS.3 approved, whatever share its revision
+    gives'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_41@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_107
+  object_version: '1.1.1'
+  object_text: 'source code: new where the library before does not hold its function, also after it
+    was deleted, changed where it implements other requirements than there, unchanged else'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_42@6.1.1
+  - SR_48@3.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_108
+  object_version: '1.1.1'
+  object_text: 'test procedures in a library: new where the library before does not hold them, of
+    the others changed at the share of the revision, e.g. 0.1, unchanged the rest'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_42@6.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_109
+  object_version: '1.1.1'
+  object_text: 'a clause: its own state as the original Status = applicable or tailored and the
+    mapped state'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_42@6.1.1
+  - SR_46@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_110
+  object_version: '1.1.1'
+  object_text: 'function 1 of a release: two hazards, hazard 1 one measure and hazard 2 two, each
+    measure its SYS.1 of function 1, each SYS.1 controlled by one measure at most and staying a
+    root'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_43@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_111
+  object_version: '1.1.1'
+  object_text: 'the classes B, QM, D, A and C and the ranking QM, A, B, C, D: the hazards those
+    classes in turn, a measure that of its hazard, every SYS.1 a measure controls and everything
+    below at least that class'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_44@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_112
+  object_version: '1.1.1'
+  object_text: 'a SYS.1 no measure controls: no class'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_44@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_113
+  object_version: '1.1.1'
+  object_text: 'the standards of small: three of five clauses each, built in every release, each
+    clause addressed by one or two requirements, every level from r1 to r7 among them'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_45@2.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_114
+  object_version: '1.1.1'
+  object_text: 'a standard of five clauses: clause 5 tailored, clauses 1 to 4 applicable'
+  design_technique: boundary value analysis
+  target_ids:
+  - SR_46@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_115
+  object_version: '1.1.1'
+  object_text: 'a standard: one artifact, in the first release, at revision 0.1; the hazard log: one
+    artifact of h1 in every release, at 0.r, the measures without an artifact of their own'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_47@2.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_116
+  object_version: '1.1.1'
+  object_text: 'a unit with the SWE.3 of ids 1 to 4: function 1 implements 1 and 2, function 2
+    implements 3 and 4, in the file of source code the file gives'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_48@3.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_117
+  object_version: '1.1.1'
+  object_text: 'a SWE.3 that does not stand in a library: the function it shares implements the
+    other one alone there'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_48@3.1.1
+  - SR_7@3.1.1
+  status: draft
+  verification_method:
+  - review
