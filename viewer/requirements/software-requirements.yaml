@@ -855,3 +855,14 @@ requirements:
   status: draft
   verification_method:
   - test
+- object_key: SR_75
+  object_version: '1.1.1'
+  component: tables
+  object_text: show with every test case its design technique
+  source_ids:
+  - ARC_315@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
