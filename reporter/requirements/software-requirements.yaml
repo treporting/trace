@@ -1265,3 +1265,14 @@ requirements:
   status: approved
   verification_method:
   - test
+- object_key: SR_110
+  object_version: '1.1.1'
+  component: verification
+  object_text: answer with every test case its design technique
+  source_ids:
+  - ARC_314@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
