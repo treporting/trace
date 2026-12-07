@@ -6,7 +6,8 @@
   "type": "object",
   "required": ["schema", "sizes", "start", "release_days", "library_days", "other_lproject_libraries",
     "function_weights", "later_features", "priorities", "shared_sys2", "revisions", "launches",
-    "components", "languages", "stores", "levels", "safety_classes", "safety_ranking"],
+    "components", "languages", "stores", "levels", "safety_classes", "safety_ranking",
+    "verification_method", "design_technique"],
   "additionalProperties": false,
   "properties": {
     "schema": {
@@ -149,7 +150,14 @@
       "type": "array",
       "minItems": 1,
       "items": { "type": "string", "minLength": 1 }
-    }
+    },
+    "verification_method": {
+      "description": "the verification methods of every requirement, e.g. [test] (SR_56)",
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "design_technique": { "description": "the design technique of every test case, e.g. equivalence partitioning (SR_56)", "type": "string", "minLength": 1 }
   },
   "$defs": {
     "count": { "type": "integer", "minimum": 1 },
