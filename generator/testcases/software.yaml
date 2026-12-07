@@ -379,7 +379,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_19@4.1.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_38
@@ -389,7 +389,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_19@4.1.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_39
@@ -398,7 +398,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_19@4.1.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_40
@@ -409,7 +409,7 @@ testcases:
   target_ids:
   - SR_19@4.1.1
   - SR_22@4.1.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_41
@@ -418,7 +418,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_19@4.1.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_42
@@ -428,7 +428,7 @@ testcases:
   design_technique: boundary value analysis
   target_ids:
   - SR_19@4.1.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_43
@@ -912,7 +912,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_35@4.1.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_92
@@ -923,7 +923,7 @@ testcases:
   target_ids:
   - SR_35@4.1.1
   - SR_17@1.2.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_93
