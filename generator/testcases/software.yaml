@@ -383,13 +383,13 @@ testcases:
   verification_method:
   - review
 - object_key: TC_38
-  object_version: '1.1.1'
-  object_text: 'every artifact: the name and the category the file gives its level, e.g.
-    Requirements SYS.1'
+  object_version: '2.1.1'
+  object_text: 'every artifact: the category the file gives its level and the name of that
+    category in the plural with the key of the level, e.g. Requirements r1'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_19@3.2.1
-  status: approved
+  - SR_19@4.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_39
@@ -907,22 +907,23 @@ testcases:
   verification_method:
   - review
 - object_key: TC_91
-  object_version: '1.1.1'
-  object_text: 'the MiL results: on both platforms, the second about half of the first'
+  object_version: '2.1.1'
+  object_text: 'the MiL results: on both streams, the second about half of the first'
   design_technique: equivalence partitioning
   target_ids:
   - SR_35@4.1.1
-  status: approved
+  status: draft
   verification_method:
   - review
 - object_key: TC_92
-  object_version: '1.1.1'
-  object_text: 'every test level: test cases and results on both platforms'
+  object_version: '2.1.1'
+  object_text: 'every test level: test cases and results on both of its streams, platform-1 and
+    platform-2 for a SYS level, stream-1 and stream-2 for a SWE level'
   design_technique: equivalence partitioning
   target_ids:
   - SR_35@4.1.1
   - SR_17@1.2.1
-  status: approved
+  status: draft
   verification_method:
   - review
 - object_key: TC_93

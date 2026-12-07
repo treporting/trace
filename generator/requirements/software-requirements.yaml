@@ -237,12 +237,13 @@ requirements:
   verification_method:
   - test
 - object_key: SR_19
-  object_version: '3.2.1'
+  object_version: '4.1.1'
   component: names
   object_text: give an object of a level the module and its artifact the path, as its module path
-    with its text left empty, the name and the category the configuration file gives that level, e.g.
-    module-r2 and
-    requirements/specification/Systempflichtenheft for SYS.2; a SYS.1 the module of its function,
+    with its text left empty, the category the configuration file gives that level and as its name
+    that category in the plural with the key of the level, e.g. module-r2,
+    requirements/specification/Systempflichtenheft and Requirements r2 for SYS.2; a SYS.1 the
+    module of its function,
     e.g. module-r1:function-4; fill the placeholders with where the object stands, {unit} with the
     name of its unit without the extension and {unit_ext}, {test_ext} and {source_ext} with the
     extensions of the unit's language, e.g. unit-1-1-1-1_stream-1.cpp for a test case of
@@ -251,7 +252,7 @@ requirements:
   - ARC_129@3.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_20
