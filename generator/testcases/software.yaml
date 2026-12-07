@@ -373,13 +373,13 @@ testcases:
   verification_method:
   - review
 - object_key: TC_37
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'every artifact: the module and the path the file gives its level, every placeholder
     filled with where the object stands'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_19@3.2.1
-  status: approved
+  - SR_19@4.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_38
@@ -393,42 +393,42 @@ testcases:
   verification_method:
   - review
 - object_key: TC_39
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a SWE.3: the module of its unit, and the artifact the path of the unit'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_19@3.2.1
-  status: approved
+  - SR_19@4.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_40
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a test case of unit-1-1-1-1.c on stream-1: the path unit-1-1-1-1_stream-1.cpp; a
     test case of a unit of the second language: the extension of its tests, e.g. .tpt'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_19@3.2.1
+  - SR_19@4.1.1
   - SR_22@4.1.1
-  status: approved
+  status: draft
   verification_method:
   - review
 - object_key: TC_41
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a test result: its file naming its stream once'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_19@3.2.1
-  status: approved
+  - SR_19@4.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_42
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'five functions, more than the three SYS.1 modules of the file: every function its
     SYS.1 in a module of its own, e.g. module-r1:function-4'
   design_technique: boundary value analysis
   target_ids:
-  - SR_19@3.2.1
-  status: approved
+  - SR_19@4.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_43
