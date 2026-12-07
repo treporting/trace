@@ -582,19 +582,21 @@ requirements:
   verification_method:
   - test
 - object_key: SR_42
-  object_version: '5.1.1'
+  object_version: '6.1.1'
   component: states
   object_text: 'write the state of a requirement, test case, test procedure, hazard and clause as the
     original Status = state and the mapped state alone, the state of a test procedure being its
-    change against its last revision - new, changed or unchanged, new also where it is back after it
-    was deleted, changed where the requirement it tests has another text - and of source code only
-    that change, mapped: changed where its function differs from its last revision, as it does from
-    the library the second SWE.3 it implements enters in (SR_48)'
+    change against its last revision - new or, under the same file and title, changed or unchanged,
+    new also where it is back after it was deleted, changed where its description differs: in a
+    library at the share the revision gives, e.g. 0.1, the n-th procedure in the order generated
+    (SR_27) changing where n times the share passes a whole number - and of source code only that
+    change, mapped: changed where its function differs from its last revision, as it does from the
+    library the second SWE.3 it implements enters in (SR_48)'
   source_ids:
   - ARC_129@3.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_43
