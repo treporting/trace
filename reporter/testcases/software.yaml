@@ -5,43 +5,43 @@ type: testcases
 level: r5tc
 testcases:
 - object_key: TC_1
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a request for the trace from a requirement level: one row per requirement of that
     level, each with the objects linked below it on every level of the head down to the test
     results'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_1@1.2.1
-  status: approved
+  - SR_1@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_2
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a request for the trace from a hazard: one row per hazard, with its measures and the
     requirements and test results below them'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_1@1.2.1
-  status: approved
+  - SR_1@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_3
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   object_text: 'a request for the trace from a test case level: one row per test case of that level,
-    with its test results'
+    with its test results and the requirement it was written for with what is linked below that'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_1@1.2.1
-  status: approved
+  - SR_1@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_4
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'an object linked to no object of the level asked for: the trace has no row for it'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_1@1.2.1
-  status: approved
+  - SR_1@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_5
@@ -75,23 +75,23 @@ testcases:
   verification_method:
   - review
 - object_key: TC_8
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   object_text: 'a request that asks for the levels above: each row names the objects above its
-    object on each level up to the roots, each with its state'
+    object on each level up to the roots, each with its state and its tests and test results'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_3@1.1.2
-  status: approved
+  - SR_3@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_9
-  object_version: '1.1.1'
-  object_text: 'a request that does not ask for the levels above: no row names an object above its
-    object'
+  object_version: '2.1.1'
+  object_text: 'a request that does not ask for the levels above: no row names a requirement above
+    its object'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_3@1.1.2
-  status: approved
+  - SR_3@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_10
@@ -114,22 +114,22 @@ testcases:
   verification_method:
   - review
 - object_key: TC_12
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   object_text: 'a request that does not ask for the keys: each cell gives the count per state the
-    storage hands, unchanged'
+    storage hands, unchanged, and the count of each gap the storage marks there'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_5@2.1.1
-  status: approved
+  - SR_5@3.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_13
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a request that asks for the keys: no cell gives a count per state'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_5@2.1.1
-  status: approved
+  - SR_5@3.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_14
@@ -172,32 +172,32 @@ testcases:
   verification_method:
   - review
 - object_key: TC_18
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a release with two features: the answer has one row per feature, with the states of
     the objects below it counted on each level'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_12@1.2.1
-  status: approved
+  - SR_12@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_19
-  object_version: '1.1.1'
-  object_text: 'an object below two features: it is counted in the row of each of them'
+  object_version: '2.1.1'
+  object_text: 'an object below two features: it is counted once, in the row named after both'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_12@1.2.1
-  status: approved
+  - SR_12@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_20
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a feature with no object below it on a level: its count on that level is zero, not
     missing'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_12@1.2.1
-  status: approved
+  - SR_12@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_21
@@ -270,20 +270,21 @@ testcases:
   verification_method:
   - review
 - object_key: TC_28
-  object_version: '1.1.1'
-  object_text: 'a request that names every subsystem (`*`): the reporter refuses it with the reason'
+  object_version: '2.1.1'
+  object_text: 'a request that names every subsystem (`*`): answered with every subsystem in the
+    newest library it delivered in the release'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_20@1.1.2
+  - SR_20@2.1.1
   status: draft
   verification_method:
   - review
 - object_key: TC_29
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a request that names one subsystem: the reporter answers it'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_20@1.1.2
+  - SR_20@2.1.1
   status: draft
   verification_method:
   - review
@@ -355,13 +356,13 @@ testcases:
   verification_method:
   - review
 - object_key: TC_37
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a narrowing `*` for every narrowing: the answer is the same as for a request with no
     narrowing'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_23@1.1.2
-  status: approved
+  - SR_23@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_38
@@ -371,7 +372,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_23@1.1.2
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_39
@@ -424,22 +425,22 @@ testcases:
   verification_method:
   - review
 - object_key: TC_44
-  object_version: '1.1.1'
-  object_text: 'a span of three baselines: the view over time answers the first, the second and the
-    last, and no baseline outside the span'
+  object_version: '2.1.1'
+  object_text: 'a project of three releases: the view over time answers all three, each with its
+    start, its end and its release, in the order they started'
   design_technique: boundary value analysis
   target_ids:
-  - SR_26@1.2.1
+  - SR_26@2.1.1
   status: draft
   verification_method:
   - review
 - object_key: TC_45
-  object_version: '1.1.1'
-  object_text: 'a span whose first and last baseline are the same: the view over time answers that
-    one baseline'
+  object_version: '2.1.1'
+  object_text: 'a level delivered per library: the view over time answers one entry per library of
+    the project'
   design_technique: boundary value analysis
   target_ids:
-  - SR_26@1.2.1
+  - SR_26@2.1.1
   status: draft
   verification_method:
   - review
@@ -463,91 +464,90 @@ testcases:
   verification_method:
   - review
 - object_key: TC_48
-  object_version: '1.1.1'
-  object_text: 'a request with a scope and a narrowing: the answer names that scope and that
-    narrowing'
+  object_version: '2.1.1'
+  object_text: 'a configuration asked for with a scope: the answer names that scope'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_28@1.2.1
-  status: approved
+  - SR_28@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_49
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a request that names no release (`*`): the answer names the release it answered
     from'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_28@1.2.1
-  status: approved
+  - SR_28@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_50
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a requirement whose parent has safety class B and which carries none: it is answered
     with safety class B'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_29@1.2.1
-  status: approved
+  - SR_29@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_51
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a requirement with two parents of safety class A and C: it is answered with safety
     class C'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_29@1.2.1
-  status: approved
+  - SR_29@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_52
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a requirement whose own safety class is set: it is answered with its own'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_29@1.2.1
-  status: approved
+  - SR_29@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_53
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a requirement that carries no function, feature or priority, below one that does: it
     is answered with those of its parent'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_30@1.2.1
-  status: approved
+  - SR_30@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_54
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a test result two levels below a requirement with a feature: it is answered with
     that feature'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_30@1.2.1
-  status: approved
+  - SR_30@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_55
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a requirement with two parents of platform 1 and platform 2: it is answered with
     both platforms'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_31@1.2.1
-  status: approved
+  - SR_31@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_56
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a requirement with one parent of launch L1: it is answered with launch L1'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_31@1.2.1
-  status: approved
+  - SR_31@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_57
@@ -666,61 +666,60 @@ testcases:
   verification_method:
   - review
 - object_key: TC_69
-  object_version: '1.1.1'
-  object_text: 'a request for each of ASPICE, DO-178C, EN 50716, IEC 62304, IEC 61508 and
-    ISO/IEC/IEEE 12207: the reporter answers it'
+  object_version: '2.1.1'
+  object_text: 'a request for each of automotive, airborne, railway, medical, industrial and
+    software: the reporter answers it'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_40@1.2.1
-  status: approved
+  - SR_40@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_70
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a request for a model not in the list: the reporter refuses it with the reason'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_40@1.2.1
-  status: approved
+  - SR_40@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_71
-  object_version: '1.1.1'
-  object_text: 'a configuration with the levels of a customer: the answer names those levels and
-    follows their chain, not those of a reference model'
+  object_version: '2.1.1'
+  object_text: 'a project whose data set holds a head of its own: the answer names the levels of
+    that head'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_41@1.2.1
+  - SR_41@2.1.1
   status: draft
   verification_method:
   - review
 - object_key: TC_72
-  object_version: '1.1.1'
-  object_text: 'no configuration of the customer: the answer names the levels of the reference
-    model'
+  object_version: '2.1.1'
+  object_text: 'a project whose data set holds no head: the answer names the levels of ASPICE'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_41@1.2.1
+  - SR_41@2.1.1
   status: draft
   verification_method:
   - review
 - object_key: TC_73
-  object_version: '1.1.1'
-  object_text: 'a baseline with three work products: the list holds each once, with its revision,
-    level, kind and tool'
+  object_version: '2.1.1'
+  object_text: 'a project with three work products: the list holds each once, with its revision,
+    baseline, level, kind and store'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_42@1.2.1
-  status: approved
+  - SR_42@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_74
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a work product kept in two places of the baseline: it is listed once'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_42@1.2.1
-  status: approved
+  - SR_42@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_75
@@ -876,11 +875,12 @@ testcases:
   verification_method:
   - review
 - object_key: TC_91
-  object_version: '1.1.1'
-  object_text: 'an object whose state the data set does not give: it is answered as unknown'
+  object_version: '2.1.1'
+  object_text: 'an object whose state the data set does not give: counted in no state, never as
+    passed'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_50@1.2.1
+  - SR_50@2.1.1
   status: draft
   verification_method:
   - review
@@ -890,15 +890,15 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_50@1.2.1
-  status: draft
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_93
-  object_version: '1.1.1'
-  object_text: 'a count of objects of unknown state: they are not counted as passed or as zero'
+  object_version: '2.1.1'
+  object_text: 'a count of objects of unknown state: none of them counted as passed'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_50@1.2.1
+  - SR_50@2.1.1
   status: draft
   verification_method:
   - review
@@ -989,48 +989,48 @@ testcases:
   verification_method:
   - review
 - object_key: TC_103
-  object_version: '1.1.1'
-  object_text: 'a data set of known size: every answer gives the number of requirements, test cases,
+  object_version: '2.1.1'
+  object_text: 'a data set of known size: the version gives the number of requirements, test cases,
     test procedures, test results, hazards, normatives, code and artifacts it holds'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_55@1.2.1
-  status: approved
+  - SR_55@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_104
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a data set with no hazards: the number of hazards is zero, not left out'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_55@1.2.1
-  status: approved
+  - SR_55@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_105
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a reporter started with one mode: it answers from that mode'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_56@1.1.2
+  - SR_56@2.1.1
   status: draft
   verification_method:
   - review
 - object_key: TC_106
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a reporter started with two modes: it does not start, and says why'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_56@1.1.2
+  - SR_56@2.1.1
   status: draft
   verification_method:
   - review
 - object_key: TC_107
-  object_version: '1.1.1'
-  object_text: 'a reporter started with no mode: it does not start, and says why'
+  object_version: '2.1.1'
+  object_text: 'a reporter started with no mode: it answers from generated data of the preset tiny'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_56@1.1.2
+  - SR_56@2.1.1
   status: draft
   verification_method:
   - review
@@ -1104,23 +1104,23 @@ testcases:
   verification_method:
   - review
 - object_key: TC_115
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'the same request to the reporter in each mode, on the same content: the answers have
     the same form'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_61@1.1.2
-  status: approved
+  - SR_61@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_116
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'the same request to the reporter in each mode, on the same content: the answers have
     the same rows'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_61@1.1.2
-  status: approved
+  - SR_61@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_117
@@ -1143,23 +1143,23 @@ testcases:
   verification_method:
   - review
 - object_key: TC_119
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   object_text: 'a request with a parameter the reporter does not know: it refuses it with the
-    reason, and reads no data'
+    reason, and reads no objects'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_63@1.1.2
-  status: approved
+  - SR_63@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_120
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   object_text: 'a request with a value the reporter cannot answer: it refuses it with the reason,
-    and reads no data'
+    and reads no objects'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_63@1.1.2
-  status: approved
+  - SR_63@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_121
@@ -1249,31 +1249,32 @@ testcases:
   verification_method:
   - review
 - object_key: TC_130
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a table asked for as JSON: the answer is JSON'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_69@1.1.2
-  status: approved
+  - SR_69@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_131
-  object_version: '1.1.1'
-  object_text: 'the same table asked for as CSV: the answer is CSV with the rows of the JSON'
+  object_version: '2.1.1'
+  object_text: 'the same table asked for as CSV: the answer is CSV with the same content as the
+    JSON'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_69@1.1.2
-  status: approved
+  - SR_69@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_132
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a table asked for in a format other than JSON and CSV: the reporter refuses it with
     the reason'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_69@1.1.2
-  status: approved
+  - SR_69@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_133
@@ -1538,21 +1539,22 @@ testcases:
   verification_method:
   - review
 - object_key: TC_161
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'data of two features: the answer has one group per feature'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_89@1.2.1
-  status: approved
+  - SR_89@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_162
-  object_version: '1.1.1'
-  object_text: 'an object of two features: it is in the group of each'
+  object_version: '2.1.1'
+  object_text: 'an object of two features: it is in the group named after both, in neither of the
+    two alone'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_89@1.2.1
-  status: approved
+  - SR_89@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_163
@@ -1690,12 +1692,12 @@ testcases:
   verification_method:
   - review
 - object_key: TC_177
-  object_version: '1.1.1'
-  object_text: 'a reporter of a release: it answers the version of treporting of that release'
+  object_version: '2.1.1'
+  object_text: 'a reporter built from a library of trace: its revision answers that library'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_97@1.2.1
-  status: approved
+  - SR_97@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_178
@@ -1709,41 +1711,41 @@ testcases:
   verification_method:
   - review
 - object_key: TC_179
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'an object whose value as read is `im Review` and whose mapped value is `review`: it
     is answered and counted as review'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_99@1.2.1
-  status: approved
+  - SR_99@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_180
-  object_version: '1.1.1'
-  object_text: 'an object with no mapped value: its state is answered as unknown, not as its value
-    as read'
+  object_version: '2.1.1'
+  object_text: 'an object with no mapped value: counted in no state, not by its value as read'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_99@1.2.1
-  status: approved
+  - SR_99@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_181
-  object_version: '1.1.1'
-  object_text: 'a value answered as read: the answer says it is the value as read'
+  object_version: '2.1.1'
+  object_text: 'an object answered whole: its value as read stands under its own name, e.g. status'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_100@1.2.1
-  status: approved
+  - SR_100@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_182
-  object_version: '1.1.1'
-  object_text: 'a value answered as derived: the answer says it is the derived one'
+  object_version: '2.1.1'
+  object_text: 'an object answered whole: its mapped value stands beside it under the name with an m
+    in front, e.g. mstatus'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_100@1.2.1
-  status: approved
+  - SR_100@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_183
@@ -1886,5 +1888,102 @@ testcases:
   target_ids:
   - SR_108@2.1.1
   status: approved
+  verification_method:
+  - review
+- object_key: TC_198
+  object_version: '1.1.1'
+  object_text: 'a request with release `*` on a route that answers one release: refused with the
+    reason'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_111@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_199
+  object_version: '1.1.1'
+  object_text: 'a request for the trace from the code: one row per function, with the requirement it
+    implements and the levels above it up to the top, each with its tests and test results'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_1@2.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_200
+  object_version: '1.1.1'
+  object_text: 'a requirement controlled by a measure: its row names the measure and its hazard,
+    whether the request asks for the levels above or not'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_3@2.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_201
+  object_version: '1.1.1'
+  object_text: 'a work product no baseline holds: listed, without a baseline'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_42@2.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_202
+  object_version: '1.1.1'
+  object_text: 'a reporter built without its revision: its version answers the revision as unknown'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_50@2.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_203
+  object_version: '1.1.1'
+  object_text: 'a reporter started with generated data and a file: it writes the data into the file
+    and answers from the generated data'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_56@2.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_204
+  object_version: '1.1.1'
+  object_text: 'a reporter reading a database: its configuration offers no processes, and a request
+    that names a process is answered with the head of the project, as one that names none'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_61@2.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_205
+  object_version: '1.1.1'
+  object_text: 'a reporter built from a commit no library holds: its revision answers that commit'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_97@2.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_206
+  object_version: '1.1.1'
+  object_text: 'a request to an operation rest-api.json does not name, e.g. GET /favicon.ico: the
+    reporter offers none'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_109@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_207
+  object_version: '1.1.1'
+  object_text: 'each operation of rest-api.json: it reads exactly the query keys rest-api.json names
+    for it'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_109@1.2.1
+  status: draft
   verification_method:
   - review
