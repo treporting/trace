@@ -66,10 +66,13 @@ requirements:
   verification_method:
   - test
 - object_key: SR_6
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   component: tables
-  object_text: show a cell that holds a missing link, test case, implementation or test result in a colour
-    of its own, never in the colour of passed or approved
+  object_text: 'show a cell in the colour of the first state it holds in this order: failed, open,
+    draft or new in red; a missing link, test case, implementation or test result in light blue;
+    review, changed, inconclusive or error in light yellow; passed in light green; approved or
+    unchanged in light green - e.g. passed=3, missingTestresult=1 in light blue, draft=1,
+    missingTestresult=1 in red'
   source_ids:
   - ARC_226@1.1.1
   priority: 'medium'
@@ -111,10 +114,10 @@ requirements:
   verification_method:
   - test
 - object_key: SR_10
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   component: charts
-  object_text: show the counted states of the requirements of a level as a chart, one bar per release
-    or library
+  object_text: show the counted states of the requirements of a level as a chart over the releases
+    or libraries, the states stacked on each other, one point per release or library
   source_ids:
   - ARC_229@1.1.1
   priority: 'medium'
@@ -135,10 +138,9 @@ requirements:
   verification_method:
   - test
 - object_key: SR_12
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   component: charts
-  object_text: show the counted states of the source code and of the object code apart, per release and
-    library
+  object_text: show the counted states of the source code per release and library
   source_ids:
   - ARC_265@1.1.1
   priority: 'medium'
@@ -183,10 +185,11 @@ requirements:
   verification_method:
   - test
 - object_key: SR_16
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   component: filters
-  object_text: send with every request the organization, the project, the subsystem and the baseline chosen,
-    never every subsystem
+  object_text: send with every request those of the organization, the project, the subsystem and the
+    baseline chosen that the reporter narrows its answer by, the subsystem as every subsystem (`*`)
+    only where it was chosen among two or more, never by default
   source_ids:
   - ARC_233@1.1.1
   priority: 'medium'
@@ -217,10 +220,10 @@ requirements:
   verification_method:
   - test
 - object_key: SR_19
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   component: filters
-  object_text: let the user narrow the requirements, the tests and the code by function, feature, priority
-    and safety class from the lists the reporter answers
+  object_text: let the user narrow the requirements, the tests and the code by feature, priority and
+    safety class
   source_ids:
   - ARC_270@1.1.1
   priority: 'medium'
@@ -254,10 +257,11 @@ requirements:
   verification_method:
   - test
 - object_key: SR_22
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   component: filters
-  object_text: keep a choice when its list is answered again, where the new list still holds it, and fall
-    back to every one otherwise
+  object_text: keep a choice when its list is answered again, where the new list still holds it, and
+    fall back otherwise to every one where the list offers every one, and to its first entry where
+    it does not, e.g. platform, launch, stream and level
   source_ids:
   - ARC_233@1.1.1
   priority: 'medium'
@@ -321,10 +325,10 @@ requirements:
   verification_method:
   - test
 - object_key: SR_28
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   component: tables
-  object_text: show the hazards and threats and their measures as columns before the system side of the
-    trace, where the user asks for them
+  object_text: show the hazards and their measures as columns before the system side of the trace,
+    where the user asks for them
   source_ids:
   - ARC_235@1.1.1
   priority: 'medium'
@@ -333,10 +337,10 @@ requirements:
   verification_method:
   - test
 - object_key: SR_29
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   component: tables
-  object_text: mark a hazard or threat that has no measure or no passed result, as the reporter marks
-    it
+  object_text: show a hazard without a measure, and a measure that controls no requirement, as a
+    missing link in its column
   source_ids:
   - ARC_235@1.1.1
   priority: 'medium'
@@ -345,9 +349,9 @@ requirements:
   verification_method:
   - test
 - object_key: SR_30
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   component: filters
-  object_text: let the user choose a standard, and show its clauses only
+  object_text: show the clauses of every standard, each with its standard
   source_ids:
   - ARC_236@1.1.1
   priority: 'medium'
@@ -391,10 +395,10 @@ requirements:
   verification_method:
   - test
 - object_key: SR_34
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   component: filters
-  object_text: offer as process reference models ASPICE, DO-178C, EN 50716, IEC 62304, IEC 61508 and ISO/IEC/IEEE
-    12207
+  object_text: offer as process reference models automotive (ASPICE), airborne (DO-178C), railway
+    (EN 50716), medical (IEC 62304), industrial (IEC 61508) and software (ISO/IEC/IEEE 12207)
   source_ids:
   - ARC_266@1.1.1
   priority: 'medium'
@@ -403,10 +407,10 @@ requirements:
   verification_method:
   - test
 - object_key: SR_35
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   component: tables
-  object_text: show the work products of a baseline with their revision, their level, their kind and the
-    tool they are kept in
+  object_text: show the work products of the projects chosen, of every baseline and of none, with
+    their revision, their baseline, their level, their kind and the store they are kept in
   source_ids:
   - ARC_238@1.1.1
   priority: 'medium'
@@ -415,9 +419,9 @@ requirements:
   verification_method:
   - test
 - object_key: SR_36
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   component: charts
-  object_text: show the work products counted per level and per tool, each once
+  object_text: show the work products counted per level and per store, each once
   source_ids:
   - ARC_238@1.1.1
   priority: 'medium'
@@ -472,27 +476,27 @@ requirements:
   verification_method:
   - test
 - object_key: SR_41
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   component: provenance
-  object_text: show on every view the version of the viewer and the revision of the reporter, when each
-    was built, and which data set it answers from
+  object_text: show on every view the version of the viewer and the revision of the reporter, when
+    the reporter was built, and which data set it answers from
   source_ids:
   - ARC_241@1.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_42
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   component: provenance
-  object_text: show a value that is unknown as unknown, never as zero, empty or passed - its own build
-    where the build did not stamp one too
+  object_text: show the version of the viewer as unknown where its build stamped none, and leave out
+    a value the reporter does not answer, never showing it as zero, empty or passed
   source_ids:
   - ARC_244@1.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_43
@@ -721,9 +725,10 @@ requirements:
   verification_method:
   - test
 - object_key: SR_63
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   component: operation
-  object_text: record its errors and warnings with their time and cause
+  object_text: record its errors and warnings with their time and cause in the console of the
+    browser
   source_ids:
   - ARC_252@1.1.1
   priority: 'medium'
@@ -732,14 +737,15 @@ requirements:
   verification_method:
   - test
 - object_key: SR_64
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   component: access
-  object_text: show a user only the views their role grants, and none before they are authenticated
+  object_text: show no view before the user is authenticated, where a user and a password are
+    configured
   source_ids:
   - ARC_253@1.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_65
@@ -861,6 +867,86 @@ requirements:
   object_text: show with every test case its design technique
   source_ids:
   - ARC_315@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
+- object_key: SR_76
+  object_version: '1.1.1'
+  component: charts
+  object_text: show the counted states of the object code per release and library
+  source_ids:
+  - ARC_265@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
+- object_key: SR_77
+  object_version: '1.1.1'
+  component: filters
+  object_text: let the user narrow the features by function, feature, priority and safety class
+  source_ids:
+  - ARC_270@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
+- object_key: SR_78
+  object_version: '1.1.1'
+  component: filters
+  object_text: offer the function, the feature and the safety class to narrow by from the lists the
+    reporter answers, the priority from high, medium and low
+  source_ids:
+  - ARC_270@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
+- object_key: SR_79
+  object_version: '1.1.1'
+  component: tables
+  object_text: show the threats and their measures as columns before the system side of the trace,
+    where the user asks for them
+  source_ids:
+  - ARC_235@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
+- object_key: SR_80
+  object_version: '1.1.1'
+  component: tables
+  object_text: show a threat without a measure, and a measure of a threat that controls no
+    requirement, as a missing link in its column
+  source_ids:
+  - ARC_235@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
+- object_key: SR_81
+  object_version: '1.1.1'
+  component: filters
+  object_text: let the user narrow the clauses by a text filter on each column, e.g. to one standard
+  source_ids:
+  - ARC_236@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
+- object_key: SR_82
+  object_version: '1.1.1'
+  component: access
+  object_text: show a user only the views their role grants
+  source_ids:
+  - ARC_253@1.1.1
   priority: 'medium'
   safety: ''
   status: approved
