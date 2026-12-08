@@ -413,8 +413,9 @@ testcases:
   verification_method:
   - review
 - object_key: TC_41
-  object_version: '1.2.1'
-  object_text: 'a test result: its file naming its stream once'
+  object_version: '2.1.1'
+  object_text: 'a test result: its file naming its stream once, a result of a SYS level its
+    platform, e.g. unit-1-1-1-1_stream-1.xml and module-r1tr:platform-2'
   design_technique: equivalence partitioning
   target_ids:
   - SR_19@4.1.1
@@ -461,9 +462,10 @@ testcases:
   verification_method:
   - review
 - object_key: TC_46
-  object_version: '1.1.1'
-  object_text: 'the test cases of one level under one requirement: numbered 1 to n over every stream
-    and platform, no two with the same text'
+  object_version: '2.1.1'
+  object_text: 'the test cases of one level under one requirement: numbered over every stream and
+    platform, the i-th of each stream before the (i+1)-th, e.g. 1, 3 and 5 on stream-1 where
+    stream-2 runs none of them, no two with the same text'
   design_technique: equivalence partitioning
   target_ids:
   - SR_21@3.1.1
