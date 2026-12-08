@@ -77,7 +77,7 @@ requirements:
   - ARC_226@1.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_7
@@ -122,7 +122,7 @@ requirements:
   - ARC_229@1.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_11
@@ -145,7 +145,7 @@ requirements:
   - ARC_265@1.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_13
@@ -194,7 +194,7 @@ requirements:
   - ARC_233@1.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_17
@@ -228,7 +228,7 @@ requirements:
   - ARC_270@1.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_20
@@ -266,7 +266,7 @@ requirements:
   - ARC_233@1.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_23
@@ -333,7 +333,7 @@ requirements:
   - ARC_235@1.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_29
@@ -345,7 +345,7 @@ requirements:
   - ARC_235@1.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_30
@@ -356,7 +356,7 @@ requirements:
   - ARC_236@1.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_31
@@ -403,7 +403,7 @@ requirements:
   - ARC_266@1.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_35
@@ -415,7 +415,7 @@ requirements:
   - ARC_238@1.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_36
@@ -426,7 +426,7 @@ requirements:
   - ARC_238@1.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_37
@@ -484,7 +484,7 @@ requirements:
   - ARC_241@1.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_42
@@ -496,7 +496,7 @@ requirements:
   - ARC_244@1.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_43
@@ -733,7 +733,7 @@ requirements:
   - ARC_252@1.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_64
@@ -745,7 +745,7 @@ requirements:
   - ARC_253@1.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_65
@@ -880,7 +880,7 @@ requirements:
   - ARC_265@1.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_77
@@ -891,7 +891,7 @@ requirements:
   - ARC_270@1.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_78
@@ -903,7 +903,7 @@ requirements:
   - ARC_270@1.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_79
@@ -915,7 +915,7 @@ requirements:
   - ARC_235@1.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_80
@@ -927,7 +927,7 @@ requirements:
   - ARC_235@1.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_81
@@ -938,7 +938,7 @@ requirements:
   - ARC_236@1.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_82
@@ -949,6 +949,6 @@ requirements:
   - ARC_253@1.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
