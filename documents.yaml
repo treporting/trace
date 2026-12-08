@@ -48,9 +48,9 @@ documents:
 - name: viewer/architecture/software-architecture.md
   type: explanation
   level: r6
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   object_hash: 'e7b7476'
-  status: approved
+  status: draft
   verification_method: [review]
 - name: mcp/requirements/software-requirements.md
   type: explanation

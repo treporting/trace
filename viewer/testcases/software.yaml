@@ -133,33 +133,33 @@ testcases:
   verification_method:
   - review
 - object_key: TC_14
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a cell with a missing link: shown in the colour of a missing link, not in the colour
     of passed or approved'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_6@1.2.1
-  status: approved
+  - SR_6@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_15
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a cell with a missing test case, a missing implementation or a missing test result:
     each shown in the colour of a missing object'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_6@1.2.1
-  status: approved
+  - SR_6@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_16
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a cell that holds passed objects and a missing one, such as passed=3,
     missingTestresult=1: shown in the colour of a missing object, not of passed'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_6@1.2.1
-  status: approved
+  - SR_6@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_17
@@ -212,23 +212,23 @@ testcases:
   verification_method:
   - review
 - object_key: TC_22
-  object_version: '1.1.1'
-  object_text: 'a level with requirements in three releases: the chart has one bar per release, with
-    its counted states'
+  object_version: '2.1.1'
+  object_text: 'a level with requirements in three releases: the chart has one point per release,
+    with its counted states stacked'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_10@1.2.1
-  status: approved
+  - SR_10@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_23
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a level whose requirements carry no state: the chart says that nothing of that level
     carries a state'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_10@1.2.1
-  status: approved
+  - SR_10@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_24
@@ -250,13 +250,12 @@ testcases:
   verification_method:
   - review
 - object_key: TC_26
-  object_version: '1.1.1'
-  object_text: 'a release with source code and object code: their counted states shown apart, per
-    release and library'
+  object_version: '2.1.1'
+  object_text: 'a release with source code: its counted states shown per release and library'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_12@1.2.1
-  status: approved
+  - SR_12@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_27
@@ -318,22 +317,22 @@ testcases:
   verification_method:
   - review
 - object_key: TC_33
-  object_version: '1.1.1'
-  object_text: 'every request of every view: it carries the organization, the project, the subsystem
-    and the baseline chosen'
+  object_version: '2.1.1'
+  object_text: 'every request of every view: it carries those of the organization, the project, the
+    subsystem and the baseline chosen that its route narrows by'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_16@1.2.1
-  status: approved
+  - SR_16@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_34
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'no subsystem chosen yet: no request carries every subsystem (`*`)'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_16@1.2.1
-  status: approved
+  - SR_16@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_35
@@ -375,23 +374,23 @@ testcases:
   verification_method:
   - review
 - object_key: TC_39
-  object_version: '1.1.1'
-  object_text: 'the lists of function, feature, priority and safety class: the ones the reporter
-    answers, each with the choice of every one'
+  object_version: '2.1.1'
+  object_text: 'the lists of function, feature and safety class: the ones the reporter answers; the
+    list of priority: high, medium and low; each with the choice of every one'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_19@1.2.1
-  status: approved
+  - SR_78@1.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_40
-  object_version: '1.1.1'
-  object_text: 'a function chosen: the requirements, the tests and the code shown are those of that
-    function'
+  object_version: '2.1.1'
+  object_text: 'a feature, a priority and a safety class chosen: the requirements, the tests and the
+    code shown are those of that feature, priority and safety class'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_19@1.2.1
-  status: approved
+  - SR_19@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_41
@@ -444,21 +443,22 @@ testcases:
   verification_method:
   - review
 - object_key: TC_46
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a choice whose list is answered again and still holds it: the choice is kept'
   design_technique: decision table testing
   target_ids:
-  - SR_22@1.2.1
-  status: approved
+  - SR_22@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_47
-  object_version: '1.1.1'
-  object_text: 'a choice whose list is answered again without it: every one is chosen'
+  object_version: '2.1.1'
+  object_text: 'a choice whose list offers every one, answered again without it: every one is
+    chosen'
   design_technique: decision table testing
   target_ids:
-  - SR_22@1.2.1
-  status: approved
+  - SR_22@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_48
@@ -549,67 +549,69 @@ testcases:
   verification_method:
   - review
 - object_key: TC_57
-  object_version: '1.1.1'
-  object_text: 'hazards and threats asked for: their columns and those of their measures stand
-    before the system side of the trace'
+  object_version: '2.1.1'
+  object_text: 'hazards asked for: their columns and those of their measures stand before the system
+    side of the trace'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_28@1.2.1
-  status: approved
+  - SR_28@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_58
-  object_version: '1.1.1'
-  object_text: 'hazards and threats not asked for: no column of them is shown'
+  object_version: '2.1.1'
+  object_text: 'hazards not asked for: no column of them is shown'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_28@1.2.1
-  status: approved
+  - SR_28@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_59
-  object_version: '1.1.1'
-  object_text: 'a hazard with no measure: marked as the reporter marks it'
+  object_version: '2.1.1'
+  object_text: 'a hazard with no measure: shown as a missing link in its column'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_29@1.2.1
-  status: approved
+  - SR_29@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_60
-  object_version: '1.1.1'
-  object_text: 'a hazard whose measures have no passed result: marked as the reporter marks it'
+  object_version: '2.1.1'
+  object_text: 'a measure that controls no requirement: shown as a missing link in its column'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_29@1.2.1
-  status: approved
+  - SR_29@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_61
-  object_version: '1.1.1'
-  object_text: 'a hazard with measures and passed results: not marked'
+  object_version: '2.1.1'
+  object_text: 'a hazard whose measures each control a requirement: no missing link in their
+    columns'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_29@1.2.1
-  status: approved
+  - SR_29@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_62
-  object_version: '1.1.1'
-  object_text: 'a standard chosen: only its clauses are shown'
+  object_version: '2.1.1'
+  object_text: 'a text typed into the filter of the standard column: only the clauses whose standard
+    holds that text are shown'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_30@1.2.1
-  status: approved
+  - SR_81@1.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_63
-  object_version: '1.1.1'
-  object_text: 'another standard chosen: only the clauses of that one'
+  object_version: '2.1.1'
+  object_text: 'no filter typed: the clauses of every standard are shown, each with its standard'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_30@1.2.1
-  status: approved
+  - SR_30@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_64
@@ -651,41 +653,41 @@ testcases:
   verification_method:
   - review
 - object_key: TC_68
-  object_version: '1.1.1'
-  object_text: 'the process reference models offered: ASPICE, DO-178C, EN 50716, IEC 62304, IEC
-    61508 and ISO/IEC/IEEE 12207, no other'
+  object_version: '2.1.1'
+  object_text: 'the process reference models offered: automotive, airborne, railway, medical,
+    industrial and software, no other'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_34@1.2.1
-  status: approved
+  - SR_34@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_69
-  object_version: '1.1.1'
-  object_text: 'the work products of a baseline: each with its revision, its level, its kind and the
-    tool it is kept in'
+  object_version: '2.1.1'
+  object_text: 'the work products of the projects chosen: each with its revision, its baseline, its
+    level, its kind and its store'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_35@1.2.1
-  status: approved
+  - SR_35@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_70
-  object_version: '1.1.1'
-  object_text: 'a work product of another baseline: not shown'
+  object_version: '2.1.1'
+  object_text: 'a work product no baseline holds: shown, without a baseline'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_35@1.2.1
-  status: approved
+  - SR_35@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_71
-  object_version: '1.1.1'
-  object_text: 'work products counted per level and per tool: each counted once'
+  object_version: '2.1.1'
+  object_text: 'work products counted per level and per store: each counted once'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_36@1.2.1
-  status: approved
+  - SR_36@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_72
@@ -738,40 +740,39 @@ testcases:
   verification_method:
   - review
 - object_key: TC_77
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   object_text: 'any view: it shows the version of the viewer and the revision of the reporter, when
-    each was built, and the data set it answers from'
+    the reporter was built, and the data set it answers from'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_41@1.2.1
+  - SR_41@2.1.1
   status: draft
   verification_method:
   - review
 - object_key: TC_78
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a viewer whose build stamped no version: its version shown as unknown'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_42@1.2.1
+  - SR_42@2.1.1
   status: draft
   verification_method:
   - review
 - object_key: TC_79
-  object_version: '1.1.1'
-  object_text: 'a reporter that answers no revision, or no answer for it: shown as unknown, not left
-    out'
+  object_version: '2.1.1'
+  object_text: 'a reporter that answers no revision: the version shown without it'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_42@1.2.1
+  - SR_42@2.1.1
   status: draft
   verification_method:
   - review
 - object_key: TC_80
-  object_version: '1.1.1'
-  object_text: 'a count the reporter does not answer: shown as unknown, not as zero'
+  object_version: '2.1.1'
+  object_text: 'a count the reporter does not answer: left out, not shown as zero'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_42@1.2.1
+  - SR_42@2.1.1
   status: draft
   verification_method:
   - review
@@ -985,29 +986,30 @@ testcases:
   verification_method:
   - review
 - object_key: TC_103
-  object_version: '1.1.1'
-  object_text: 'an error and a warning: each recorded with its time and its cause'
+  object_version: '2.1.1'
+  object_text: 'an error and a warning: each written to the console of the browser with its time and
+    its cause'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_63@1.2.1
-  status: approved
+  - SR_63@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_104
-  object_version: '1.1.1'
-  object_text: 'a user not authenticated: no view shown'
+  object_version: '2.1.1'
+  object_text: 'a user and a password configured, a user not authenticated: no view shown'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_64@1.2.1
+  - SR_64@2.1.1
   status: draft
   verification_method:
   - review
 - object_key: TC_105
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a user with a role: only the views the role grants shown'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_64@1.2.1
+  - SR_82@1.1.1
   status: draft
   verification_method:
   - review
@@ -1103,6 +1105,83 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_74@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_116
+  object_version: '1.1.1'
+  object_text: 'a release with object code: its counted states shown per release and library'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_76@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_117
+  object_version: '1.1.1'
+  object_text: 'a function, a feature, a priority and a safety class chosen on the features view:
+    the features shown are those of all four'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_77@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_118
+  object_version: '1.1.1'
+  object_text: 'threats asked for: their columns and those of their measures stand before the system
+    side of the trace'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_79@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_119
+  object_version: '1.1.1'
+  object_text: 'threats not asked for: no column of them is shown'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_79@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_120
+  object_version: '1.1.1'
+  object_text: 'a threat with no measure: shown as a missing link in its column'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_80@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_121
+  object_version: '1.1.1'
+  object_text: 'a cell that holds a draft object and a missing one, such as draft=1,
+    missingTestresult=1: shown in red, not in the colour of a missing object'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_6@2.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_122
+  object_version: '1.1.1'
+  object_text: 'a release delivering two subsystems, every subsystem (`*`) chosen: the requests
+    carry `*` as the subsystem'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_16@2.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_123
+  object_version: '1.1.1'
+  object_text: 'a choice of platform, launch, stream or level whose list is answered again without
+    it: the first entry of the new list is chosen'
+  design_technique: decision table testing
+  target_ids:
+  - SR_22@2.1.1
   status: draft
   verification_method:
   - review
