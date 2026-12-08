@@ -646,9 +646,10 @@ testcases:
   verification_method:
   - review
 - object_key: TC_64
-  object_version: '1.1.1'
-  object_text: 'a test level: per requirement the test cases and per test case the results the
-    revision of its release gives, one count per library'
+  object_version: '2.1.1'
+  object_text: 'a test level: per requirement the test cases the revision of its release gives, all
+    of them in the last library of the release; per test case the results that revision gives,
+    one count per library'
   design_technique: equivalence partitioning
   target_ids:
   - SR_27@3.1.1
