@@ -253,9 +253,10 @@ testcases:
   verification_method:
   - review
 - object_key: TC_25
-  object_version: '1.1.1'
-  object_text: 'a SYS.1 module of seven revisions over five releases: 0.1, 0.3, 0.4, 0.6 and 0.7 in
-    the baselines of the releases, release 2 holding 0.2 in its baseline and 0.3 in none'
+  object_version: '2.1.1'
+  object_text: 'a SYS.1 module of seven revisions over five releases: the releases reaching 0.1, 0.3,
+    0.4, 0.6 and 0.7, their baselines holding 0.1, 0.2, 0.4, 0.5 and 0.7, release 2 holding 0.3
+    in none'
   design_technique: boundary value analysis
   target_ids:
   - SR_50@2.2.1
