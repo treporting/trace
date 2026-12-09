@@ -7,11 +7,14 @@ level: r5
 documents: [reporter/requirements/software-requirements.md]
 requirements:
 - object_key: SR_1
-  object_version: '1.3.1'
+  object_version: '2.1.1'
   component: trace
-  object_text: answer the trace from the level asked for - a hazard, a measure, or a requirement or a
-    test case of any level - as one row per object of that level, with the objects linked below it on
-    each level of the head, down to the test results
+  object_text: answer the trace from the level asked for - a hazard, a measure, or a requirement or
+    a test case of any level - as one row per object of that level, with the objects linked below it
+    on each level of the head down to the test results, the row of a test case with the requirement
+    it was written for and what is linked below that; and from the code as one row per function,
+    with the requirements it implements and every level above them up to the top, each with its
+    tests and test results
   source_ids:
   - ARC_32@3.1.1
   priority: 'medium'
@@ -32,10 +35,11 @@ requirements:
   verification_method:
   - test
 - object_key: SR_3
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   component: trace
-  object_text: name in each row the objects above its object on each level, up to the roots, each with
-    its state, only where the request asks for them
+  object_text: name in each row the objects above its object on each level, up to the roots, each
+    with its state and with its tests and test results, only where the request asks for them; name
+    the measure and the hazard above a requirement always
   source_ids:
   - ARC_34@3.1.1
   priority: 'medium'
@@ -56,10 +60,11 @@ requirements:
   verification_method:
   - test
 - object_key: SR_5
-  object_version: '2.2.1'
+  object_version: '3.1.1'
   component: trace
-  object_text: give in each cell the count of its objects per state the storage hands, where the
-    request does not ask for the keys
+  object_text: give in each cell the count of its objects per state the storage hands, and beside it
+    the count of each gap the storage marks there - a missing link, implementation, test case or
+    test result - where the request does not ask for the keys
   source_ids:
   - ARC_35@4.1.1
   priority: 'medium'
@@ -138,10 +143,11 @@ requirements:
   verification_method:
   - test
 - object_key: SR_12
-  object_version: '1.3.1'
+  object_version: '2.1.1'
   component: features
-  object_text: answer one row per feature, with the states of its objects counted on each level below
-    it, per release
+  object_text: answer one row per feature, or per combination of features where an object carries
+    several, named after them, with the states of its objects counted on each level below it, per
+    release
   source_ids:
   - ARC_166@2.1.1
   priority: 'medium'
@@ -233,14 +239,15 @@ requirements:
   verification_method:
   - test
 - object_key: SR_20
-  object_version: '1.1.2'
+  object_version: '2.1.1'
   component: filters
-  object_text: refuse a request that names every subsystem, with the reason
+  object_text: answer a request that names every subsystem (`*`) with every subsystem in the newest
+    library it delivered in the release, as one that names library `*`
   source_ids:
   - ARC_29@3.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_21
@@ -269,9 +276,9 @@ requirements:
   verification_method:
   - test
 - object_key: SR_23
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   component: filters
-  object_text: answer the same for every one of a narrowing as for no narrowing
+  object_text: answer the same for every one (`*`) of a narrowing as for no narrowing
   source_ids:
   - ARC_31@3.1.1
   priority: 'medium'
@@ -304,15 +311,16 @@ requirements:
   verification_method:
   - test
 - object_key: SR_26
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   component: filters
-  object_text: answer a view over time for a span of baselines, from the first baseline asked for to the
-    last
+  object_text: answer a view over time of a level as one entry per release of the project, per
+    library where the level is delivered per library, each with its start, its end and its release,
+    in the order they started
   source_ids:
   - ARC_29@3.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_27
@@ -327,9 +335,11 @@ requirements:
   verification_method:
   - test
 - object_key: SR_28
-  object_version: '1.3.1'
+  object_version: '2.1.1'
   component: filters
-  object_text: answer back the scope it answers from and every narrowing it applied
+  object_text: answer PUT /configuration with the scope it resolved the request to - organization,
+    project, release, subsystem, library and process - a release named `*` as the release it stands
+    for
   source_ids:
   - ARC_170@2.1.1
   priority: 'medium'
@@ -338,10 +348,10 @@ requirements:
   verification_method:
   - test
 - object_key: SR_29
-  object_version: '1.3.1'
+  object_version: '2.1.1'
   component: filters
-  object_text: carry the safety class down the trace to every object below; where an object has several
-    parents, the highest among theirs
+  object_text: answer and narrow by the safety class each object carries, the one the data carry
+    down from its parents
   source_ids:
   - ARC_171@2.1.1
   priority: 'medium'
@@ -350,9 +360,10 @@ requirements:
   verification_method:
   - test
 - object_key: SR_30
-  object_version: '1.3.1'
+  object_version: '2.1.1'
   component: filters
-  object_text: carry function, feature and priority down the trace to every object below
+  object_text: answer and narrow by the function, feature and priority each object carries, those
+    the data carry down from its parents
   source_ids:
   - ARC_171@2.1.1
   priority: 'medium'
@@ -361,10 +372,10 @@ requirements:
   verification_method:
   - test
 - object_key: SR_31
-  object_version: '1.3.1'
+  object_version: '2.1.1'
   component: filters
-  object_text: carry platform and launch down the trace to every object below; where an object has several
-    parents, the union of theirs
+  object_text: answer and narrow by the platform and launch each object carries, those the data
+    carry down from its parents
   source_ids:
   - ARC_171@2.1.1
   priority: 'medium'
@@ -466,10 +477,11 @@ requirements:
   verification_method:
   - test
 - object_key: SR_40
-  object_version: '1.3.1'
+  object_version: '2.1.1'
   component: process
-  object_text: offer as process reference models ASPICE, DO-178C, EN 50716, IEC 62304, IEC 61508 and ISO/IEC/IEEE
-    12207, and refuse any other with the reason
+  object_text: offer as process reference models automotive (ASPICE), airborne (DO-178C), railway
+    (EN 50716), medical (IEC 62304), industrial (IEC 61508) and software (ISO/IEC/IEEE 12207) where
+    it answers from generated data, and refuse any other there with the reason
   source_ids:
   - ARC_211@2.1.1
   priority: 'medium'
@@ -478,22 +490,22 @@ requirements:
   verification_method:
   - test
 - object_key: SR_41
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   component: process
-  object_text: take the levels of a customer, their names and the chain of their steps from a configuration,
-    and answer with them instead of those of a reference model
+  object_text: answer with the levels of a project and their names as the head the data set holds
+    for that project gives them, and with those of ASPICE where it holds none
   source_ids:
   - ARC_221@2.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_42
-  object_version: '1.3.1'
+  object_version: '2.1.1'
   component: baselines
-  object_text: list the work products of a baseline, each once, with its revision, its level, its kind
-    and the tool it is kept in
+  object_text: list the work products of a project and its subsystems, each once, with its revision,
+    its baseline, its level, its kind and the store it is kept in - no baseline where none holds it
   source_ids:
   - ARC_174@2.1.1
   priority: 'medium'
@@ -582,14 +594,15 @@ requirements:
   verification_method:
   - test
 - object_key: SR_50
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   component: provenance
-  object_text: give a value it does not know as unknown, never as zero, empty or passed
+  object_text: give the revision and the build time it was not stamped with as unknown; count an
+    object whose state it does not know in no state, never as passed
   source_ids:
   - ARC_180@2.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_51
@@ -637,9 +650,10 @@ requirements:
   verification_method:
   - test
 - object_key: SR_55
-  object_version: '1.3.1'
+  object_version: '2.1.1'
   component: provenance
-  object_text: answer with every answer how many objects of each kind it answers from
+  object_text: answer with its version how many objects of each kind its whole data set holds, once
+    the data are there
   source_ids:
   - ARC_223@2.1.1
   priority: 'medium'
@@ -648,15 +662,16 @@ requirements:
   verification_method:
   - test
 - object_key: SR_56
-  object_version: '1.1.2'
+  object_version: '2.1.1'
   component: source
-  object_text: answer from one mode only, named at its start, and refuse to start when named more than
-    one
+  object_text: answer from one mode only, named at its start, or from generated data of the preset
+    tiny where none is named, and refuse to start when named more than one; a file named beside
+    generated data is written, not read
   source_ids:
   - ARC_28@2.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_57
@@ -704,9 +719,10 @@ requirements:
   verification_method:
   - test
 - object_key: SR_61
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   component: source
-  object_text: answer every request in the same form whichever mode it reads from
+  object_text: answer every request in the same form whichever mode it reads from; only generated
+    data, in memory or from its file, offer the processes a request can read them as
   source_ids:
   - ARC_27@3.1.1
   priority: 'medium'
@@ -726,10 +742,10 @@ requirements:
   verification_method:
   - test
 - object_key: SR_63
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   component: refusals
-  object_text: refuse a request with a parameter it does not know, or a value it cannot answer, with the
-    reason, before it reads any data
+  object_text: refuse a request with a parameter it does not know, or a value it cannot answer, with
+    the reason, before it reads any objects
   source_ids:
   - ARC_37@3.1.1
   priority: 'medium'
@@ -796,9 +812,9 @@ requirements:
   verification_method:
   - test
 - object_key: SR_69
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   component: export
-  object_text: answer each table as JSON or as CSV, as asked, the CSV with the rows of the JSON
+  object_text: answer each table as JSON, or as CSV with the same content for download
   source_ids:
   - ARC_36@3.1.1
   priority: 'medium'
@@ -1022,9 +1038,10 @@ requirements:
   verification_method:
   - test
 - object_key: SR_89
-  object_version: '1.3.1'
+  object_version: '2.1.1'
   component: maturity
-  object_text: answer the data grouped by feature, one group per feature
+  object_text: answer the data grouped by feature, one group per feature, or per combination of
+    features where an object carries several
   source_ids:
   - ARC_215@2.1.1
   priority: 'medium'
@@ -1114,9 +1131,10 @@ requirements:
   verification_method:
   - test
 - object_key: SR_97
-  object_version: '1.3.1'
+  object_version: '2.1.1'
   component: delivery
-  object_text: answer the version of treporting it belongs to
+  object_text: answer as its revision the library of trace it was built from, and the commit it was
+    built from where it was built from none
   source_ids:
   - ARC_219@2.1.1
   priority: 'medium'
@@ -1136,10 +1154,10 @@ requirements:
   verification_method:
   - test
 - object_key: SR_99
-  object_version: '1.3.1'
+  object_version: '2.1.1'
   component: states
-  object_text: answer and count the state of every object from its mapped value, never from the value
-    as read
+  object_text: answer and count the state of every object from its mapped value, never from the
+    value as read; an object with no mapped value in no state
   source_ids:
   - ARC_202@2.1.1
   priority: 'medium'
@@ -1148,9 +1166,10 @@ requirements:
   verification_method:
   - test
 - object_key: SR_100
-  object_version: '1.3.1'
+  object_version: '2.1.1'
   component: states
-  object_text: answer with every value whether it is the value as read or the one derived
+  object_text: answer an object answered whole with each mapped value beside its value as read,
+    under the name of that value with an m in front, e.g. status and mstatus
   source_ids:
   - ARC_202@2.1.1
   priority: 'medium'
@@ -1271,6 +1290,18 @@ requirements:
   object_text: answer with every test case its design technique
   source_ids:
   - ARC_314@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
+- object_key: SR_111
+  object_version: '1.1.1'
+  component: filters
+  object_text: refuse a request that names every release (`*`) on a route that answers one release,
+    with the reason
+  source_ids:
+  - ARC_29@3.1.1
   priority: 'medium'
   safety: ''
   status: approved

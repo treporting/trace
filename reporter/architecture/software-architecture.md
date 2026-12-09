@@ -10,14 +10,14 @@ written for whoever builds and tests the reporter.
 | Component | What it does | Software requirements |
 |---|---|---|
 | source | reads the data set in one mode - a database server, a database run with it, a data file or data generated in memory - and answers the same in each | SR_56 to SR_61 |
-| filters | takes the scope and the narrowings of a request, carries the attributes down the trace, and answers what to choose from and what the narrowing left out | SR_19 to SR_31, SR_108 |
+| filters | takes the scope and the narrowings of a request, narrows by the attributes the data carry, and answers what to choose from and what the narrowing left out | SR_19 to SR_31, SR_108, SR_111 |
 | trace | answers the trace from the level asked for, and the requirements without a passed test result, an implementation or a test case | SR_1 to SR_5, SR_11, SR_15 |
 | states | counts the states of the objects the trace answers, from their mapped value | SR_18, SR_99, SR_100 |
 | features | answers one row per feature with its counted states | SR_12 |
 | maturity | takes the chain and answers the maturity grouped by feature | SR_85, SR_87 to SR_89 |
 | process | names the levels as the process reference model asked for, or as the configuration of a customer sets them | SR_38 to SR_41 |
 | compliance | answers per clause of a standard the requirements that address it and its state | SR_35 to SR_37 |
-| verification | answers the verification method, the reviews of a work product and the findings of the customer | SR_103 to SR_106 |
+| verification | answers the verification method, the reviews of a work product and the findings of the customer | SR_103 to SR_106, SR_110 |
 | baselines | answers the work products, the releases and libraries, and what changed between two baselines | SR_42 to SR_45 |
 | structure | answers the subsystems, components and units of a project, and narrows the code to them | SR_46, SR_47 |
 | plausibility | analyses a data set against the rules of plausibility | SR_101, SR_102 |
@@ -55,3 +55,4 @@ report. audit records what was reported and by whom.
 |---|---|---|---|---|
 | 1.1.1 | 2026-11-24 | - | #34 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 2.1.1 | 2026-12-03 | refusals: the keys of the REST API, SR_109 | treporting/specs-and-deploy-product#107 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 3.1.1 | 2026-12-09 | filters: the attributes the data carry, SR_111; verification: SR_110 | #148 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
