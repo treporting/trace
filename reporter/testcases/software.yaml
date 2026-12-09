@@ -75,22 +75,22 @@ testcases:
   verification_method:
   - review
 - object_key: TC_8
-  object_version: '2.1.1'
+  object_version: '2.2.1'
   object_text: 'a request that asks for the levels above: each row names the objects above its
     object on each level up to the roots, each with its state and its tests and test results'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_3@2.1.1
+  - SR_3@3.1.1
   status: approved
   verification_method:
   - review
 - object_key: TC_9
-  object_version: '2.1.1'
+  object_version: '2.2.1'
   object_text: 'a request that does not ask for the levels above: no row names a requirement above
     its object'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_3@2.1.1
+  - SR_3@3.1.1
   status: approved
   verification_method:
   - review
@@ -1911,12 +1911,12 @@ testcases:
   verification_method:
   - review
 - object_key: TC_200
-  object_version: '1.1.1'
-  object_text: 'a requirement controlled by a measure: its row names the measure and its hazard,
-    whether the request asks for the levels above or not'
+  object_version: '2.1.1'
+  object_text: 'a requirement controlled by a measure: its row names the measure and its hazard
+    where the request asks for the levels above, and neither where it does not'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_3@2.1.1
+  - SR_3@3.1.1
   status: approved
   verification_method:
   - review
@@ -1984,6 +1984,16 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_109@1.2.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_208
+  object_version: '1.1.1'
+  object_text: 'a table entered at a measure, asking for the levels above: each row names the
+    hazard above its measure'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_3@3.1.1
   status: approved
   verification_method:
   - review

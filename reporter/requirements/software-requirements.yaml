@@ -35,11 +35,10 @@ requirements:
   verification_method:
   - test
 - object_key: SR_3
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: trace
   object_text: name in each row the objects above its object on each level, up to the roots, each
-    with its state and with its tests and test results, only where the request asks for them; name
-    the measure and the hazard above a requirement always
+    with its state and with its tests and test results, only where the request asks for them
   source_ids:
   - ARC_34@3.1.1
   priority: 'medium'
