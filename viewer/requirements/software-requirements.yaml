@@ -209,14 +209,15 @@ requirements:
   verification_method:
   - test
 - object_key: SR_18
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   component: filters
-  object_text: let the user narrow by platform, launch and stream from the lists the reporter answers
+  object_text: let the user narrow by platform, launch and stream from the lists the reporter
+    answers, platform and launch each with the choice of every one (`*`)
   source_ids:
   - ARC_233@1.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_19
@@ -257,16 +258,16 @@ requirements:
   verification_method:
   - test
 - object_key: SR_22
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: filters
-  object_text: keep a choice when its list is answered again, where the new list still holds it, and
-    fall back otherwise to every one where the list offers every one, and to its first entry where
-    it does not, e.g. platform, launch, stream and level
+  object_text: keep a choice when its list is answered again, where the new list still holds it,
+    and fall back otherwise to every one where the list offers every one, and to its first entry
+    where it does not, e.g. stream and level
   source_ids:
   - ARC_233@1.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_23

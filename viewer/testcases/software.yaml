@@ -355,22 +355,23 @@ testcases:
   verification_method:
   - review
 - object_key: TC_37
-  object_version: '1.1.1'
-  object_text: 'the lists of platform, launch and stream: exactly the ones the reporter answers, the
-    launches those of the platform chosen'
+  object_version: '2.1.1'
+  object_text: 'the lists of platform, launch and stream: the ones the reporter answers, platform
+    and launch each with the choice of every one, the launches those of the platform chosen, of
+    every platform where every one is chosen'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_18@1.2.1
-  status: approved
+  - SR_18@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_38
-  object_version: '1.1.1'
-  object_text: 'another platform chosen: the launch is one of its launches'
+  object_version: '2.1.1'
+  object_text: 'another platform chosen: the launch is one of its launches, or every one'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_18@1.2.1
-  status: approved
+  - SR_18@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_39
@@ -443,22 +444,22 @@ testcases:
   verification_method:
   - review
 - object_key: TC_46
-  object_version: '1.2.1'
+  object_version: '1.3.1'
   object_text: 'a choice whose list is answered again and still holds it: the choice is kept'
   design_technique: decision table testing
   target_ids:
-  - SR_22@2.1.1
-  status: approved
+  - SR_22@3.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_47
-  object_version: '2.1.1'
+  object_version: '2.2.1'
   object_text: 'a choice whose list offers every one, answered again without it: every one is
     chosen'
   design_technique: decision table testing
   target_ids:
-  - SR_22@2.1.1
-  status: approved
+  - SR_22@3.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_48
@@ -1176,12 +1177,12 @@ testcases:
   verification_method:
   - review
 - object_key: TC_123
-  object_version: '1.1.1'
-  object_text: 'a choice of platform, launch, stream or level whose list is answered again without
-    it: the first entry of the new list is chosen'
+  object_version: '2.1.1'
+  object_text: 'a choice of stream or level whose list is answered again without it: the first
+    entry of the new list is chosen'
   design_technique: decision table testing
   target_ids:
-  - SR_22@2.1.1
-  status: approved
+  - SR_22@3.1.1
+  status: draft
   verification_method:
   - review
