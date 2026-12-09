@@ -17,7 +17,7 @@ document is written for whoever builds and tests extractor-trace.
 | links | hands every link read with its two ends | SR_12 |
 | work products | hands each file read as a work product | SR_13 |
 | reviews | hands the status, the reviews and the findings of the customer per work product | SR_14 to SR_16 |
-| as read | hands every value as the file holds it, with its mapped (`M`) and intermediate (`I`) value | SR_17, SR_18, SR_24, SR_25 |
+| as read | hands every value as the file holds it, with its mapped (`M`) and intermediate (`I`) value | SR_17, SR_18, SR_24 to SR_28 |
 | integrity | names what it could not read, counts what it read and refused, and hands its errors and warnings; the same files give the same information | SR_19 to SR_22 |
 | performance | extracts a data set of size large within the time given | SR_23 |
 
@@ -43,3 +43,4 @@ keeps count of what was read and what was not.
 |---|---|---|---|---|
 | 1.1.1 | 2026-11-24 | - | #34 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 2.1.1 | 2026-12-05 | extractor-content becomes extractor-trace, in the folder extractor | #91 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 3.1.1 | 2026-12-09 | as read: SR_26 to SR_28, the values carried down from the parents | #149 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

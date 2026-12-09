@@ -292,3 +292,39 @@ requirements:
   status: approved
   verification_method:
   - test
+- object_key: SR_26
+  object_version: '1.1.1'
+  component: as read
+  object_text: give an object that holds no safety class of its own as its mapped value the safety
+    class of its parents, the highest where they differ
+  source_ids:
+  - ARC_316@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
+- object_key: SR_27
+  object_version: '1.1.1'
+  component: as read
+  object_text: give an object that holds no function, feature or priority of its own as its mapped
+    value those of its parents
+  source_ids:
+  - ARC_316@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
+- object_key: SR_28
+  object_version: '1.1.1'
+  component: as read
+  object_text: give an object that holds no platform or launch of its own as its mapped value the
+    platforms and launches of its parents, the union where it has several
+  source_ids:
+  - ARC_316@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
