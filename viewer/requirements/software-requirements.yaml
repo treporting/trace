@@ -217,7 +217,7 @@ requirements:
   - ARC_233@1.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_19
@@ -267,7 +267,7 @@ requirements:
   - ARC_233@1.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_23
