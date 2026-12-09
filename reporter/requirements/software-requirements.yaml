@@ -7,14 +7,14 @@ level: r5
 documents: [reporter/requirements/software-requirements.md]
 requirements:
 - object_key: SR_1
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: trace
-  object_text: answer the trace from the level asked for - a hazard, a measure, or a requirement or
-    a test case of any level - as one row per object of that level, with the objects linked below it
-    on each level of the head down to the test results, the row of a test case with the requirement
-    it was written for and what is linked below that; and from the code as one row per function,
-    with the requirements it implements and every level above them up to the top, each with its
-    tests and test results
+  object_text: answer the trace from the level asked for - a hazard, a measure, or a requirement, a
+    test case, a test procedure or a test result of any level - as one row per object of that
+    level, with the objects linked below it on each level of the head down to the test results, the
+    row of a test case, a test procedure or a test result with the requirement it was written for
+    and what is linked below that; and from the code as one row per function, with the requirements
+    it implements and every level above them up to the top, each with its tests and test results
   source_ids:
   - ARC_32@3.1.1
   priority: 'medium'
