@@ -293,38 +293,53 @@ requirements:
   verification_method:
   - test
 - object_key: SR_26
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: as read
   object_text: give an object that holds no safety class of its own as its mapped value the safety
-    class of its parents, the highest where they differ
+    class of its parents, the highest in the order of the configuration where they differ
   source_ids:
-  - ARC_316@1.1.1
+  - ARC_316@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_27
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: as read
   object_text: give an object that holds no function, feature or priority of its own as its mapped
-    value those of its parents
+    value those of its parents, of the priorities the highest in the order of the configuration
+    where they differ
   source_ids:
-  - ARC_316@1.1.1
+  - ARC_316@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_28
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   component: as read
   object_text: give an object that holds no platform or launch of its own as its mapped value the
     platforms and launches of its parents, the union where it has several
   source_ids:
-  - ARC_316@1.1.1
+  - ARC_316@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
+  verification_method:
+  - test
+- object_key: SR_29
+  object_version: '1.1.1'
+  component: configuration
+  object_text: take the priorities and the safety classes of a project from the configuration, each
+    as a list in order from the lowest to the highest, and hand them per project; where the
+    configuration names none, the priorities low, medium and high and the safety classes EMPTY, QM,
+    A, B, C and D
+  source_ids:
+  - ARC_317@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
   verification_method:
   - test

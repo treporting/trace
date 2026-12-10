@@ -5,70 +5,101 @@ type: testcases
 level: r5tc
 testcases:
 - object_key: TC_1
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a requirement whose parent has safety class B and which carries none: its mapped
     value is safety class B'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_26@1.1.1
-  status: approved
+  - SR_26@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_2
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a requirement with two parents of safety class A and C: its mapped value is safety
     class C'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_26@1.1.1
-  status: approved
+  - SR_26@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_3
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a requirement whose own safety class is set: its mapped value is its own'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_26@1.1.1
-  status: approved
+  - SR_26@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_4
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a requirement that carries no function, feature or priority, below one that does:
     its mapped values are those of its parent'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_27@1.1.1
-  status: approved
+  - SR_27@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_5
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a test result two levels below a requirement with a feature: its mapped value is
     that feature'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_27@1.1.1
-  status: approved
+  - SR_27@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_6
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a requirement with two parents of platform 1 and platform 2: its mapped value is
     both platforms'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_28@1.1.1
-  status: approved
+  - SR_28@1.2.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_7
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a requirement with one parent of launch L1: its mapped value is launch L1'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_28@1.1.1
-  status: approved
+  - SR_28@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_8
+  object_version: '1.1.1'
+  object_text: 'a configuration that names no priorities and no safety classes: the priorities low,
+    medium, high and the safety classes EMPTY, QM, A, B, C, D handed for the project, in that
+    order'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_29@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_9
+  object_version: '1.1.1'
+  object_text: 'a configuration that names the safety classes QM, ASIL A and ASIL B: those handed
+    for the project, in that order'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_29@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_10
+  object_version: '1.1.1'
+  object_text: 'a requirement with two parents of priority low and high and none of its own: its
+    mapped value is priority high'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_27@2.1.1
+  status: draft
   verification_method:
   - review
