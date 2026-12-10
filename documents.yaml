@@ -49,8 +49,8 @@ documents:
   type: explanation
   level: r6
   object_version: '3.1.1'
-  object_hash: '6448dfc'
-  status: draft
+  object_hash: 'f8db7b5'
+  status: approved
   verification_method: [review]
 - name: mcp/requirements/software-requirements.md
   type: explanation
