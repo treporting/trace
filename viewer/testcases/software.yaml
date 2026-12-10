@@ -1187,3 +1187,22 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_124
+  object_version: '1.1.1'
+  object_text: 'level SYS.3 chosen in the requirements: the column SYS.3 marked, no other'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_83@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_125
+  object_version: '1.1.1'
+  object_text: 'level SYS.3 chosen in the tests: the column SYS.3 and the columns the head names as
+    verifying SYS.3 marked, no other'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_83@1.1.1
+  status: approved
+  verification_method:
+  - review

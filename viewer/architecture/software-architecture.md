@@ -10,7 +10,7 @@ written for whoever builds and tests the viewer.
 | Component | What it does | Software requirements |
 |---|---|---|
 | filters | lets the user choose the scope, the level, the narrowings and the process reference model, sends them with every request, and shows the filters in effect | SR_2 to SR_5, SR_11, SR_15 to SR_24, SR_27, SR_30, SR_33, SR_34, SR_77, SR_78, SR_81 |
-| tables | shows the answers of the reporter as tables | SR_1, SR_6 to SR_9, SR_13, SR_14, SR_28, SR_29, SR_31, SR_35, SR_38, SR_40, SR_71 to SR_75, SR_79, SR_80 |
+| tables | shows the answers of the reporter as tables | SR_1, SR_6 to SR_9, SR_13, SR_14, SR_28, SR_29, SR_31, SR_35, SR_38, SR_40, SR_71 to SR_75, SR_79, SR_80, SR_83 |
 | charts | shows counted states as charts, narrowed and counted exactly as the table beside them | SR_10, SR_12, SR_25, SR_26, SR_32, SR_36, SR_39, SR_59, SR_60, SR_76 |
 | baselines | shows what changed between two baselines | SR_37 |
 | export | hands out tables, charts and reports | SR_46 to SR_51 |
@@ -43,3 +43,4 @@ access decides which views a user sees at all.
 |---|---|---|---|---|
 | 1.1.1 | 2026-11-24 | - | #34 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 2.1.1 | 2026-12-08 | SR_75 to SR_82 in the table of the components | #146 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 3.1.1 | 2026-12-10 | tables: the column of the level chosen marked, SR_83 | #169 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

@@ -1,0 +1,39 @@
+# Review of TC_124, TC_125 against the criteria of the level r5tc.
+# Made with reviewskeleton; a proposal of Claude Code - the reviewer decides.
+# Format: ../../formats.md, section Reviews.
+schema: schemas/review-result.schema.json
+type: review
+level: r5tc
+object_version: '1.1.1'
+status: completed
+created_by: Mathias Fischer
+created_at: '2026-12-10T19:36:39+01:00'
+completed_at: '2026-12-10T19:39:45+01:00'
+criteria: reviews/criteria-r5tc.yaml
+criteria_revision: 'd0cc783'
+file: viewer/testcases/software.yaml
+results:
+- object_key: RR_1
+  target_ids: [TC_124]
+  revision: '5a1942f'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+  verdict: passed
+- object_key: RR_2
+  target_ids: [TC_125]
+  revision: '5a1942f'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+  verdict: passed

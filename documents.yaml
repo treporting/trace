@@ -48,8 +48,8 @@ documents:
 - name: viewer/architecture/software-architecture.md
   type: explanation
   level: r6
-  object_version: '2.1.1'
-  object_hash: '6448dfc'
+  object_version: '3.1.1'
+  object_hash: 'f8db7b5'
   status: approved
   verification_method: [review]
 - name: mcp/requirements/software-requirements.md
