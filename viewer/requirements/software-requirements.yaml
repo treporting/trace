@@ -896,10 +896,10 @@ requirements:
   verification_method:
   - test
 - object_key: SR_78
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: filters
   object_text: offer the function, the feature, the priority and the safety class to narrow by from
-    the lists the reporter answers
+    the lists the reporter answers, in the order it answers them
   source_ids:
   - ARC_270@1.1.1
   priority: 'medium'
