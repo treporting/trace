@@ -18,8 +18,8 @@ concurrency:
 
 env:
   TOOLS_REF: d2d48516ebd9d92c626fc8b00785e8bf7db51ed2
-  PRODUCT_REF: 58c346370d882b231f90270c106f16140562366e
-  ABOVE_REF: 6b6ba28526fc3c96e2959f1d7f4e1650edb341d0
+  PRODUCT_REF: a4ef1fa47d893aa86f59c8efd99add6197b16682
+  ABOVE_REF: 89bebab55af3d0647e8e3126399d3d51fce487ca
 
 jobs:
   #	the whole history: a review names the revisions it reviewed
