@@ -216,3 +216,15 @@ requirements:
   status: draft
   verification_method:
   - test
+- object_key: SR_19
+  object_version: '1.1.1'
+  component: import
+  object_text: keep the information the extractor hands in the storage of the mode configured, e.g.
+    gel or sql with sqlite, taking it the same way for every mode
+  source_ids:
+  - ARC_321@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test

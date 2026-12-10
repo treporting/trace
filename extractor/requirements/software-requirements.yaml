@@ -343,3 +343,28 @@ requirements:
   status: approved
   verification_method:
   - test
+- object_key: SR_30
+  object_version: '1.1.1'
+  component: configuration
+  object_text: write to the storage of the mode the configuration names, e.g. gel or sql with
+    sqlite, and hand it the information the same way whichever mode is named
+  source_ids:
+  - ARC_320@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
+- object_key: SR_31
+  object_version: '1.1.1'
+  component: configuration
+  object_text: where the mode is database with the reporter, e.g. sqlite, or file, e.g. yaml or
+    json, write its file at the place the configuration names, for the operator to bring it to the
+    reporter
+  source_ids:
+  - ARC_322@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test

@@ -103,3 +103,13 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_11
+  object_version: '1.1.1'
+  object_text: 'the same files extracted once with gel and once with sql with sqlite configured:
+    the same information kept in both'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_30@1.1.1
+  status: approved
+  verification_method:
+  - review
