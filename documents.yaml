@@ -34,9 +34,9 @@ documents:
 - name: storage/architecture/software-architecture.md
   type: explanation
   level: r6
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   object_hash: 'd37f0d1'
-  status: approved
+  status: draft
   verification_method: [review]
 - name: viewer/requirements/software-requirements.md
   type: explanation
@@ -76,9 +76,9 @@ documents:
 - name: extractor/architecture/software-architecture.md
   type: explanation
   level: r6
-  object_version: '4.1.1'
+  object_version: '5.1.1'
   object_hash: '46c6f49'
-  status: approved
+  status: draft
   verification_method: [review]
 - name: generator/requirements/software-requirements.md
   type: explanation
