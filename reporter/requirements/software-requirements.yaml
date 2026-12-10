@@ -1308,3 +1308,16 @@ requirements:
   status: approved
   verification_method:
   - test
+- object_key: SR_112
+  object_version: '1.1.1'
+  component: import
+  object_text: take the information an extractor hands over the REST API and keep it in the storage
+    the reporter answers from, e.g. gel or sql with sqlite, the same way as the import of the
+    storage
+  source_ids:
+  - ARC_324@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test

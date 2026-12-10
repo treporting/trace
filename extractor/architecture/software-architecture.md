@@ -9,7 +9,7 @@ document is written for whoever builds and tests extractor-trace.
 
 | Component | What it does | Software requirements |
 |---|---|---|
-| configuration | takes the configuration, the releases of the libraries, the mapping of the fields and the priorities and safety classes of a project, and writes to the storage of the mode it names | SR_1 to SR_4, SR_29 to SR_31 |
+| configuration | takes the configuration, the releases of the libraries, the mapping of the fields and the priorities and safety classes of a project, and writes to the storage of the mode it names or to a running reporter | SR_1 to SR_4, SR_29 to SR_32 |
 | plug-ins | starts a package for each kind of content, hands it the files of its kind in their baseline, and makes the links once a baseline is complete | SR_5 to SR_8 |
 | requirements | hands every requirement read | SR_9 |
 | tests | hands every test case, test procedure and test result read | SR_10 |
@@ -46,3 +46,4 @@ keeps count of what was read and what was not.
 | 3.1.1 | 2026-12-09 | as read: SR_26 to SR_28, the values carried down from the parents | #149 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 4.1.1 | 2026-12-10 | configuration: the priorities and the safety classes of a project, SR_29 | #162 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 5.1.1 | 2026-12-10 | configuration: the storage of the mode the configuration names, SR_30 and SR_31 | #166 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 6.1.1 | 2026-12-10 | configuration: the storage or a running reporter, SR_32 | #167 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

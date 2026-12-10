@@ -10,6 +10,7 @@ written for whoever builds and tests the reporter.
 | Component | What it does | Software requirements |
 |---|---|---|
 | source | reads the data set in one mode - a database server, a database run with it, a data file or data generated in memory - and answers the same in each | SR_56 to SR_61 |
+| import | takes the information an extractor hands over the REST API and keeps it in the storage the reporter answers from | SR_112 |
 | filters | takes the scope and the narrowings of a request, narrows by the attributes the data carry, and answers what to choose from and what the narrowing left out | SR_19 to SR_31, SR_108, SR_111 |
 | trace | answers the trace from the level asked for, and the requirements without a passed test result, an implementation or a test case | SR_1 to SR_5, SR_11, SR_15 |
 | states | counts the states of the objects the trace answers, from their mapped value | SR_18, SR_99, SR_100 |
@@ -36,6 +37,7 @@ written for whoever builds and tests the reporter.
 - the REST API (ARC_11 in [specs-and-deploy-product](https://github.com/treporting/specs-and-deploy-product)) towards the viewer and the MCP server: every component that answers
   answers over it.
 - `StorageSource` (ARC_12) towards the storage: source reads the data set over it.
+- the REST API store (ARC_323) towards the extractor: import takes over it what the extractor hands.
 - the identity of a user (ARC_17): access takes it with every request.
 - refusals, access and licence check a request before the other components answer it; filters
   hands trace, states, features, maturity, compliance and baselines the scope and the narrowing;
@@ -56,3 +58,4 @@ report. audit records what was reported and by whom.
 | 1.1.1 | 2026-11-24 | - | #34 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 2.1.1 | 2026-12-03 | refusals: the keys of the REST API, SR_109 | treporting/specs-and-deploy-product#107 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 3.1.1 | 2026-12-09 | filters: the attributes the data carry, SR_111; verification: SR_110 | #148 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 4.1.1 | 2026-12-10 | import: the information an extractor hands over the REST API, SR_112 | #167 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
