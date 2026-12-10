@@ -13,8 +13,8 @@ licence and its PURL. It is written by the tool sbom (TOOL_21) and not edited by
 
 | Baseline of | Tag |
 |---|---|
-| tools | T048.0 |
-| the repo above | T048 |
+| tools | T049.0 |
+| the repo above | T050 |
 
 ## Packages
 
@@ -22,7 +22,7 @@ licence and its PURL. It is written by the tool sbom (TOOL_21) and not edited by
 
 | PURL | Name | Version | Licence |
 |---|---|---|---|
-| pkg:github/treporting/trace@P048.0 | trace | P048.0 | Apache-2.0 |
+| pkg:github/treporting/trace@P050.0 | trace | P050.0 | Apache-2.0 |
 
 ## Open
 
@@ -33,3 +33,4 @@ licence and its PURL. It is written by the tool sbom (TOOL_21) and not edited by
 | Version | Date | Change | Reason | By |
 |---|---|---|---|---|
 | 1.1.1 | 2026-11-24 | P048.0 | #48 | sbom 3b2ecdc |
+| 2.1.1 | 2026-12-10 | P050.0 | #173 | sbom d2d4851 |
