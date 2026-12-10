@@ -77,8 +77,8 @@ documents:
   type: explanation
   level: r6
   object_version: '4.1.1'
-  object_hash: '80c226a'
-  status: draft
+  object_hash: '46c6f49'
+  status: approved
   verification_method: [review]
 - name: generator/requirements/software-requirements.md
   type: explanation
