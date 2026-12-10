@@ -209,10 +209,11 @@ requirements:
   verification_method:
   - test
 - object_key: SR_18
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: filters
   object_text: let the user narrow by platform, launch and stream from the lists the reporter
-    answers, platform and launch each with the choice of every one (`*`)
+    answers, the platform with the choice of every one (`*`), the launch every one where every
+    platform is chosen and one of the launches of the platform where one is chosen
   source_ids:
   - ARC_233@1.1.1
   priority: 'medium'
