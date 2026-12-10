@@ -368,3 +368,15 @@ requirements:
   status: approved
   verification_method:
   - test
+- object_key: SR_32
+  object_version: '1.1.1'
+  component: configuration
+  object_text: hand the information either to the storage or to a running reporter over its REST
+    API, as the configuration names
+  source_ids:
+  - ARC_325@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
