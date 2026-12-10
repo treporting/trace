@@ -955,15 +955,14 @@ requirements:
   verification_method:
   - test
 - object_key: SR_83
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: tables
   object_text: mark in the tables of the requirements and of the tests the column of the level
-    chosen, and in the tests the columns of the tests that verify it, as the head names them, e.g.
-    with a frame
+    chosen and the columns of the tests that verify it, as the head names them, e.g. with a frame
   source_ids:
   - ARC_225@1.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
