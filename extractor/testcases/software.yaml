@@ -120,7 +120,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_33@1.1.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_13
@@ -129,7 +129,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_33@1.1.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_14
@@ -138,7 +138,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_34@1.1.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_15
@@ -148,7 +148,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_35@1.1.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_16
@@ -158,7 +158,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_35@1.1.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_17
@@ -168,7 +168,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_36@1.1.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_18
@@ -178,7 +178,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_37@1.1.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_19
@@ -187,7 +187,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_38@1.1.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_20
@@ -196,7 +196,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_38@1.1.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_21
@@ -206,7 +206,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_39@1.1.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_22
@@ -215,6 +215,6 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_39@1.1.1
-  status: draft
+  status: approved
   verification_method:
   - review
