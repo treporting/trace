@@ -1,0 +1,123 @@
+# Review of TC_12, TC_13, TC_15, TC_16, TC_17, TC_26, TC_28, TC_29, TC_30 against the criteria of the level r5tc.
+# Made with reviewskeleton; a proposal of Claude Code - the reviewer decides.
+# Format: ../../formats.md, section Reviews.
+schema: schemas/review-result.schema.json
+type: review
+level: r5tc
+object_version: '1.1.1'
+status: completed
+created_by: Mathias Fischer
+created_at: '2026-12-11T20:05:20+01:00'
+completed_at: '2026-12-11T20:09:45+01:00'
+criteria: reviews/criteria-r5tc.yaml
+criteria_revision: 'd0cc783'
+file: extractor/testcases/software.yaml
+results:
+- object_key: RR_1
+  target_ids: [TC_12]
+  revision: '33707a1'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+  verdict: passed
+- object_key: RR_2
+  target_ids: [TC_13]
+  revision: '33707a1'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+  verdict: passed
+- object_key: RR_3
+  target_ids: [TC_15]
+  revision: '33707a1'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+  verdict: passed
+- object_key: RR_4
+  target_ids: [TC_16]
+  revision: '33707a1'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+  verdict: passed
+- object_key: RR_5
+  target_ids: [TC_17]
+  revision: '33707a1'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+  verdict: passed
+- object_key: RR_6
+  target_ids: [TC_26]
+  revision: '33707a1'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+  verdict: passed
+- object_key: RR_7
+  target_ids: [TC_28]
+  revision: '33707a1'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+  verdict: passed
+- object_key: RR_8
+  target_ids: [TC_29]
+  revision: '33707a1'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+  verdict: passed
+- object_key: RR_9
+  target_ids: [TC_30]
+  revision: '33707a1'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+  verdict: passed

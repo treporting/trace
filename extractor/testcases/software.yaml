@@ -114,21 +114,21 @@ testcases:
   verification_method:
   - review
 - object_key: TC_12
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'three libraries in the configuration, the name `*`: all three read, oldest first by
     their date'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_33@1.1.1
+  - SR_33@2.1.1
   status: approved
   verification_method:
   - review
 - object_key: TC_13
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'three libraries in the configuration, one named: only that one read'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_33@1.1.1
+  - SR_33@2.1.1
   status: approved
   verification_method:
   - review
@@ -142,32 +142,32 @@ testcases:
   verification_method:
   - review
 - object_key: TC_15
-  object_version: '2.1.1'
+  object_version: '2.2.1'
   object_text: 'negative case: a repository the configuration names no project for: an error before
     any file is read'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_35@1.1.1
+  - SR_35@2.1.1
   status: approved
   verification_method:
   - review
 - object_key: TC_16
-  object_version: '2.1.1'
+  object_version: '2.2.1'
   object_text: 'negative case: a subsystem the configuration does not name in its repository: an
     error before any file is read'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_35@1.1.1
+  - SR_35@2.1.1
   status: approved
   verification_method:
   - review
 - object_key: TC_17
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a library delivered into a release: its name, its identity and its date and the
     release named before its first file'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_36@1.1.1
+  - SR_36@2.1.1
   status: approved
   verification_method:
   - review
@@ -249,12 +249,12 @@ testcases:
   verification_method:
   - review
 - object_key: TC_26
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'negative case: a library named that the repository does not hold: an error naming
     the library, and no file of it read'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_33@1.1.1
+  - SR_33@2.1.1
   status: approved
   verification_method:
   - review
@@ -265,6 +265,36 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_34@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_28
+  object_version: '1.1.1'
+  object_text: 'a library named with `trunk@1234` on the command line: the folder trunk below the url
+    of the repository read, at revision 1234'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_33@2.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_29
+  object_version: '1.1.1'
+  object_text: 'negative case: a library of a subsystem neither the configuration nor the command line
+    names a release for: an error before any file is read'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_35@2.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_30
+  object_version: '1.1.1'
+  object_text: 'a library the configuration names in no release, the command line naming the release
+    T050: the library and the release T050 named before its first file'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_36@2.1.1
   status: approved
   verification_method:
   - review

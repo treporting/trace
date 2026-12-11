@@ -69,8 +69,8 @@ documents:
 - name: extractor/requirements/software-requirements.md
   type: explanation
   level: r5
-  object_version: '3.1.1'
-  object_hash: 'ddfea60'
+  object_version: '4.1.1'
+  object_hash: '358a653'
   status: approved
   verification_method: [review]
 - name: extractor/architecture/software-architecture.md
