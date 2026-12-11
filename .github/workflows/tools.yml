@@ -18,7 +18,7 @@ concurrency:
 
 env:
   TOOLS_REF: d2d48516ebd9d92c626fc8b00785e8bf7db51ed2
-  PRODUCT_REF: a4ef1fa47d893aa86f59c8efd99add6197b16682
+  PRODUCT_REF: dcd4f1a0a35fdbd0936e3fe81d1315e2bf8dadaa
   ABOVE_REF: 89bebab55af3d0647e8e3126399d3d51fce487ca
 
 jobs:

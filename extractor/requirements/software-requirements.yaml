@@ -7,48 +7,51 @@ level: r5
 documents: [extractor/requirements/software-requirements.md]
 requirements:
 - object_key: SR_1
-  object_version: '1.4.1'
+  object_version: '2.1.1'
   component: configuration
-  object_text: take each part of the configuration from a file, from the command line or from the environment
+  object_text: take each part of the configuration from a file, from the command line or from an
+    environment variable
   source_ids:
-  - ARC_283@3.1.1
+  - ARC_283@4.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_2
-  object_version: '1.4.1'
+  object_version: '1.5.1'
   component: configuration
   object_text: take the release a library is delivered into from the configuration
   source_ids:
   - ARC_88@3.1.1
+  - ARC_79@5.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_3
-  object_version: '1.4.1'
+  object_version: '1.5.1'
   component: configuration
   object_text: say a library the configuration names in no release as an error, with the library, and
     read none of its files
   source_ids:
   - ARC_72@4.1.1
+  - ARC_79@5.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_4
-  object_version: '1.4.1'
+  object_version: '1.5.1'
   component: configuration
   object_text: map the fields of each kind of file to the model by the mapping of the configuration
   source_ids:
-  - ARC_92@3.1.1
+  - ARC_92@4.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_5
@@ -74,25 +77,27 @@ requirements:
   verification_method:
   - test
 - object_key: SR_7
-  object_version: '1.4.1'
+  object_version: '1.5.1'
   component: plug-ins
   object_text: take the baseline before its files, and put every file that follows into that baseline
   source_ids:
   - ARC_88@3.1.1
+  - ARC_62@5.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_8
-  object_version: '1.4.1'
+  object_version: '1.5.1'
   component: plug-ins
   object_text: make what spans several files - a link - once the last file of a baseline is handed over
   source_ids:
   - ARC_66@4.1.1
+  - ARC_64@5.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_9
@@ -330,42 +335,42 @@ requirements:
   verification_method:
   - test
 - object_key: SR_29
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   component: configuration
   object_text: take the priorities and the safety classes of a project from the configuration, each
     as a list in order from the lowest to the highest, and hand them per project; where the
     configuration names none, the priorities low, medium and high and the safety classes EMPTY, QM,
     A, B, C and D
   source_ids:
-  - ARC_317@1.1.1
+  - ARC_317@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_30
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   component: configuration
   object_text: write to the storage of the mode the configuration names, e.g. gel or sql with
     sqlite, and hand it the information the same way whichever mode is named
   source_ids:
-  - ARC_320@1.1.1
+  - ARC_320@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_31
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   component: configuration
   object_text: where the mode is database with the reporter, e.g. sqlite, or file, e.g. yaml or
     json, write its file at the place the configuration names, for the operator to bring it to the
     reporter
   source_ids:
-  - ARC_322@1.1.1
+  - ARC_322@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_32
@@ -378,5 +383,88 @@ requirements:
   priority: 'medium'
   safety: ''
   status: approved
+  verification_method:
+  - test
+- object_key: SR_33
+  object_version: '1.1.1'
+  component: configuration
+  object_text: read the library named, or every library, oldest first, where the name is `*` - e.g.
+    a tag in GITHUB, a folder at a revision in SVN, a folder in JFROG
+  source_ids:
+  - ARC_79@5.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
+- object_key: SR_34
+  object_version: '1.1.1'
+  component: configuration
+  object_text: read of a repository of several subsystems only the files below the folder the
+    configuration gives the subsystem named
+  source_ids:
+  - ARC_79@5.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
+- object_key: SR_35
+  object_version: '1.1.1'
+  component: configuration
+  object_text: say as an error, before any file is read, a repository the configuration names no
+    project for, and a subsystem it does not name in that repository
+  source_ids:
+  - ARC_85@4.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
+- object_key: SR_36
+  object_version: '1.1.1'
+  component: plug-ins
+  object_text: name a library - its name, its identity in the system and its date - and the release
+    it is delivered into, before the first of its files
+  source_ids:
+  - ARC_62@5.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
+- object_key: SR_37
+  object_version: '1.1.1'
+  component: plug-ins
+  object_text: hand each file to the packages with its path, its kind in the extension of the path,
+    its content and its revision in the system
+  source_ids:
+  - ARC_63@5.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
+- object_key: SR_38
+  object_version: '1.1.1'
+  component: plug-ins
+  object_text: fetch the content of a file only when a package wants it, asked before, and once
+    however many packages want it
+  source_ids:
+  - ARC_63@5.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
+- object_key: SR_39
+  object_version: '1.1.1'
+  component: plug-ins
+  object_text: end with an error, after the last library, where a library or a package failed
+  source_ids:
+  - ARC_64@5.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
   verification_method:
   - test
