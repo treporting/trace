@@ -386,15 +386,16 @@ requirements:
   verification_method:
   - test
 - object_key: SR_33
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: configuration
-  object_text: read the library named, or every library, oldest first, where the name is `*` - e.g.
-    a tag in GITHUB, a folder at a revision in SVN, a folder in JFROG
+  object_text: read the library named - at the folder and revision the command line names below the
+    url of the repository, e.g. `trunk@1234`, where it names one, otherwise the tag or folder of its
+    name -, or every library, oldest first, where the name is `*`
   source_ids:
   - ARC_79@5.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_34
@@ -410,27 +411,29 @@ requirements:
   verification_method:
   - test
 - object_key: SR_35
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: configuration
   object_text: say as an error, before any file is read, a repository the configuration names no
-    project for, and a subsystem it does not name in that repository
+    project for, a subsystem it does not name in that repository, and a library of a subsystem
+    neither the configuration nor the command line names a release for
   source_ids:
   - ARC_85@4.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_36
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: plug-ins
   object_text: name a library - its name, its identity in the system and its date - and the release
-    it is delivered into, before the first of its files
+    it is delivered into, the one the configuration names for it or else the one the command line
+    names, before the first of its files
   source_ids:
   - ARC_62@5.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_37
