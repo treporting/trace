@@ -219,13 +219,13 @@ testcases:
   verification_method:
   - review
 - object_key: TC_23
-  object_version: '1.1.1'
-  object_text: 'two repositories, one in GITHUB and one in SVN, each with its url: the libraries, the
-    files and their content of each asked of the connector of its system, at its url'
+  object_version: '2.1.1'
+  object_text: 'a repository in GITHUB with its url: its libraries, their files and their content asked
+    of the connector of GITHUB, at that url'
   design_technique: equivalence partitioning
   target_ids:
   - SR_40@1.1.1
-  status: approved
+  status: draft
   verification_method:
   - review
 - object_key: TC_24
