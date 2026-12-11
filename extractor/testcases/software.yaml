@@ -218,3 +218,23 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_23
+  object_version: '2.1.1'
+  object_text: 'a repository in GITHUB with its url: its libraries, their files and their content asked
+    of the connector of GITHUB, at that url'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_40@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_24
+  object_version: '1.1.1'
+  object_text: 'negative case: a repository whose system the extractor has no connector for: an error
+    before any file is read'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_40@1.1.1
+  status: approved
+  verification_method:
+  - review
