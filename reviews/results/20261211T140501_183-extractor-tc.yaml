@@ -1,0 +1,146 @@
+# Review of TC_12, TC_13, TC_14, TC_15, TC_16, TC_17, TC_18, TC_19, TC_20, TC_21, TC_22 against the criteria of the level r5tc.
+# Made with reviewskeleton; a proposal of Claude Code - the reviewer decides.
+# Format: ../../formats.md, section Reviews.
+schema: schemas/review-result.schema.json
+type: review
+level: r5tc
+object_version: '1.1.1'
+status: open
+created_by: Mathias Fischer
+created_at: '2026-12-11T14:05:01+01:00'
+criteria: reviews/criteria-r5tc.yaml
+criteria_revision: 'd0cc783'
+file: extractor/testcases/software.yaml
+results:
+- object_key: RR_1
+  target_ids: [TC_12]
+  revision: 'fd2909b'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+  verdict: passed
+- object_key: RR_2
+  target_ids: [TC_13]
+  revision: 'fd2909b'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+  verdict: passed
+- object_key: RR_3
+  target_ids: [TC_14]
+  revision: 'fd2909b'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+  verdict: passed
+- object_key: RR_4
+  target_ids: [TC_15]
+  revision: 'fd2909b'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+  verdict: passed
+- object_key: RR_5
+  target_ids: [TC_16]
+  revision: 'fd2909b'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+  verdict: passed
+- object_key: RR_6
+  target_ids: [TC_17]
+  revision: 'fd2909b'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+  verdict: passed
+- object_key: RR_7
+  target_ids: [TC_18]
+  revision: 'fd2909b'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+  verdict: passed
+- object_key: RR_8
+  target_ids: [TC_19]
+  revision: 'fd2909b'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+  verdict: passed
+- object_key: RR_9
+  target_ids: [TC_20]
+  revision: 'fd2909b'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+  verdict: passed
+- object_key: RR_10
+  target_ids: [TC_21]
+  revision: 'fd2909b'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+  verdict: passed
+- object_key: RR_11
+  target_ids: [TC_22]
+  revision: 'fd2909b'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+  verdict: passed
