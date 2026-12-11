@@ -19,7 +19,7 @@ written for whoever builds and tests the viewer.
 | navigation | leads from the first screen to every view and back, and links a view with its narrowing | SR_52, SR_53, SR_58 |
 | access | shows a user only the views their role grants | SR_64, SR_65, SR_82 |
 | licence | shows the features licensed and the reason of a refusal for a missing licence | SR_66, SR_67 |
-| operation | starts from a release and records its errors and warnings | SR_62, SR_63 |
+| operation | starts with the address of the reporter, and records its errors and warnings | SR_62, SR_63 |
 | performance | shows a view of a data set of size large within its share of the time given | SR_61 |
 | pages | names on the demo where a vulnerability is reported | SR_68 |
 | delivery | carries the licence texts and notices of its components | SR_70 |
@@ -44,3 +44,4 @@ access decides which views a user sees at all.
 | 1.1.1 | 2026-11-24 | - | #34 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 2.1.1 | 2026-12-08 | SR_75 to SR_82 in the table of the components | #146 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 3.1.1 | 2026-12-10 | tables: the column of the level chosen marked, SR_83 | #169 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 4.1.1 | 2026-12-11 | operation: started with the options it takes, no release | #193 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

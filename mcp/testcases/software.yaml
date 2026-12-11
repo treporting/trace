@@ -243,21 +243,21 @@ testcases:
   verification_method:
   - review
 - object_key: TC_25
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'any call of any tool: the request carries the organization the server was started
     with'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_16@1.1.2
+  - SR_16@2.1.1
   status: draft
   verification_method:
   - review
 - object_key: TC_26
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'the parameters of every tool: none of them is the organization'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_16@1.1.2
+  - SR_16@2.1.1
   status: draft
   verification_method:
   - review
@@ -478,33 +478,32 @@ testcases:
   verification_method:
   - review
 - object_key: TC_49
-  object_version: '1.1.1'
-  object_text: 'a start with the address of the reporter, the organization and the address of the
-    viewer, as the operator manual names them: the server starts and offers its tools'
+  object_version: '2.1.1'
+  object_text: 'a start with `-host` and `-organization`: the server starts and offers its tools'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_14@1.2.1
+  - SR_14@2.1.1
   status: approved
   verification_method:
   - review
 - object_key: TC_50
-  object_version: '2.1.1'
-  object_text: 'negative case: a start with a setting the operator manual does not name: the server
-    does not start and says why'
+  object_version: '3.1.1'
+  object_text: 'negative case: a start with an option the server does not take, e.g. `-port`: the
+    server does not start and says why'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_14@1.2.1
+  - SR_14@2.1.1
   status: approved
   verification_method:
   - review
 - object_key: TC_51
-  object_version: '2.1.1'
+  object_version: '2.2.1'
   object_text: 'negative case: a start without the organization: the server does not start and names
     the missing setting'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_14@1.2.1
-  status: approved
+  - SR_16@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_52
@@ -514,16 +513,16 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_14@1.2.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_53
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'negative case: a call that passes an organization among its arguments: the request
     carries the organization the server was started with, not the one passed'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_16@1.1.2
+  - SR_16@2.1.1
   status: draft
   verification_method:
   - review

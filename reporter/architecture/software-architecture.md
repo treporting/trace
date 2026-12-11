@@ -29,7 +29,7 @@ written for whoever builds and tests the reporter.
 | audit | records reports and what users did | SR_78 to SR_80 |
 | licence | checks the licence of a feature and answers which are licensed | SR_95, SR_96 |
 | server | answers a data set of size large within the time, memory and users given | SR_90 to SR_94 |
-| operation | answers that it runs, records errors and warnings, and starts from a release | SR_66 to SR_68 |
+| operation | answers that it runs, records errors and warnings, and starts with the options it takes, and with no other | SR_66 to SR_68 |
 | delivery | answers its version of treporting and carries the licence texts and notices of its components | SR_97, SR_98 |
 
 ## Interfaces
@@ -59,3 +59,4 @@ report. audit records what was reported and by whom.
 | 2.1.1 | 2026-12-03 | refusals: the keys of the REST API, SR_109 | treporting/specs-and-deploy-product#107 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 3.1.1 | 2026-12-09 | filters: the attributes the data carry, SR_111; verification: SR_110 | #148 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 4.1.1 | 2026-12-10 | import: the information an extractor hands over the REST API, SR_112 | #167 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 5.1.1 | 2026-12-11 | operation: started with the options it takes, no release | #193 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
