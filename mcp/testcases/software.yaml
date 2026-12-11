@@ -26,13 +26,13 @@ testcases:
   verification_method:
   - review
 - object_key: TC_3
-  object_version: '1.2.1'
-  object_text: 'a call that names a view the tool does not have, neither table nor chart: refused
-    with the reason'
+  object_version: '2.1.1'
+  object_text: 'negative case: a call that names a view the tool does not have, neither table nor
+    chart: refused with the reason'
   design_technique: equivalence partitioning
   target_ids:
   - SR_1@1.2.1
-  status: approved
+  status: draft
   verification_method:
   - review
 - object_key: TC_4
@@ -134,12 +134,13 @@ testcases:
   verification_method:
   - review
 - object_key: TC_14
-  object_version: '1.2.1'
-  object_text: 'the assistant names the limit 0: the answer has 100 rows, as if none was named'
+  object_version: '2.1.1'
+  object_text: 'negative case: the assistant names the limit 0: the answer has 100 rows, as if none
+    was named'
   design_technique: boundary value analysis
   target_ids:
   - SR_15@1.2.1
-  status: approved
+  status: draft
   verification_method:
   - review
 - object_key: TC_15
@@ -223,22 +224,22 @@ testcases:
   verification_method:
   - review
 - object_key: TC_23
-  object_version: '1.2.1'
-  object_text: 'a call that names no project: refused, asking for the project'
+  object_version: '2.1.1'
+  object_text: 'negative case: a call that names no project: refused, asking for the project'
   design_technique: equivalence partitioning
   target_ids:
   - SR_6@1.3.1
-  status: approved
+  status: draft
   verification_method:
   - review
 - object_key: TC_24
-  object_version: '1.2.1'
-  object_text: 'a call that names a project, a subsystem, a release or a library the reporter does
-    not know: refused, naming the ones there are'
+  object_version: '2.1.1'
+  object_text: 'negative case: a call that names a project, a subsystem, a release or a library the
+    reporter does not know: refused, naming the ones there are'
   design_technique: equivalence partitioning
   target_ids:
   - SR_6@1.3.1
-  status: approved
+  status: draft
   verification_method:
   - review
 - object_key: TC_25
@@ -350,13 +351,13 @@ testcases:
   verification_method:
   - review
 - object_key: TC_36
-  object_version: '1.2.1'
-  object_text: 'a call that names a level the head does not hold: refused, naming the levels of the
-    head'
+  object_version: '2.1.1'
+  object_text: 'negative case: a call that names a level the head does not hold: refused, naming the
+    levels of the head'
   design_technique: equivalence partitioning
   target_ids:
   - SR_9@1.3.1
-  status: approved
+  status: draft
   verification_method:
   - review
 - object_key: TC_37
@@ -398,13 +399,13 @@ testcases:
   verification_method:
   - review
 - object_key: TC_41
-  object_version: '1.2.1'
-  object_text: 'a call of a chart that asks for the levels above: refused, saying that only the
-    table has them'
+  object_version: '2.1.1'
+  object_text: 'negative case: a call of a chart that asks for the levels above: refused, saying
+    that only the table has them'
   design_technique: decision table testing
   target_ids:
   - SR_11@1.3.1
-  status: approved
+  status: draft
   verification_method:
   - review
 - object_key: TC_42
@@ -427,52 +428,53 @@ testcases:
   verification_method:
   - review
 - object_key: TC_44
-  object_version: '1.2.1'
-  object_text: 'a call of a chart that asks for the keys: refused, saying that only the table has
-    them'
+  object_version: '2.1.1'
+  object_text: 'negative case: a call of a chart that asks for the keys: refused, saying that only
+    the table has them'
   design_technique: decision table testing
   target_ids:
   - SR_12@1.3.1
-  status: approved
+  status: draft
   verification_method:
   - review
 - object_key: TC_45
-  object_version: '1.2.1'
-  object_text: 'the reporter refuses a request with a status and a reason: the assistant is handed
-    the status and the reason, not an empty answer'
+  object_version: '2.1.1'
+  object_text: 'negative case: the reporter refuses a request with a status and a reason: the
+    assistant is handed the status and the reason, not an empty answer'
   design_technique: equivalence partitioning
   target_ids:
   - SR_13@1.3.1
-  status: approved
+  status: draft
   verification_method:
   - review
 - object_key: TC_46
-  object_version: '1.2.1'
-  object_text: 'the reporter answers that its data are not loaded yet: the assistant is told that
-    the data are not there yet'
+  object_version: '2.1.1'
+  object_text: 'negative case: the reporter answers that its data are not loaded yet: the assistant
+    is told that the data are not there yet'
   design_technique: equivalence partitioning
   target_ids:
   - SR_13@1.3.1
-  status: approved
+  status: draft
   verification_method:
   - review
 - object_key: TC_47
-  object_version: '1.2.1'
-  object_text: 'the reporter answers that it cannot read its data source: the assistant is told so,
-    with the reason of the reporter'
+  object_version: '2.1.1'
+  object_text: 'negative case: the reporter answers that it cannot read its data source: the
+    assistant is told so, with the reason of the reporter'
   design_technique: equivalence partitioning
   target_ids:
   - SR_13@1.3.1
-  status: approved
+  status: draft
   verification_method:
   - review
 - object_key: TC_48
-  object_version: '1.2.1'
-  object_text: 'the reporter cannot be reached: the assistant is told so, with the address asked'
+  object_version: '2.1.1'
+  object_text: 'negative case: the reporter cannot be reached: the assistant is told so, with the
+    address asked'
   design_technique: equivalence partitioning
   target_ids:
   - SR_13@1.3.1
-  status: approved
+  status: draft
   verification_method:
   - review
 - object_key: TC_49
@@ -486,23 +488,23 @@ testcases:
   verification_method:
   - review
 - object_key: TC_50
-  object_version: '1.1.1'
-  object_text: 'a start with a setting the operator manual does not name: the server does not start
-    and says why'
+  object_version: '2.1.1'
+  object_text: 'negative case: a start with a setting the operator manual does not name: the server
+    does not start and says why'
   design_technique: equivalence partitioning
   target_ids:
   - SR_14@1.2.1
-  status: approved
+  status: draft
   verification_method:
   - review
 - object_key: TC_51
-  object_version: '1.1.1'
-  object_text: 'a start without the organization: the server does not start and names the missing
-    setting'
+  object_version: '2.1.1'
+  object_text: 'negative case: a start without the organization: the server does not start and names
+    the missing setting'
   design_technique: equivalence partitioning
   target_ids:
   - SR_14@1.2.1
-  status: approved
+  status: draft
   verification_method:
   - review
 - object_key: TC_52

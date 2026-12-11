@@ -55,23 +55,23 @@ testcases:
   verification_method:
   - review
 - object_key: TC_6
-  object_version: '1.1.1'
-  object_text: 'a request that names a level by its name instead of its key: the reporter refuses it
-    with the reason'
+  object_version: '2.1.1'
+  object_text: 'negative case: a request that names a level by its name instead of its key: the
+    reporter refuses it with the reason'
   design_technique: equivalence partitioning
   target_ids:
   - SR_2@1.1.2
-  status: approved
+  status: draft
   verification_method:
   - review
 - object_key: TC_7
-  object_version: '1.1.1'
-  object_text: 'a request that names a key the head of the project does not hold: the reporter
-    refuses it with the reason'
+  object_version: '2.1.1'
+  object_text: 'negative case: a request that names a key the head of the project does not hold: the
+    reporter refuses it with the reason'
   design_technique: equivalence partitioning
   target_ids:
   - SR_2@1.1.2
-  status: approved
+  status: draft
   verification_method:
   - review
 - object_key: TC_8
@@ -676,12 +676,13 @@ testcases:
   verification_method:
   - review
 - object_key: TC_70
-  object_version: '1.2.1'
-  object_text: 'a request for a model not in the list: the reporter refuses it with the reason'
+  object_version: '2.1.1'
+  object_text: 'negative case: a request for a model not in the list: the reporter refuses it with
+    the reason'
   design_technique: equivalence partitioning
   target_ids:
   - SR_40@2.1.1
-  status: approved
+  status: draft
   verification_method:
   - review
 - object_key: TC_71
@@ -828,13 +829,13 @@ testcases:
   verification_method:
   - review
 - object_key: TC_86
-  object_version: '1.1.1'
-  object_text: 'a request on the code narrowed to a component that does not exist: the answer is
-    empty'
+  object_version: '2.1.1'
+  object_text: 'negative case: a request on the code narrowed to a component that does not exist:
+    the answer is empty'
   design_technique: equivalence partitioning
   target_ids:
   - SR_47@1.1.2
-  status: approved
+  status: draft
   verification_method:
   - review
 - object_key: TC_87
@@ -953,12 +954,13 @@ testcases:
   verification_method:
   - review
 - object_key: TC_99
-  object_version: '1.1.1'
-  object_text: 'a request refused with a reason: the data set is the same afterwards as before'
+  object_version: '2.1.1'
+  object_text: 'negative case: a request refused with a reason: the data set is the same afterwards
+    as before'
   design_technique: equivalence partitioning
   target_ids:
   - SR_53@1.2.1
-  status: approved
+  status: draft
   verification_method:
   - review
 - object_key: TC_100
@@ -1017,12 +1019,12 @@ testcases:
   verification_method:
   - review
 - object_key: TC_106
-  object_version: '1.2.1'
-  object_text: 'a reporter started with two modes: it does not start, and says why'
+  object_version: '2.1.1'
+  object_text: 'negative case: a reporter started with two modes: it does not start, and says why'
   design_technique: equivalence partitioning
   target_ids:
   - SR_56@2.1.1
-  status: approved
+  status: draft
   verification_method:
   - review
 - object_key: TC_107
@@ -1045,13 +1047,13 @@ testcases:
   verification_method:
   - review
 - object_key: TC_109
-  object_version: '1.1.1'
-  object_text: 'a reporter in the mode database whose server cannot be reached: it answers the
-    request as not available'
+  object_version: '2.1.1'
+  object_text: 'negative case: a reporter in the mode database whose server cannot be reached: it
+    answers the request as not available'
   design_technique: equivalence partitioning
   target_ids:
   - SR_57@1.2.1
-  status: approved
+  status: draft
   verification_method:
   - review
 - object_key: TC_110
@@ -1074,13 +1076,13 @@ testcases:
   verification_method:
   - review
 - object_key: TC_112
-  object_version: '1.1.1'
-  object_text: 'a reporter in the mode file whose file cannot be read: it answers the request as not
-    available'
+  object_version: '2.1.1'
+  object_text: 'negative case: a reporter in the mode file whose file cannot be read: it answers the
+    request as not available'
   design_technique: equivalence partitioning
   target_ids:
   - SR_59@1.2.1
-  status: approved
+  status: draft
   verification_method:
   - review
 - object_key: TC_113
@@ -1124,13 +1126,13 @@ testcases:
   verification_method:
   - review
 - object_key: TC_117
-  object_version: '1.1.1'
-  object_text: 'a request that lacks the project: the reporter refuses it and names the parameter
-    project'
+  object_version: '2.1.1'
+  object_text: 'negative case: a request that lacks the project: the reporter refuses it and names
+    the parameter project'
   design_technique: equivalence partitioning
   target_ids:
   - SR_62@1.1.2
-  status: approved
+  status: draft
   verification_method:
   - review
 - object_key: TC_118
@@ -1143,33 +1145,33 @@ testcases:
   verification_method:
   - review
 - object_key: TC_119
-  object_version: '2.1.1'
-  object_text: 'a request with a parameter the reporter does not know: it refuses it with the
-    reason, and reads no objects'
+  object_version: '3.1.1'
+  object_text: 'negative case: a request with a parameter the reporter does not know: it refuses it
+    with the reason, and reads no objects'
   design_technique: equivalence partitioning
   target_ids:
   - SR_63@2.1.1
-  status: approved
+  status: draft
   verification_method:
   - review
 - object_key: TC_120
-  object_version: '2.1.1'
-  object_text: 'a request with a value the reporter cannot answer: it refuses it with the reason,
-    and reads no objects'
+  object_version: '3.1.1'
+  object_text: 'negative case: a request with a value the reporter cannot answer: it refuses it with
+    the reason, and reads no objects'
   design_technique: equivalence partitioning
   target_ids:
   - SR_63@2.1.1
-  status: approved
+  status: draft
   verification_method:
   - review
 - object_key: TC_121
-  object_version: '1.1.1'
-  object_text: 'a request while the data set is still being filled: the reporter answers not
-    available and says that the data are not there yet'
+  object_version: '2.1.1'
+  object_text: 'negative case: a request while the data set is still being filled: the reporter
+    answers not available and says that the data are not there yet'
   design_technique: equivalence partitioning
   target_ids:
   - SR_64@1.1.2
-  status: approved
+  status: draft
   verification_method:
   - review
 - object_key: TC_122
@@ -1182,13 +1184,13 @@ testcases:
   verification_method:
   - review
 - object_key: TC_123
-  object_version: '1.1.1'
-  object_text: 'a request whose data source cannot be read: the reporter answers not available with
-    the reason, not an empty answer'
+  object_version: '2.1.1'
+  object_text: 'negative case: a request whose data source cannot be read: the reporter answers not
+    available with the reason, not an empty answer'
   design_technique: equivalence partitioning
   target_ids:
   - SR_65@1.1.2
-  status: approved
+  status: draft
   verification_method:
   - review
 - object_key: TC_124
@@ -1220,13 +1222,13 @@ testcases:
   verification_method:
   - review
 - object_key: TC_127
-  object_version: '1.1.1'
-  object_text: 'a request whose read of the data fails: the record holds the time, the request and
-    the error the source gave'
+  object_version: '2.1.1'
+  object_text: 'negative case: a request whose read of the data fails: the record holds the time,
+    the request and the error the source gave'
   design_technique: equivalence partitioning
   target_ids:
   - SR_67@1.2.1
-  status: approved
+  status: draft
   verification_method:
   - review
 - object_key: TC_128
@@ -1268,13 +1270,13 @@ testcases:
   verification_method:
   - review
 - object_key: TC_132
-  object_version: '1.2.1'
-  object_text: 'a table asked for in a format other than JSON and CSV: the reporter refuses it with
-    the reason'
+  object_version: '2.1.1'
+  object_text: 'negative case: a table asked for in a format other than JSON and CSV: the reporter
+    refuses it with the reason'
   design_technique: equivalence partitioning
   target_ids:
   - SR_69@2.1.1
-  status: approved
+  status: draft
   verification_method:
   - review
 - object_key: TC_133
@@ -1352,8 +1354,9 @@ testcases:
   verification_method:
   - review
 - object_key: TC_141
-  object_version: '1.1.1'
-  object_text: 'a request that carries no identity of a user: the reporter refuses it'
+  object_version: '2.1.1'
+  object_text: 'negative case: a request that carries no identity of a user: the reporter refuses
+    it'
   design_technique: equivalence partitioning
   target_ids:
   - SR_74@1.2.1
@@ -1380,8 +1383,8 @@ testcases:
   verification_method:
   - review
 - object_key: TC_144
-  object_version: '1.1.1'
-  object_text: 'a user whose role does not grant a request: the reporter refuses it'
+  object_version: '2.1.1'
+  object_text: 'negative case: a user whose role does not grant a request: the reporter refuses it'
   design_technique: decision table testing
   target_ids:
   - SR_75@1.2.1
@@ -1398,8 +1401,9 @@ testcases:
   verification_method:
   - review
 - object_key: TC_146
-  object_version: '1.1.1'
-  object_text: 'the same user asking for another project: the reporter answers none of its data'
+  object_version: '2.1.1'
+  object_text: 'negative case: the same user asking for another project: the reporter answers none
+    of its data'
   design_technique: equivalence partitioning
   target_ids:
   - SR_76@1.2.1
@@ -1416,8 +1420,9 @@ testcases:
   verification_method:
   - review
 - object_key: TC_148
-  object_version: '1.1.1'
-  object_text: 'a role not allowed to see the record of users: the reporter refuses it'
+  object_version: '2.1.1'
+  object_text: 'negative case: a role not allowed to see the record of users: the reporter refuses
+    it'
   design_technique: equivalence partitioning
   target_ids:
   - SR_77@1.2.1
@@ -1654,13 +1659,13 @@ testcases:
   verification_method:
   - review
 - object_key: TC_173
-  object_version: '1.1.1'
-  object_text: 'a request to a licensed feature on an installation without its licence: the reporter
-    refuses it with the reason'
+  object_version: '2.1.1'
+  object_text: 'negative case: a request to a licensed feature on an installation without its
+    licence: the reporter refuses it with the reason'
   design_technique: decision table testing
   target_ids:
   - SR_95@1.2.1
-  status: approved
+  status: draft
   verification_method:
   - review
 - object_key: TC_174
@@ -1683,12 +1688,12 @@ testcases:
   verification_method:
   - review
 - object_key: TC_176
-  object_version: '1.1.1'
-  object_text: 'an installation licensed for no feature: the reporter answers none'
+  object_version: '2.1.1'
+  object_text: 'negative case: an installation licensed for no feature: the reporter answers none'
   design_technique: equivalence partitioning
   target_ids:
   - SR_96@1.2.1
-  status: approved
+  status: draft
   verification_method:
   - review
 - object_key: TC_177
@@ -1891,13 +1896,13 @@ testcases:
   verification_method:
   - review
 - object_key: TC_198
-  object_version: '1.1.1'
-  object_text: 'a request with release `*` on a route that answers one release: refused with the
-    reason'
+  object_version: '2.1.1'
+  object_text: 'negative case: a request with release `*` on a route that answers one release:
+    refused with the reason'
   design_technique: equivalence partitioning
   target_ids:
   - SR_111@1.1.1
-  status: approved
+  status: draft
   verification_method:
   - review
 - object_key: TC_199
@@ -1968,13 +1973,13 @@ testcases:
   verification_method:
   - review
 - object_key: TC_206
-  object_version: '1.1.1'
-  object_text: 'a request to an operation rest-api.json does not name, e.g. GET /favicon.ico: the
-    reporter offers none'
+  object_version: '2.1.1'
+  object_text: 'negative case: a request to an operation rest-api.json does not name, e.g. GET
+    /favicon.ico: the reporter offers none'
   design_technique: equivalence partitioning
   target_ids:
   - SR_109@1.2.1
-  status: approved
+  status: draft
   verification_method:
   - review
 - object_key: TC_207
