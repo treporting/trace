@@ -1210,3 +1210,23 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_126
+  object_version: '1.1.1'
+  object_text: 'negative case: a role not allowed to see the record of what users did, opening it by
+    its link: not shown'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_65@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_127
+  object_version: '1.1.1'
+  object_text: 'negative case: a view the role of the user does not grant, opened by its link: not
+    shown'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_82@1.1.1
+  status: approved
+  verification_method:
+  - review

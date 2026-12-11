@@ -2044,3 +2044,13 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_213
+  object_version: '1.1.1'
+  object_text: 'negative case: information handed over the REST API that does not match
+    rest-api.json: refused with the reason, and the storage unchanged'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_112@1.1.1
+  status: approved
+  verification_method:
+  - review
