@@ -20,9 +20,9 @@ documents:
 - name: reporter/architecture/software-architecture.md
   type: explanation
   level: r6
-  object_version: '4.1.1'
+  object_version: '5.1.1'
   object_hash: 'ddeb467'
-  status: approved
+  status: draft
   verification_method: [review]
 - name: storage/requirements/software-requirements.md
   type: explanation
@@ -48,9 +48,9 @@ documents:
 - name: viewer/architecture/software-architecture.md
   type: explanation
   level: r6
-  object_version: '3.1.1'
+  object_version: '4.1.1'
   object_hash: 'f8db7b5'
-  status: approved
+  status: draft
   verification_method: [review]
 - name: mcp/requirements/software-requirements.md
   type: explanation
@@ -62,9 +62,9 @@ documents:
 - name: mcp/architecture/software-architecture.md
   type: explanation
   level: r6
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   object_hash: '04f7612'
-  status: approved
+  status: draft
   verification_method: [review]
 - name: extractor/requirements/software-requirements.md
   type: explanation

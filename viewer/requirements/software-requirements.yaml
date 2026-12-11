@@ -716,14 +716,16 @@ requirements:
   verification_method:
   - test
 - object_key: SR_62
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   component: operation
-  object_text: start from a release with no setting other than those its operator manual names
+  object_text: ask the reporter at the address `REPORTER_URL` names, given to the web server in
+    front of the viewer, e.g. nginx, or to the viewer itself where there is none, and refuse to
+    start without it
   source_ids:
-  - ARC_250@1.1.1
+  - ARC_250@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_63

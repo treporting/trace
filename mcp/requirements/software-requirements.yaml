@@ -154,14 +154,15 @@ requirements:
   verification_method:
   - test
 - object_key: SR_14
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   component: operation
-  object_text: start from a release with no setting other than those its operator manual names
+  object_text: ask the reporter at the address `-host` names, and refuse to start with an option it
+    does not take
   source_ids:
-  - ARC_82@1.1.1
+  - ARC_82@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_15
@@ -176,10 +177,10 @@ requirements:
   verification_method:
   - test
 - object_key: SR_16
-  object_version: '1.1.2'
+  object_version: '2.1.1'
   component: requests
-  object_text: send with every request the organization the server is started with, and offer the
-    assistant no parameter for it
+  object_text: send with every request the organization `-organization` names, refuse to start
+    without it, and offer the assistant no parameter for it
   source_ids:
   - ARC_55@3.1.1
   priority: 'medium'

@@ -663,60 +663,62 @@ requirements:
   verification_method:
   - test
 - object_key: SR_56
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: source
   object_text: answer from one mode only, named at its start, or from generated data of the preset
-    tiny where none is named, and refuse to start when named more than one; a file named beside
-    generated data is written, not read
+    tiny where none is named, and refuse to start when named more than one; a file `-fd` names
+    beside generated data is written, not read
   source_ids:
   - ARC_28@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_57
-  object_version: '1.3.1'
+  object_version: '2.1.1'
   component: source
-  object_text: answer from a data set in a database server of its own, read through `StorageSource`
+  object_text: answer from a data set in a database server of its own, read through `StorageSource`,
+    whose options file `-fo` names, on the branch `-branch` names
   source_ids:
   - ARC_27@3.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_58
-  object_version: '1.3.1'
+  object_version: '2.1.1'
   component: source
-  object_text: answer from a data set in a database run together with it
+  object_text: answer from a data set in the database `-sqlite` names, run together with it
   source_ids:
   - ARC_27@3.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_59
-  object_version: '1.3.1'
+  object_version: '2.1.1'
   component: source
-  object_text: answer from a data file it reads
+  object_text: answer from the data file `-fd` names
   source_ids:
   - ARC_27@3.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_60
-  object_version: '1.3.1'
+  object_version: '2.1.1'
   component: source
-  object_text: answer from a data set it generates in memory, the same data set for the same size
+  object_text: answer from a data set it generates in memory, of the size `-synthetic` names, by the
+    configuration `-configuration` names, the same data set for the same size
   source_ids:
   - ARC_27@3.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_61
@@ -802,14 +804,15 @@ requirements:
   verification_method:
   - test
 - object_key: SR_68
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   component: operation
-  object_text: start from a release with no setting other than those its operator manual names
+  object_text: answer on the address `-host` names, log as much as `-v` and `-debug` ask, and refuse
+    to start with an option it does not take
   source_ids:
-  - ARC_183@1.1.1
+  - ARC_183@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_69

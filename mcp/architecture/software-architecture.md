@@ -12,7 +12,7 @@ document is written for whoever builds and tests the MCP server.
 | tools | offers an assistant one tool per view of the viewer | SR_1 |
 | requests | sends what the assistant asks for to the reporter, with the scope, the level, the narrowings and the process reference model | SR_6 to SR_12, SR_16 |
 | answers | hands the assistant what the reporter answers, shortened to the rows asked for, with the view and the filters that show the same, and the reason of a refusal | SR_2 to SR_5, SR_13, SR_15 |
-| operation | starts from a release with no setting other than those its operator manual names | SR_14 |
+| operation | starts with the options it takes, and with no other | SR_14 |
 
 ## Interfaces
 
@@ -32,3 +32,4 @@ turns the answer of the reporter into the answer of the tool. operation starts t
 | Version | Date | Change | Reason | By |
 |---|---|---|---|---|
 | 1.1.1 | 2026-11-24 | - | #34 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 2.1.1 | 2026-12-11 | operation: started with the options it takes, no release | #193 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
