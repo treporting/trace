@@ -1010,99 +1010,99 @@ testcases:
   verification_method:
   - review
 - object_key: TC_105
-  object_version: '1.2.1'
+  object_version: '1.3.1'
   object_text: 'a reporter started with one mode: it answers from that mode'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_56@2.1.1
-  status: approved
+  - SR_56@3.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_106
-  object_version: '2.1.1'
+  object_version: '2.2.1'
   object_text: 'negative case: a reporter started with two modes: it does not start, and says why'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_56@2.1.1
-  status: approved
+  - SR_56@3.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_107
-  object_version: '2.1.1'
+  object_version: '2.2.1'
   object_text: 'a reporter started with no mode: it answers from generated data of the preset tiny'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_56@2.1.1
-  status: approved
+  - SR_56@3.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_108
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a reporter in the mode database: it answers a request from the data set in the
     database server'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_57@1.2.1
-  status: approved
+  - SR_57@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_109
-  object_version: '2.1.1'
+  object_version: '2.2.1'
   object_text: 'negative case: a reporter in the mode database whose server cannot be reached: it
     answers the request as not available'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_57@1.2.1
-  status: approved
+  - SR_57@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_110
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a reporter in the mode database with the reporter: it answers a request from the
     data set in that database'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_58@1.2.1
-  status: approved
+  - SR_58@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_111
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a reporter in the mode file: it answers a request from the data file'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_59@1.2.1
-  status: approved
+  - SR_59@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_112
-  object_version: '2.1.1'
+  object_version: '2.2.1'
   object_text: 'negative case: a reporter in the mode file whose file cannot be read: it answers the
     request as not available'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_59@1.2.1
-  status: approved
+  - SR_59@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_113
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a reporter in the mode memory started twice with the same size: both answer the same
     request the same'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_60@1.2.1
-  status: approved
+  - SR_60@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_114
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a reporter in the mode memory started with two different sizes: the counts of the
     two data sets differ'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_60@1.2.1
-  status: approved
+  - SR_60@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_115
@@ -1241,13 +1241,12 @@ testcases:
   verification_method:
   - review
 - object_key: TC_129
-  object_version: '1.1.1'
-  object_text: 'a reporter of a release started with only the settings its operator manual names: it
-    starts and answers'
+  object_version: '2.1.1'
+  object_text: 'a reporter started with only the options it takes: it starts and answers'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_68@1.2.1
-  status: approved
+  - SR_68@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_130
@@ -1944,13 +1943,13 @@ testcases:
   verification_method:
   - review
 - object_key: TC_203
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a reporter started with generated data and a file: it writes the data into the file
     and answers from the generated data'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_56@2.1.1
-  status: approved
+  - SR_56@3.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_204
@@ -2052,5 +2051,15 @@ testcases:
   target_ids:
   - SR_112@1.1.1
   status: approved
+  verification_method:
+  - review
+- object_key: TC_214
+  object_version: '1.1.1'
+  object_text: 'negative case: a reporter started with an option it does not take, e.g. `-port`: it
+    does not start, and says why'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_68@2.1.1
+  status: draft
   verification_method:
   - review
