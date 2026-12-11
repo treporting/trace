@@ -113,3 +113,108 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_12
+  object_version: '1.1.1'
+  object_text: 'three libraries in the configuration, the name `*`: all three read, oldest first by
+    their date'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_33@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_13
+  object_version: '1.1.1'
+  object_text: 'three libraries in the configuration, one named: only that one read'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_33@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_14
+  object_version: '1.1.1'
+  object_text: 'a repository of two subsystems, one named: only the files below its folder read'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_34@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_15
+  object_version: '1.1.1'
+  object_text: 'a repository the configuration names no project for: an error before any file is
+    read'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_35@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_16
+  object_version: '1.1.1'
+  object_text: 'a subsystem the configuration does not name in its repository: an error before any
+    file is read'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_35@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_17
+  object_version: '1.1.1'
+  object_text: 'a library delivered into a release: its name, its identity and its date and the
+    release named before its first file'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_36@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_18
+  object_version: '1.1.1'
+  object_text: 'a file `requirements.yaml`: handed with its path, the kind `yaml`, its content and
+    its revision'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_37@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_19
+  object_version: '1.1.1'
+  object_text: 'a file two packages want: its content fetched once, and both get it'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_38@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_20
+  object_version: '1.1.1'
+  object_text: 'a file no package wants: its content not fetched'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_38@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_21
+  object_version: '1.1.1'
+  object_text: 'three libraries, the second fails: the third still read, then the run ends with an
+    error'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_39@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_22
+  object_version: '1.1.1'
+  object_text: 'three libraries, none fails: the run ends with no error'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_39@1.1.1
+  status: approved
+  verification_method:
+  - review
