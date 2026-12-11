@@ -61,7 +61,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_2@1.1.2
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_7
@@ -71,7 +71,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_2@1.1.2
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_8
@@ -682,7 +682,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_40@2.1.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_71
@@ -835,7 +835,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_47@1.1.2
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_87
@@ -960,7 +960,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_53@1.2.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_100
@@ -1024,7 +1024,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_56@2.1.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_107
@@ -1053,7 +1053,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_57@1.2.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_110
@@ -1082,7 +1082,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_59@1.2.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_113
@@ -1132,7 +1132,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_62@1.1.2
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_118
@@ -1151,7 +1151,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_63@2.1.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_120
@@ -1161,7 +1161,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_63@2.1.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_121
@@ -1171,7 +1171,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_64@1.1.2
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_122
@@ -1190,7 +1190,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_65@1.1.2
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_124
@@ -1228,7 +1228,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_67@1.2.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_128
@@ -1276,7 +1276,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_69@2.1.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_133
@@ -1360,7 +1360,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_74@1.2.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_142
@@ -1388,7 +1388,7 @@ testcases:
   design_technique: decision table testing
   target_ids:
   - SR_75@1.2.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_145
@@ -1407,7 +1407,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_76@1.2.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_147
@@ -1426,7 +1426,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_77@1.2.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_149
@@ -1665,7 +1665,7 @@ testcases:
   design_technique: decision table testing
   target_ids:
   - SR_95@1.2.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_174
@@ -1693,7 +1693,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_96@1.2.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_177
@@ -1902,7 +1902,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_111@1.1.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_199
@@ -1979,7 +1979,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_109@1.2.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_207
