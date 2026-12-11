@@ -890,9 +890,9 @@ testcases:
   verification_method:
   - review
 - object_key: TC_93
-  object_version: '1.1.1'
-  object_text: 'the reporter says its data are not there yet: the viewer asks again by itself, and
-    fills the view on screen when they arrive, without a reload'
+  object_version: '2.1.1'
+  object_text: 'negative case: the reporter says its data are not there yet: the viewer asks again
+    by itself, and fills the view on screen when they arrive, without a reload'
   design_technique: equivalence partitioning
   target_ids:
   - SR_55@1.2.1
@@ -900,9 +900,9 @@ testcases:
   verification_method:
   - review
 - object_key: TC_94
-  object_version: '1.1.1'
-  object_text: 'a view whose own request is answered that the data are not there yet: the viewer
-    asks again for that one too'
+  object_version: '2.1.1'
+  object_text: 'negative case: a view whose own request is answered that the data are not there yet:
+    the viewer asks again for that one too'
   design_technique: equivalence partitioning
   target_ids:
   - SR_55@1.2.1
@@ -910,8 +910,9 @@ testcases:
   verification_method:
   - review
 - object_key: TC_95
-  object_version: '1.1.1'
-  object_text: 'the reporter not reachable: every view shows that it is not available, and why'
+  object_version: '2.1.1'
+  object_text: 'negative case: the reporter not reachable: every view shows that it is not
+    available, and why'
   design_technique: equivalence partitioning
   target_ids:
   - SR_56@1.2.1
@@ -919,9 +920,9 @@ testcases:
   verification_method:
   - review
 - object_key: TC_96
-  object_version: '1.1.1'
-  object_text: 'the reporter answers that it cannot read its data source: every view shows that it
-    is not available, with the reason the reporter gives'
+  object_version: '2.1.1'
+  object_text: 'negative case: the reporter answers that it cannot read its data source: every view
+    shows that it is not available, with the reason the reporter gives'
   design_technique: equivalence partitioning
   target_ids:
   - SR_56@1.2.1
@@ -929,9 +930,9 @@ testcases:
   verification_method:
   - review
 - object_key: TC_97
-  object_version: '1.1.1'
-  object_text: 'a request the reporter refuses with a reason: the view shows the reason, not an
-    empty view and not the view before'
+  object_version: '2.1.1'
+  object_text: 'negative case: a request the reporter refuses with a reason: the view shows the
+    reason, not an empty view and not the view before'
   design_technique: equivalence partitioning
   target_ids:
   - SR_57@1.2.1
@@ -998,8 +999,9 @@ testcases:
   verification_method:
   - review
 - object_key: TC_104
-  object_version: '2.1.1'
-  object_text: 'a user and a password configured, a user not authenticated: no view shown'
+  object_version: '3.1.1'
+  object_text: 'negative case: a user and a password configured, a user not authenticated: no view
+    shown'
   design_technique: equivalence partitioning
   target_ids:
   - SR_64@2.1.1
@@ -1025,8 +1027,9 @@ testcases:
   verification_method:
   - review
 - object_key: TC_107
-  object_version: '1.1.1'
-  object_text: 'a request refused for a missing licence: the reason the reporter gives shown'
+  object_version: '2.1.1'
+  object_text: 'negative case: a request refused for a missing licence: the reason the reporter
+    gives shown'
   design_technique: equivalence partitioning
   target_ids:
   - SR_66@1.2.1

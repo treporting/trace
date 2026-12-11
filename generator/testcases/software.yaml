@@ -27,9 +27,9 @@ testcases:
   verification_method:
   - review
 - object_key: TC_3
-  object_version: '1.1.1'
-  object_text: 'a size the configuration file does not hold: the data set of tiny, and that the name
-    is unknown said'
+  object_version: '2.1.1'
+  object_text: 'negative case: a size the configuration file does not hold: the data set of tiny,
+    and that the name is unknown said'
   design_technique: equivalence partitioning
   target_ids:
   - SR_1@2.1.1

@@ -142,9 +142,9 @@ testcases:
   verification_method:
   - review
 - object_key: TC_15
-  object_version: '1.1.1'
-  object_text: 'a repository the configuration names no project for: an error before any file is
-    read'
+  object_version: '2.1.1'
+  object_text: 'negative case: a repository the configuration names no project for: an error before
+    any file is read'
   design_technique: equivalence partitioning
   target_ids:
   - SR_35@1.1.1
@@ -152,9 +152,9 @@ testcases:
   verification_method:
   - review
 - object_key: TC_16
-  object_version: '1.1.1'
-  object_text: 'a subsystem the configuration does not name in its repository: an error before any
-    file is read'
+  object_version: '2.1.1'
+  object_text: 'negative case: a subsystem the configuration does not name in its repository: an
+    error before any file is read'
   design_technique: equivalence partitioning
   target_ids:
   - SR_35@1.1.1
@@ -200,9 +200,9 @@ testcases:
   verification_method:
   - review
 - object_key: TC_21
-  object_version: '1.1.1'
-  object_text: 'three libraries, the second fails: the third still read, then the run ends with an
-    error'
+  object_version: '2.1.1'
+  object_text: 'negative case: three libraries, the second fails: the third still read, then the run
+    ends with an error'
   design_technique: equivalence partitioning
   target_ids:
   - SR_39@1.1.1
