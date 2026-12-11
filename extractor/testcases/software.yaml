@@ -238,3 +238,33 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_25
+  object_version: '1.1.1'
+  object_text: 'negative case: a mode the extractor does not know, named in the configuration: an
+    error before any file is read'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_30@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_26
+  object_version: '1.1.1'
+  object_text: 'negative case: a library named that the repository does not hold: an error naming
+    the library, and no file of it read'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_33@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_27
+  object_version: '1.1.1'
+  object_text: 'negative case: a subsystem whose folder the repository does not hold: an error
+    naming the folder, and no file read'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_34@1.1.1
+  status: draft
+  verification_method:
+  - review

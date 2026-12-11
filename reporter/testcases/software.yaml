@@ -2044,3 +2044,23 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_213
+  object_version: '1.1.1'
+  object_text: 'negative case: a reporter of a release started with a setting its operator manual
+    does not name: it does not start, and says why'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_68@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_214
+  object_version: '1.1.1'
+  object_text: 'negative case: information handed over the REST API that does not match
+    rest-api.json: refused with the reason, and the storage unchanged'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_112@1.1.1
+  status: draft
+  verification_method:
+  - review
