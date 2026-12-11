@@ -1,0 +1,270 @@
+# Review of SR_1, SR_2, SR_3, SR_4, SR_7, SR_8, SR_29, SR_30, SR_31, SR_33, SR_34, SR_35, SR_36, SR_37, SR_38, SR_39 against the criteria of the level r5.
+# Made with reviewskeleton; a proposal of Claude Code - the reviewer decides.
+# Format: ../../formats.md, section Reviews.
+schema: schemas/review-result.schema.json
+type: review
+level: r5
+object_version: '1.1.1'
+status: open
+created_by: Mathias Fischer
+created_at: '2026-12-11T13:58:53+01:00'
+criteria: reviews/criteria-r5.yaml
+criteria_revision: '5e52173'
+file: extractor/requirements/software-requirements.yaml
+results:
+- object_key: RR_1
+  target_ids: [SR_1]
+  revision: '2c41740'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+    RC_8: passed
+    RC_9: passed
+    RC_10: passed
+    RC_11: passed
+  verdict: passed
+- object_key: RR_2
+  target_ids: [SR_2]
+  revision: '2c41740'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+    RC_8: passed
+    RC_9: passed
+    RC_10: passed
+    RC_11: passed
+  verdict: passed
+- object_key: RR_3
+  target_ids: [SR_3]
+  revision: '2c41740'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+    RC_8: passed
+    RC_9: passed
+    RC_10: passed
+    RC_11: passed
+  verdict: passed
+- object_key: RR_4
+  target_ids: [SR_4]
+  revision: '2c41740'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+    RC_8: passed
+    RC_9: passed
+    RC_10: passed
+    RC_11: passed
+  verdict: passed
+- object_key: RR_5
+  target_ids: [SR_7]
+  revision: '2c41740'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+    RC_8: passed
+    RC_9: passed
+    RC_10: passed
+    RC_11: passed
+  verdict: passed
+- object_key: RR_6
+  target_ids: [SR_8]
+  revision: '2c41740'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+    RC_8: passed
+    RC_9: passed
+    RC_10: passed
+    RC_11: passed
+  verdict: passed
+- object_key: RR_7
+  target_ids: [SR_29]
+  revision: '2c41740'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+    RC_8: passed
+    RC_9: passed
+    RC_10: passed
+    RC_11: passed
+  verdict: passed
+- object_key: RR_8
+  target_ids: [SR_30]
+  revision: '2c41740'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+    RC_8: passed
+    RC_9: passed
+    RC_10: passed
+    RC_11: passed
+  verdict: passed
+- object_key: RR_9
+  target_ids: [SR_31]
+  revision: '2c41740'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+    RC_8: passed
+    RC_9: passed
+    RC_10: passed
+    RC_11: passed
+  verdict: passed
+- object_key: RR_10
+  target_ids: [SR_33]
+  revision: '2c41740'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+    RC_8: passed
+    RC_9: passed
+    RC_10: passed
+    RC_11: passed
+  verdict: passed
+- object_key: RR_11
+  target_ids: [SR_34]
+  revision: '2c41740'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+    RC_8: passed
+    RC_9: passed
+    RC_10: passed
+    RC_11: passed
+  verdict: passed
+- object_key: RR_12
+  target_ids: [SR_35]
+  revision: '2c41740'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+    RC_8: passed
+    RC_9: passed
+    RC_10: passed
+    RC_11: passed
+  verdict: passed
+- object_key: RR_13
+  target_ids: [SR_36]
+  revision: '2c41740'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+    RC_8: passed
+    RC_9: passed
+    RC_10: passed
+    RC_11: passed
+  verdict: passed
+- object_key: RR_14
+  target_ids: [SR_37]
+  revision: '2c41740'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+    RC_8: passed
+    RC_9: passed
+    RC_10: passed
+    RC_11: passed
+  verdict: passed
+- object_key: RR_15
+  target_ids: [SR_38]
+  revision: '2c41740'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+    RC_8: passed
+    RC_9: passed
+    RC_10: passed
+    RC_11: passed
+  verdict: passed
+- object_key: RR_16
+  target_ids: [SR_39]
+  revision: '2c41740'
+  criteria:
+    RC_1: passed
+    RC_2: passed
+    RC_3: passed
+    RC_4: passed
+    RC_5: passed
+    RC_6: passed
+    RC_7: passed
+    RC_8: passed
+    RC_9: passed
+    RC_10: passed
+    RC_11: passed
+  verdict: passed
