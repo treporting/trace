@@ -968,3 +968,135 @@ requirements:
   status: approved
   verification_method:
   - test
+- object_key: SR_84
+  object_version: '1.1.1'
+  component: charts
+  object_text: show the stores of a project, each with its category and how many artifacts of each
+    level it holds
+  source_ids:
+  - ARC_238@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
+- object_key: SR_85
+  object_version: '1.1.1'
+  component: charts
+  object_text: show the requirements of the feature chosen as a tree down the levels, each with its
+    state, and beside a requirement the other features it carries
+  source_ids:
+  - ARC_271@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
+- object_key: SR_86
+  object_version: '1.1.1'
+  component: charts
+  object_text: show per component and unit the counted states of the kind chosen - the requirements
+    of the design level, source code, test procedures, test cases or test results - and the state of
+    each component the reporter answers, with the rule of that state
+  source_ids:
+  - ARC_269@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
+- object_key: SR_87
+  object_version: '1.1.1'
+  component: filters
+  object_text: let the user choose which side of the V the trace tables show - SYS, SWE or both,
+    with or without the hazards - by the views the head gives each level
+  source_ids:
+  - ARC_225@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
+- object_key: SR_88
+  object_version: '1.1.1'
+  component: tables
+  object_text: leave out of a trace table a row that holds nothing on the levels the view shows
+  source_ids:
+  - ARC_225@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
+- object_key: SR_89
+  object_version: '1.1.1'
+  component: tables
+  object_text: show the trace from the code as one row per function, with the chain the reporter
+    answers around it
+  source_ids:
+  - ARC_225@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
+- object_key: SR_90
+  object_version: '1.1.1'
+  component: tables
+  object_text: show the summary row the reporter answers above and below the rows of every trace
+    table
+  source_ids:
+  - ARC_229@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
+- object_key: SR_91
+  object_version: '1.1.1'
+  component: tables
+  object_text: let the user narrow every table by a text in each column, and sort every table other
+    than the trace tables by each column
+  source_ids:
+  - ARC_233@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
+- object_key: SR_92
+  object_version: '1.1.1'
+  component: status
+  object_text: load a view when its tab, or its table or chart, is chosen and it was not loaded with
+    the filters in effect; load nothing on a change of a filter, and say then that the filters
+    changed and how to load the view with them
+  source_ids:
+  - ARC_249@1.1.1
+  - ARC_234@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
+- object_key: SR_93
+  object_version: '1.1.1'
+  component: charts
+  object_text: mark in a chart over libraries where each release begins
+  source_ids:
+  - ARC_229@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
+- object_key: SR_94
+  object_version: '1.1.1'
+  component: export
+  object_text: name every file it hands out after the view and the level it shows
+  source_ids:
+  - ARC_247@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
