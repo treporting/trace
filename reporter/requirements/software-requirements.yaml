@@ -1324,3 +1324,61 @@ requirements:
   status: approved
   verification_method:
   - test
+- object_key: SR_113
+  object_version: '1.1.1'
+  component: structure
+  object_text: answer per component and per unit of the design the states of its requirements,
+    source code, test procedures, test cases and test results, and the state of each component
+  source_ids:
+  - ARC_190@2.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
+- object_key: SR_114
+  object_version: '1.1.1'
+  component: baselines
+  object_text: answer the stores of a baseline, each with how many artifacts of each level it holds
+  source_ids:
+  - ARC_174@2.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
+- object_key: SR_115
+  object_version: '1.1.1'
+  component: filters
+  object_text: answer each project with where it is stored and how many baselines and artifacts it
+    holds
+  source_ids:
+  - ARC_176@2.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
+- object_key: SR_116
+  object_version: '1.1.1'
+  component: baselines
+  object_text: answer each baseline with what it is assigned to, how many artifacts it holds, and its
+    platforms, safety classes and streams
+  source_ids:
+  - ARC_176@2.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
+- object_key: SR_117
+  object_version: '1.1.1'
+  component: trace
+  object_text: answer with the rows of a trace a summary row with the total of each column
+  source_ids:
+  - ARC_194@2.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test

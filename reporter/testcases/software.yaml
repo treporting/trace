@@ -2063,3 +2063,53 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_215
+  object_version: '1.1.1'
+  object_text: 'the states per component of a baseline whose code is assigned to components and
+    units: for each component and each unit the states of its requirements, source code, test
+    procedures, test cases and test results, and the state of each component'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_113@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_216
+  object_version: '1.1.1'
+  object_text: 'the stores of a baseline: each store with how many artifacts of each level it holds'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_114@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_217
+  object_version: '1.1.1'
+  object_text: 'the projects of an organization: each with where it is stored and how many baselines
+    and artifacts it holds'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_115@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_218
+  object_version: '1.1.1'
+  object_text: 'the baselines of a project: each with what it is assigned to, how many artifacts it
+    holds, and its platforms, safety classes and streams'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_116@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_219
+  object_version: '1.1.1'
+  object_text: 'a trace with several rows: a summary row whose every column is the total of that
+    column over the rows'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_117@1.1.1
+  status: approved
+  verification_method:
+  - review
