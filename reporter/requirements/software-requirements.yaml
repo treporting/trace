@@ -17,7 +17,7 @@ requirements:
   - ARC_32@3.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_2
@@ -220,7 +220,7 @@ requirements:
   - ARC_181@2.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_19
@@ -365,7 +365,7 @@ requirements:
   - ARC_171@2.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_31
@@ -458,7 +458,7 @@ requirements:
   - ARC_30@3.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_39
@@ -482,7 +482,7 @@ requirements:
   - ARC_211@2.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_41
@@ -622,7 +622,7 @@ requirements:
   - ARC_319@1.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_53
@@ -727,7 +727,7 @@ requirements:
   - ARC_27@3.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_62

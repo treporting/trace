@@ -14,29 +14,29 @@ documents:
   type: explanation
   level: r5
   object_version: '3.1.1'
-  object_hash: '9791e4b'
-  status: draft
+  object_hash: '5446b25'
+  status: approved
   verification_method: [review]
 - name: reporter/architecture/software-architecture.md
   type: explanation
   level: r6
   object_version: '8.1.1'
-  object_hash: '3031df0'
-  status: draft
+  object_hash: '04719db'
+  status: approved
   verification_method: [review]
 - name: storage/requirements/software-requirements.md
   type: explanation
   level: r5
   object_version: '3.1.1'
-  object_hash: '6edfbf6'
-  status: draft
+  object_hash: '1a0d647'
+  status: approved
   verification_method: [review]
 - name: storage/architecture/software-architecture.md
   type: explanation
   level: r6
   object_version: '4.1.1'
-  object_hash: '78d2422'
-  status: draft
+  object_hash: '184feff'
+  status: approved
   verification_method: [review]
 - name: viewer/requirements/software-requirements.md
   type: explanation
