@@ -62,8 +62,8 @@ documents:
 - name: mcp/architecture/software-architecture.md
   type: explanation
   level: r6
-  object_version: '2.1.1'
-  object_hash: '4ddb5d0'
+  object_version: '3.1.1'
+  object_hash: '03722c0'
   status: approved
   verification_method: [review]
 - name: extractor/requirements/software-requirements.md
