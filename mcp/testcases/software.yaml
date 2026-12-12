@@ -526,3 +526,43 @@ testcases:
   status: draft
   verification_method:
   - review
+- object_key: TC_54
+  object_version: '1.1.1'
+  object_text: 'a call of the tool version: the answer names the revision the reporter was built from
+    and the data it answers from'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_17@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_55
+  object_version: '1.1.1'
+  object_text: 'a start with `-http` and an address: a call over HTTP is answered as over the standard
+    streams, with the same instructions'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_18@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_56
+  object_version: '1.1.1'
+  object_text: 'a start with `-viewer` and a url: the instructions to the assistant name that url as
+    where the viewer runs'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_19@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_57
+  object_version: '1.1.1'
+  object_text: 'negative case: a start without `-viewer`: the instructions to the assistant say that
+    the server was not told where the viewer runs'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_19@1.1.1
+  status: draft
+  verification_method:
+  - review
