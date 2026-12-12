@@ -11,16 +11,16 @@ written for whoever builds and tests the reporter.
 |---|---|---|
 | source | reads the data set in one mode - a database server, a database run with it, a data file or data generated in memory - and answers the same in each | SR_56 to SR_61 |
 | import | takes the information an extractor hands over the REST API and keeps it in the storage the reporter answers from | SR_112 |
-| filters | takes the scope and the narrowings of a request, narrows by the attributes the data carry, and answers what to choose from and what the narrowing left out | SR_19 to SR_31, SR_108, SR_111 |
-| trace | answers the trace from the level asked for, and the requirements without a passed test result, an implementation or a test case | SR_1 to SR_5, SR_11, SR_15 |
+| filters | takes the scope and the narrowings of a request, narrows by the attributes the data carry, and answers what to choose from and what the narrowing left out, and each project with where it is stored and what it holds | SR_19 to SR_31, SR_108, SR_111, SR_115 |
+| trace | answers the trace from the level asked for with a summary row, and the requirements without a passed test result, an implementation or a test case | SR_1 to SR_5, SR_11, SR_15, SR_117 |
 | states | counts the states of the objects the trace answers, from their mapped value | SR_18, SR_99, SR_100 |
 | features | answers one row per feature with its counted states | SR_12 |
 | maturity | takes the chain and answers the maturity grouped by feature | SR_85, SR_87 to SR_89 |
 | process | names the levels as the process reference model asked for, or as the configuration of a customer sets them | SR_38 to SR_41 |
 | compliance | answers per clause of a standard the requirements that address it and its state | SR_35 to SR_37 |
 | verification | answers the verification method, the reviews of a work product and the findings of the customer | SR_103 to SR_106, SR_110 |
-| baselines | answers the work products, the releases and libraries, and what changed between two baselines | SR_42 to SR_45 |
-| structure | answers the subsystems, components and units of a project, and narrows the code to them | SR_46, SR_47 |
+| baselines | answers the work products, the releases and libraries with what each baseline holds, the stores, and what changed between two baselines | SR_42 to SR_45, SR_114, SR_116 |
+| structure | answers the subsystems, components and units of a project with their states, and narrows the code to them | SR_46, SR_47, SR_113 |
 | plausibility | analyses a data set against the rules of plausibility | SR_101, SR_102 |
 | provenance | answers its revision, its data set and its completeness, a value unknown as unknown, and the same answer for the same data set | SR_48 to SR_55 |
 | export | answers tables as JSON or CSV, and makes reports | SR_69 to SR_73 |
@@ -60,3 +60,4 @@ report. audit records what was reported and by whom.
 | 3.1.1 | 2026-12-09 | filters: the attributes the data carry, SR_111; verification: SR_110 | #148 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 4.1.1 | 2026-12-10 | import: the information an extractor hands over the REST API, SR_112 | #167 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 5.1.1 | 2026-12-11 | operation: started with the options it takes, no release | #193 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 6.1.1 | 2026-12-12 | structure, baselines, filters and trace: the states per component, the stores, the projects, the baselines and the summary row, SR_113 to SR_117 | #203 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
