@@ -1239,3 +1239,219 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_129
+  object_version: '1.1.1'
+  object_text: 'a project with two stores holding artifacts of three levels: each store is shown
+    with its category and its count per level'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_84@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_130
+  object_version: '1.1.1'
+  object_text: 'a store that holds artifacts of one level only: it is shown with that level and no
+    other'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_84@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_131
+  object_version: '1.1.1'
+  object_text: 'a feature chosen whose requirements reach down three levels: they are shown as a
+    tree down those levels, each in the colour of its state'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_85@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_132
+  object_version: '1.1.1'
+  object_text: 'a requirement of the tree that carries another feature too: that feature is named
+    beside it'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_85@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_133
+  object_version: '1.1.1'
+  object_text: 'negative case: no feature chosen: no tree is asked for, and the chart says to choose
+    a feature'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_85@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_134
+  object_version: '1.1.1'
+  object_text: 'the kind test cases chosen: each component and unit is shown with the counted states
+    of its test cases, and each component in the state the reporter answers, with its rule'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_86@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_135
+  object_version: '1.1.1'
+  object_text: 'negative case: a kind the head has no level for: it cannot be chosen'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_86@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_136
+  object_version: '1.1.1'
+  object_text: 'SYS, SWE and SYS+SWE chosen in turn: the trace tables show the levels the head gives
+    SYS, those it gives SWE, and both, a level of both in each'
+  design_technique: decision table testing
+  target_ids:
+  - SR_87@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_137
+  object_version: '1.1.1'
+  object_text: 'a choice with the hazards: their columns are shown; the same choice without them:
+    they are not'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_87@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_138
+  object_version: '1.1.1'
+  object_text: 'SYS chosen on a trace with a row that holds something only on levels of SWE: the row
+    is not shown'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_88@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_139
+  object_version: '1.1.1'
+  object_text: 'a row that holds something on a level shown: it is shown'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_88@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_140
+  object_version: '1.1.1'
+  object_text: 'the trace from the code: one row per function, each with the chain the reporter
+    answers around it'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_89@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_141
+  object_version: '1.1.1'
+  object_text: 'negative case: a head with no level of source code: the trace from the code cannot
+    be chosen'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_89@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_142
+  object_version: '1.1.1'
+  object_text: 'a trace table: the summary row the reporter answers is shown above and below its
+    rows'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_90@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_143
+  object_version: '1.1.1'
+  object_text: 'a trace table narrowed by a text in a column: the summary row is the one the
+    reporter answers, unchanged'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_90@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_144
+  object_version: '1.1.1'
+  object_text: 'a text in the filter of two columns: the table shows only the rows whose cells hold
+    each text, whatever its case'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_91@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_145
+  object_version: '1.1.1'
+  object_text: 'the table of the baselines sorted by a column: its rows in the order of that column;
+    a trace table: no column sorts'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_91@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_146
+  object_version: '1.1.1'
+  object_text: 'a tab chosen for the first time: its view is loaded; chosen again with the same
+    filters: it is not loaded again'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_92@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_147
+  object_version: '1.1.1'
+  object_text: 'negative case: a filter changed: nothing is loaded, and the view says that the
+    filters changed and how to load it with them'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_92@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_148
+  object_version: '1.1.1'
+  object_text: 'a chart over the libraries of two releases: a line marks where the second release
+    begins, and none stands before the first'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_93@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_149
+  object_version: '1.1.1'
+  object_text: 'a table handed out: the file is named after the view and the level it shows'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_94@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_150
+  object_version: '1.1.1'
+  object_text: 'a chart handed out: the file is named after the view and the level it shows'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_94@1.1.1
+  status: draft
+  verification_method:
+  - review
