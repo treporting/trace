@@ -19,3 +19,4 @@ realizes them, such as `gaps`, `states` or `maturity`.
 |---|---|---|---|---|
 | 1.1.1 | 2026-11-24 | - | #24 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 2.1.1 | 2026-11-24 | Section Open removed | #39 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 3.1.1 | 2026-12-12 | SR_20 to SR_52: the software requirements of the reporter the storage meets | #208 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
