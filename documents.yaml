@@ -13,30 +13,30 @@ documents:
 - name: reporter/requirements/software-requirements.md
   type: explanation
   level: r5
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   object_hash: '9791e4b'
-  status: approved
+  status: draft
   verification_method: [review]
 - name: reporter/architecture/software-architecture.md
   type: explanation
   level: r6
-  object_version: '7.1.1'
+  object_version: '8.1.1'
   object_hash: '3031df0'
-  status: approved
+  status: draft
   verification_method: [review]
 - name: storage/requirements/software-requirements.md
   type: explanation
   level: r5
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   object_hash: '6edfbf6'
-  status: approved
+  status: draft
   verification_method: [review]
 - name: storage/architecture/software-architecture.md
   type: explanation
   level: r6
-  object_version: '3.1.1'
+  object_version: '4.1.1'
   object_hash: '78d2422'
-  status: approved
+  status: draft
   verification_method: [review]
 - name: viewer/requirements/software-requirements.md
   type: explanation

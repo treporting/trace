@@ -20,3 +20,4 @@ realizes them, such as `trace`, `filters` or `maturity`.
 |---|---|---|---|---|
 | 1.1.1 | 2026-11-21 | - | #2 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 2.1.1 | 2026-11-24 | Uplinks: the requirements of the architecture on the reporter; sections on allocation removed | #34 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 3.1.1 | 2026-12-12 | The software requirements the storage meets moved to the storage; SR_1, SR_18, SR_30, SR_38, SR_40, SR_52 and SR_61 keep the reporter's part | #208 | Claude Opus 5.5, author; Mathias Fischer, reviewer |

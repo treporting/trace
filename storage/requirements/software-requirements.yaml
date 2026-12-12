@@ -228,3 +228,401 @@ requirements:
   status: approved
   verification_method:
   - test
+- object_key: SR_20
+  object_version: '1.1.1'
+  component: trace
+  object_text: hand for each object the trace starts from its row - for a hazard, a measure, or a
+    requirement, a test case, a test procedure or a test result of any level the objects linked
+    below it on each level of the head down to the test results; for a test case, a test procedure
+    or a test result the requirement it was written for and what is linked below that; for a
+    function the requirements it implements and every level above them up to the top, each with its
+    tests and test results
+  source_ids:
+  - ARC_285@2.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
+- object_key: SR_21
+  object_version: '1.1.1'
+  component: process
+  object_text: take the level the trace starts at, or the level counted, by its key as the head of
+    the project names it
+  source_ids:
+  - ARC_46@3.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
+- object_key: SR_22
+  object_version: '1.1.1'
+  component: trace
+  object_text: name in each row the objects above its object on each level, up to the roots, each
+    with its state and with its tests and test results, only where the request asks for them
+  source_ids:
+  - ARC_285@2.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
+- object_key: SR_23
+  object_version: '1.1.1'
+  component: trace
+  object_text: name in each cell the keys of its objects, each with its state, where the request
+    asks for the keys
+  source_ids:
+  - ARC_40@3.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
+- object_key: SR_24
+  object_version: '1.1.1'
+  component: trace
+  object_text: give in each cell the count of its objects per state, and beside it the count of each
+    gap marked there - a missing link, implementation, test case or test result - where the request
+    does not ask for the keys
+  source_ids:
+  - ARC_286@2.1.1
+  - ARC_287@2.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
+- object_key: SR_25
+  object_version: '1.1.1'
+  component: features
+  object_text: hand one row per feature, or per combination of features where an object carries
+    several, named after them, with the states of its objects counted on each level below it, per
+    release
+  source_ids:
+  - ARC_122@2.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
+- object_key: SR_26
+  object_version: '1.1.1'
+  component: states
+  object_text: count in the states of each release exactly the objects the trace of that release
+    hands under the same narrowing
+  source_ids:
+  - ARC_287@2.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
+- object_key: SR_27
+  object_version: '1.1.1'
+  component: narrowing
+  object_text: narrow by function, feature and safety class to the objects that carry the entry
+    asked for, never one it is a prefix of; find an object carrying several entries under each of
+    them
+  source_ids:
+  - ARC_155@2.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
+- object_key: SR_28
+  object_version: '1.1.1'
+  component: narrowing
+  object_text: narrow the requirements to the platform and the launch asked for, and the test cases
+    and test results to the platform and the stream asked for, on the level the trace starts at and
+    on every level below it
+  source_ids:
+  - ARC_43@3.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
+- object_key: SR_29
+  object_version: '1.1.1'
+  component: narrowing
+  object_text: hand the same for every one (`*`) of a narrowing as for no narrowing
+  source_ids:
+  - ARC_155@2.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
+- object_key: SR_30
+  object_version: '1.1.1'
+  component: narrowing
+  object_text: hand and narrow by the safety class each object carries, the one the data carry down
+    from its parents
+  source_ids:
+  - ARC_43@3.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
+- object_key: SR_31
+  object_version: '1.1.1'
+  component: narrowing
+  object_text: narrow by the function, feature and priority each object carries, those the data
+    carry down from its parents
+  source_ids:
+  - ARC_43@3.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
+- object_key: SR_32
+  object_version: '1.1.1'
+  component: narrowing
+  object_text: hand and narrow by the platform and launch each object carries, those the data carry
+    down from its parents
+  source_ids:
+  - ARC_43@3.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
+- object_key: SR_33
+  object_version: '1.1.1'
+  component: process
+  object_text: hold the head of every process reference model, the levels it names, over one data
+    set for every model
+  source_ids:
+  - ARC_152@2.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
+- object_key: SR_34
+  object_version: '1.1.1'
+  component: process
+  object_text: leave out a level the process reference model asked for does not have, and still
+    trace through it to the levels below
+  source_ids:
+  - ARC_152@2.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
+- object_key: SR_35
+  object_version: '1.1.1'
+  component: process
+  object_text: hold as process reference models automotive (ASPICE), airborne (DO-178C), railway (EN
+    50716), medical (IEC 62304), industrial (IEC 61508) and software (ISO/IEC/IEEE 12207)
+  source_ids:
+  - ARC_152@2.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
+- object_key: SR_36
+  object_version: '1.1.1'
+  component: process
+  object_text: hand the levels of a project and their names as the head the data set holds for that
+    project gives them, and those of ASPICE where it holds none
+  source_ids:
+  - ARC_46@3.1.1
+  - ARC_160@2.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
+- object_key: SR_37
+  object_version: '1.1.1'
+  component: narrowing
+  object_text: narrow the code to the component and the unit asked for
+  source_ids:
+  - ARC_45@3.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
+- object_key: SR_38
+  object_version: '1.1.1'
+  component: provenance
+  object_text: hand every answer the same, in content and order, for the same data set, revision and
+    build
+  source_ids:
+  - ARC_126@2.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
+- object_key: SR_39
+  object_version: '1.1.1'
+  component: process
+  object_text: hand the priorities and the safety classes of a project in the order its
+    configuration gives them, and every list in the same order on every read
+  source_ids:
+  - ARC_318@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
+- object_key: SR_40
+  object_version: '1.1.1'
+  component: provenance
+  object_text: leave the data set unchanged by every read
+  source_ids:
+  - ARC_328@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
+- object_key: SR_41
+  object_version: '1.1.1'
+  component: provenance
+  object_text: hand how many objects of each kind its whole data set holds, once the data are there
+  source_ids:
+  - ARC_162@2.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
+- object_key: SR_42
+  object_version: '1.1.1'
+  component: modes
+  object_text: hand a data set in a database server of its own, on the branch and with the options
+    file named, read anew for each request
+  source_ids:
+  - ARC_23@4.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
+- object_key: SR_43
+  object_version: '1.1.1'
+  component: modes
+  object_text: hand the data set of the data file named
+  source_ids:
+  - ARC_25@4.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
+- object_key: SR_44
+  object_version: '1.1.1'
+  component: modes
+  object_text: hand a data set generated in memory, of the size and by the configuration named, the
+    same data set for the same size
+  source_ids:
+  - ARC_26@3.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
+- object_key: SR_45
+  object_version: '1.1.1'
+  component: modes
+  object_text: hand every answer in the same form whichever mode it reads from
+  source_ids:
+  - ARC_23@4.1.1
+  - ARC_25@4.1.1
+  - ARC_26@3.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
+- object_key: SR_46
+  object_version: '1.1.1'
+  component: errors
+  object_text: tell a read that fails, with the error, from a read that found no data
+  source_ids:
+  - ARC_48@3.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
+- object_key: SR_47
+  object_version: '1.1.1'
+  component: errors
+  object_text: record every error and warning with its time and its cause
+  source_ids:
+  - ARC_329@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
+- object_key: SR_48
+  object_version: '1.1.1'
+  component: process
+  object_text: hold the longest chain of each process reference model, with a level each for source
+    code and object code coverage; ASPICE with 20 steps where none is asked for
+  source_ids:
+  - ARC_152@2.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
+- object_key: SR_49
+  object_version: '1.1.1'
+  component: features
+  object_text: hand the data grouped by feature, one group per feature, or per combination of
+    features where an object carries several
+  source_ids:
+  - ARC_156@2.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
+- object_key: SR_50
+  object_version: '1.1.1'
+  component: objects
+  object_text: hand an object whole with each mapped value beside its value as read, under the name
+    of that value with an m in front, e.g. status and mstatus
+  source_ids:
+  - ARC_147@2.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
+- object_key: SR_51
+  object_version: '1.1.1'
+  component: objects
+  object_text: hand with every requirement its verification method
+  source_ids:
+  - ARC_44@3.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
+- object_key: SR_52
+  object_version: '1.1.1'
+  component: objects
+  object_text: hand with every test case its design technique
+  source_ids:
+  - ARC_312@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
