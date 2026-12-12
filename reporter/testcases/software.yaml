@@ -12,7 +12,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_1@3.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_2
@@ -22,7 +22,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_1@3.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_3
@@ -32,16 +32,16 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_1@3.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_4
-  object_version: '1.3.1'
+  object_version: '1.4.1'
   object_text: 'an object linked to no object of the level asked for: the trace has no row for it'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_1@3.1.1
-  status: approved
+  - SR_1@4.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_5
@@ -51,7 +51,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_2@1.1.2
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_6
@@ -61,7 +61,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_2@1.1.2
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_7
@@ -71,7 +71,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_2@1.1.2
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_8
@@ -81,7 +81,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_3@3.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_9
@@ -91,7 +91,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_3@3.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_10
@@ -101,7 +101,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_4@1.1.2
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_11
@@ -110,7 +110,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_4@1.1.2
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_12
@@ -120,7 +120,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_5@3.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_13
@@ -129,7 +129,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_5@3.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_14
@@ -178,7 +178,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_12@2.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_19
@@ -187,7 +187,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_12@2.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_20
@@ -197,7 +197,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_12@2.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_21
@@ -237,7 +237,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_18@1.2.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_25
@@ -246,7 +246,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_18@1.2.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_26
@@ -294,7 +294,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_21@1.1.2
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_31
@@ -304,7 +304,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_21@1.1.2
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_32
@@ -313,7 +313,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_21@1.1.2
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_33
@@ -322,7 +322,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_21@1.1.2
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_34
@@ -332,7 +332,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_22@1.1.2
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_35
@@ -342,7 +342,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_22@1.1.2
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_36
@@ -352,7 +352,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_22@1.1.2
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_37
@@ -362,7 +362,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_23@2.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_38
@@ -489,7 +489,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_29@2.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_51
@@ -499,7 +499,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_29@2.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_52
@@ -508,27 +508,27 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_29@2.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_53
-  object_version: '1.2.1'
+  object_version: '1.3.1'
   object_text: 'a requirement that carries no function, feature or priority, below one that does: it
     is answered with those of its parent'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_30@2.1.1
-  status: approved
+  - SR_30@3.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_54
-  object_version: '1.2.1'
+  object_version: '1.3.1'
   object_text: 'a test result two levels below a requirement with a feature: it is answered with
     that feature'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_30@2.1.1
-  status: approved
+  - SR_30@3.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_55
@@ -538,7 +538,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_31@2.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_56
@@ -547,7 +547,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_31@2.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_57
@@ -628,22 +628,22 @@ testcases:
   verification_method:
   - review
 - object_key: TC_65
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'the same data set asked for in ASPICE and in DO-178C: the levels are named as each
     model names them, the objects are the same'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_38@1.1.2
-  status: approved
+  - SR_38@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_66
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a request in ASPICE: no level is named in the vocabulary of another model'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_38@1.1.2
-  status: approved
+  - SR_38@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_67
@@ -653,7 +653,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_39@1.2.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_68
@@ -662,27 +662,27 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_39@1.2.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_69
-  object_version: '2.1.1'
+  object_version: '2.2.1'
   object_text: 'a request for each of automotive, airborne, railway, medical, industrial and
     software: the reporter answers it'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_40@2.1.1
-  status: approved
+  - SR_40@3.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_70
-  object_version: '2.1.1'
+  object_version: '2.2.1'
   object_text: 'negative case: a request for a model not in the list: the reporter refuses it with
     the reason'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_40@2.1.1
-  status: approved
+  - SR_40@3.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_71
@@ -692,7 +692,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_41@2.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_72
@@ -701,7 +701,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_41@2.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_73
@@ -815,7 +815,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_47@1.1.2
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_85
@@ -825,7 +825,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_47@1.1.2
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_86
@@ -835,7 +835,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_47@1.1.2
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_87
@@ -910,7 +910,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_51@1.2.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_95
@@ -920,27 +920,27 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_51@1.2.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_96
-  object_version: '1.2.1'
+  object_version: '1.3.1'
   object_text: 'a storage that hands the rows in a different order on two reads: both answers list
     them in the same order'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_52@2.1.1
-  status: approved
+  - SR_52@3.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_97
-  object_version: '1.2.1'
+  object_version: '1.3.1'
   object_text: 'a list answered: its order is the one the reporter defines for it, not the one of
     the storage'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_52@2.1.1
-  status: approved
+  - SR_52@3.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_98
@@ -950,7 +950,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_53@1.2.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_99
@@ -960,7 +960,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_53@1.2.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_100
@@ -997,7 +997,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_55@2.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_104
@@ -1006,7 +1006,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_55@2.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_105
@@ -1043,7 +1043,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_57@2.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_109
@@ -1053,7 +1053,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_57@2.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_110
@@ -1072,7 +1072,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_59@2.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_112
@@ -1082,7 +1082,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_59@2.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_113
@@ -1092,7 +1092,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_60@2.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_114
@@ -1102,7 +1102,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_60@2.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_115
@@ -1112,7 +1112,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_61@2.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_116
@@ -1122,7 +1122,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_61@2.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_117
@@ -1492,7 +1492,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_85@1.2.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_156
@@ -1502,7 +1502,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_85@1.2.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_157
@@ -1548,7 +1548,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_89@2.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_162
@@ -1558,7 +1558,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_89@2.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_163
@@ -1739,7 +1739,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_100@2.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_182
@@ -1749,7 +1749,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_100@2.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_183
@@ -1823,7 +1823,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_104@1.2.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_191
@@ -1832,7 +1832,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_104@1.2.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_192
@@ -1911,7 +1911,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_1@3.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_200
@@ -1921,7 +1921,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_3@3.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_201
@@ -1953,13 +1953,13 @@ testcases:
   verification_method:
   - review
 - object_key: TC_204
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a reporter reading a database: its configuration offers no processes, and a request
     that names a process is answered with the head of the project, as one that names none'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_61@2.1.1
-  status: approved
+  - SR_61@3.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_205
@@ -1998,7 +1998,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_3@3.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_209
@@ -2009,7 +2009,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_1@3.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_210
@@ -2020,7 +2020,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_1@3.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_211
@@ -2030,7 +2030,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_52@2.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_212
