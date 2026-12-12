@@ -21,8 +21,8 @@ documents:
   type: explanation
   level: r6
   object_version: '6.1.1'
-  object_hash: '2cd71cf'
-  status: draft
+  object_hash: '67f986a'
+  status: approved
   verification_method: [review]
 - name: storage/requirements/software-requirements.md
   type: explanation
