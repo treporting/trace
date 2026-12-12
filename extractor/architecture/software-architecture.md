@@ -9,8 +9,8 @@ document is written for whoever builds and tests extractor-trace.
 
 | Component | What it does | Software requirements |
 |---|---|---|
-| configuration | takes the configuration, checks it before any file is read, chooses the libraries and the folder of a subsystem, takes the releases of the libraries, the mapping of the fields and the priorities and safety classes of a project, and writes to the storage of the mode it names or to a running reporter | SR_1 to SR_4, SR_29 to SR_35 |
-| plug-ins | runs the extraction: starts a package for each kind of content, names each library before its files, hands each package the files of its kind, fetched once, makes the links once a baseline is complete, and ends with an error where a library or a package failed | SR_5 to SR_8, SR_36 to SR_39 |
+| configuration | takes the configuration - the file through connector-configuration -, checks it before any file is read, chooses the libraries and the folder of a subsystem, takes the releases of the libraries, the mapping of the fields and the priorities and safety classes of a project, and writes to the storage of the mode it names or to a running reporter | SR_1 to SR_4, SR_29 to SR_35 |
+| plug-ins | runs the extraction: starts a package for each kind of content through connector-process, names each library before its files, hands each package the files of its kind, fetched once, makes the links once a baseline is complete, and ends with an error where a library or a package failed | SR_6 to SR_8, SR_36 to SR_39 |
 | requirements | hands every requirement read | SR_9 |
 | tests | hands every test case, test procedure and test result read | SR_10 |
 | code | hands every piece of code that names the requirements it implements | SR_11 |
@@ -23,7 +23,10 @@ document is written for whoever builds and tests extractor-trace.
 
 ## Interfaces
 
-- the configuration (ARC_20 in [specs-and-deploy-product](https://github.com/treporting/specs-and-deploy-product)) from the customer: configuration reads it; extractor-trace alone does.
+- the configuration (ARC_20 in [specs-and-deploy-product](https://github.com/treporting/specs-and-deploy-product)) from the customer: connector-configuration
+  reads its file, for configuration and for every package.
+- the packages: plug-ins starts each through connector-process and speaks with it there; both lie
+  in the repo connector.
 - the files (ARC_15) and the content (ARC_297) from connector-SYSTEM: plug-ins asks the connector
   of a system for the libraries, their files and their content; the connector gives access only.
 - the information (ARC_16) towards the storage: requirements, tests, code, links, work products and
@@ -34,11 +37,11 @@ document is written for whoever builds and tests extractor-trace.
 
 ## How they work together
 
-configuration reads the configuration and checks it. plug-ins asks the connector of the system for
-each library the configuration chooses, names it, and hands the packages its files, library by
-library. Each package - requirements, tests, code, links, work products and reviews -
-reads its kind of object; as read gives every value its mapped and intermediate form, and integrity
-keeps count of what was read and what was not.
+configuration takes the configuration, its file through connector-configuration, and checks it.
+plug-ins asks the connector of the system for each library the configuration chooses, names it, and
+hands the packages its files, library by library. Each package - requirements, tests, code, links,
+work products and reviews - reads its kind of object; as read gives every value its mapped and
+intermediate form, and integrity keeps count of what was read and what was not.
 
 ## Change history
 
@@ -51,3 +54,4 @@ keeps count of what was read and what was not.
 | 5.1.1 | 2026-12-10 | configuration: the storage of the mode the configuration names, SR_30 and SR_31 | #166 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 6.1.1 | 2026-12-10 | configuration: the storage or a running reporter, SR_32 | #167 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 7.1.1 | 2026-12-11 | the run of the extraction, after the connector gives access only: SR_33 to SR_39; the connector as an interface | #181 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 8.1.1 | 2026-12-12 | the file of the configuration through connector-configuration, the start of a package through connector-process; SR_5 obsolete | #198 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
