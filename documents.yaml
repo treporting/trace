@@ -21,8 +21,8 @@ documents:
   type: explanation
   level: r6
   object_version: '7.1.1'
-  object_hash: '67f986a'
-  status: draft
+  object_hash: '3031df0'
+  status: approved
   verification_method: [review]
 - name: storage/requirements/software-requirements.md
   type: explanation
@@ -35,8 +35,8 @@ documents:
   type: explanation
   level: r6
   object_version: '3.1.1'
-  object_hash: '45b3a79'
-  status: draft
+  object_hash: '78d2422'
+  status: approved
   verification_method: [review]
 - name: viewer/requirements/software-requirements.md
   type: explanation
