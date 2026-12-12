@@ -188,3 +188,38 @@ requirements:
   status: draft
   verification_method:
   - test
+- object_key: SR_17
+  object_version: '1.1.1'
+  component: tools
+  object_text: give the assistant, when asked, the version of the reporter and the data it answers
+    from
+  source_ids:
+  - ARC_53@3.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
+- object_key: SR_18
+  object_version: '1.1.1'
+  component: operation
+  object_text: answer over the standard streams, and over HTTP at the address `-http` names
+  source_ids:
+  - ARC_82@2.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
+- object_key: SR_19
+  object_version: '1.1.1'
+  component: tools
+  object_text: tell the assistant where the viewer runs that `-viewer` names, and say so where none
+    is named
+  source_ids:
+  - ARC_81@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
