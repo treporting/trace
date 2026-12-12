@@ -20,9 +20,9 @@ documents:
 - name: reporter/architecture/software-architecture.md
   type: explanation
   level: r6
-  object_version: '6.1.1'
+  object_version: '7.1.1'
   object_hash: '67f986a'
-  status: approved
+  status: draft
   verification_method: [review]
 - name: storage/requirements/software-requirements.md
   type: explanation
@@ -34,9 +34,9 @@ documents:
 - name: storage/architecture/software-architecture.md
   type: explanation
   level: r6
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   object_hash: '45b3a79'
-  status: approved
+  status: draft
   verification_method: [review]
 - name: viewer/requirements/software-requirements.md
   type: explanation
