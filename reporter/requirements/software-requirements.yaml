@@ -234,7 +234,7 @@ requirements:
   - ARC_29@3.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_20
@@ -578,7 +578,7 @@ requirements:
   - ARC_177@2.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_49
@@ -589,7 +589,7 @@ requirements:
   - ARC_177@2.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_50
