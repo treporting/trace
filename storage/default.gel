@@ -1,0 +1,693 @@
+module default { 
+
+	type Requirement {
+		required property organization: std::str;
+		required property project: std::str;
+		required property release: std::str;
+		#	a library is a delivery of the subsystem, SWE.3 .. SWE.6
+		required property library: std::str;
+		required property system: std::str;
+		required property module_id: std::str;
+		required property revision: std::str;
+		required property module_prefix: std::str;
+		#	object_id is the number DOORS counts with, object_key the designation
+		#	beside it used at source- and target links
+		required property object_id: std::int64;
+		required property object_key: std::str;
+		required property version: std::str;
+		#	object_text, not text: it is the text of the DOORS object, which is what
+		#	L has always called ObjectText. Component, Artifact, Baseline, System
+		#	and Project keep a plain text - theirs is a description of the thing,
+		#	not an object text, and nothing writes it anyway.
+		required property object_text: std::str;
+		#
+		required property level: std::str;
+		required property feature: std::str;
+		required property mfeature: std::str;
+		required property function: std::str;
+		required property mfunction: std::str;
+		required property category: std::str;
+		required property component: std::str;
+		required property unit: std::str;
+		required property coverage: std::str;
+		#
+		# the hierarchical id from the heading numbers
+		required property object_hid: std::str;
+		required property object_heading: std::str;
+		required property changes: std::str;
+		#
+		# original, (in)ntermediate and (m)apped
+		required property platform_launch: std::str;
+		required property mplatform_launch: std::str;
+		required property status: std::str;
+		required property istatus: std::str;
+		required property mstatus: std::str;
+		required property priority: std::str;
+		required property ipriority: std::str;
+		required property mpriority: std::str;
+		# the safety the requirement is classified with - drawn on a root,
+		# carried down the trace like the priority and raised where a shared
+		# requirement gains a parent that asks for more. One bare value.
+		required property safety: std::str;
+		required property msafety: std::str;
+		# how the requirement is to be verified - test, inspection,
+		# demonstration, analysis - as its source names them, comma-separated;
+		# '' where the source names none
+		required verification_method: str { default := ''; };
+		#
+		# the keys, which is the persisted form of a relation - the links below
+		# are the in-memory form, and both belong.
+		required property source_ids: std::str;
+		required property target_ids: std::str;
+		required property test_ids: std::str;
+		required property signal_ids: std::str;
+		required property parameter_ids: std::str;
+		required property issue_ids: std::str;
+		#
+		#	is_root: nothing has this requirement in its parentOf
+		#
+		#	A property and not a question about a link. "not exists .childOf"
+		#	was 188 ms over 23,510 rows and cannot be indexed - "cannot use SET
+		#	OF operator 'std::EXISTS' in an index expression" - and asking it
+		#	from the other side, "not exists .<parentOf[is Requirement]", is
+		#	315 ms. A property filter is 43 ms and goes in the index below.
+		#
+		#	The generator knows it when it writes: a requirement nothing else
+		#	names as its child. Set in CreateSyntheticData so the tree in
+		#	memory and a branch agree on it, and derived from the tree and not
+		#	from source_ids - that field is written empty and says nothing.
+		required property is_root: std::bool;
+		#
+		#
+		multi link assignedTo: default::Component {
+			on target delete allow;
+			on source delete delete target;
+		};
+		multi link childOf: default::Requirement {
+			on target delete allow;
+			on source delete delete target;
+		};
+		multi link parentOf: default::Requirement {
+			on target delete allow;
+			on source delete delete target;
+		};
+		multi link testedBy: default::Test {
+			on target delete allow;
+			on source delete delete target;
+		};
+		#	the code that implements this requirement, the bottom of the V
+		multi link implementedBy: default::Code {
+			on target delete allow;
+			on source delete allow;
+		};
+		#
+		constraint std::exclusive on ((.organization, .project, .system, .module_id, .release, .library, .revision, .object_id, .version));
+		#
+		#	the indexes, for the filters the read path sends
+		#
+		#	A scope is organization, project, release and library together, so
+		#	that is one composite index and not four - a composite serves its
+		#	own prefixes, so a filter on organization alone uses it too. level
+		#	comes on top of a scope often enough to carry its own.
+		#
+		#	The roots cannot be indexed, and that is why a root wants to be a
+		#	property. "index on (exists .childOf)" is refused - "cannot use SET
+		#	OF operator 'std::EXISTS' in an index expression", and count is the
+		#	same kind of operator - so a requirement that is nobody's child
+		#	stays a 178 ms pass over 23,510 rows. The generator knows which
+		#	ones they are when it writes them.
+		#	is_root last, so the four before it stay a usable prefix: a filter
+		#	on the scope alone uses this index too.
+		index on ((.organization, .project, .release, .library, .is_root));
+		index on (.level);
+	};
+
+	#	a test: a test case or a test procedure, 2026-11-10
+	#
+	#	Both are a test, the user's model after ISO/IEC/IEEE 29119 and ISTQB:
+	#	a test case says what is verified and how, a test procedure carries
+	#	test cases out - our test code is an automated one. Every attribute
+	#	and link they share is declared here, once; until 2026-11-10 both were
+	#	one type Testcase, told apart by the level alone.
+	#
+	#	Three kinds of link join the parts of a test, each kept in both
+	#	directions: verifies (testFor / testedBy, here and on Requirement),
+	#	implements (implements / implementedBy, on the two types below) and
+	#	result of (resultFor / resultOf, on Testresult and here).
+	abstract type Test {
+		required organization: str;
+		required project: str;
+		required system: str;
+		required module_id: str;
+		required release: str;
+		required library: str;
+		required revision: str;
+		required object_id: int64;
+		required object_key: str;
+		required object_text: str;
+		required version: str;
+		#
+		required category: str;
+		required level: str;
+		required stream: str;
+		required component: str;
+		required unit: str;
+		required feature: str;
+		required mfeature: str;
+		required function: str;
+		required mfunction: str;
+		#
+		required status: str;
+		required mstatus: str;
+		required priority: str;
+		required mpriority: str;
+		# the safety of the requirement it tests
+		required safety: str;
+		required msafety: str;
+		#
+		required source_ids: str;
+		required target_ids: str;
+		#
+		#	a hash of a test procedure's text, for its change against the
+		#	label before, as Code has it - a test procedure is code, the
+		#	user's call of 2026-11-16. Empty for a test case, and where
+		#	nothing compares; the default fills a branch written before it.
+		required digest: str { default := ''; };
+		#
+		#	how a test case was designed - equivalence partitioning,
+		#	boundary values - as its source names it; '' for a test
+		#	procedure and where the source names none
+		required design_technique: str { default := ''; };
+		#
+		# links
+		multi testFor: Requirement {
+			on target delete allow;
+			on source delete delete target;
+		};
+		multi resultOf: Testresult {
+			on target delete allow;
+			on source delete delete target;
+		};
+		multi assignedTo: Component {
+			on target delete allow;
+			on source delete delete target;
+		};
+		#
+		constraint exclusive on ((.organization, .project, .system, .module_id, .release, .library, .revision, .object_id, .version));
+		#
+		#	the same scope as Requirement, and for the same filters
+		index on ((.organization, .project, .release, .library));
+		index on (.level);
+	}
+
+	#	a test case, r<n>tc: what is verified, and how
+	#
+	#	The unit a verdict belongs to: a result reaches it directly where a
+	#	person carries the case out, through its test procedure where it runs
+	#	automated.
+	type Testcase extending Test {
+		multi implementedBy: Testprocedure {
+			on target delete allow;
+		};
+	}
+
+	#	a test procedure, r<n>tp: carries test cases out
+	#
+	#	implements names the test cases it carries out - only this link keeps
+	#	which result belongs to which case, where one procedure carries several.
+	#	on target delete allow on both sides: a case and a procedure stand on
+	#	their own, and removing one does not remove the other.
+	type Testprocedure extending Test {
+		multi implements: Testcase {
+			on target delete allow;
+		};
+	}
+
+	type Testresult {
+		required organization: str;
+		required project: str;
+		required release: str;
+		required library: str;
+		required system: str;
+		required module_id: str;
+		required revision: str;
+		required version: str;
+		required object_id: int64;
+		required object_key: str;
+		required object_text: str;
+		required category: str;
+		required level: str;
+		required stream: str;
+		#
+		#	feature, function and priority, propagated from the testcase
+		#
+		#	A testresult carried none until 2026-10-13, so GetStates read them
+		#	off the testcase it came from - tc.Feature beside tr.Level - and a
+		#	result could only be counted by walking to it through its testcase.
+		#	With them here, a TR level is answered from the testresults alone:
+		#	the six TR levels are six of nineteen, and no level is carried by
+		#	two types.
+		#
+		#	The same rule the other objects follow: function, feature and
+		#	priority reach every level, because an object carrying none passes
+		#	every filter.
+		required feature: str;
+		required mfeature: str;
+		required function: str;
+		required mfunction: str;
+		#
+		required status: str;
+		required mstatus: str;
+		required priority: str;
+		required mpriority: str;
+		# the safety of the testcase it came out of
+		required safety: str;
+		required msafety: str;
+		#
+		required source_ids: str;
+		required target_ids: str;
+		# links
+		multi resultFor: Test {
+			on target delete allow;
+			on source delete delete target;
+		};
+		#
+		constraint exclusive on ((.organization, .project, .system, .module_id, .release, .library, .revision, .object_id, .version));
+		#
+		index on ((.organization, .project, .release, .library));
+		index on (.level);
+	}
+
+	#	a hazard and the measures that control it, h1 and h2
+	#
+	#	Its own type since 2026-10-18, the user's call: a hazard is not a
+	#	requirement, and a requirement it leads to stays a root. h1 is the
+	#	hazard, h2 the measure that controls it - the safety goal, the risk
+	#	control measure - and a measure names the SYS.1 requirements (r1) it
+	#	asks for. A trace starts at r1 or at h1.
+	#
+	#	The safety is drawn here, on the hazard, and carried to its measures
+	#	and from there down every requirement they control - see carryDown.
+	type Hazard {
+		required property organization: std::str;
+		required property project: std::str;
+		required property release: std::str;
+		required property library: std::str;
+		required property system: std::str;
+		required property module_id: std::str;
+		required property revision: std::str;
+		required property module_prefix: std::str;
+		required property object_id: std::int64;
+		required property object_key: std::str;
+		required property version: std::str;
+		required property object_text: std::str;
+		#
+		#	h1 or h2, the key of the column - or the name a project calls it
+		required property level: std::str;
+		required property feature: std::str;
+		required property mfeature: std::str;
+		required property function: std::str;
+		required property mfunction: std::str;
+		required property category: std::str;
+		required property status: std::str;
+		required property mstatus: std::str;
+		required property priority: std::str;
+		required property mpriority: std::str;
+		required property platform_launch: std::str;
+		required property mplatform_launch: std::str;
+		required property safety: std::str;
+		required property msafety: std::str;
+		#
+		#	a hazard to its measures
+		multi link parentOf: default::Hazard {
+			on target delete allow;
+			on source delete delete target;
+		};
+		#	a measure to the requirements it asks for
+		#
+		#	allow and not delete target: removing a measure must not take the
+		#	requirements with it - they are a tree of their own.
+		multi link controls: default::Requirement {
+			on target delete allow;
+			on source delete allow;
+		};
+		#
+		constraint std::exclusive on ((.organization, .project, .system, .module_id, .release, .library, .revision, .object_id, .version));
+		#
+		index on ((.organization, .project, .release, .library));
+		index on (.level);
+	};
+
+	#	what was built, the bottom of the V: source code (sc1, sc2, ...) and
+	#	object code (oc1, ...)
+	#
+	#	Its own type since 2026-11-11, the user's call, the way Hazard and
+	#	Normative are: code is not a requirement, it implements one. One type
+	#	for source and object code - the user named it Code so it fits both -
+	#	told apart by the level. A function of a source file is one object,
+	#	the file is its module. No status of its own: mstatus is the change
+	#	against the library before - new, changed, unchanged.
+	type Code {
+		required property organization: std::str;
+		required property project: std::str;
+		required property release: std::str;
+		required property library: std::str;
+		required property system: std::str;
+		required property module_id: std::str;
+		required property revision: std::str;
+		required property module_prefix: std::str;
+		required property object_id: std::int64;
+		required property object_key: std::str;
+		required property version: std::str;
+		required property object_text: std::str;
+		#
+		#	a hash of the code's text, for its change against the label
+		#	before when that one was written by another run (the extractor,
+		#	since 2026-11-15); empty where nothing compares
+		required property digest: std::str;
+		#
+		#	sc1, oc1 - the key of the column
+		required property level: std::str;
+		required property feature: std::str;
+		required property mfeature: std::str;
+		required property function: std::str;
+		required property mfunction: std::str;
+		required property category: std::str;
+		required property component: std::str;
+		required property status: std::str;
+		required property mstatus: std::str;
+		required property priority: std::str;
+		required property mpriority: std::str;
+		required property platform_launch: std::str;
+		required property mplatform_launch: std::str;
+		required property safety: std::str;
+		required property msafety: std::str;
+		#
+		#	the requirements this code implements, the back of
+		#	Requirement.implementedBy
+		multi link implements: default::Requirement {
+			on target delete allow;
+			on source delete allow;
+		};
+		#
+		constraint std::exclusive on ((.organization, .project, .system, .module_id, .release, .library, .revision, .object_id, .version));
+		#
+		index on ((.organization, .project, .release, .library));
+		index on (.level);
+	};
+
+	#	a clause of a normative document, n1
+	#
+	#	Its own type since 2026-10-18, the user's call, the way Hazard is: a
+	#	clause is not a requirement, and what addresses it keeps its own place
+	#	in its own tree. A clause belongs to a spec - its module - and names
+	#	what addresses it.
+	#	The requirements of any level that address it, and no more for a
+	#	start, the user's call: a hazard or a test is reached through the
+	#	requirement it hangs on, and another link is an additive change. The
+	#	compliance tab reads a clause as addressed where it names a
+	#	requirement, and as verified where each of them has a passed result.
+	type Normative {
+		required property organization: std::str;
+		required property project: std::str;
+		required property release: std::str;
+		required property library: std::str;
+		required property system: std::str;
+		required property module_id: std::str;
+		required property revision: std::str;
+		required property module_prefix: std::str;
+		required property object_id: std::int64;
+		required property object_key: std::str;
+		required property version: std::str;
+		required property object_text: std::str;
+		#
+		#	n1, the key of the column - or the name a project calls it
+		required property level: std::str;
+		required property category: std::str;
+		required property status: std::str;
+		required property mstatus: std::str;
+		#
+		#	the requirements that address the clause
+		#
+		#	allow and not delete target: removing a clause must not take
+		#	the requirements along.
+		multi link addressedBy: default::Requirement {
+			on target delete allow;
+			on source delete allow;
+		};
+		#
+		constraint std::exclusive on ((.organization, .project, .system, .module_id, .release, .library, .revision, .object_id, .version));
+		#
+		index on ((.organization, .project, .release, .library));
+		index on (.level);
+	};
+
+	type Component {
+		required organization: str;
+		required project: str;
+		required release: str;
+		required name: str;
+		constraint exclusive on ((.organization, .project, .release, .name));
+		#
+		required category: str;
+		required level: str;
+		required stream: str;
+		required text: str;
+		#
+		required status: str;
+		required mstatus: str;
+		# links
+		multi assignedFrom: Requirement {
+			on target delete allow;
+			on source delete delete target;
+		};
+		# the design tree: a component is cut into units
+		#
+		# Both directions are declared, the way Requirement declares childOf
+		# beside parentOf. Only parentOf is written - a link written from both
+		# ends is the same link said twice, and the json of it would not
+		# terminate.
+		multi parentOf: Component {
+			on target delete allow;
+			on source delete delete target;
+		};
+		multi childOf: Component {
+			on target delete allow;
+			on source delete delete target;
+		};
+		#
+		index on ((.organization, .project, .release));
+	}
+
+	type Artifact {
+		required organization: str;
+		required project: str;
+		required baseline: str;
+		required system: str;
+		required module_id: str;
+		required revision: str;
+		required name: str;
+		constraint exclusive on ((.organization, .project, .system, .module_id, .baseline, .revision, .name));
+		#
+		required level: str;
+		required category: str;
+		required stream: str;
+		# the platform a SYS or vehicle test was delivered on; the stream is
+		# a SWE test's. Empty where the level is written for every platform.
+		required platform: str;
+		required text: str;
+		# where the artifact's module sits in the design tree
+		#
+		# SWE.3 is written per unit, so its artifacts are one per unit and
+		# module_id is the unit. This says the whole path to it,
+		# "component-5/unit-5-9", beside the module_id itself. Empty on every
+		# other level, which is a value and not a missing one.
+		required module_path: str;
+		#
+		required status: str;
+		required mstatus: str;
+		# the module prefix every object_key of the module begins with -
+		# "SWE3U1.1.2.3" for "SWE3U1.1.2.3:17", spelled as ObjectKeyPrefix
+		# spells it. Empty where nothing configured one, which is a value.
+		required prefix: str;
+		#
+		index on ((.organization, .project));
+		index on (.level);
+	}
+
+	type Baseline {
+		required organization: str;
+		required project: str;
+		required name: str;
+		constraint exclusive on ((.organization, .project, .name));
+		#
+		required level: str;
+		# category = "release|library"
+		required category: str;
+		required text: str;
+		# the span of time this baseline covers
+		required start_at: str;
+		required end_at: str;
+		#
+		required status: str;
+		required mstatus: str;
+		#
+		# what the filter can offer for this baseline, newline-separated;
+		# required with a default, as digest is: a branch that holds
+		# baselines takes the migration, and the client reads a str
+		required platforms: str { default := ''; };
+		required safeties: str { default := ''; };
+		required streams: str { default := ''; };
+		#
+		# links
+		# Both directions are declared and only parentOf is written
+		multi parentOf: Baseline {
+			on target delete allow;
+			on source delete delete target;
+		};
+		multi childOf: Baseline {
+			on target delete allow;
+			on source delete delete target;
+		};
+		multi assignedTo: Project {
+			on target delete allow;
+			on source delete delete target;
+		};
+		multi consistOf: Artifact {
+			on target delete allow;
+			on source delete delete target;
+		};
+		#
+		index on ((.organization, .project));
+	}
+
+	type System {
+		required name: str;
+		required organization: str;
+		constraint exclusive on ((.organization, .name));
+		# category = "DOORS|GIT|SVN]DMS|JFROG"
+		required category: str;
+		#
+		required status: str;
+		required mstatus: str;
+		#
+		required text: str;
+		#
+		# links
+		multi assignedTo: Project {
+			on target delete allow;
+			on source delete delete target;
+		};
+		multi consistOf: Artifact {
+			on target delete allow;
+			on source delete delete target;
+		};
+		#
+		index on (.organization);
+	}
+
+	type Project {
+		required name: str;
+		required organization: str;
+		constraint exclusive on ((.organization, .name));
+		# category = "rproject|lproject" 
+		required category: str;
+		#
+		required status: str;
+		required mstatus: str;
+		#
+		required text: str;
+		#
+		# the priorities and the safety classes of the project, in order from
+		# the lowest to the highest, newline-separated - as the configuration
+		# of the extractor gives them; required with a default, as on
+		# Baseline: a branch that holds projects takes the migration
+		required priorities: str { default := ''; };
+		required safeties: str { default := ''; };
+		#
+		# links
+		# the project tree: a vehicle project is split into subsystems
+		#
+		# Both directions are declared and only parentOf is written, the way
+		# Component declares the design tree it is cut into units along.
+		multi parentOf: Project {
+			on target delete allow;
+			on source delete delete target;
+		};
+		multi childOf: Project {
+			on target delete allow;
+			on source delete delete target;
+		};
+		multi storedAt: System {
+			on target delete allow;
+			on source delete delete target;	 
+		};
+		multi consistOf: Baseline {
+			on target delete allow;
+			on source delete delete target;	 
+		};
+		#
+		index on (.organization);
+	}
+	# The trace table's head of one vehicle project, as a flat list.
+	#
+	# One row per column and nothing nested, the way the settings database
+	# carries its own lists - see ComponentRow of the settings. A
+	# head with twenty columns is twenty rows rather than a longer field.
+	#
+	# It stood in four places until 2026-10-14 and none could see the others:
+	# the HeaderASPICE constant named the columns and their order,
+	# ReactTraceRow named the json keys, setValue tied each key to a position,
+	# and the viewer held the names again beside the views. All four are one
+	# row here.
+	type Header {
+		required organization: std::str;
+		# the vehicle project, which is what a head is valid for
+		#
+		# Called project, the way every other type here calls it that, and it
+		# is the rproject: not a release and not a library. The head is the
+		# same for every release of a project, and that is what makes two of
+		# them comparable.
+		required project: std::str;
+		# the place in the head, counted from 0
+		#
+		# This is the order the columns run in, which used to be the order of
+		# the entries in the constant. Written down because a set has no
+		# order unless one is asked for.
+		required at: std::int64;
+		# what the column is called: "SWE.4 TC"
+		required name: std::str;
+		# the json key the cell is carried under: "r7tc"
+		#
+		# The column's place in the V and not a spelling of name: the
+		# requirements run down the left as r1 to r7 and the tests come back
+		# up the right, each beside what it verifies - r3 against r3tc and
+		# r3tr. The viewer reads its cells by this name, so renaming a level
+		# must not move a cell.
+		required key: std::str;
+		# the views this column stands in: "sys", "swe" or "sys,swe"
+		#
+		# SYS.3=SWE.1 is the system requirement that becomes the software
+		# one and stands in both, which is why this cannot be read off the
+		# name.
+		required views: std::str;
+		# the abbreviation the work product at this level goes by: "LH", "PH"
+		#
+		# What a reader of the project calls the document the level holds -
+		# Lastenheft at SYS.2, Pflichtenheft at SYS.3. It is the project's
+		# vocabulary and not the process's, so it belongs beside the column
+		# rather than in a table of its own.
+		#
+		# May be empty: not every level has one, and an invented
+		# abbreviation is worse than none.
+		required prefix: std::str;
+		# whether the requirements of this column are verified: false where
+		# the configuration says so - PROC, the rules, approved by their
+		# merge - and then none of them misses a test
+		required verification_method: bool { default := true; };
+		#
+		constraint exclusive on ((.organization, .project, .at));
+		#
+		index on (.organization);
+	}
+}
