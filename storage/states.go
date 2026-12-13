@@ -1,0 +1,303 @@
+package storage
+
+// What the chart of a tab counts, which is what the table beside it shows.
+//
+//	/maturity/states draws one bar per release, or per library where a level
+//	is delivered per library, and /maturity/requirements draws the table of
+//	one release and library. With the same choices in the band, a bar holds as
+//	many objects as the table of its release has rows - and the way to keep
+//	that true is to count the rows the table would make, with the functions it
+//	makes them with, rather than to ask the same questions a second time.
+//	The chart asked three of them on its own until 2026-10-15 and showed 614
+//	where the table had 194. The counting lived in the reporter until
+//	2026-12-12; the reporter makes its answer of the counts.
+
+import (
+	"strconv"
+)
+
+// one row per object, in the order they arrived
+//
+//	The same object reaches this list once per path the trace took to it, and
+//	the rows would repeat without this. The object is its module and its
+//	number in it - see RequirementKey.
+//
+//	The key has to be compared whole. Until 2026-10-10 the test was whether the
+//	key appeared anywhere in the keys taken so far, joined by commas, and a
+//	shorter key is a substring of a longer one: "function-1_326" counted as
+//	seen because "function-1_3266" had been taken first. Object 326 never
+//	reached the answer - one row short on SWE.1 and one on SWE.3 of the small
+//	preset, silently, because a row that is not there looks like a row the
+//	filter removed. The function is itself a newline-joined list where a
+//	requirement hangs on several, so the keys are long and share long
+//	beginnings, which makes the collision likelier rather than rarer.
+func DistinctRequirements(in []*EdgedbRequirement) []*EdgedbRequirement {
+
+	var out []*EdgedbRequirement
+	seen := make(map[string]bool, len(in))
+
+	for i := 0; i < len(in); i++ {
+		key := RequirementKey(in[i])
+		if !seen[key] {
+			seen[key] = true
+			out = append(out, in[i])
+		}
+	}
+
+	return out
+}
+
+// RequirementKey is what tells one requirement from another when counting.
+//
+//	The object is its module and its number in that module, the way DOORS
+//	numbers it. The number alone stopped being enough on 2026-10-17, when
+//	every module began counting from 1 - SWE3U1.1.2.3:5 and SWE3U1.1.2.4:5
+//	are two requirements with the number 5.
+//
+//	Not the version: a stored row is module, number and version, but what is
+//	counted in a release is the object, once. Two versions of one object in
+//	one release are a fault of the assignment and not of the counting: one object,
+//	one version per release and library. Held
+//	for an hour that day and taken out again.
+//
+//	Not the ObjectKey, which says the same thing and is what this read for a
+//	day: the key is a designation built for the eye, and the reduced read of
+//	a branch did not carry it, so on the live branch every requirement of a
+//	function came out as one - 3 a release in the chart where the table had
+//	90. module_id and object_id are identity, and every read carries them.
+//
+//	No function. It was part of the key from 2025-01-18 on, when the id was a
+//	label like "SYS 1.3" that every function's tree counted afresh; an object
+//	carries one function field however many paths reach it, so module and id
+//	say which object it is without it.
+//
+//	The two are joined by a character neither of them holds: a module is a
+//	file name with "_" in it.
+func RequirementKey(r *EdgedbRequirement) string {
+	return r.ModuleID + "|" + strconv.FormatInt(r.ObjectID, 10)
+}
+
+// StatesOf is what the table of one release and library is made of,
+// counted by state - out of the flat lists of the whole vehicle project: the
+// number of objects per mapped state, under "" those with none.
+//
+//	The table reads the tree of its release and library, because its cells
+//	are the chain from SYS.1 down. A bar needs only the objects of its first
+//	column, so the chart reads every requirement and testcase once and narrows
+//	here, with the rules the tree is cut by (inRelease) and the questions the
+//	table asks (DistinctRequirements, OpensRows, WantedTestcases). It read the
+//	tree once per bar until the same day: twenty libraries were twenty reads,
+//	six seconds on the live branch.
+//
+//	filterTrace carries the band's choices and the project's head. The level
+//	is a requirement column, a testcase column, or a result column - for a
+//	result column the rows are the testcases those results came out of, and
+//	what is counted are their results, held against the same platform or
+//	stream.
+//
+// @implements SR_6@1.2.1, SR_8@1.2.1, SR_9@1.2.1, SR_26@1.1.1
+func StatesOf(data SyntheticDataModel, filterTrace FilterTrace, projects map[string]bool, release, library string) map[string]int {
+
+	level := filterTrace.Level
+	kind := KindOfColumn(level)
+
+	//	the column the table is made of
+	rows := level
+	if kind == LevelTestresult {
+		rows = testcaseColumnOf(filterTrace.Header, level)
+	}
+
+	//	what the route does before ProcessRequirements: the level is cleared,
+	//	because the trace enters at it and the first-level filter would hold a
+	//	testcase level against a requirement
+	first := filterTrace
+	first.Level = ""
+
+	in := inRelease{projects: projects, release: release, library: library}
+
+	//	a hazard column counts the hazards or measures the table opens rows
+	//	for - ProcessHazards asks OpensHazard of each, so this does too
+	if kind == LevelHazard {
+		counted := map[string]int{}
+		for _, hazard := range data.Hazards {
+			if filterTrace.Header.KeyOf(hazard.Level) != level || !in.of(hazard.Project) ||
+				hazard.Release != release || !OpensHazard(hazard, first) {
+				continue
+			}
+			counted[hazard.MStatus]++
+		}
+		return counted
+	}
+
+	//	the requirements the table starts from
+	//
+	//	At a requirement column the ones of that column; at a testcase column
+	//	the ones carrying such a testcase in this release and library, which
+	//	is what testedAt selects from the tree.
+	//	the functions of the code tab, with the filters they carry themselves
+	if kind == LevelImplementation {
+		counted := map[string]int{}
+		for _, code := range data.Codes {
+			if filterTrace.Header.KeyOf(code.Level) != level || !in.code(code) ||
+				!OpensCode(code, first) {
+				continue
+			}
+			counted[code.MStatus]++
+		}
+		return counted
+	}
+
+	var candidates []*EdgedbRequirement
+	tested := map[*EdgedbRequirement][]*EdgedbTest{}
+	for _, requirement := range data.Requirements {
+		if !in.requirement(requirement) {
+			continue
+		}
+		if KindOfColumn(rows) == LevelRequirement {
+			if filterTrace.Header.KeyOf(requirement.Level) == rows {
+				candidates = append(candidates, requirement)
+			}
+			continue
+		}
+		var mine []*EdgedbTest
+		carries := false
+		for _, testcase := range requirement.TestedBy {
+			if !in.testcase(testcase) {
+				continue
+			}
+			mine = append(mine, testcase)
+			if filterTrace.Header.KeyOf(testcase.Level) == rows {
+				carries = true
+			}
+			//	a result level: any test with a result at it, as testedAt
+			//	selects for the table
+			if kind == LevelTestresult {
+				for _, result := range testcase.ResultOf {
+					if filterTrace.Header.KeyOf(result.Level) == level {
+						carries = true
+					}
+				}
+			}
+		}
+		if carries {
+			candidates = append(candidates, requirement)
+			tested[requirement] = mine
+		}
+	}
+
+	counted := map[string]int{}
+	for _, requirement := range DistinctRequirements(candidates) {
+
+		if !OpensRows(requirement, first) {
+			continue
+		}
+
+		switch {
+		case KindOfColumn(rows) == LevelRequirement:
+			counted[requirement.MStatus]++
+
+		case kind == LevelTestresult:
+			//	every result of the level, of a case or of a procedure that
+			//	carries out none, each once - the rows of the table since
+			//	2026-12-09. The results of the cases alone before, which
+			//	left out those of a procedure without a case.
+			for _, result := range WantedResults(level, tested[requirement], first) {
+				if in.testresult(result) {
+					counted[result.MStatus]++
+				}
+			}
+
+		default:
+			for _, testcase := range WantedTestcases(rows, tested[requirement], first) {
+				counted[testcase.MStatus]++
+			}
+		}
+	}
+
+	return counted
+}
+
+// inRelease says whether an object belongs to the tree of one release and
+// library - the rule the tree is cut by, asked of a flat list.
+//
+//	The projects of the vehicle project first: release names may repeat
+//	across vehicle projects - every one had an R110 until 2026-12-03 - and
+//	the tree of a release is
+//	the tree of one of them. Without it the medium preset counted three
+//	vehicle projects into each bar.
+//
+//	The library as cloneTree takes it: a requirement with none stays, a test
+//	with none stays where its level is not delivered per library, and nothing
+//	of another library does. An empty library is the whole release, which is
+//	what a bar of a level not delivered per library is.
+type inRelease struct {
+	projects map[string]bool
+	release  string
+	library  string
+}
+
+// of says whether a project is one of the vehicle project's.
+func (in inRelease) of(project string) bool {
+	return in.projects == nil || in.projects[project]
+}
+
+func (in inRelease) requirement(r *EdgedbRequirement) bool {
+	if r.Release != in.release || !in.of(r.Project) {
+		return false
+	}
+	return in.library == "" || r.Library == "" || r.Library == in.library
+}
+
+func (in inRelease) code(c *EdgedbCode) bool {
+	if c.Release != in.release || !in.of(c.Project) {
+		return false
+	}
+	return in.library == "" || c.Library == in.library
+}
+
+func (in inRelease) testcase(tc *EdgedbTest) bool {
+	if tc.Release != in.release || !in.of(tc.Project) {
+		return false
+	}
+	if in.library == "" {
+		return true
+	}
+	if tc.Library != "" && tc.Library != in.library {
+		return false
+	}
+	return !InNoBaseline(tc.Level, tc.Library)
+}
+
+func (in inRelease) testresult(tr *EdgedbTestresult) bool {
+	if tr.Release != in.release || !in.of(tr.Project) {
+		return false
+	}
+	if in.library == "" {
+		return true
+	}
+	if InNoBaseline(tr.Level, tr.Library) {
+		return false
+	}
+	return tr.Library == "" || tr.Library == in.library
+}
+
+// testcaseColumnOf is the testcase column of the head whose results a result
+// column holds - the implementation where both are there, as the tests tab
+// asks for it.
+func testcaseColumnOf(head Head, resultKey string) string {
+
+	verifies := VerifiesOfKey(resultKey)
+	found := ""
+	for _, column := range head {
+		if VerifiesOfKey(column.Key) != verifies || column.Key == resultKey {
+			continue
+		}
+		switch KindOfColumn(column.Key) {
+		case LevelTestcase:
+			return column.Key
+		case LevelTestprocedure:
+			found = column.Key
+		}
+	}
+	return found
+}

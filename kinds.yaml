@@ -10,6 +10,7 @@ whitelist:
 - '*.tsx'
 - '*.sh'
 - Dockerfile
+- '*.gel'
 - '*.yml'
 - '*.yaml'
 blacklist:

@@ -1,0 +1,412 @@
+package rest
+
+import (
+	"bytes"
+	"encoding/json"
+	"fmt"
+	"io"
+	"net/http"
+	"net/url"
+	"strings"
+	"time"
+
+	"github.com/geldata/gel-go/geltypes"
+
+	"github.com/treporting/trace/storage"
+)
+
+// Reporter is a running reporter-trace an extractor hands what it read to
+// over the REST API, instead of a storage: the reporter keeps it in the
+// storage it answers from.
+//
+//	The same calls as gel and sqlite, storages.Import, so an extractor
+//	writes the same way into each. Each call is one request under /import,
+//	as rest-api.json names them, and what goes over it is a list
+//	of one kind of object - the storages here are
+//	split the same way. A write answers the list with
+//	the id each object got, and the next call names that id: the ids are the
+//	storage's, the reporter's, never this side's.
+//
+// @implements SR_19@1.1.1
+type Reporter struct {
+	base   string
+	client *http.Client
+}
+
+var _ storage.Import = (*Reporter)(nil)
+
+// NewReporter is the reporter at base, e.g. http://localhost:8086 - the
+// address its viewer calls, without /api/v1.
+func NewReporter(base string) *Reporter {
+
+	return &Reporter{base: strings.TrimSuffix(base, "/") + "/api/v1/import",
+		client: &http.Client{Timeout: 10 * time.Minute}}
+}
+
+// send is one request, and the answer to it where the status is 200.
+func (r *Reporter) send(method, path string, query url.Values, body []byte) ([]byte, error) {
+
+	target := r.base + path
+	if len(query) > 0 {
+		target += "?" + query.Encode()
+	}
+	request, err := http.NewRequest(method, target, bytes.NewReader(body))
+	if err != nil {
+		return nil, err
+	}
+	if body != nil {
+		request.Header.Set("Content-Type", "application/json")
+	}
+	response, err := r.client.Do(request)
+	if err != nil {
+		return nil, err
+	}
+	defer func() { _ = response.Body.Close() }()
+	answer, err := io.ReadAll(response.Body)
+	if err != nil {
+		return nil, err
+	}
+	if response.StatusCode != http.StatusOK {
+		return nil, fmt.Errorf("%s %s: %d %s", method, target, response.StatusCode, strings.TrimSpace(string(answer)))
+	}
+	return answer, nil
+}
+
+// write sends objects of one type and sets the id each got.
+func write[T any](r *Reporter, path string, query url.Values, objects []*T, id func(*T) *geltypes.UUID) error {
+
+	body, err := storage.MarshalStored(objects)
+	if err != nil {
+		return err
+	}
+	answer, err := r.send(http.MethodPut, path, query, body)
+	if err != nil {
+		return err
+	}
+	written, err := storage.UnmarshalStored[T](answer)
+	if err != nil {
+		return fmt.Errorf("PUT %s: %w", path, err)
+	}
+	if len(written) != len(objects) {
+		return fmt.Errorf("PUT %s: %d sent, %d written", path, len(objects), len(written))
+	}
+	for i := range objects {
+		*id(objects[i]) = *id(&written[i])
+	}
+	return nil
+}
+
+// find is what the reporter's storage holds of one type for a query.
+func find[T any](r *Reporter, path string, query url.Values) ([]T, error) {
+
+	answer, err := r.send(http.MethodGet, path, query, nil)
+	if err != nil {
+		return nil, err
+	}
+	return storage.UnmarshalStored[T](answer)
+}
+
+// findOne hands the one object found to take, and says whether there is one.
+//
+//	take sets what gel's find sets, the id and no more - a baseline its span
+//	too - so the caller's object is left as it would be by gel or sqlite.
+func findOne[T any](r *Reporter, path string, query url.Values, take func(T)) (bool, error) {
+
+	all, err := find[T](r, path, query)
+	switch {
+	case err != nil:
+		return false, err
+	case len(all) == 0:
+		return false, nil
+	case len(all) > 1:
+		return false, fmt.Errorf("GET %s: %d of it", path, len(all))
+	}
+	take(all[0])
+	return true, nil
+}
+
+func (r *Reporter) link(kind string, from, to geltypes.UUID) error {
+
+	body, err := json.Marshal([]storage.Link{{From: storage.End{ID: from}, To: storage.End{ID: to}}})
+	if err != nil {
+		return err
+	}
+	_, err = r.send(http.MethodPut, "/links/"+kind, nil, body)
+	return err
+}
+
+func (r *Reporter) remove(path, level string) (int, error) {
+
+	query := url.Values{}
+	if level != "" {
+		query.Set("level", level)
+	}
+	answer, err := r.send(http.MethodDelete, path, query, nil)
+	if err != nil {
+		return 0, err
+	}
+	var deleted storage.ImportCount
+	if err := json.Unmarshal(answer, &deleted); err != nil {
+		return 0, fmt.Errorf("DELETE %s: %w", path, err)
+	}
+	return deleted.Count, nil
+}
+
+// digests is the digest of each object of a kind in one release and
+// library, by its key. library is named even where it is empty: then it is
+// the objects of no library, and not those of every one.
+func digests[T any](r *Reporter, path, organization, project, release, library string,
+	digest func(T) (string, string)) (map[string]string, error) {
+
+	all, err := find[T](r, path, url.Values{"organization": {organization}, "project": {project},
+		"release": {release}, "library": {library}})
+	if err != nil {
+		return nil, err
+	}
+	digests := map[string]string{}
+	for _, object := range all {
+		key, value := digest(object)
+		digests[key] = value
+	}
+	return digests, nil
+}
+
+//
+// finds
+//
+
+func (r *Reporter) FindProject(project *storage.EdgedbProject) (bool, error) {
+
+	return findOne(r, "/projects", url.Values{"organization": {project.Organization}, "name": {project.Name}},
+		func(found storage.EdgedbProject) { project.ID = found.ID })
+}
+
+func (r *Reporter) FindSystem(system *storage.EdgedbSystem) (bool, error) {
+
+	return findOne(r, "/systems", url.Values{"organization": {system.Organization}, "name": {system.Name}},
+		func(found storage.EdgedbSystem) { system.ID = found.ID })
+}
+
+func (r *Reporter) FindBaseline(baseline *storage.EdgedbBaseline) (bool, error) {
+
+	return findOne(r, "/baselines", url.Values{"organization": {baseline.Organization}, "project": {baseline.Project},
+		"name": {baseline.Name}},
+		func(found storage.EdgedbBaseline) {
+			baseline.ID, baseline.StartAt, baseline.EndAt = found.ID, found.StartAt, found.EndAt
+		})
+}
+
+func (r *Reporter) FindComponent(component *storage.EdgedbComponent) (bool, error) {
+
+	return findOne(r, "/components", url.Values{"organization": {component.Organization},
+		"project": {component.Project}, "release": {component.Release}, "name": {component.Name}},
+		func(found storage.EdgedbComponent) { component.ID = found.ID })
+}
+
+func (r *Reporter) FindRequirements(organization string, projects []string, release, key, level string) (
+	[]storage.EdgedbRequirement, error) {
+
+	return find[storage.EdgedbRequirement](r, "/requirements", url.Values{"organization": {organization},
+		"project": projects, "release": {release}, "key": {key}, "level": {level}})
+}
+
+func (r *Reporter) CodeDigests(organization, project, release, library string) (map[string]string, error) {
+
+	return digests(r, "/code", organization, project, release, library,
+		func(code storage.EdgedbCode) (string, string) { return code.ObjectKey, code.Digest })
+}
+
+func (r *Reporter) TestDigests(organization, project, release, library string) (map[string]string, error) {
+
+	return digests(r, "/testprocedures", organization, project, release, library,
+		func(test storage.EdgedbTest) (string, string) { return test.ObjectKey, test.Digest })
+}
+
+// Find reads the objects of a kind the narrowing takes into all, a pointer
+// to a slice of the kind's type.
+func (r *Reporter) Find(kind string, narrowing storage.Narrowing, all any) error {
+
+	query := url.Values{}
+	for key, value := range map[string]string{"organization": narrowing.Organization, "release": narrowing.Release,
+		"key": narrowing.Key, "level": narrowing.Level, "name": narrowing.Name} {
+		if value != "" {
+			query.Set(key, value)
+		}
+	}
+	if len(narrowing.Projects) > 0 {
+		query["project"] = narrowing.Projects
+	}
+	if narrowing.Library != nil {
+		query.Set("library", *narrowing.Library)
+	}
+	answer, err := r.send(http.MethodGet, "/"+kind, query, nil)
+	if err != nil {
+		return err
+	}
+	if err := storage.UnmarshalStoredInto(answer, all); err != nil {
+		return fmt.Errorf("GET /%s: %w", kind, err)
+	}
+	return nil
+}
+
+func (r *Reporter) ReadHeader(organization, project string) ([]storage.EdgedbHeader, error) {
+
+	return find[storage.EdgedbHeader](r, "/head", url.Values{"organization": {organization}, "project": {project}})
+}
+
+//
+// writes
+//
+
+func (r *Reporter) WriteProject(project *storage.EdgedbProject) error {
+	return write(r, "/projects", nil, []*storage.EdgedbProject{project},
+		func(o *storage.EdgedbProject) *geltypes.UUID { return &o.ID })
+}
+
+func (r *Reporter) WriteSystem(system *storage.EdgedbSystem) error {
+	return write(r, "/systems", nil, []*storage.EdgedbSystem{system},
+		func(o *storage.EdgedbSystem) *geltypes.UUID { return &o.ID })
+}
+
+func (r *Reporter) WriteBaseline(baseline *storage.EdgedbBaseline) error {
+	return write(r, "/baselines", nil, []*storage.EdgedbBaseline{baseline},
+		func(o *storage.EdgedbBaseline) *geltypes.UUID { return &o.ID })
+}
+
+func (r *Reporter) WriteComponent(component *storage.EdgedbComponent) error {
+	return write(r, "/components", nil, []*storage.EdgedbComponent{component},
+		func(o *storage.EdgedbComponent) *geltypes.UUID { return &o.ID })
+}
+
+func (r *Reporter) WriteArtifact(artifact *storage.EdgedbArtifact) error {
+	return write(r, "/artifacts", nil, []*storage.EdgedbArtifact{artifact},
+		func(o *storage.EdgedbArtifact) *geltypes.UUID { return &o.ID })
+}
+
+func (r *Reporter) WriteRequirement(requirement *storage.EdgedbRequirement) error {
+	return write(r, "/requirements", nil, []*storage.EdgedbRequirement{requirement},
+		func(o *storage.EdgedbRequirement) *geltypes.UUID { return &o.ID })
+}
+
+// WriteTestcase writes a test case or a test procedure, each to its kind:
+// the level says which, as it says it to gel.
+func (r *Reporter) WriteTestcase(test *storage.EdgedbTest) error {
+
+	path := "/testcases"
+	if storage.KindOfKey(test.Level) == storage.LevelTestprocedure {
+		path = "/testprocedures"
+	}
+	return write(r, path, nil, []*storage.EdgedbTest{test},
+		func(o *storage.EdgedbTest) *geltypes.UUID { return &o.ID })
+}
+
+func (r *Reporter) WriteTestresult(result *storage.EdgedbTestresult) error {
+	return write(r, "/testresults", nil, []*storage.EdgedbTestresult{result},
+		func(o *storage.EdgedbTestresult) *geltypes.UUID { return &o.ID })
+}
+
+func (r *Reporter) WriteHazardBatch(hazards []*storage.EdgedbHazard) error {
+	return write(r, "/hazards", nil, hazards,
+		func(o *storage.EdgedbHazard) *geltypes.UUID { return &o.ID })
+}
+
+func (r *Reporter) WriteCodeBatch(pieces []*storage.EdgedbCode) error {
+	return write(r, "/code", nil, pieces,
+		func(o *storage.EdgedbCode) *geltypes.UUID { return &o.ID })
+}
+
+// WriteHeader writes the columns of a head, each naming its organization
+// and project.
+func (r *Reporter) WriteHeader(organization, project string, columns []storage.EdgedbHeader) error {
+
+	all := make([]*storage.EdgedbHeader, len(columns))
+	for i := range columns {
+		column := columns[i]
+		column.Organization, column.Project = organization, project
+		all[i] = &column
+	}
+	return write(r, "/head", nil, all, func(o *storage.EdgedbHeader) *geltypes.UUID { return &o.ID })
+}
+
+//
+// links
+//
+
+func (r *Reporter) InsertLinkProjectProject(vehicle, subsystem storage.EdgedbProject) error {
+	return r.link("project-project", vehicle.ID, subsystem.ID)
+}
+
+func (r *Reporter) InsertLinkSystemProject(system storage.EdgedbSystem, project storage.EdgedbProject) error {
+	return r.link("system-project", system.ID, project.ID)
+}
+
+func (r *Reporter) InsertLinkBaselineProject(baseline storage.EdgedbBaseline, project storage.EdgedbProject) error {
+	return r.link("baseline-project", baseline.ID, project.ID)
+}
+
+func (r *Reporter) InsertLinkBaselineBaseline(release, library storage.EdgedbBaseline) error {
+	return r.link("baseline-baseline", release.ID, library.ID)
+}
+
+func (r *Reporter) InsertLinkComponentComponent(component, unit storage.EdgedbComponent) error {
+	return r.link("component-component", component.ID, unit.ID)
+}
+
+func (r *Reporter) InsertLinkArtifactBaseline(artifact storage.EdgedbArtifact, baseline storage.EdgedbBaseline) error {
+	return r.link("artifact-baseline", artifact.ID, baseline.ID)
+}
+
+func (r *Reporter) InsertLinkArtifactSystem(artifact storage.EdgedbArtifact, system storage.EdgedbSystem) error {
+	return r.link("artifact-system", artifact.ID, system.ID)
+}
+
+func (r *Reporter) InsertLinkRequirement(parent, child storage.EdgedbRequirement) error {
+	return r.link("requirement-requirement", parent.ID, child.ID)
+}
+
+func (r *Reporter) InsertLinkRequirementTestcase(requirement storage.EdgedbRequirement, test storage.EdgedbTest) error {
+	return r.link("requirement-testcase", requirement.ID, test.ID)
+}
+
+func (r *Reporter) InsertLinkTestprocedureTestcase(procedure, testcase storage.EdgedbTest) error {
+	return r.link("testprocedure-testcase", procedure.ID, testcase.ID)
+}
+
+func (r *Reporter) InsertLinkTestcaseTestresult(test storage.EdgedbTest, result storage.EdgedbTestresult) error {
+	return r.link("testcase-testresult", test.ID, result.ID)
+}
+
+func (r *Reporter) InsertLinkRequirementCode(requirement storage.EdgedbRequirement, code storage.EdgedbCode) error {
+	return r.link("requirement-code", requirement.ID, code.ID)
+}
+
+func (r *Reporter) InsertLinkHazardHazard(hazard, measure storage.EdgedbHazard) error {
+	return r.link("hazard-hazard", hazard.ID, measure.ID)
+}
+
+func (r *Reporter) InsertLinkHazardRequirement(measure storage.EdgedbHazard, requirement storage.EdgedbRequirement) error {
+	return r.link("hazard-requirement", measure.ID, requirement.ID)
+}
+
+//
+// deletes
+//
+
+func (r *Reporter) DeleteRequirement(level string) (int, error) {
+	return r.remove("/requirements", level)
+}
+func (r *Reporter) DeleteTestcase(level string) (int, error) { return r.remove("/testcases", level) }
+func (r *Reporter) DeleteTestprocedure(level string) (int, error) {
+	return r.remove("/testprocedures", level)
+}
+func (r *Reporter) DeleteHazard(level string) (int, error) { return r.remove("/hazards", level) }
+func (r *Reporter) DeleteTestresult(level string) (int, error) {
+	return r.remove("/testresults", level)
+}
+func (r *Reporter) DeleteCode() (int, error)      { return r.remove("/code", "") }
+func (r *Reporter) DeleteComponent() (int, error) { return r.remove("/components", "") }
+func (r *Reporter) DeleteArtifact() (int, error)  { return r.remove("/artifacts", "") }
+func (r *Reporter) DeleteBaseline() (int, error)  { return r.remove("/baselines", "") }
+func (r *Reporter) DeleteSystem() (int, error)    { return r.remove("/systems", "") }
+func (r *Reporter) DeleteProject() (int, error)   { return r.remove("/projects", "") }
+func (r *Reporter) DeleteHeader() (int, error)    { return r.remove("/head", "") }

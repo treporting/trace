@@ -1,0 +1,191 @@
+package storage
+
+import (
+	"slices"
+	"strings"
+)
+
+// CodeInTrace is a function of the code tab: the requirements it implements,
+// as the tree reached them, and everything that stands above those.
+type CodeInTrace struct {
+	Code *EdgedbCode
+
+	//	the SWE.3 it implements, each once
+	Designs []*EdgedbRequirement
+
+	//	SWE.2 up to SYS.1, every requirement on a way down to one of them,
+	//	each once
+	Above []*EdgedbRequirement
+}
+
+// CodesOfTree is every function under a tree, in the order the walk meets
+// them, each with the chain above it.
+//
+//	Walked downwards, because that is the direction the tree is linked in: a
+//	requirement knows what is refined out of it, and the copy a Source hands
+//	out carries no childOf. The way down is the chain up, so each function
+//	takes the path that led to it. A requirement shared by two parents is met
+//	once per parent, and both parents belong to the chain - the identity and
+//	not the pointer tells them apart, because a copy of the tree can hold the
+//	same requirement twice.
+func CodesOfTree(roots []*EdgedbRequirement) []*CodeInTrace {
+
+	var order []*CodeInTrace
+	byCode := map[*EdgedbCode]*CodeInTrace{}
+	seen := map[*CodeInTrace]map[string]bool{}
+
+	adds := func(entry *CodeInTrace, list *[]*EdgedbRequirement, r *EdgedbRequirement) {
+		identity := RequirementIdentity(r)
+		if seen[entry][identity] {
+			return
+		}
+		seen[entry][identity] = true
+		*list = append(*list, r)
+	}
+
+	var path []*EdgedbRequirement
+	var walk func(r *EdgedbRequirement)
+	walk = func(r *EdgedbRequirement) {
+
+		for _, code := range r.ImplementedBy {
+			entry := byCode[code]
+			if entry == nil {
+				entry = &CodeInTrace{Code: code}
+				byCode[code] = entry
+				seen[entry] = map[string]bool{}
+				order = append(order, entry)
+			}
+			adds(entry, &entry.Designs, r)
+			for _, above := range path {
+				adds(entry, &entry.Above, above)
+			}
+		}
+
+		path = append(path, r)
+		for _, below := range r.ParentOf {
+			walk(below)
+		}
+		path = path[:len(path)-1]
+	}
+	for _, r := range roots {
+		walk(r)
+	}
+
+	return order
+}
+
+// OpensCode is whether a function opens a row of the code tab.
+//
+//	The filters of the first level, asked of the function itself, as
+//	testcaseSubjects asks a testcase: it carries feature, function, priority,
+//	safety and launch of the requirements it implements - see
+//	levelBuilder.function - and a SWE.3 carries no feature at all. The
+//	component is the function's own, the unit see CodeInUnit.
+//
+// @implements SR_37@1.1.1
+func OpensCode(code *EdgedbCode, filterTrace FilterTrace) bool {
+
+	if !FilterWantedEntry(code.MFunction, filterTrace.Function) {
+		return false
+	}
+	if !FilterWantedEntry(code.MFeature, filterTrace.Feature) {
+		return false
+	}
+	if FilterChosen(filterTrace.Component) && code.Component != filterTrace.Component {
+		return false
+	}
+	if FilterChosen(filterTrace.Unit) && !CodeInUnit(code, filterTrace.Unit) {
+		return false
+	}
+
+	key := filterTrace.Header.KeyOf(code.Level)
+	return processFilterOnRequirements(key, FilterOnState(false, key, code.MStatus, filterTrace.Status),
+		code.MPlatformLaunch, "", code.MPriority, code.MSafety, filterTrace)
+}
+
+// CodeInUnit is whether a function stands in the unit.
+//
+//	A unit is a source file where the data says so - the tools repo,
+//	formats.md of specs-and-deploy-process: annotation/check/check.go is the
+//	function's own module. Generated data cuts units in the design, and there
+//	the unit is the module of the SWE.3 the function implements, as its own
+//	module is its file, src/unit-1-1-4-2.c, which names no unit. Either
+//	matches: a file is never the name of a generated unit. Decided 2026-11-13.
+//	The file is read from the key, file@function: the module_id of the tools
+//	repo is a hash over organization, project and path since 2026-11-19.
+//
+// @implements SR_37@1.1.1
+func CodeInUnit(code *EdgedbCode, unit string) bool {
+
+	return FileOfCode(code) == unit || slices.ContainsFunc(code.Implements,
+		func(design *EdgedbRequirement) bool { return design.ModuleID == unit })
+}
+
+// FileOfCode is the file a function stands in, read from its key,
+// file@function: annotation/check/check.go@Run stands in
+// annotation/check/check.go. A key without "@" is a file of its own.
+func FileOfCode(code *EdgedbCode) string {
+
+	file, _, _ := strings.Cut(code.ObjectKey, "@")
+	return file
+}
+
+// ProcessCode fills the table of the code tab: a row per function.
+//
+//	The row is its change against the library before, the SWE.3 it
+//	implements, and the chain above them up to SYS.1 with its hazards, every
+//	requirement with its tests and results - the trace upwards, which is what a reader of the
+//	code asks: what does this function stand for. The cells count as the
+//	requirements table counts them, so its summary and its csv come out the
+//	same way.
+//
+// @implements SR_20@1.1.1
+func ProcessCode(verbose bool, outputTable *EdgedbTraceTable, codes []*CodeInTrace, filterTrace FilterTrace) {
+
+	for _, entry := range codes {
+
+		if !OpensCode(entry.Code, filterTrace) {
+			continue
+		}
+
+		outputTable.Rows = append(outputTable.Rows, newTraceRow(entry.Code.ObjectKey))
+		at := len(outputTable.Rows) - 1
+
+		//	and below it the row of its keys, each with its state, as the
+		//	requirements table has one per requirement: the user's call of
+		//	2026-11-18 - the counts alone said how many and not which
+		detail := newTraceRow("")
+
+		writes := func(key, name, state string) {
+			if !filterTrace.Header.Has(key) {
+				return
+			}
+			if !hasName(detail.Names[key], name) {
+				detail.Names[key] += name + ","
+				detail.States[key] += FilterOnState(false, key, state, filterTrace.Status) + ","
+			}
+			row := &outputTable.Rows[at]
+			if strings.Contains(row.Names[key], name+",") {
+				return
+			}
+			row.Names[key] += name + ","
+			row.States[key] = addStateToFeatureRow(row.States[key], state, filterTrace.Status)
+		}
+
+		writes(filterTrace.Header.KeyOf(entry.Code.Level), entry.Code.ObjectKey, entry.Code.MStatus)
+
+		for _, r := range append(append([]*EdgedbRequirement{}, entry.Above...), entry.Designs...) {
+			writes(filterTrace.Header.KeyOf(r.Level), r.ObjectKey, r.MStatus)
+
+			//	the measure and the hazard above a SYS.1
+			filterTrace.writeAbove(outputTable, at, &detail, r)
+
+			//	and its tests - SWE.4 of the SWE.3, and up the chain to VAL.1
+			//	of the SYS.1, as the requirements table entered at SYS.1
+			//	shows them. Only SWE.4 until the user missed the rest on
+			//	2026-11-11.
+			_, _ = addTestsTo(verbose, "-", outputTable, &detail, at, r.TestedBy, filterTrace)
+		}
+		outputTable.Rows = append(outputTable.Rows, detail)
+	}
+}
