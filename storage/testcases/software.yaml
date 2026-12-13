@@ -52,7 +52,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_21@1.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_6
@@ -62,7 +62,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_21@1.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_7
@@ -143,13 +143,13 @@ testcases:
   verification_method:
   - review
 - object_key: TC_15
-  object_version: '1.1.1'
-  object_text: 'a feature with no object below it on a level: its count on that level is zero, not
-    missing'
+  object_version: '2.1.1'
+  object_text: 'a feature with no object below it on a level: no cell on that level, and no count of
+    none'
   design_technique: equivalence partitioning
   target_ids:
   - SR_25@1.1.1
-  status: approved
+  status: draft
   verification_method:
   - review
 - object_key: TC_16
@@ -381,7 +381,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_38@1.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_40
@@ -502,23 +502,23 @@ testcases:
   verification_method:
   - review
 - object_key: TC_52
-  object_version: '1.1.1'
-  object_text: 'a request with no process reference model: the chain is the one of ASPICE with 20
-    steps'
+  object_version: '2.1.1'
+  object_text: 'a request with no process reference model: the chain is the one of ASPICE with 27
+    steps of the V, 29 with the two of risk'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_48@1.1.1
-  status: approved
+  - SR_48@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_53
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a request with a process reference model: the chain is the longest of that model,
     with a level each for source code and object code coverage'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_48@1.1.1
-  status: approved
+  - SR_48@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_54
