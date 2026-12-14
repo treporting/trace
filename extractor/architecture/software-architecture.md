@@ -9,12 +9,13 @@ document is written for whoever builds and tests extractor-trace.
 
 | Component | What it does | Software requirements |
 |---|---|---|
-| configuration | takes the configuration - the file through connector-configuration -, checks it before any file is read, chooses the libraries and the folder of a subsystem, takes the releases of the libraries, the mapping of the fields and the priorities and safety classes of a project, and writes to the storage of the mode it names or to a running reporter | SR_1 to SR_4, SR_29 to SR_35 |
+| configuration | takes the configuration - the file through connector-configuration -, checks it before any file is read, chooses the libraries and the folder of a subsystem, takes the releases of the libraries, the mapping of the fields, the priorities and safety classes and the head of a project, and writes to the storage of the mode it names or to a running reporter | SR_1 to SR_4, SR_29 to SR_35, SR_41 |
 | plug-ins | runs the extraction: starts a package for each kind of content through connector-process, names each library before its files, hands each package the files of its kind, fetched once, makes the links once a baseline is complete, and ends with an error where a library or a package failed | SR_6 to SR_8, SR_36 to SR_39 |
 | requirements | hands every requirement read | SR_9 |
 | tests | hands every test case, test procedure and test result read | SR_10 |
 | code | hands every piece of code that names the requirements it implements | SR_11 |
 | links | hands every link read with its two ends | SR_12 |
+| hazards | hands every hazard, threat and measure read with its links | SR_42 |
 | work products | hands each file read as a work product | SR_13 |
 | reviews | hands the status, the reviews and the findings of the customer per work product | SR_14 to SR_16 |
 | as read | hands every value as the file holds it, with its mapped (`M`) and intermediate (`I`) value | SR_17, SR_18, SR_24 to SR_28 |
@@ -29,8 +30,8 @@ document is written for whoever builds and tests extractor-trace.
   in the repo connector.
 - the files (ARC_15) and the content (ARC_297) from connector-SYSTEM: plug-ins asks the connector
   of a system for the libraries, their files and their content; the connector gives access only.
-- the information (ARC_16) towards the storage: requirements, tests, code, links, work products and
-  reviews hand over it.
+- the information (ARC_16) towards the storage: requirements, tests, code, links, hazards, work products
+  and reviews hand over it.
 - configuration hands plug-ins the configuration and as read the mapping; plug-ins hands each
   package the files of its kind; as read derives the values every package hands; integrity counts
   what every package read and refused.
@@ -40,7 +41,7 @@ document is written for whoever builds and tests extractor-trace.
 configuration takes the configuration, its file through connector-configuration, and checks it.
 plug-ins asks the connector of the system for each library the configuration chooses, names it, and
 hands the packages its files, library by library. Each package - requirements, tests, code, links,
-work products and reviews - reads its kind of object; as read gives every value its mapped and
+hazards, work products and reviews - reads its kind of object; as read gives every value its mapped and
 intermediate form, and integrity keeps count of what was read and what was not.
 
 ## Change history
@@ -55,3 +56,4 @@ intermediate form, and integrity keeps count of what was read and what was not.
 | 6.1.1 | 2026-12-10 | configuration: the storage or a running reporter, SR_32 | #167 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 7.1.1 | 2026-12-11 | the run of the extraction, after the connector gives access only: SR_33 to SR_39; the connector as an interface | #181 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 8.1.1 | 2026-12-12 | the file of the configuration through connector-configuration, the start of a package through connector-process; SR_5 obsolete | #198 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 9.1.1 | 2026-12-14 | configuration: the head of a project, SR_41; hazards, a component of its own, SR_42 | #243 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
