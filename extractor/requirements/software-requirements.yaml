@@ -89,15 +89,15 @@ requirements:
   verification_method:
   - test
 - object_key: SR_8
-  object_version: '1.5.1'
+  object_version: '1.6.1'
   component: plug-ins
   object_text: make what spans several files - a link - once the last file of a baseline is handed over
   source_ids:
-  - ARC_66@4.1.1
+  - ARC_66@5.1.1
   - ARC_64@5.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_9
@@ -142,7 +142,7 @@ requirements:
   object_text: hand every link read with its type and its two ends, and say how many links it read
     whose end is missing
   source_ids:
-  - ARC_66@4.1.1
+  - ARC_66@5.1.1
   priority: 'medium'
   safety: ''
   status: draft
