@@ -245,12 +245,12 @@ requirements:
   verification_method:
   - test
 - object_key: SR_21
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   component: process
   object_text: take the level the trace starts at, or the level counted, by its key as the head of
     the project names it
   source_ids:
-  - ARC_46@3.1.1
+  - ARC_46@4.1.1
   priority: 'medium'
   safety: ''
   status: approved
@@ -429,12 +429,12 @@ requirements:
   verification_method:
   - test
 - object_key: SR_36
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   component: process
   object_text: hand the levels of a project and their names as the head the data set holds for that
     project gives them, and those of ASPICE where it holds none
   source_ids:
-  - ARC_46@3.1.1
+  - ARC_46@4.1.1
   - ARC_160@2.1.1
   priority: 'medium'
   safety: ''
