@@ -186,8 +186,8 @@ jobs:
         working-directory: .tools
         run: go run ./link/cmd/linkcheck -root .. -above ../.above -kinds ../kinds.yaml
   #	whether the pull request changes anything but specification: requirements, test cases,
-  #	architecture, review results and *.md; where it changes nothing else, or the files cannot be
-  #	found, test says so - true runs the tests
+  #	architecture, review results, *.md and documents.yaml; where it changes nothing else, or the
+  #	files cannot be found, test says so - true runs the tests
   changes:
     runs-on: ubuntu-latest
     outputs:
@@ -208,7 +208,7 @@ jobs:
             test=false
             while IFS= read -r file; do
               case "$file" in
-                */requirements/*|*/testcases/*|*/architecture/*|reviews/*|*.md) ;;
+                */requirements/*|*/testcases/*|*/architecture/*|reviews/*|*.md|documents.yaml) ;;
                 *) test=true; break ;;
               esac
             done <<< "$files"
