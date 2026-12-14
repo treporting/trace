@@ -576,9 +576,9 @@ type EdgedbProject struct {
 	ConsistOf []*EdgedbBaseline `gel:"consistOf" json:"consistOf,omitempty"`
 	StoredAt  []*EdgedbSystem   `gel:"storedAt" json:"storedAt,omitempty"`
 
-	//	the project tree: a vehicle project is split into subsystems
+	//	the project tree: an rproject is split into subsystems
 	//
-	//	Only ParentOf is filled - a vehicle project names its subsystems - the
+	//	Only ParentOf is filled - an rproject names its subsystems - the
 	//	way EdgedbComponent carries the design tree. ChildOf is declared
 	//	because the schema has it and a reader may ask for it; writing a link
 	//	from both ends is the same link said twice, and a json of the pair
@@ -587,14 +587,14 @@ type EdgedbProject struct {
 	ChildOf  []*EdgedbProject `gel:"childOf" json:"-"`
 }
 
-// EdgedbHeader is one column of the trace table's head of one vehicle project.
+// EdgedbHeader is one column of the trace table's head of one rproject.
 //
 //	The head is a flat list: one row per column, in the order At gives, with
 //	the organization and the project in front - the shape the settings
 //	database keeps its lists in.
 //
 //	Project is the rproject, the way it is on every other type here. A head is
-//	valid for a vehicle project: not for a release and not for a library, so
+//	valid for an rproject: not for a release and not for a library, so
 //	the head is the same for every release of a project, and that is what
 //	makes two of them comparable.
 type EdgedbHeader struct {

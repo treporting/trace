@@ -552,7 +552,7 @@ func (l Level) Key() string {
 // Header is the head of the generated data: the columns of ASPICE of the
 // levels the configuration generates, and no other.
 //
-//	One head for every vehicle project the generator makes. A column of
+//	One head for every rproject the generator makes. A column of
 //	ASPICE the configuration has no level for - SWE.4 TP, the object code -
 //	holds no object, and a head that named it would show an empty column.
 //	Read off the levels of the configuration - the hazards and the clauses

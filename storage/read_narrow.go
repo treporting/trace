@@ -42,9 +42,9 @@ type ReadScope struct {
 
 	//	the projects a requirement may belong to
 	//
-	//	A vehicle project and its subsystems, because a release holds the work
-	//	of both: hierarchyOf places a requirement under the vehicle project its
-	//	own project belongs to, so filtering on the vehicle project alone drops
+	//	An rproject and its subsystems, because a release holds the work
+	//	of both: hierarchyOf places a requirement under the rproject its
+	//	own project belongs to, so filtering on the rproject alone drops
 	//	every subsystem row. ProjectsOfRProject answers the set.
 	Projects []string
 
@@ -693,7 +693,7 @@ func (s *Storage) ReadScopedReduced(scope ReadScope, types ReadTypes) (Synthetic
 //
 //	None for a key no column has, and for the empty one. It was all
 //	three until 2026-10-15, called the honest answer to a question about
-//	nothing - but it read every table of the vehicle project to throw every
+//	nothing - but it read every table of the rproject to throw every
 //	row away, and an empty answer came back as if the data were empty. A
 //	route refuses such a level before it reads; this is what is left when one
 //	does not.

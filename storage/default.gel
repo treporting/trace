@@ -606,7 +606,7 @@ module default {
 		required safeties: str { default := ''; };
 		#
 		# links
-		# the project tree: a vehicle project is split into subsystems
+		# the project tree: an rproject is split into subsystems
 		#
 		# Both directions are declared and only parentOf is written, the way
 		# Component declares the design tree it is cut into units along.
@@ -629,7 +629,7 @@ module default {
 		#
 		index on (.organization);
 	}
-	# The trace table's head of one vehicle project, as a flat list.
+	# The trace table's head of one rproject, as a flat list.
 	#
 	# One row per column and nothing nested, the way the settings database
 	# carries its own lists - see ComponentRow of the settings. A
@@ -642,7 +642,7 @@ module default {
 	# row here.
 	type Header {
 		required organization: std::str;
-		# the vehicle project, which is what a head is valid for
+		# the rproject, which is what a head is valid for
 		#
 		# Called project, the way every other type here calls it that, and it
 		# is the rproject: not a release and not a library. The head is the

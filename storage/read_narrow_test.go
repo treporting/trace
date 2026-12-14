@@ -114,7 +114,7 @@ func Test_ReadRoots_AreTheRootsOfThatRelease(t *testing.T) {
 	for _, o := range whole.Organizations {
 		for _, rp := range o.RProjects {
 
-			//	the vehicle project and its subsystems, which is what a release
+			//	the rproject and its subsystems, which is what a release
 			//	holds the work of
 			projects := []string{rp.Name}
 			for _, lp := range rp.LProjects {

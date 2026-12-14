@@ -440,15 +440,15 @@ func (s *Storage) hangLinks(data *SyntheticDataModel, testresults []EdgedbTestre
 // hierarchyOf rebuilds Organization -> RProject -> {Releases, LProjects}.
 //
 //	Out of the Project rows and the baselines, which is where it is: a project
-//	says whether it is a vehicle project or a subsystem and which vehicle
-//	project it belongs to, and a baseline says whether it is a release or a
+//	says whether it is an rproject or a subsystem and which
+//	rproject it belongs to, and a baseline says whether it is a release or a
 //	library and what span it covers.
 //
 //	It was not there until 2026-10-12. The relation lived in the names - a
 //	subsystem was "o-1.rp-1.lp-1" under "o-1.rp-1" - and when the names became
 //	flat the only way left was over the baselines, which cannot answer it: a
 //	library baseline names its release, a release baseline names its project,
-//	and "R110" was then the first release of every vehicle project of an
+//	and "R110" was then the first release of every rproject of an
 //	organization. On medium all four subsystems came back as belonging to both.
 //
 //	The requirements of a release are its roots, the way the generator appends
@@ -464,7 +464,7 @@ func hierarchyOf(data *SyntheticDataModel) []Organization {
 		}
 	}
 
-	//	which vehicle project each project belongs to, and which are subsystems
+	//	which rproject each project belongs to, and which are subsystems
 	rprojectOf := map[string]string{}
 	subsystems := map[string][]string{}
 	var organizations []string
@@ -480,7 +480,7 @@ func hierarchyOf(data *SyntheticDataModel) []Organization {
 			continue
 		}
 
-		//	a vehicle project belongs to itself, and names its subsystems
+		//	an rproject belongs to itself, and names its subsystems
 		rprojectOf[project.Organization+"|"+project.Name] = project.Name
 
 		key := project.Organization + "|" + project.Name
@@ -505,7 +505,7 @@ func hierarchyOf(data *SyntheticDataModel) []Organization {
 		}
 	}
 
-	//	the roots of each release, under the vehicle project the requirement's
+	//	the roots of each release, under the rproject the requirement's
 	//	own project belongs to
 	rootsOf := map[string][]*EdgedbRequirement{}
 	for _, requirement := range data.Requirements {
@@ -539,7 +539,7 @@ func hierarchyOf(data *SyntheticDataModel) []Organization {
 			//	a constant here would claim columns the data may not carry
 			rproject := RProject{Name: rprojectName}
 
-			//	the releases of this vehicle project, in the order they ran
+			//	the releases of this rproject, in the order they ran
 			var releaseNames []string
 			for key := range releaseSpan {
 				if prefix := organizationName + "|" + rprojectName + "|"; len(key) > len(prefix) &&

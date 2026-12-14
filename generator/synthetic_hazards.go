@@ -24,7 +24,7 @@ import (
 //	are counted on their own, so not one number of the trees moves - their
 //	components, their stream halves and their shared SYS.2 hang on it.
 //
-//	They are kept in one hazard log per vehicle project - one module, in
+//	They are kept in one hazard log per rproject - one module, in
 //	codebeamer (s-9) - which gains a revision in every release, the user's
 //	call: an artifact a release, numbered on. Within the log the hazards
 //	and measures are counted from one, HL:1, HL:2, the way a module counts
@@ -109,7 +109,7 @@ func (b *levelBuilder) BuildHazards(release *storage.Release, ctx buildContext) 
 	}
 }
 
-// the prefix of the hazard log: one module per vehicle project, in
+// the prefix of the hazard log: one module per rproject, in
 // codebeamer, its store, module and path those the configuration file gives
 // the hazards
 const hazardPrefix = "HL"

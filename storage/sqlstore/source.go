@@ -12,7 +12,7 @@ import (
 // answers out of gel.
 //
 //	Each method reads what Branch reads and narrows as Branch narrows - the
-//	scope is the organization and the projects of the vehicle project, and
+//	scope is the organization and the projects of the rproject, and
 //	where a release or a library is named, those - so that what a route
 //	makes of the rows does not depend on the store. Where Branch sorts, this
 //	does not: the rows come back in the order they were written, which is the
@@ -106,7 +106,7 @@ func (s Source) Artifacts(organization string) ([]*storage.EdgedbArtifact, error
 	return list[storage.EdgedbArtifact](l, tableArtifact), nil
 }
 
-// readScopeOf is the organization and the projects of the vehicle project,
+// readScopeOf is the organization and the projects of the rproject,
 // as Branch.readScopeOf.
 func (s Source) readScopeOf(scope storage.FilterTrace) (storage.ReadScope, error) {
 
@@ -219,7 +219,7 @@ func (s Source) Hazards(scope storage.FilterTrace) ([]*storage.EdgedbHazard, err
 	return top, nil
 }
 
-// ScopedReduced is the objects of the organization and the vehicle project,
+// ScopedReduced is the objects of the organization and the rproject,
 // every release and library, of the types this set names - see
 // Branch.ScopedReduced. Whole objects, not reduced: the columns are read in
 // one statement either way.
@@ -236,7 +236,7 @@ func (s Source) ScopedReduced(scope storage.FilterTrace, types storage.ReadTypes
 	return data, nil
 }
 
-// Header is the head the store holds for a vehicle project, or that of
+// Header is the head the store holds for an rproject, or that of
 // HeaderASPICE where it holds none - see Branch.Header.
 func (s Source) Header(organization, rproject string) ([]storage.EdgedbHeader, error) {
 
@@ -257,7 +257,7 @@ func (s Source) Header(organization, rproject string) ([]storage.EdgedbHeader, e
 	return storage.CompleteHead(stored)
 }
 
-// LevelCounts is how many objects of each level the vehicle project's data
+// LevelCounts is how many objects of each level the rproject's data
 // carries, as Branch.LevelCounts counts them.
 func (s Source) LevelCounts(organization, rproject string) (map[string]int, error) {
 

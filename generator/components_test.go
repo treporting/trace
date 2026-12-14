@@ -976,14 +976,14 @@ func Test_AnArtifactSaysItsCategory(t *testing.T) {
 // baselines - SWE.1, SWE.2 - made a second copy of every release under the
 // subsystem. The two were identical in every field, so nothing went wrong and
 // nothing said anything either, and the baselines table showed each release
-// twice. A release belongs to the vehicle project, a library to the subsystem.
+// twice. A release belongs to the rproject, a library to the subsystem.
 //
 // Under its project, and not under its name alone. From 2026-10-11 to
-// 2026-12-03 "R110" was the first release of every vehicle project of an
+// 2026-12-03 "R110" was the first release of every rproject of an
 // organization, and "v1.24.03.01" the first library of every subsystem that
 // closed one that week, because neither name carried what it belongs to. The
 // test said name alone until 2026-10-11, and passed because it ran on "small",
-// which has one vehicle project and one subsystem. On "medium" 25 of 105 names
+// which has one rproject and one subsystem. On "medium" 25 of 105 names
 // stood for two baselines each. The names carry their parents' numbers again
 // since 2026-12-03, and a store is still free to name its baselines alike.
 // @implements TC_21@1.1.1
@@ -1190,7 +1190,7 @@ func Test_TheVehicleSideSitsUnderTheSystem(t *testing.T) {
 	//	the number in the name is filled, not left as a pattern
 	//
 	//	One per function for SYS.1 and one per subsystem for SYS.3. How many
-	//	that is depends on the preset - the first vehicle project is cut into
+	//	that is depends on the preset - the first rproject is cut into
 	//	one subsystem - so what is checked is that each number is a number and
 	//	that the functions give more than one.
 	kufu := map[string]bool{}
@@ -1224,7 +1224,7 @@ func Test_TheVehicleSideSitsUnderTheSystem(t *testing.T) {
 // it, and got both halves wrong. The name was made of the release -
 // "R110.lp-1" where an lproject was "LAA1" - and the count of
 // subsystems came from a variable the loop that sets it had left behind, so
-// the first vehicle project, which has one subsystem, got components for
+// the first rproject, which has one subsystem, got components for
 // three. Every one of the 1650 entries stood under a project that does not
 // exist, and nothing said so, because nothing looks a component up by its
 // project.

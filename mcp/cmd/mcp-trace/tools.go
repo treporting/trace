@@ -16,7 +16,7 @@ viewer-trace is the web GUI over that reporter; its tabs show the tables these t
 Each tool is named after a tab of viewer-trace; tell the user which tab and which filters show
 the same thing, so the user can check it there.
 
-- the user names at least the project (rproject, a vehicle project); projects lists them. The
+- the user names at least the project (rproject); projects lists them. The
   organization is set by the server and is never asked.
 - where nothing else is named, the latest baseline: the newest release of the rproject and the
   newest library that release delivered.
@@ -78,12 +78,12 @@ type systemsInput struct {
 }
 
 type baselinesInput struct {
-	RProject string `json:"rproject" jsonschema:"the project - a vehicle project, as configuration names it"`
+	RProject string `json:"rproject" jsonschema:"the project - an rproject, as configuration names it"`
 	Limit    int    `json:"limit,omitempty" jsonschema:"how many rows to answer at most, 100 if not named"`
 }
 
 type artifactsInput struct {
-	RProject string `json:"rproject" jsonschema:"the project - a vehicle project, as configuration names it"`
+	RProject string `json:"rproject" jsonschema:"the project - an rproject, as configuration names it"`
 	LProject string `json:"lproject,omitempty" jsonschema:"the subsystem of the rproject; the reporter chooses the first if not named"`
 	Baseline string `json:"baseline,omitempty" jsonschema:"a release or a library; the latest release and the latest library if not named"`
 	Process  string `json:"process,omitempty" jsonschema:"the process the levels of the artifacts are named in - automotive, airborne, railway, medical, industrial or software; the reporter's own if not named"`
@@ -91,7 +91,7 @@ type artifactsInput struct {
 }
 
 type maturityInput struct {
-	RProject string `json:"rproject" jsonschema:"the project - a vehicle project, as configuration names it"`
+	RProject string `json:"rproject" jsonschema:"the project - an rproject, as configuration names it"`
 	Release  string `json:"release,omitempty" jsonschema:"a release of the rproject; the latest if not named"`
 	LProject string `json:"lproject,omitempty" jsonschema:"the subsystem of the rproject; the reporter chooses the first if not named"`
 	Library  string `json:"library,omitempty" jsonschema:"a library of the lproject; the latest the release delivered if not named"`
@@ -109,7 +109,7 @@ type maturityInput struct {
 
 type requirementsInput struct {
 	View        string `json:"view,omitempty" jsonschema:"table - one row per requirement of the level, in one baseline - or chart - the states of the level per release; table if not named"`
-	RProject    string `json:"rproject" jsonschema:"the project - a vehicle project, as configuration names it"`
+	RProject    string `json:"rproject" jsonschema:"the project - an rproject, as configuration names it"`
 	Release     string `json:"release,omitempty" jsonschema:"table only: a release of the rproject; the latest if not named"`
 	LProject    string `json:"lproject,omitempty" jsonschema:"the subsystem of the rproject; the reporter chooses the first if not named"`
 	Library     string `json:"library,omitempty" jsonschema:"table only: a library of the lproject; the latest the release delivered if not named"`
@@ -130,7 +130,7 @@ type requirementsInput struct {
 
 type testsInput struct {
 	View     string `json:"view,omitempty" jsonschema:"table - one row per test of the kind at the level, in one baseline - or chart - their states per release; table if not named"`
-	RProject string `json:"rproject" jsonschema:"the project - a vehicle project, as configuration names it"`
+	RProject string `json:"rproject" jsonschema:"the project - an rproject, as configuration names it"`
 	Release  string `json:"release,omitempty" jsonschema:"table only: a release of the rproject; the latest if not named"`
 	LProject string `json:"lproject,omitempty" jsonschema:"the subsystem of the rproject; the reporter chooses the first if not named"`
 	Library  string `json:"library,omitempty" jsonschema:"table only: a library of the lproject; the latest the release delivered if not named"`
@@ -151,7 +151,7 @@ type testsInput struct {
 
 type codeInput struct {
 	View      string `json:"view,omitempty" jsonschema:"table - one row per function of the code, in one baseline - or chart - their changes per library; table if not named"`
-	RProject  string `json:"rproject" jsonschema:"the project - a vehicle project, as configuration names it"`
+	RProject  string `json:"rproject" jsonschema:"the project - an rproject, as configuration names it"`
 	Release   string `json:"release,omitempty" jsonschema:"table only: a release of the rproject; the latest if not named"`
 	LProject  string `json:"lproject,omitempty" jsonschema:"the subsystem of the rproject; the reporter chooses the first if not named"`
 	Library   string `json:"library,omitempty" jsonschema:"table only: a library of the lproject; the latest the release delivered if not named"`
@@ -172,7 +172,7 @@ type codeInput struct {
 
 type complianceInput struct {
 	View     string `json:"view,omitempty" jsonschema:"table - the clauses of the standards in one release, each with the requirements that address it and its state - or chart - per release how many clauses are open, addressed and verified; table if not named"`
-	RProject string `json:"rproject" jsonschema:"the project - a vehicle project, as configuration names it"`
+	RProject string `json:"rproject" jsonschema:"the project - an rproject, as configuration names it"`
 	Release  string `json:"release,omitempty" jsonschema:"table only: a release of the rproject; the latest if not named"`
 	LProject string `json:"lproject,omitempty" jsonschema:"the subsystem of the rproject; the reporter chooses the first if not named"`
 	Library  string `json:"library,omitempty" jsonschema:"a library of the lproject; the latest the release delivered if not named"`
@@ -181,7 +181,7 @@ type complianceInput struct {
 }
 
 type componentsInput struct {
-	RProject string `json:"rproject" jsonschema:"the project - a vehicle project, as configuration names it"`
+	RProject string `json:"rproject" jsonschema:"the project - an rproject, as configuration names it"`
 	Release  string `json:"release,omitempty" jsonschema:"a release of the rproject; the latest if not named"`
 	LProject string `json:"lproject,omitempty" jsonschema:"the subsystem of the rproject; the reporter chooses the first if not named"`
 	Kind     string `json:"kind,omitempty" jsonschema:"what is counted per component: R the requirements of the last requirement level of the head - what the table shows - or SC the code that implements them, or TP, TC or TR the tests of them, as the chart can; R if not named"`
@@ -212,7 +212,7 @@ func addTools(server *mcp.Server, r *reporter) {
 
 	mcp.AddTool(server, &mcp.Tool{
 		Name: "projects",
-		Description: "The projects tab: the vehicle projects (rproject) of the organization and the " +
+		Description: "The projects tab: the rprojects of the organization and the " +
 			"subsystems (lproject) each is split into, with the stores each keeps its work in and how " +
 			"many baselines and artifacts it has. The baselines of a subsystem include the releases " +
 			"it is assigned to, so they are not to be added to the rproject's.",

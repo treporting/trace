@@ -136,7 +136,7 @@ func generate(sizes storage.SyntheticSizeSet, into *storage.SyntheticDataModel) 
 
 			rproject.Name = rprojectName(countOrganizations+1, countRProjects+1)
 			storage.GetLogger().Info("-- rproject = " + rproject.Name)
-			//	the subsystems of this vehicle project
+			//	the subsystems of this rproject
 			//
 			//	Of the rproject, not of the release: a control unit is split off
 			//	at SYS.3 and stays for the life of the project. Built before the
@@ -153,7 +153,7 @@ func generate(sizes storage.SyntheticSizeSet, into *storage.SyntheticDataModel) 
 				//	the libraries of this subsystem
 				//
 				//	Two shapes, so that the data holds both. The first subsystem
-				//	of the first vehicle project delivers more often as the
+				//	of the first rproject delivers more often as the
 				//	project goes on - two libraries in the first release and ten
 				//	in the fifth; every other one delivers the same number in
 				//	every release.
@@ -245,7 +245,7 @@ func generate(sizes storage.SyntheticSizeSet, into *storage.SyntheticDataModel) 
 				grundlage := buildContext{
 					organization: organization.Name,
 
-					//	the vehicle project, until something below opens a
+					//	the rproject, until something below opens a
 					//	subsystem and puts its name here instead
 					//
 					//	It was release.Name, so the 4530 SYS.1 and SYS.2
@@ -254,8 +254,8 @@ func generate(sizes storage.SyntheticSizeSet, into *storage.SyntheticDataModel) 
 					//	a project. Nothing showed it while a release was
 					//	called "o-1.rp-1.r-1": the reporter's filter asked
 					//	HasPrefix(project, rproject+".") and a release name
-					//	began with its vehicle project, and the test that
-					//	wanted the vehicle project cut the name at ".r-". Two
+					//	began with its rproject, and the test that
+					//	wanted the rproject cut the name at ".r-". Two
 					//	pieces of string handling were repairing one wrong
 					//	field, each of them on its own, and the field read
 					//	right either way.
@@ -372,11 +372,11 @@ func generate(sizes storage.SyntheticSizeSet, into *storage.SyntheticDataModel) 
 		for r := range organization.RProjects {
 			rproject := &organization.RProjects[r]
 
-			vehicle := projectObject(syntheticData, organization.Name, rproject.Name)
-			if vehicle == nil {
+			rprojectObject := projectObject(syntheticData, organization.Name, rproject.Name)
+			if rprojectObject == nil {
 				continue
 			}
-			vehicle.Category = "rproject"
+			rprojectObject.Category = "rproject"
 
 			for l := range rproject.LProjects {
 				subsystem := projectObject(syntheticData, organization.Name,
@@ -386,9 +386,9 @@ func generate(sizes storage.SyntheticSizeSet, into *storage.SyntheticDataModel) 
 				}
 				subsystem.Category = "lproject"
 
-				//	only parentOf, as on Component: the vehicle project names
+				//	only parentOf, as on Component: the rproject names
 				//	its subsystems and not the other way round
-				vehicle.ParentOf = append(vehicle.ParentOf, subsystem)
+				rprojectObject.ParentOf = append(rprojectObject.ParentOf, subsystem)
 			}
 		}
 	}
@@ -400,7 +400,7 @@ func generate(sizes storage.SyntheticSizeSet, into *storage.SyntheticDataModel) 
 	//	the name was made of the release - "o-1.rp-1.r-1.lp-1" where an
 	//	lproject is "o-1.rp-1.lp-1", in the names of the time - and the loop
 	//	read maxCountLProjects after the loop
-	//	that sets it per vehicle project had left the last value behind, so the
+	//	that sets it per rproject had left the last value behind, so the
 	//	first project, which has one subsystem, got components for three.
 	//
 	//	Nothing said so, because nothing looks a component up by its project.
@@ -588,7 +588,7 @@ func addBaseline(syntheticData *generated,
 
 // deliverInto hangs a library baseline under the release baseline it went into.
 //
-//	The release baselines of a vehicle project are made before its libraries
+//	The release baselines of an rproject are made before its libraries
 //	are labelled, so the one to hang from is already there. Silent where it is
 //	not: a library whose span falls outside every release went into none, which
 //	releaseOfDate answers with an empty name.
@@ -615,7 +615,7 @@ func deliverInto(syntheticData *generated,
 
 // projectObject is the Project row of this name, or nil where there is none.
 //
-//	nil rather than one made on the spot: a vehicle project with no artifact
+//	nil rather than one made on the spot: an rproject with no artifact
 //	under it was never written, and inventing one here would put a project in
 //	the data that nothing else knows.
 //	Test_EveryProjectSaysItsKindAndItsSubsystems counts instead.
@@ -933,8 +933,8 @@ func librariesOfRelease(lproject storage.LProject, release storage.Release) []st
 
 // lprojectNames is the names of an rproject's lprojects, in order.
 //
-//	Of the rproject and not of the release: a subsystem belongs to the vehicle
-//	project and outlives its releases.
+//	Of the rproject and not of the release: a subsystem belongs to the
+//	rproject and outlives its releases.
 func lprojectNames(rproject *storage.RProject) []string {
 	names := make([]string, 0, len(rproject.LProjects))
 	for i := range rproject.LProjects {

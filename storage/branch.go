@@ -297,8 +297,8 @@ func (b Branch) Artifacts(organization string) ([]*EdgedbArtifact, error) {
 //
 //	It is NOT the order Memory answers in, and the first version of this
 //	comment claimed it was. Measured on 2026-10-12: the generator writes
-//	rproject-1.1, lproject-1.1.1, rproject-1.2, lproject-1.2.1 - a vehicle
-//	project followed by its subsystems - and this sort answers lproject-1.1.1,
+//	rproject-1.1, lproject-1.1.1, rproject-1.2, lproject-1.2.1 - an
+//	rproject followed by its subsystems - and this sort answers lproject-1.1.1,
 //	lproject-1.2.1, rproject-1.1, rproject-1.2. Components come out interleaved
 //	with their units from the generator and separated by this sort. That order
 //	carries meaning and no column holds it, so a branch cannot reproduce it:
@@ -381,8 +381,8 @@ func sortSystems(systems []*EdgedbSystem) {
 //
 //	By the level's place in HeaderASPICE, which is the order the trace table
 //	puts its columns in: the level values an artifact carries are exactly the
-//	entries of that header. Project first, so a vehicle
-//	project's own artifacts stand together, then the level, then what tells two
+//	entries of that header. Project first, so an
+//	rproject's own artifacts stand together, then the level, then what tells two
 //	artifacts of one level apart.
 //
 //	The generator writes them in a different order - SYS.1, VAL.1 TC, SYS.2,
@@ -393,8 +393,8 @@ func sortSystems(systems []*EdgedbSystem) {
 //
 //	The scope is what those two routes narrow by, which is not the same for
 //	both: GetComponentStates filters by release and library, GetStates charts
-//	over every library of the vehicle project and cannot. So the organization
-//	and the vehicle project's projects, and no more - the narrower half is the
+//	over every library of the rproject and cannot. So the organization
+//	and the rproject's projects, and no more - the narrower half is the
 //	caller's own filter.
 func (b Branch) ScopedReduced(scope FilterTrace, types ReadTypes) (SyntheticDataModel, error) {
 
@@ -437,7 +437,7 @@ func (b Branch) Hierarchy() ([]Organization, error) {
 	return HandedHierarchy(data.Organizations), nil
 }
 
-// Header is the trace table's head this branch holds for a vehicle project.
+// Header is the trace table's head this branch holds for an rproject.
 //
 //	One query on (organization, project), which the Header table is indexed
 //	for, and not a walk of the hierarchy: the head is one project's and the
@@ -614,8 +614,8 @@ func (b Branch) Tree(scope FilterTrace) ([]*EdgedbRequirement, error) {
 
 // readScopeOf is the scope a route's filter names, as a read can express it.
 //
-//	The projects are the vehicle project and its subsystems, because a release
-//	holds the work of both: a filter on the vehicle project alone drops every
+//	The projects are the rproject and its subsystems, because a release
+//	holds the work of both: a filter on the rproject alone drops every
 //	subsystem row. The hierarchy is read for them, which is 101 ms.
 func (b Branch) readScopeOf(scope FilterTrace) (ReadScope, error) {
 

@@ -493,20 +493,20 @@ func (s *Storage) InsertLinkSystemProject(system EdgedbSystem, project EdgedbPro
 	return s.link("Project.storedAt", linkProjectStoredAt, project.ID, system.ID)
 }
 
-// InsertLinkProjectProject hangs a subsystem under the vehicle project it was
+// InsertLinkProjectProject hangs a subsystem under the rproject it was
 // cut from.
 //
-//	parentOf only, the way Component carries the design tree: the vehicle
-//	project names its subsystems, and the reverse is the same link said twice.
+//	parentOf only, the way Component carries the design tree: the
+//	rproject names its subsystems, and the reverse is the same link said twice.
 //
 //	This is the relation that was in the name until 2026-10-11 and in no field
 //	at all until 2026-10-12 - see default.gel, type Project.
-func (s *Storage) InsertLinkProjectProject(vehicle EdgedbProject, subsystem EdgedbProject) (err error) {
-	if err = s.link("Project.parentOf", linkProjectParentOf, vehicle.ID, subsystem.ID); err != nil {
+func (s *Storage) InsertLinkProjectProject(rproject EdgedbProject, subsystem EdgedbProject) (err error) {
+	if err = s.link("Project.parentOf", linkProjectParentOf, rproject.ID, subsystem.ID); err != nil {
 		return err
 	}
 
-	return s.back("Project.childOf", linkProjectChildOf, subsystem.ID, vehicle.ID)
+	return s.back("Project.childOf", linkProjectChildOf, subsystem.ID, rproject.ID)
 }
 
 // InsertLinkBaselineBaseline hangs a library baseline under the release it was

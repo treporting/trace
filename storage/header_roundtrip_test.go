@@ -101,7 +101,7 @@ func Test_HeaderRoundTrip(t *testing.T) {
 	}
 }
 
-// A head is valid for one vehicle project, so another project's head is not
+// A head is valid for one rproject, so another project's head is not
 // read with it.
 //
 //	The filter names the organization and the project, and a filter that has

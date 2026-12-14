@@ -51,7 +51,7 @@ sizes:
     # carries no result at all. Five of them also give the states room to move
     # from draft towards approved, and the library counts below room to rise.
     releases: 5
-    # one subsystem: the first vehicle project of any size is cut into exactly
+    # one subsystem: the first rproject of any size is cut into exactly
     # one, and small has only that one project
     lprojects: 1
     # one more library in each release, not two
@@ -71,7 +71,7 @@ sizes:
 
   medium:
     organizations: 1
-    # two vehicle projects, not three
+    # two rprojects, not three
     #
     # The first is cut into one subsystem and every one after it into three, so
     # two of them hold both shapes. A third was a copy of the second down to
@@ -213,7 +213,7 @@ launches:
 # how a subsystem is cut, subsystem 1 first; the last for every subsystem past
 # the list
 #
-# The subsystems of one vehicle project are not the same size. A size smaller
+# The subsystems of one rproject are not the same size. A size smaller
 # than the table caps both counts: tiny has two components of one unit each.
 components:
   - {components: 5, units_min: 6, units_max: 8}
