@@ -35,13 +35,14 @@ testcases:
   verification_method:
   - review
 - object_key: TC_4
-  object_version: '1.1.1'
-  object_text: 'the levels offered to start the trace at: each requirement level, each test level
-    and each hazard level of the head, by its name'
+  object_version: '2.1.1'
+  object_text: 'the levels offered to start the trace at: each requirement level and each hazard
+    level of the head, by its name, and a test level as the requirement level it verifies with the
+    kind TC, TP or TR'
   design_technique: equivalence partitioning
   target_ids:
   - SR_2@1.2.1
-  status: approved
+  status: draft
   verification_method:
   - review
 - object_key: TC_5
@@ -109,7 +110,7 @@ testcases:
   design_technique: decision table testing
   target_ids:
   - SR_4@1.2.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_12
@@ -863,12 +864,12 @@ testcases:
   verification_method:
   - review
 - object_key: TC_90
-  object_version: '1.1.1'
-  object_text: 'the first screen: it says what treporting does and where to start'
+  object_version: '2.1.1'
+  object_text: 'the first screen: a picture shows what treporting does, and it says where to start'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_52@1.2.1
-  status: approved
+  - SR_52@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_91
@@ -979,12 +980,13 @@ testcases:
   verification_method:
   - review
 - object_key: TC_102
-  object_version: '2.1.1'
-  object_text: 'a start with `REPORTER_URL` set: the viewer starts and shows its views'
+  object_version: '3.1.1'
+  object_text: 'a web server in front of the viewer configured with the reporter''s address: the
+    viewer asks the reporter through it, at the host its page came from'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_62@2.1.1
-  status: approved
+  - SR_62@3.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_103
@@ -1236,7 +1238,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_62@2.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_129
@@ -1260,33 +1262,33 @@ testcases:
   verification_method:
   - review
 - object_key: TC_131
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a feature chosen whose requirements reach down three levels: they are shown as a
     tree down those levels, each in the colour of its state'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_85@1.1.1
-  status: approved
+  - SR_85@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_132
-  object_version: '1.1.1'
-  object_text: 'a requirement of the tree that carries another feature too: that feature is named
-    beside it'
+  object_version: '2.1.1'
+  object_text: 'a requirement of the tree that does not carry the feature chosen: the features it
+    carries are named beside it'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_85@1.1.1
-  status: approved
+  - SR_85@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_133
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'negative case: no feature chosen: no tree is asked for, and the chart says to choose
     a feature'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_85@1.1.1
-  status: approved
+  - SR_85@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_134
@@ -1358,13 +1360,13 @@ testcases:
   verification_method:
   - review
 - object_key: TC_141
-  object_version: '1.1.1'
-  object_text: 'negative case: a head with no level of source code: the trace from the code cannot
-    be chosen'
+  object_version: '2.1.1'
+  object_text: 'negative case: a head with no level of source code: no trace from the code is shown,
+    and the code tab shows the reporter''s reason in its place'
   design_technique: equivalence partitioning
   target_ids:
   - SR_89@1.1.1
-  status: approved
+  status: draft
   verification_method:
   - review
 - object_key: TC_142
@@ -1438,20 +1440,20 @@ testcases:
   verification_method:
   - review
 - object_key: TC_149
-  object_version: '1.1.1'
-  object_text: 'a table handed out: the file is named after the view and the level it shows'
+  object_version: '2.1.1'
+  object_text: 'a table handed out: the file is named after the view it shows'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_94@1.1.1
-  status: approved
+  - SR_94@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_150
-  object_version: '1.1.1'
-  object_text: 'a chart handed out: the file is named after the view and the level it shows'
+  object_version: '2.1.1'
+  object_text: 'a chart handed out: the file is named after the view it shows'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_94@1.1.1
-  status: approved
+  - SR_94@2.1.1
+  status: draft
   verification_method:
   - review
