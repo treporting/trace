@@ -639,3 +639,13 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_66
+  object_version: '1.1.1'
+  object_text: 'negative case: a work product with the baseline and revision of one already kept in
+    another store: it is refused'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_53@1.1.1
+  status: approved
+  verification_method:
+  - review
