@@ -771,22 +771,22 @@ testcases:
   verification_method:
   - review
 - object_key: TC_80
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a project with two releases and three libraries: each is listed with its start and
     end, each library with its release, in the order they were delivered'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_45@1.2.1
-  status: approved
+  - SR_45@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_81
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a library delivered into no release: it is listed with no release, not dropped'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_45@1.2.1
-  status: approved
+  - SR_45@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_82
@@ -2111,5 +2111,24 @@ testcases:
   target_ids:
   - SR_117@1.1.1
   status: approved
+  verification_method:
+  - review
+- object_key: TC_220
+  object_version: '1.1.1'
+  object_text: 'a project with two subsystems, one of them chosen: the releases of the project are
+    listed, and the libraries of that subsystem alone'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_45@2.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_221
+  object_version: '1.1.1'
+  object_text: 'every subsystem chosen (`*`): the libraries of all subsystems are listed'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_45@2.1.1
+  status: draft
   verification_method:
   - review
