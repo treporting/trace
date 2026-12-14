@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-labelledby="iconATitle">
+	<title id="iconATitle">Artifacts</title>
+
+	<!--
+		The artifacts: what the projects chart counts with A chosen - the artifacts of each rproject and of each of its lprojects. Beside BL, the baselines, since 2026-12-14.
+
+		Made the way the other marks are: Archivo at weight 900 converted to
+		an outline, white on blue and nothing else - see icon-testresults.svg. Set by HarfBuzz at size 44.
+
+		Centred on the measured outline: x 33.30 y 34.86 w 33.39 h 30.27, its middle at 50 50.
+	-->
+
+
+	<rect width="100" height="100" rx="22" fill="#1A4FA3"/>
+	<path d="M 33.303 65.137 L 44.346 34.863 L 55.654 34.863 L 66.697 65.137 L 56.4 65.137 L 55.127 60.867 L 44.521 60.867 L 43.244 65.137 Z M 46.545 54.094 L 53.146 54.094 L 51.693 49.254 C 51.576 48.902 51.443 48.477 51.299 47.977 C 51.15 47.477 51.006 46.949 50.857 46.395 C 50.709 45.836 50.564 45.285 50.416 44.742 C 50.271 44.199 50.139 43.723 50.021 43.312 L 49.67 43.312 C 49.553 43.84 49.396 44.441 49.209 45.117 C 49.018 45.793 48.818 46.488 48.615 47.207 C 48.408 47.926 48.201 48.605 47.998 49.254 Z M 46.545 54.094" fill="#FFFFFF"/>
+</svg>

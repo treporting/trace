@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-labelledby="iconCTitle">
+	<title id="iconCTitle">Coverage</title>
+
+	<!--
+		The coverage: which functions of the object code the tests called and which share of their statements they ran - C beside OC since 2026-11-20, treporting/specs-and-deploy-process#688.
+
+		Made the way the other marks are: Archivo at weight 900 converted to
+		an outline, white on blue and nothing else - see icon-testresults.svg. Set by HarfBuzz with the
+		font's kerning at size 44 and the -1.5 unit tracking the other marks
+		carry; the same steps give icon-sourcecode.svg to the last digit and
+		icon-testcases.svg to 0.01, which is how they were checked.
+
+		Centred on the measured outline: x 34.86 y 34.34 w 30.27 h 31.33, its middle at 50 50.
+	-->
+
+
+	<rect width="100" height="100" rx="22" fill="#1A4FA3"/>
+	<path d="M 50.57,65.664 C 47.141,65.664 44.258,65.078 41.926,63.906 C 39.594,62.73 37.832,60.98 36.645,58.648 C 35.457,56.316 34.863,53.434 34.863,50 C 34.863,44.84 36.191,40.937 38.844,38.297 C 41.5,35.656 45.406,34.336 50.57,34.336 C 53.504,34.336 56.063,34.828 58.25,35.812 C 60.434,36.793 62.129,38.254 63.332,40.187 C 64.535,42.125 65.137,44.5 65.137,47.316 L 55.852,47.316 C 55.852,46.145 55.645,45.133 55.234,44.281 C 54.824,43.43 54.23,42.77 53.453,42.301 C 52.676,41.832 51.699,41.598 50.527,41.598 C 49.148,41.598 48.039,41.891 47.203,42.477 C 46.367,43.062 45.762,43.883 45.379,44.941 C 44.996,45.996 44.809,47.215 44.809,48.594 L 44.809,51.41 C 44.809,52.789 45.004,54.004 45.402,55.062 C 45.797,56.117 46.406,56.937 47.227,57.523 C 48.047,58.113 49.117,58.406 50.438,58.406 C 51.73,58.406 52.793,58.184 53.629,57.746 C 54.465,57.305 55.094,56.668 55.52,55.832 C 55.945,54.996 56.16,54.004 56.16,52.859 L 65.137,52.859 C 65.137,55.617 64.563,57.949 63.418,59.855 C 62.273,61.762 60.617,63.207 58.445,64.191 C 56.277,65.172 53.652,65.664 50.57,65.664 Z M 50.57,65.664" fill="#FFFFFF"/>
+</svg>

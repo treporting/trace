@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>traceability reporting</title>
+<style>
+	:root {
+		--ground: #14407F;
+		--blue: #1A4FA3;
+		--ink: #16181D;
+		--muted: #4A5160;
+		--line: #DCE0E8;
+		--paper: #FFFFFF;
+		--soft: #F5F6F8;
+	}
+	* { box-sizing: border-box; }
+	body {
+		margin: 0;
+		font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, sans-serif;
+		color: var(--ink);
+		background: var(--paper);
+		line-height: 1.6;
+	}
+	a { color: inherit; }
+	.wrap { max-width: 56rem; margin: 0 auto; padding: 0 1.5rem; }
+
+	/* the bar, which carries only the name and the way to reach a person */
+	header {
+		border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+	}
+	header .wrap {
+		display: flex; align-items: center; justify-content: space-between;
+		height: 4rem;
+	}
+	.brand { font-weight: 700; letter-spacing: -0.01em; }
+	.whole { white-space: nowrap; }
+	.top { background: var(--ground); color: #fff; }
+	.top a { text-decoration: none; }
+	.top .quiet { color: #C9D4E8; font-size: 0.95rem; }
+
+	/* the hero */
+	.hero { background: var(--ground); color: #fff; }
+	.hero .wrap { padding-top: 5rem; padding-bottom: 5.5rem; }
+	h1 {
+		margin: 0 0 1.25rem;
+		font-size: clamp(2.2rem, 6vw, 3.4rem);
+		line-height: 1.1;
+		letter-spacing: -0.025em;
+		font-weight: 800;
+
+		/*	no cap: the sentence is one line and the page's measure is the
+			only limit it needs
+
+			"See how mature your devops is." was 765.3 px at this size and
+			the wrap leaves 848, so it fitted with 83 to spare. Since
+			2026-10-22 it says "safety-critical devops", the user's
+			correction, and runs to two lines on any screen - where it
+			breaks is the browser's, at a space, and no max-width is needed
+			to decide it. Not at the hyphen, though: "safety-" at the end of
+			one line and "critical" on the next read as two words, so the
+			compound is held together (.whole). The .wrap above caps the page at 56rem, which is
+			what stops a headline running the width of a large screen.
+
+			It carried one while the sentence was longer: 20ch, then 21ch,
+			then 18ch, each measured for the wording of the hour. Three
+			numbers for three sentences is a number that wants deleting.
+
+			Below roughly 560 px of window it wraps anyway: the font shrinks
+			with 6vw but the page's padding does not, so the line runs out
+			of room before the letters run out of size. */
+		max-width: none;
+	}
+	/* the word that changes, which is a list walking past a window
+	   one line high
+
+	   No script: the list is six items for five words - the first stands
+	   again at the end - and the step back to the start happens while the
+	   sixth is shown, so the loop has no visible jump.
+
+	   The slot is as wide as the longest word, and it measures that itself:
+	   an inline-block shrinks to its content and the list is max-content, so
+	   the width is the widest li in whatever font the reader has. It stood
+	   at 11.5ch first, which is 420 px where "requirements" is 329 - ch is
+	   the width of a zero and a zero is wider than the average letter, so
+	   the slot carried 92 px of gap before "really are."
+
+	   Not a slot that grows and shrinks with each word: that would push
+	   "really are." back and forth, which is the thing that reads as
+	   broken. */
+	.rotate {
+		display: inline-block;
+		height: 1.08em;
+		overflow: hidden;
+		vertical-align: bottom;
+		text-align: left;
+	}
+	/*	spans and not a ul, which is what this was first
+
+		A ul inside a p is not allowed: the parser closes the paragraph
+		before it, the list falls out of the slot and renders as a bulleted
+		list under the line. It survived inside the h1, which has no such
+		implied end tag - so the markup only broke when the rotation moved
+		into a paragraph. */
+	.rotate .roll {
+		display: block;
+		width: max-content;
+		animation: roll 23.625s infinite;
+	}
+	/*	each word clipped to its own slot
+
+		The descenders of y, p and q end right at the bottom of the slot, and
+		the anti-aliasing of their last pixel row reached into the slot of the
+		next word - so when systems gave way to baselines, components to
+		features and requirements to test cases, a sliver of the old word's
+		tail stood at the top of the new one. The window clips the word on
+		show at the same edge already, so nothing of it changes; what changes
+		is that no word can reach into its neighbour's slot, whatever size the
+		reader's font comes out at.
+
+		And half a letter of air under each, which the clip alone was not: the
+		step was 1.08em, at 54.4 px a step of 58.75 px, and the window rounds
+		to whole device pixels while the transform does not - so at twice the
+		density the last pixel row of "systems", its y cut off at the slot's
+		edge, still stood at the top of "baselines". Seen on 2026-10-17 and
+		reproduced at 1280 px on a 2x screen. With 0.5em between the slots the
+		old word is half a letter outside the window, which no rounding brings
+		back; the step is 1.58em. */
+	.rotate .roll span { display: block; height: 1.08em; line-height: 1.08em; overflow: hidden; margin-bottom: 0.5em; }
+
+	/*	what a reader of the page hears, once and not five times */
+	.reads {
+		position: absolute;
+		width: 1px; height: 1px;
+		margin: -1px; padding: 0; border: 0;
+		clip-path: inset(50%);
+		overflow: hidden;
+	}
+
+	/*	nine words since 2026-10-18, compliance after test results - the
+		user's. Each stays as long as before: 2.625 s a word, so 23.625 s for
+		nine where it was 21 s for eight, and a word holds 84% of its slot and
+		moves in the rest, as it did. The last frame is the first word again. */
+	@keyframes roll {
+		0%, 9.33%  { transform: translateY(-0.00em); }
+		11.11%, 20.44%  { transform: translateY(-1.58em); }
+		22.22%, 31.56%  { transform: translateY(-3.16em); }
+		33.33%, 42.67%  { transform: translateY(-4.74em); }
+		44.44%, 53.78%  { transform: translateY(-6.32em); }
+		55.56%, 64.89%  { transform: translateY(-7.90em); }
+		66.67%, 76.00%  { transform: translateY(-9.48em); }
+		77.78%, 87.11%  { transform: translateY(-11.06em); }
+		88.89%, 98.22%  { transform: translateY(-12.64em); }
+		100%       { transform: translateY(-14.22em); }
+	}
+
+	/*	a reader who asked for less movement gets the first word, standing */
+	@media (prefers-reduced-motion: reduce) {
+		.rotate .roll { animation: none; }
+	}
+
+	/*	the second big line, which ends on the word that changes
+
+		At the end on purpose: the slot is as wide as the longest word, so a
+		shorter one leaves a gap - and a gap before nothing is no gap. In the
+		middle of a sentence it was a hole of up to 125 px that wandered with
+		each word. */
+	.lead {
+		margin: 0 0 2.5rem;
+		text-transform: none;
+		letter-spacing: -0.025em;
+		color: #fff;
+		font-size: clamp(2.2rem, 6vw, 3.4rem);
+		line-height: 1.1;
+		letter-spacing: -0.025em;
+		font-weight: 800;
+	}
+
+	.sub {
+		margin: 0 0 1.75rem;
+		font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+		color: #C9D4E8;
+		max-width: 48ch;
+	}
+	.actions { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+	.button {
+		display: inline-block;
+		padding: 0.8rem 1.6rem;
+		border-radius: 0.4rem;
+		font-weight: 600;
+		text-decoration: none;
+		border: 1px solid transparent;
+	}
+	.primary { background: #fff; color: var(--ground); }
+	.primary:hover { background: #E8EDF6; }
+	.ghost { border-color: rgba(255, 255, 255, 0.45); color: #fff; }
+	.ghost:hover { border-color: #fff; background: rgba(255, 255, 255, 0.08); }
+
+	/* what it does */
+	.what .wrap { padding: 4.5rem 1.5rem; }
+	/*	scoped to the section, so a heading elsewhere does not inherit the
+		small uppercase label. The hero's "Report on" is an h3 and carries
+		.lead; unscoped, this rule reached it and set it small. */
+	.what h2 {
+		margin: 0 0 1.75rem;
+		font-size: 1.05rem;
+		text-transform: uppercase;
+		letter-spacing: 0.09em;
+		color: var(--muted);
+		font-weight: 700;
+	}
+	.lines { margin: 0; padding: 0; list-style: none; max-width: 60ch; }
+
+	/*	what it does and for whom, beside each other where there is room
+
+		Since 2026-10-22, the user's text of the day: the roles stand as a
+		second column, a short list beside the long one, and fall below it on
+		a narrow screen. */
+	.columns { display: grid; grid-template-columns: 2fr 1fr; gap: 3rem; }
+	@media (max-width: 720px) {
+		.columns { grid-template-columns: 1fr; gap: 2.5rem; }
+	}
+	.lines li {
+		padding: 0.85rem 0 0.85rem 1.6rem;
+		border-top: 1px solid var(--line);
+		position: relative;
+		font-size: 1.08rem;
+	}
+	.lines li:last-child { border-bottom: 1px solid var(--line); }
+	.lines li::before {
+		content: "";
+		position: absolute; left: 0; top: 1.55rem;
+		width: 0.5rem; height: 0.5rem; border-radius: 0.15rem;
+		background: var(--blue);
+	}
+
+	/*	the seven marks, the things a trace is made of: R, TC, TP, TR in the
+		first row and SC, OC, C below, under R, TC, TP - the user's call of
+		2026-11-20. Four columns, two on a narrow screen, one on a phone. */
+	.marks { background: var(--soft); border-top: 1px solid var(--line); }
+	.marks .wrap { padding: 3rem 1.5rem; display: grid; grid-template-columns: repeat(4, max-content); gap: 2rem 3rem; }
+	@media (max-width: 720px) { .marks .wrap { grid-template-columns: repeat(2, max-content); } }
+	@media (max-width: 520px) { .marks .wrap { grid-template-columns: max-content; } }
+	.mark { width: 3rem; height: 3rem; display: block; flex: none; }
+	.thing { display: flex; align-items: center; gap: 0.9rem; }
+	.thing .name { font-weight: 600; }
+	.thing .note { color: var(--muted); font-size: 0.95rem; }
+
+	/*	the foot: who is behind the page, and the way to the imprint
+
+		Since 2026-10-22, the feedback of the day: a page that names a person
+		needs an imprint, and the contact goes to LinkedIn rather than to a
+		mail address. The address the imprint needs stands there, not here. */
+	footer { border-top: 1px solid var(--line); background: var(--soft); }
+	footer .wrap {
+		display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem;
+		justify-content: space-between;
+		padding: 1.25rem 1.5rem;
+		color: var(--muted); font-size: 0.9rem;
+	}
+	footer nav a { margin-left: 1.25rem; }
+	footer nav a:first-child { margin-left: 0; }
+</style>
+</head>
+<body>
+
+<div class="top">
+	<header>
+		<div class="wrap">
+			<span class="brand">traceability reporting</span>
+			<span class="quiet">Mathias Fischer</span>
+		</div>
+	</header>
+
+	<section class="hero">
+		<div class="wrap">
+			<h1>See how mature your <span class="whole">safety-critical</span> devops is.</h1>
+			<p class="sub">
+				A requirements trace runs from User Needs over requirement to
+				implementation, which are validated through test cases and their
+				results. Compliance requires acting across disconnected tools and
+				complex datasets. Check process maturity for release readiness.
+			</p>
+			<h3 class="lead">Report on
+				<span class="rotate">
+					<span class="reads">systems</span>
+					<span class="roll" aria-hidden="true">
+						<span>systems</span>
+						<span>baselines</span>
+						<span>artifacts</span>
+						<span>components</span>
+						<span>features</span>
+						<span>requirements</span>
+						<span>test cases</span>
+						<span>test results</span>
+						<span>compliance</span>
+						<span>systems</span>
+					</span>
+				</span></h3>
+			<div class="actions">
+				<a class="button primary" href="./app-trace.html">Open the demo</a>
+				<a class="button ghost" href="https://www.linkedin.com/in/mathias-fischer-03b37a8a" target="_blank" rel="noopener noreferrer">Get in touch</a>
+			</div>
+		</div>
+	</section>
+</div>
+
+<section class="what">
+	<div class="wrap">
+		<div class="columns">
+			<div>
+				<h2>What it does</h2>
+				<ul class="lines">
+					<li>Follows every requirement trace down their levels to its testcases and their results.</li>
+					<li>Counts the maturity of each level and shows where the chain breaks.</li>
+					<li>Draws the states over time, by release and library.</li>
+					<li>Narrows any view by additional filters.</li>
+					<li>Here it reads a generated demo set of its own and answers an AI agent through an MCP server.</li>
+				</ul>
+			</div>
+			<div>
+				<h2>For whom</h2>
+				<ul class="lines">
+					<li>Assessor</li>
+					<li>Project Manager</li>
+					<li>Release Manager</li>
+					<li>Configuration Manager</li>
+					<li>Quality Assurance</li>
+					<li>Safety</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="marks">
+	<div class="wrap">
+		<div class="thing">
+			<svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-labelledby="iconRTitle">
+	<title id="iconRTitle">Requirements</title>
+	<rect width="100" height="100" rx="22" fill="#1A4FA3"/>
+	<g transform="translate(-1.643,1.328)">
+		<path d="M 30.470004,70 V 27.344 h 26.722 q 4.774,0 7.936,1.922 3.224,1.922 4.836,5.022 1.612,3.1 1.612,6.696 0,4.092 -1.922,7.316 -1.922,3.162 -5.208,5.084 l 8.37,16.616 h -15.376 l -6.51,-14.322 h -6.758 V 70 Z m 13.702,-23.808 h 9.61 q 1.612,0 2.728,-1.24 1.116,-1.302 1.116,-3.41 0,-1.302 -0.496,-2.294 -0.496,-0.992 -1.364,-1.55 -0.868,-0.62 -1.984,-0.62 h -9.61 z" fill="#FFFFFF"/>
+	</g>
+</svg>
+			<div><div class="name">Requirements</div><div class="note">what was asked for</div></div>
+		</div>
+		<div class="thing">
+			<svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-labelledby="iconTCTitle">
+	<title id="iconTCTitle">Test cases</title>
+	<rect width="100" height="100" rx="22" fill="#1A4FA3"/>
+	<path d="M29.85 65.136V42.608H19.906V34.864H49.474V42.608H39.574V65.136Z M65.53 65.664Q60.382 65.664 56.884 63.904Q53.386 62.144 51.604 58.646Q49.822 55.148 49.822 50Q49.822 42.256 53.804 38.296Q57.786 34.336 65.53 34.336Q69.93 34.336 73.208 35.81Q76.486 37.284 78.29 40.188Q80.094 43.092 80.094 47.316H70.81Q70.81 45.556 70.194 44.28Q69.578 43.004 68.412 42.3Q67.246 41.596 65.486 41.596Q63.418 41.596 62.164 42.476Q60.91 43.356 60.338 44.94Q59.766 46.524 59.766 48.592V51.408Q59.766 53.476 60.36 55.06Q60.954 56.644 62.186 57.524Q63.418 58.404 65.398 58.404Q67.334 58.404 68.588 57.744Q69.842 57.084 70.48 55.83Q71.118 54.576 71.118 52.86H80.094Q80.094 56.996 78.378 59.856Q76.662 62.716 73.406 64.19Q70.15 65.664 65.53 65.664Z" fill="#FFFFFF"/>
+</svg>
+			<div><div class="name">Testcases</div><div class="note">how it is checked</div></div>
+		</div>
+		<div class="thing">
+			<svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-labelledby="iconTPTitle">
+	<title id="iconTPTitle">Test procedures</title>
+	<rect width="100" height="100" rx="22" fill="#1A4FA3"/>
+	<path d="M29.916 65.136V42.608H19.972V34.864H49.54V42.608H39.64V65.136Z M52.484 65.136V34.864H70.348Q73.208 34.864 75.386 36.162Q77.564 37.46 78.796 39.748Q80.028 42.036 80.028 45.072Q80.028 48.196 78.774 50.506Q77.52 52.816 75.342 54.092Q73.164 55.368 70.348 55.368H62.208V65.136Z M62.208 48.284H67.092Q68.632 48.284 69.402 47.492Q70.172 46.7 70.172 45.16Q70.172 44.104 69.842 43.422Q69.512 42.74 68.83 42.388Q68.148 42.036 67.092 42.036H62.208Z" fill="#FFFFFF"/>
+</svg>
+			<div><div class="name">Test procedures</div><div class="note">how it is run</div></div>
+		</div>
+		<div class="thing">
+			<svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-labelledby="iconTRTitle">
+	<title id="iconTRTitle">Testresults</title>
+	<rect width="100" height="100" rx="22" fill="#1A4FA3"/>
+	<g transform="translate(-0.044,-4.864)">
+		<path d="M 28.706,70 V 47.472 H 18.762 V 39.728 H 48.33 v 7.744 h -9.9 V 70 Z m 22.568005,0 V 39.728 h 18.964 q 3.388,0 5.632,1.364 2.288,1.364 3.432,3.564 1.144,2.2 1.144,4.752 0,2.904 -1.364,5.192 -1.364,2.244 -3.696,3.608 l 5.94,11.792 h -10.912 l -4.62,-10.164 h -4.796 V 70 Z m 9.724,-16.896 h 6.82 q 1.144,0 1.936,-0.88 0.792,-0.924 0.792,-2.42 0,-0.924 -0.352,-1.628 -0.352,-0.704 -0.968,-1.1 -0.616,-0.44 -1.408,-0.44 h -6.82 z" fill="#FFFFFF"/>
+	</g>
+</svg>
+			<div><div class="name">Testresults</div><div class="note">what the run said</div></div>
+		</div>
+		<div class="thing">
+			<svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-labelledby="iconSCTitle">
+	<title id="iconSCTitle">Source code</title>
+	<rect width="100" height="100" rx="22" fill="#1A4FA3"/>
+	<path d="M34.646 65.664Q31.522 65.664 28.816 65.202Q26.11 64.74 24.064 63.618Q22.018 62.496 20.852 60.494Q19.686 58.492 19.686 55.456Q19.686 55.368 19.686 55.214Q19.686 55.06 19.73 54.884H28.926Q28.882 55.06 28.882 55.214Q28.882 55.368 28.882 55.5Q28.882 56.82 29.498 57.524Q30.114 58.228 31.236 58.47Q32.358 58.712 33.766 58.712Q34.294 58.712 34.888 58.69Q35.482 58.668 36.032 58.558Q36.582 58.448 37.044 58.228Q37.506 58.008 37.77 57.634Q38.034 57.26 38.034 56.688Q38.034 55.852 37.286 55.368Q36.538 54.884 35.262 54.532Q33.986 54.18 32.402 53.872Q30.818 53.564 29.102 53.146Q27.386 52.728 25.802 52.068Q24.218 51.408 22.942 50.374Q21.666 49.34 20.918 47.778Q20.17 46.216 20.17 44.016Q20.17 41.376 21.27 39.528Q22.37 37.68 24.284 36.536Q26.198 35.392 28.64 34.864Q31.082 34.336 33.766 34.336Q36.494 34.336 38.892 34.886Q41.29 35.436 43.138 36.58Q44.986 37.724 46.042 39.484Q47.098 41.244 47.142 43.664V44.192H38.034V44.016Q38.034 43.224 37.638 42.52Q37.242 41.816 36.384 41.376Q35.526 40.936 34.118 40.936Q32.798 40.936 31.896 41.2Q30.994 41.464 30.554 41.926Q30.114 42.388 30.114 42.916Q30.114 43.752 30.862 44.28Q31.61 44.808 32.886 45.16Q34.162 45.512 35.746 45.82Q37.33 46.128 39.046 46.502Q40.762 46.876 42.346 47.492Q43.93 48.108 45.206 49.098Q46.482 50.088 47.23 51.54Q47.978 52.992 47.978 55.104Q47.978 58.844 46.24 61.176Q44.502 63.508 41.488 64.586Q38.474 65.664 34.646 65.664ZM65.75 65.664Q60.602 65.664 57.104 63.904Q53.606 62.144 51.824 58.646Q50.042 55.148 50.042 50Q50.042 42.256 54.024 38.296Q58.006 34.336 65.75 34.336Q70.15 34.336 73.428 35.81Q76.706 37.284 78.51 40.188Q80.314 43.092 80.314 47.316H71.03Q71.03 45.556 70.414 44.28Q69.798 43.004 68.632 42.3Q67.466 41.596 65.706 41.596Q63.638 41.596 62.384 42.476Q61.13 43.356 60.558 44.94Q59.986 46.524 59.986 48.592V51.408Q59.986 53.476 60.58 55.06Q61.174 56.644 62.406 57.524Q63.638 58.404 65.618 58.404Q67.554 58.404 68.808 57.744Q70.062 57.084 70.7 55.83Q71.338 54.576 71.338 52.86H80.314Q80.314 56.996 78.598 59.856Q76.882 62.716 73.626 64.19Q70.37 65.664 65.75 65.664Z" fill="#FFFFFF"/>
+</svg>
+			<div><div class="name">Source code</div><div class="note">what implements it</div></div>
+		</div>
+		<div class="thing">
+			<svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-labelledby="iconOCTitle">
+	<title id="iconOCTitle">Object code</title>
+	<rect width="100" height="100" rx="22" fill="#1A4FA3"/>
+	<path d="M 33.609,65.664 C 30.176,65.664 27.242,65.078 24.809,63.906 C 22.375,62.73 20.512,60.98 19.219,58.648 C 17.93,56.316 17.285,53.434 17.285,50 C 17.285,46.539 17.93,43.648 19.219,41.332 C 20.512,39.016 22.375,37.27 24.809,36.098 C 27.242,34.922 30.176,34.336 33.609,34.336 C 37.07,34.336 40.02,34.922 42.453,36.098 C 44.887,37.27 46.75,39.016 48.039,41.332 C 49.332,43.648 49.977,46.539 49.977,50 C 49.977,53.434 49.332,56.316 48.039,58.648 C 46.75,60.98 44.887,62.73 42.453,63.906 C 40.02,65.078 37.07,65.664 33.609,65.664 Z M 33.609,58.406 C 34.664,58.406 35.598,58.234 36.402,57.898 C 37.211,57.562 37.883,57.086 38.426,56.469 C 38.969,55.852 39.371,55.113 39.637,54.246 C 39.902,53.383 40.031,52.434 40.031,51.41 L 40.031,48.594 C 40.031,47.566 39.902,46.621 39.637,45.754 C 39.371,44.891 38.969,44.148 38.426,43.531 C 37.883,42.918 37.211,42.441 36.402,42.102 C 35.598,41.766 34.664,41.598 33.609,41.598 C 32.551,41.598 31.621,41.766 30.816,42.102 C 30.008,42.441 29.34,42.918 28.812,43.531 C 28.285,44.148 27.891,44.891 27.625,45.754 C 27.359,46.621 27.23,47.566 27.23,48.594 L 27.23,51.41 C 27.23,52.434 27.359,53.383 27.625,54.246 C 27.891,55.113 28.285,55.852 28.812,56.469 C 29.34,57.086 30.008,57.562 30.816,57.898 C 31.621,58.234 32.551,58.406 33.609,58.406 Z M 33.609,58.406 M 68.148,65.664 C 64.719,65.664 61.836,65.078 59.504,63.906 C 57.172,62.73 55.41,60.98 54.223,58.648 C 53.035,56.316 52.441,53.434 52.441,50 C 52.441,44.84 53.77,40.937 56.422,38.297 C 59.078,35.656 62.984,34.336 68.148,34.336 C 71.082,34.336 73.641,34.828 75.828,35.812 C 78.012,36.793 79.707,38.254 80.91,40.187 C 82.113,42.125 82.715,44.5 82.715,47.316 L 73.43,47.316 C 73.43,46.145 73.223,45.133 72.812,44.281 C 72.402,43.43 71.809,42.77 71.031,42.301 C 70.254,41.832 69.277,41.598 68.105,41.598 C 66.727,41.598 65.617,41.891 64.781,42.477 C 63.945,43.062 63.34,43.883 62.957,44.941 C 62.574,45.996 62.387,47.215 62.387,48.594 L 62.387,51.41 C 62.387,52.789 62.582,54.004 62.98,55.062 C 63.375,56.117 63.984,56.937 64.805,57.523 C 65.625,58.113 66.695,58.406 68.016,58.406 C 69.309,58.406 70.371,58.184 71.207,57.746 C 72.043,57.305 72.672,56.668 73.098,55.832 C 73.523,54.996 73.738,54.004 73.738,52.859 L 82.715,52.859 C 82.715,55.617 82.141,57.949 80.996,59.855 C 79.852,61.762 78.195,63.207 76.023,64.191 C 73.855,65.172 71.23,65.664 68.148,65.664 Z M 68.148,65.664" fill="#FFFFFF"/>
+</svg>
+			<div><div class="name">Object code</div><div class="note">what the build delivers</div></div>
+		</div>
+		<div class="thing">
+			<svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-labelledby="iconCTitle">
+	<title id="iconCTitle">Coverage</title>
+	<rect width="100" height="100" rx="22" fill="#1A4FA3"/>
+	<path d="M 50.57,65.664 C 47.141,65.664 44.258,65.078 41.926,63.906 C 39.594,62.73 37.832,60.98 36.645,58.648 C 35.457,56.316 34.863,53.434 34.863,50 C 34.863,44.84 36.191,40.937 38.844,38.297 C 41.5,35.656 45.406,34.336 50.57,34.336 C 53.504,34.336 56.063,34.828 58.25,35.812 C 60.434,36.793 62.129,38.254 63.332,40.187 C 64.535,42.125 65.137,44.5 65.137,47.316 L 55.852,47.316 C 55.852,46.145 55.645,45.133 55.234,44.281 C 54.824,43.43 54.23,42.77 53.453,42.301 C 52.676,41.832 51.699,41.598 50.527,41.598 C 49.148,41.598 48.039,41.891 47.203,42.477 C 46.367,43.062 45.762,43.883 45.379,44.941 C 44.996,45.996 44.809,47.215 44.809,48.594 L 44.809,51.41 C 44.809,52.789 45.004,54.004 45.402,55.062 C 45.797,56.117 46.406,56.937 47.227,57.523 C 48.047,58.113 49.117,58.406 50.438,58.406 C 51.73,58.406 52.793,58.184 53.629,57.746 C 54.465,57.305 55.094,56.668 55.52,55.832 C 55.945,54.996 56.16,54.004 56.16,52.859 L 65.137,52.859 C 65.137,55.617 64.563,57.949 63.418,59.855 C 62.273,61.762 60.617,63.207 58.445,64.191 C 56.277,65.172 53.652,65.664 50.57,65.664 Z M 50.57,65.664" fill="#FFFFFF"/>
+</svg>
+			<div><div class="name">Coverage</div><div class="note">what the tests ran</div></div>
+		</div>
+	</div>
+</section>
+
+<footer>
+	<div class="wrap">
+		<span>&copy; 2026 Mathias Fischer</span>
+		<nav>
+			<a href="./impressum.html">Impressum</a>
+			<a href="./datenschutz.html">Datenschutz</a>
+			<a href="https://www.linkedin.com/in/mathias-fischer-03b37a8a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+		</nav>
+	</div>
+</footer>
+
+</body>
+</html>

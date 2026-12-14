@@ -1,0 +1,8 @@
+node_modules/
+coverage/
+#	what npm run build writes into dist; the pages of the demo in it are sources
+dist/*.js
+dist/*.js.map
+dist/*.LICENSE.txt
+dist/app-*.html
+dist/assets/

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-labelledby="iconBLTitle">
+	<title id="iconBLTitle">Baselines</title>
+
+	<!--
+		The baselines: what the projects chart counts with BL chosen - the baselines of each rproject and of each of its lprojects. Beside A, the artifacts, since 2026-12-14.
+
+		Made the way the other marks are: Archivo at weight 900 converted to
+		an outline, white on blue and nothing else - see icon-testresults.svg. Set by HarfBuzz at size 44 and the -1.5 unit
+		tracking the other marks carry.
+
+		Centred on the measured outline: x 21.12 y 34.86 w 57.75 h 30.27, its middle at 50 50.
+	-->
+
+
+	<rect width="100" height="100" rx="22" fill="#1A4FA3"/>
+	<path d="M 21.123 65.137 L 21.123 34.863 L 41.271 34.863 C 42.799 34.863 44.193 35.18 45.455 35.812 C 46.713 36.441 47.729 37.312 48.49 38.43 C 49.252 39.543 49.635 40.836 49.635 42.301 C 49.635 43.766 49.4 44.969 48.928 45.91 C 48.459 46.848 47.846 47.59 47.08 48.129 C 46.318 48.672 45.482 49.078 44.572 49.34 L 44.572 49.516 C 45.631 49.75 46.592 50.156 47.455 50.727 C 48.322 51.297 49.018 52.098 49.545 53.125 C 50.072 54.152 50.338 55.473 50.338 57.086 C 50.338 58.699 49.939 60.105 49.15 61.309 C 48.357 62.512 47.303 63.449 45.982 64.125 C 44.662 64.801 43.182 65.137 41.537 65.137 Z M 30.846 58.098 L 38.236 58.098 C 38.912 58.098 39.455 57.863 39.865 57.395 C 40.275 56.922 40.482 56.219 40.482 55.281 C 40.482 54.84 40.385 54.438 40.193 54.07 C 40.006 53.703 39.74 53.418 39.404 53.211 C 39.064 53.008 38.678 52.906 38.236 52.906 L 30.846 52.906 Z M 30.846 46.656 L 37.533 46.656 C 38.002 46.656 38.4 46.547 38.721 46.328 C 39.045 46.105 39.299 45.793 39.49 45.379 C 39.682 44.969 39.775 44.457 39.775 43.84 C 39.775 43.195 39.557 42.645 39.119 42.191 C 38.678 41.734 38.15 41.508 37.533 41.508 L 30.846 41.508 Z M 30.846 46.656 M 53.623 65.137 L 53.623 34.863 L 63.346 34.863 L 63.346 57.395 L 78.877 57.395 L 78.877 65.137 Z M 53.623 65.137" fill="#FFFFFF"/>
+</svg>

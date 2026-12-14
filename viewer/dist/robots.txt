@@ -1,0 +1,16 @@
+#	the demo is a demo, and not a thing to be found
+#
+#	It carries a contact address, and an address in a search result is an
+#	address in every list of addresses within the week. This is the page's
+#	own answer and not a borrowed one: render serves a Disallow of its own
+#	while a free instance sleeps, which looks like protection and is gone the
+#	moment somebody actually opens the page - measured on 2026-10-14, 200
+#	with "Disallow: /" from the sleeping instance and 404 from the running
+#	one, three times over.
+#
+#	This holds the crawlers that ask. A harvester does not ask, which is why
+#	the address on the page is one that can be thrown away rather than one
+#	that cannot.
+
+User-agent: *
+Disallow: /
