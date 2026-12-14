@@ -298,3 +298,33 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_31
+  object_version: '1.1.1'
+  object_text: 'a requirement whose uplink names a requirement read: the link is handed with its type
+    and its two ends'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_12@2.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_32
+  object_version: '1.1.1'
+  object_text: 'negative case: a requirement whose uplink names a requirement in no file read: the
+    link is not handed, and the count of links whose end is missing says one'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_12@2.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_33
+  object_version: '1.1.1'
+  object_text: 'the two ends of a link in two files of one baseline, handed in either order: the link
+    is made once the last file of the baseline is handed over'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_8@1.6.1
+  status: draft
+  verification_method:
+  - review
