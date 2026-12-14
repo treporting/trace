@@ -95,7 +95,11 @@ func HandedProjects(projects []*EdgedbProject) []*EdgedbProject {
 }
 
 // HandedBaselines is the baselines as Source.Baselines hands them: each with
-// the libraries it delivered.
+// the libraries it delivered and the projects it is assigned to.
+//
+//	The projects went missing on 2026-12-13 with the first version of this
+//	file, and the baselines tab showed none: the link is not in the json, so
+//	the comparison of the modes did not see it.
 //
 // @implements SR_45@1.1.1
 func HandedBaselines(baselines []*EdgedbBaseline) []*EdgedbBaseline {
@@ -104,6 +108,7 @@ func HandedBaselines(baselines []*EdgedbBaseline) []*EdgedbBaseline {
 	for i, baseline := range baselines {
 		handed := withoutLinks(*baseline)
 		handed.ParentOf = oneStep(baseline.ParentOf)
+		handed.AssignedTo = oneStep(baseline.AssignedTo)
 		out[i] = &handed
 	}
 	return out

@@ -219,6 +219,27 @@ func (s Source) Hazards(scope storage.FilterTrace) ([]*storage.EdgedbHazard, err
 	return top, nil
 }
 
+// Normatives is the clauses of one release, each with the requirements
+// addressing it.
+func (s Source) Normatives(scope storage.FilterTrace) ([]*storage.EdgedbNormative, error) {
+
+	read, err := s.readScopeOf(scope)
+	if err != nil {
+		return nil, err
+	}
+	read.Release = scope.Release
+
+	clauses := s.Store.scoped(read, storage.TypeNormative)
+	l, err := s.Store.load(map[*table]narrow{
+		tableNormative:   clauses,
+		tableRequirement: s.Store.targetsOf(linkNamed(tableNormative, "addressed_by"), clauses),
+	})
+	if err != nil {
+		return nil, s.fail(err)
+	}
+	return list[storage.EdgedbNormative](l, tableNormative), nil
+}
+
 // ScopedReduced is the objects of the organization and the rproject,
 // every release and library, of the types this set names - see
 // Branch.ScopedReduced. Whole objects, not reduced: the columns are read in
