@@ -1,0 +1,8 @@
+node_modules
+build
+.dockerignore
+Dockerfile
+#	what an npm build left in dist; the image builds its own
+dist/app-*.html
+dist/maturity.js*
+dist/assets

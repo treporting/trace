@@ -31,3 +31,4 @@ blacklist:
 - go.mod
 - go.sum
 - .gitignore
+- .dockerignore
