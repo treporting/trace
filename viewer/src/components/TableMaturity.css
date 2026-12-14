@@ -1,0 +1,18 @@
+/*
+	the frame of the column of the level chosen (SR_83)
+
+	Drawn as an inset shadow and not as a border: a border takes room, and the
+	framed column would stand two pixels apart from the ones beside it. The
+	header cell carries the top of the frame, the bottom summary row its foot.
+*/
+.level-chosen {
+	box-shadow: inset 2px 0 0 #0d6efd, inset -2px 0 0 #0d6efd;
+}
+
+.rdg-header-row .level-chosen {
+	box-shadow: inset 2px 0 0 #0d6efd, inset -2px 0 0 #0d6efd, inset 0 2px 0 #0d6efd;
+}
+
+.rdg-bottom-summary-row .level-chosen {
+	box-shadow: inset 2px 0 0 #0d6efd, inset -2px 0 0 #0d6efd, inset 0 -2px 0 #0d6efd;
+}

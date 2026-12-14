@@ -1,0 +1,125 @@
+{
+	"header": "SYS.1,SYS.2,SYS.3,SYS.3=SWE.1,SWE.1,SWE.2,SWE.3,SWE.4 TC,SWE.4 TR MiL,SWE.5 TC,SWE.5 TR SiL,SWE.6 TC,SWE.6 TR PiL,SYS.4 TC,SYS.4 TR,SYS.5 TC,SYS.5 TR,VAL.1 TC,VAL.1 TR",
+	"headerColumns": [
+		{
+			"at": 0,
+			"name": "SYS.1",
+			"key": "r1",
+			"views": "sys",
+			"prefix": "KuFu"
+		},
+		{
+			"at": 1,
+			"name": "SYS.2",
+			"key": "r2",
+			"views": "sys",
+			"prefix": "LH"
+		},
+		{
+			"at": 2,
+			"name": "SYS.3",
+			"key": "r3",
+			"views": "sys",
+			"prefix": "PH"
+		},
+		{
+			"at": 3,
+			"name": "SYS.3=SWE.1",
+			"key": "r4",
+			"views": "sys,swe",
+			"prefix": "CR"
+		},
+		{
+			"at": 4,
+			"name": "SWE.1",
+			"key": "r5",
+			"views": "swe",
+			"prefix": "SR"
+		},
+		{
+			"at": 5,
+			"name": "SWE.2",
+			"key": "r6",
+			"views": "swe",
+			"prefix": "AR"
+		},
+		{
+			"at": 6,
+			"name": "SWE.3",
+			"key": "r7a",
+			"views": "swe"
+		},
+		{
+			"at": 7,
+			"name": "SWE.4 TC",
+			"key": "r7tc",
+			"views": "swe"
+		},
+		{
+			"at": 8,
+			"name": "SWE.4 TR MiL",
+			"key": "r7btr",
+			"views": "swe"
+		},
+		{
+			"at": 9,
+			"name": "SWE.5 TC",
+			"key": "r6tc",
+			"views": "swe"
+		},
+		{
+			"at": 10,
+			"name": "SWE.5 TR SiL",
+			"key": "r6tr",
+			"views": "swe"
+		},
+		{
+			"at": 11,
+			"name": "SWE.6 TC",
+			"key": "r5tc",
+			"views": "swe"
+		},
+		{
+			"at": 12,
+			"name": "SWE.6 TR PiL",
+			"key": "r5tr",
+			"views": "swe"
+		},
+		{
+			"at": 13,
+			"name": "SYS.4 TC",
+			"key": "r3tc",
+			"views": "sys"
+		},
+		{
+			"at": 14,
+			"name": "SYS.4 TR HiL",
+			"key": "r3tra",
+			"views": "sys"
+		},
+		{
+			"at": 15,
+			"name": "SYS.5 TC",
+			"key": "r2tc",
+			"views": "sys"
+		},
+		{
+			"at": 16,
+			"name": "SYS.5 TR",
+			"key": "r2tr",
+			"views": "sys"
+		},
+		{
+			"at": 17,
+			"name": "VAL.1 TC",
+			"key": "r1tc",
+			"views": "sys"
+		},
+		{
+			"at": 18,
+			"name": "VAL.1 TR",
+			"key": "r1tr",
+			"views": "sys"
+		}
+	]
+}

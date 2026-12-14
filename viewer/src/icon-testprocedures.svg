@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-labelledby="iconTPTitle">
+	<title id="iconTPTitle">Test procedures</title>
+
+	<!--
+		The test procedure: how test cases are run, in order, with what sets them up and clears away after - what a contractor delivers where testing is let as a work package. One of the four marks for the types a trace is made of - R, TC, TP, TR - since 2026-10-19, when TS and TI turned round into TP and TC.
+
+		Made the way the other marks are: Archivo at weight 900 converted to
+		an outline, white on blue and nothing else - see icon-testresults.svg. Set by HarfBuzz with the
+		font's kerning at size 44 and the -1.5 unit tracking the other marks
+		carry; the same steps give the TI that stood here to the last digit,
+		which is how they were checked.
+
+		Centred on the measured outline: x 19.97 y 34.86 w 60.06 h 30.27, its middle at 50 50.
+	-->
+
+
+	<rect width="100" height="100" rx="22" fill="#1A4FA3"/>
+	<path d="M29.916 65.136V42.608H19.972V34.864H49.54V42.608H39.64V65.136Z M52.484 65.136V34.864H70.348Q73.208 34.864 75.386 36.162Q77.564 37.46 78.796 39.748Q80.028 42.036 80.028 45.072Q80.028 48.196 78.774 50.506Q77.52 52.816 75.342 54.092Q73.164 55.368 70.348 55.368H62.208V65.136Z M62.208 48.284H67.092Q68.632 48.284 69.402 47.492Q70.172 46.7 70.172 45.16Q70.172 44.104 69.842 43.422Q69.512 42.74 68.83 42.388Q68.148 42.036 67.092 42.036H62.208Z" fill="#FFFFFF"/>
+</svg>

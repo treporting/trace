@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-labelledby="iconTRTitle">
+	<title id="iconTRTitle">Testresults</title>
+
+	<!--
+		One of the three marks for the types a trace is made of: R, TC, TR.
+
+		White on blue and nothing else: the letters as the face draws them,
+		no stroke, no filter.
+
+		Archivo at weight 900, converted to an outline, so this file carries
+		the shape and needs no font. It was type until the conversion, which
+		made it depend on whoever rendered it: inline in a page that loads
+		Archivo the shape was right, as an <img> or a favicon the fallback
+		decided it, differently per machine.
+
+		Centred on the measured outline and not on a baseline attribute,
+		because dominant-baseline is interpreted by the renderer and the
+		conversion would have frozen one renderer's reading of it. The
+		translate below is x 18.76 y 39.73 w 62.56 h 30.27 moved to the middle of the 100 box.
+	-->
+
+
+	<rect width="100" height="100" rx="22" fill="#1A4FA3"/>
+	<g transform="translate(-0.044,-4.864)">
+		<path d="M 28.706,70 V 47.472 H 18.762 V 39.728 H 48.33 v 7.744 h -9.9 V 70 Z m 22.568005,0 V 39.728 h 18.964 q 3.388,0 5.632,1.364 2.288,1.364 3.432,3.564 1.144,2.2 1.144,4.752 0,2.904 -1.364,5.192 -1.364,2.244 -3.696,3.608 l 5.94,11.792 h -10.912 l -4.62,-10.164 h -4.796 V 70 Z m 9.724,-16.896 h 6.82 q 1.144,0 1.936,-0.88 0.792,-0.924 0.792,-2.42 0,-0.924 -0.352,-1.628 -0.352,-0.704 -0.968,-1.1 -0.616,-0.44 -1.408,-0.44 h -6.82 z" fill="#FFFFFF"/>
+	</g>
+</svg>
