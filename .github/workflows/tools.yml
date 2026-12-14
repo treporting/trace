@@ -192,6 +192,8 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       test: ${{ steps.files.outputs.test }}
+      #	the revision of specs-and-deploy-product, for the job build, which cannot read env
+      product_ref: ${{ env.PRODUCT_REF }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -214,10 +216,13 @@ jobs:
           echo "test=$test" >> "$GITHUB_OUTPUT"
           echo "test=$test"
   #	the build steps of every repo, from tools; the job test only where the pull request changes
-  #	more than specification
+  #	more than specification, with specs-and-deploy-product at the revision the checks above read,
+  #	whose rest-api.json the tests of the reporter hold the routes against
   build:
     needs: changes
     uses: treporting/tools/.github/workflows/build.yml@main
     with:
       test: ${{ needs.changes.outputs.test == 'true' }}
+      above: treporting/specs-and-deploy-product
+      above-ref: ${{ needs.changes.outputs.product_ref }}
       go-version-file: .build-steps/go.mod

@@ -430,9 +430,13 @@ func Test_newRouter_OffersExactlyTheOperations(t *testing.T) {
 	}
 }
 
-// each operation reads exactly the query keys its swagger block names
+// each operation of rest-api.json reads exactly the query keys rest-api.json
+// names for it
 //
-//	swaggerkeys holds each handler's reads to its block, both ways; it
+//	rest-api.json lies in specs-and-deploy-product, which the build checks
+//	out and names in ABOVE; without it the test is skipped, and in the CI it
+//	fails. swaggerkeys holds each handler's reads to its block, both ways,
+//	and with -api each block to rest-api.json; it
 //	ran by hand until 2026-12-09, and read 2 of 22 handlers off for a day
 //	without anyone seeing it. Test_RouteKeysAreTheSwaggerKeys holds the keys
 //	RefuseAnUnknownKey lets through to the same blocks.
@@ -443,7 +447,18 @@ func Test_EveryOperationReadsTheKeysItNames(t *testing.T) {
 	if testing.Short() {
 		t.Skip("builds swaggerkeys")
 	}
-	cmd := exec.Command("go", "run", "./reporter/cmd/swaggerkeys", "reporter")
+	above := os.Getenv("ABOVE")
+	if above == "" {
+		if os.Getenv("CI") != "" {
+			t.Fatal("ABOVE names no checkout of specs-and-deploy-product, so rest-api.json cannot be read")
+		}
+		t.Skip("ABOVE names no checkout of specs-and-deploy-product with rest-api.json")
+	}
+	api, err := filepath.Abs(filepath.Join(above, "architecture", "rest-api.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	cmd := exec.Command("go", "run", "./reporter/cmd/swaggerkeys", "-api", api, "reporter") //nolint:gosec // the file of the repo above
 	cmd.Dir = filepath.Join("..", "..", "..")
 	out, err := cmd.CombinedOutput()
 	if err != nil {

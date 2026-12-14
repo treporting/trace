@@ -32,6 +32,7 @@
 //
 //	go run ./reporter/cmd/swaggerkeys reporter
 //	go run ./reporter/cmd/swaggerkeys            # the reporter
+//	go run ./reporter/cmd/swaggerkeys -api ../specs-and-deploy-product/architecture/rest-api.json reporter
 package main
 
 import (
@@ -158,6 +159,19 @@ func main() {
 	if len(services) > 0 && services[0] == "-all" {
 		listAll = true
 		services = services[1:]
+	}
+
+	//	-api <rest-api.json> holds the handlers against the operations it names as
+	//	well: each served, and each reading exactly the keys named for it
+	var operations []apiOperation
+	if len(services) > 1 && services[0] == "-api" {
+		var err error
+		operations, err = operationsOf(services[1])
+		if err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(2)
+		}
+		services = services[2:]
 	}
 	if len(services) == 0 {
 		var err error
@@ -351,7 +365,18 @@ func main() {
 			}
 		}
 
+		if operations != nil {
+			for _, fault := range againstAPI(handlers, apiHandlers, operations) {
+				fmt.Println(fault)
+				faults++
+			}
+		}
+
 		if faults == 0 {
+			if operations != nil {
+				fmt.Printf("%s: %d handlers, every key documented and as rest-api.json names it\n", service, len(handlers))
+				continue
+			}
 			fmt.Printf("%s: %d handlers, every key documented\n", service, len(handlers))
 			continue
 		}

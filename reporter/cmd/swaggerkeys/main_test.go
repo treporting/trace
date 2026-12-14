@@ -107,29 +107,29 @@ func Test_DocumentedBy_TheNearerBlockWins(t *testing.T) {
 
 	source := `package x
 
-// swagger:operation Get /fremd x getFremd
+// swagger:operation Get /other x getOther
 // ---
 // parameters:
-//   - name: fremd
+//   - name: other
 //     in: query
 //
 // responses:
 //
-// swagger:operation Get /eigen x getEigen
+// swagger:operation Get /own x getOwn
 // ---
 // parameters:
-//   - name: eigen
+//   - name: own
 //     in: query
 //
 // responses:
-func GetEigen(c *fiber.Ctx) error { return nil }
+func GetOwn(c *fiber.Ctx) error { return nil }
 `
-	_, _, path, names, _ := documentedBy(handlerOf(t, parsed(t, source), "GetEigen").Doc)
+	_, _, path, names, _ := documentedBy(handlerOf(t, parsed(t, source), "GetOwn").Doc)
 
-	if path != "/eigen" {
-		t.Errorf("read the path %s, want /eigen - the block nearest the function", path)
+	if path != "/own" {
+		t.Errorf("read the path %s, want /own - the block nearest the function", path)
 	}
-	if strings.Join(names, ",") != "eigen" {
+	if strings.Join(names, ",") != "own" {
 		t.Errorf("read %v, want only the nearer block's key", names)
 	}
 }
