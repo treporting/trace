@@ -602,9 +602,9 @@ requirements:
   verification_method:
   - test
 - object_key: SR_52
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   component: navigation
-  object_text: say on the first screen what treporting does and where to start
+  object_text: show on the first screen in a picture what treporting does, and say where to start
   source_ids:
   - ARC_248@1.1.1
   priority: 'medium'
@@ -716,11 +716,10 @@ requirements:
   verification_method:
   - test
 - object_key: SR_62
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: operation
-  object_text: ask the reporter at the address `REPORTER_URL` names, given to the web server in
-    front of the viewer, e.g. nginx, or to the viewer itself where there is none, and refuse to
-    start without it
+  object_text: ask the reporter at the address given in the configuration of the web server in
+    front of the viewer, e.g. nginx
   source_ids:
   - ARC_250@2.1.1
   priority: 'medium'
@@ -981,10 +980,10 @@ requirements:
   verification_method:
   - test
 - object_key: SR_85
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: charts
   object_text: show the requirements of the feature chosen as a tree down the levels, each with its
-    state, and beside a requirement the other features it carries
+    state, and beside a requirement that does not carry the feature chosen the features it carries
   source_ids:
   - ARC_271@1.1.1
   priority: 'medium'
@@ -1090,9 +1089,9 @@ requirements:
   verification_method:
   - test
 - object_key: SR_94
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: export
-  object_text: name every file it hands out after the view and the level it shows
+  object_text: name every file it hands out after the view it shows
   source_ids:
   - ARC_247@1.1.1
   priority: 'medium'
