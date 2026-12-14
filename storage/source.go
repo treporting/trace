@@ -77,8 +77,9 @@ type Source interface {
 	//
 	//	Projects, baselines and systems are copies with the links each
 	//	carries one step deep and no other - a project its subsystems, its
-	//	baselines and its systems, a baseline the libraries it delivered, a
-	//	system none - the same in every mode, see HandedProjects. A reader
+	//	baselines and its systems, a baseline the libraries it delivered and
+	//	the projects it is assigned to, a system none - the same in every
+	//	mode, see HandedProjects. A reader
 	//	finds a linked object in the list by what names it, not by pointer.
 	Projects() ([]*EdgedbProject, error)
 	Baselines() ([]*EdgedbBaseline, error)
@@ -122,6 +123,13 @@ type Source interface {
 	//	that, so the library narrowing and the copy stay Tree's. Read only:
 	//	Memory answers the tree it holds.
 	Hazards(scope FilterTrace) ([]*EdgedbHazard, error)
+
+	//	Normatives is the clauses of the release this scope names, n1.
+	//
+	//	The requirements that address a clause come with what names each
+	//	within the release, the way a measure's Controls do: the compliance
+	//	route finds each in Tree's answer by that. Read only.
+	Normatives(scope FilterTrace) ([]*EdgedbNormative, error)
 
 	//	ScopedReduced is the objects of a scope, with the fields the two
 	//	maturity routes read and the types this set names.
