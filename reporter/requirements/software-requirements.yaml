@@ -534,10 +534,11 @@ requirements:
   verification_method:
   - test
 - object_key: SR_45
-  object_version: '1.3.1'
+  object_version: '2.1.1'
   component: baselines
-  object_text: list the releases of a project and the libraries of its subsystems, each with its start,
-    its end and the release it was delivered into, in the order they were delivered
+  object_text: list the releases of a project and the libraries of its subsystems, or of the one
+    chosen, each with its start, its end and the release it was delivered into, in the order they
+    were delivered
   source_ids:
   - ARC_176@2.1.1
   priority: 'medium'
