@@ -61,22 +61,22 @@ func sizesOf(t *testing.T, format string) storage.SyntheticSizeSet {
 	return sizes
 }
 
-// heavyPreset is the preset of the tests that need more than one vehicle
-// project: medium in the gate, and what CM_TEST_PRESET says in the quick one.
+// heavyPreset is the preset of the tests that need more than one project:
+// small, or the one TRACE_TEST_PRESET names.
 //
-//	ci/check.sh test runs them on medium, before a merge to main. ci/check.sh
-//	test --quick sets CM_TEST_PRESET=small and runs them on small, before a
-//	commit. Measured on 2026-10-17, the eight of this package hold on small
-//	as well, with something to check: a subsystem, two projects, libraries.
+//	Small holds an rproject with its lproject, releases and libraries, so
+//	these tests have something to check. On medium the tests of storage and generator, run
+//	side by side, need more memory than a runner of the build has; medium
+//	stays for a run by hand, with TRACE_TEST_PRESET=medium.
 func heavyPreset(t *testing.T) string {
 	t.Helper()
 
-	format := os.Getenv("CM_TEST_PRESET")
+	format := os.Getenv("TRACE_TEST_PRESET")
 	if format == "" {
-		format = "medium"
+		format = "small"
 	}
 	if _, known := generator.PresetSizes(format); !known {
-		t.Fatalf("CM_TEST_PRESET=%q is no preset", format)
+		t.Fatalf("TRACE_TEST_PRESET=%q is no preset", format)
 	}
 	return format
 }

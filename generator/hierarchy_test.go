@@ -59,9 +59,9 @@ func Test_LibrariesThatDoNotFitShareTheirRelease(t *testing.T) {
 //
 // @implements TC_8@1.1.1
 func Test_OnlyTheFirstRprojectHasOneLproject(t *testing.T) {
-	data := sharedDataOf(t, "medium")
+	data := twoRprojectsData(t)
 	if data.Sizes.LProjects != 3 {
-		t.Fatalf("medium has %d lprojects, the test is written for three", data.Sizes.LProjects)
+		t.Fatalf("the data has %d lprojects, the test is written for three", data.Sizes.LProjects)
 	}
 
 	later := 0
@@ -79,7 +79,7 @@ func Test_OnlyTheFirstRprojectHasOneLproject(t *testing.T) {
 		}
 	}
 	if later == 0 {
-		t.Fatal("no organization of medium has a second rproject")
+		t.Fatal("no organization of the data has a second rproject")
 	}
 }
 
@@ -92,7 +92,7 @@ func Test_EveryOtherLprojectDeliversTheFilesLibraries(t *testing.T) {
 	if want != 6 {
 		t.Errorf("the file gives %d libraries per release, the example of the test case six", want)
 	}
-	data := sharedDataOf(t, "medium")
+	data := twoRprojectsData(t)
 
 	other := 0
 	for o, organization := range data.Organizations {
@@ -111,7 +111,7 @@ func Test_EveryOtherLprojectDeliversTheFilesLibraries(t *testing.T) {
 		}
 	}
 	if other == 0 {
-		t.Fatal("medium has no lproject but the first")
+		t.Fatal("the data has no lproject but the first")
 	}
 }
 
@@ -124,7 +124,7 @@ func Test_EveryOtherLprojectDeliversTheFilesLibraries(t *testing.T) {
 //
 // @implements TC_68@1.1.1
 func Test_FromSys3DownTheLevelsStandInEachLproject(t *testing.T) {
-	data := sharedDataOf(t, "medium")
+	data := twoRprojectsData(t)
 
 	below := map[string]bool{} //	level name -> SYS.3 or below
 	from := false
@@ -190,7 +190,7 @@ func Test_FromSys3DownTheLevelsStandInEachLproject(t *testing.T) {
 		}
 	}
 	if three == 0 {
-		t.Fatal("medium has no rproject of three lprojects")
+		t.Fatal("the data has no rproject of three lprojects")
 	}
 }
 

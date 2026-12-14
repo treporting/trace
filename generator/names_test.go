@@ -39,13 +39,13 @@ func numberOf(t *testing.T, name string) int {
 // an organization, rproject, lproject, release and library named by its kind
 // and the numbers of its parents and its own
 //
-//	medium, the one preset with a second rproject of three lprojects. A
+//	Small with a second rproject of three lprojects, see twoRprojectsData. A
 //	library is counted over all the releases of its lproject, so its numbers
 //	run on from one release to the next in the order they were delivered.
 //
 // @implements TC_31@1.1.1
 func Test_TheHierarchyIsNamedByItsNumbers(t *testing.T) {
-	data := sharedDataOf(t, "medium")
+	data := twoRprojectsData(t)
 
 	example := map[string]bool{}
 	for o, organization := range data.Organizations {
@@ -87,7 +87,7 @@ func Test_TheHierarchyIsNamedByItsNumbers(t *testing.T) {
 	//	the examples of the test case
 	for _, name := range []string{"rproject-1.2", "lproject-1.2.3", "library-1.1.1.20"} {
 		if !example[name] {
-			t.Errorf("medium holds no %s", name)
+			t.Errorf("the data holds no %s", name)
 		}
 	}
 }

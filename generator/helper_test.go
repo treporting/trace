@@ -63,29 +63,29 @@ func sizesOf(t *testing.T, format string) storage.SyntheticSizeSet {
 	return sizes
 }
 
-// heavyPreset is the preset of the tests that need more than one vehicle
-// project: medium in the gate, and what CM_TEST_PRESET says in the quick one.
+// heavyPreset is the preset of the tests that need more than one project:
+// small, or the one TRACE_TEST_PRESET names.
 //
-//	ci/check.sh test runs them on medium, before a merge to main. ci/check.sh
-//	test --quick sets CM_TEST_PRESET=small and runs them on small, before a
-//	commit. Measured on 2026-10-17, the eight of this package hold on small
-//	as well, with something to check: a subsystem, two projects, libraries.
+//	Small holds an rproject with its lproject, releases and libraries, so
+//	these tests have something to check. On medium the tests of storage and generator, run
+//	side by side, need more memory than a runner of the build has; medium
+//	stays for a run by hand, with TRACE_TEST_PRESET=medium.
 func heavyPreset(t *testing.T) string {
 	t.Helper()
 
-	format := os.Getenv("CM_TEST_PRESET")
+	format := os.Getenv("TRACE_TEST_PRESET")
 	if format == "" {
-		format = "medium"
+		format = "small"
 	}
 	if _, known := PresetSizes(format); !known {
-		t.Fatalf("CM_TEST_PRESET=%q is no preset", format)
+		t.Fatalf("TRACE_TEST_PRESET=%q is no preset", format)
 	}
 	return format
 }
 
 // sharedData is the data of a preset, generated once per test binary.
 //
-//	Medium takes about 37 s with -race, and nine tests generated it each for
+//	Medium took about 37 s with -race, and nine tests generated it each for
 //	themselves - half the time of this package, measured on 2026-10-17. They
 //	only read it, so they read one copy. A test that changes the data takes
 //	freshData instead.
@@ -103,17 +103,45 @@ type sharedPreset struct {
 func sharedDataOf(t *testing.T, format string) *storage.SyntheticDataModel {
 	t.Helper()
 
+	return sharedDataWith(t, format, format, nil)
+}
+
+// sharedDataWith is the data of a preset with change applied to its sizes,
+// generated once per test binary and shared under name.
+func sharedDataWith(t *testing.T, name, format string, change func(*storage.SyntheticSizeSet)) *storage.SyntheticDataModel {
+	t.Helper()
+
 	sizes, known := PresetSizes(format)
 	if !known {
 		t.Fatalf("no preset is called %q", format)
 	}
+	if change != nil {
+		change(&sizes)
+	}
 
-	entry, _ := sharedData.LoadOrStore(format, &sharedPreset{})
+	entry, _ := sharedData.LoadOrStore(name, &sharedPreset{})
 	shared := entry.(*sharedPreset)
 	shared.once.Do(func() {
 		CreateSyntheticDataWith(sizes, &shared.data)
 	})
 	return &shared.data
+}
+
+// twoRprojectsData is small with a second rproject of three lprojects,
+// generated once per test binary.
+//
+//	The first rproject of a size has one lproject and every later one the
+//	lprojects the size gives, so this holds both shapes - which of the
+//	file's sizes only medium does. Medium held 11.3 GB with -race, and next
+//	to the tests of storage the package needed more memory than a runner of
+//	the build has.
+func twoRprojectsData(t *testing.T) *storage.SyntheticDataModel {
+	t.Helper()
+
+	return sharedDataWith(t, "small with two rprojects", "small", func(s *storage.SyntheticSizeSet) {
+		s.RProjects = 2
+		s.LProjects = 3
+	})
 }
 
 // sharedHeavyData puts the shared data of the heavy preset into the global

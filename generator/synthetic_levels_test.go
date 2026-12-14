@@ -1648,7 +1648,7 @@ func Test_TheTestcasesOfARequirementAreNumberedOverEveryStream(t *testing.T) {
 //
 // @implements TC_47@1.1.1
 func Test_ARootIsNumberedOverEveryLprojectOfItsRelease(t *testing.T) {
-	data := *sharedDataOf(t, heavyPreset(t))
+	data := *twoRprojectsData(t)
 
 	root := regexp.MustCompile(`^[A-Z]+ [0-9]+\.[0-9]+$`)
 	projects := map[string]string{} //	release|library|text -> lproject
