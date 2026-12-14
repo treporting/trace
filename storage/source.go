@@ -277,6 +277,8 @@ func DataIsPending() bool {
 //
 //	It holds no reference to the tree. SyntheticData is replaced whole at
 //	startup, so a Memory captured before that would answer out of an empty one.
+//
+// @implements SR_44@1.1.1
 type Memory struct {
 
 	//	what filled the tree, as /version reports it

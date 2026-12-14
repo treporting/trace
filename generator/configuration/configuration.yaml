@@ -1,0 +1,291 @@
+# The configuration of the generator: what it builds, so that a size of one's
+# own, a share or a store needs no change of the code.
+#
+# The generator and its tests read this file - synthetic_configuration.go. Its
+# form is trace's generator/schemas/configuration.schema.json, and the software
+# requirements of generator-trace name what each value steers. The generator
+# reads the file named on its command line (-configuration), and this one,
+# built into the binary, where none is named. A size name the file does not
+# hold is generated as tiny, and the generator says so.
+
+schema: generator/schemas/configuration.schema.json
+
+sizes:
+
+  # the smallest size, and what every test starts from
+  #
+  # Two releases and not one, which is what gives tiny a settled state. A
+  # release that has only written its requirements has nothing to run yet: the
+  # first revision asks for no test result per testcase and the shares hand out
+  # draft and review but nothing settled. So one release produced testcases in
+  # draft and review only, no stable among them, and not a single testresult.
+  # The second release is what the generator uses to mature a set.
+  #
+  # How many units a component is cut into is in components below, beside how
+  # many components a subsystem has. units_per_component caps the span, which
+  # is how the small sizes stay small.
+  tiny:
+    organizations: 1
+    rprojects: 1
+    functions: 2
+    features: 2
+    releases: 2
+    lprojects: 1
+    libraries_per_release: [2, 4, 6, 8, 10]
+    streams: 1
+    components: 2
+    units_per_component: 1
+    requirements_per_unit: 1
+    standards: 3
+    clauses_per_standard: 5
+    repeat_runs: false
+
+  small:
+    organizations: 1
+    rprojects: 1
+    functions: 3
+    features: 5
+    # five releases, so the set holds test results
+    #
+    # The first revision asks for none per testcase, so a size with one release
+    # carries no result at all. Five of them also give the states room to move
+    # from draft towards approved, and the library counts below room to rise.
+    releases: 5
+    # one subsystem: the first vehicle project of any size is cut into exactly
+    # one, and small has only that one project
+    lprojects: 1
+    # one more library in each release, not two
+    #
+    # Twenty libraries over the five releases rather than thirty. The testcases
+    # of a release are per library, so this is the size that decides whether
+    # the set still fits a 512 MB container: at 2,4,6,8,10 it is 324.9 MiB from
+    # the operating system, measured.
+    libraries_per_release: [2, 3, 4, 5, 6]
+    streams: 2
+    components: 10
+    units_per_component: 12
+    requirements_per_unit: 8
+    standards: 3
+    clauses_per_standard: 5
+    repeat_runs: false
+
+  medium:
+    organizations: 1
+    # two vehicle projects, not three
+    #
+    # The first is cut into one subsystem and every one after it into three, so
+    # two of them hold both shapes. A third was a copy of the second down to
+    # the counts and paid for a third of the data with nothing new in it.
+    rprojects: 2
+    functions: 3
+    # ten, which the weights turn into 15, 10 and 5 features across the three
+    # functions
+    features: 10
+    releases: 5
+    lprojects: 3
+    libraries_per_release: [2, 4, 6, 8, 10]
+    streams: 2
+    components: 10
+    units_per_component: 12
+    requirements_per_unit: 8
+    standards: 15
+    clauses_per_standard: 5
+    repeat_runs: false
+
+  large:
+    organizations: 1
+    rprojects: 1
+    functions: 4
+    features: 20
+    releases: 3
+    lprojects: 2
+    libraries_per_release: [2, 4, 6, 8, 10]
+    streams: 2
+    components: 10
+    units_per_component: 12
+    requirements_per_unit: 8
+    standards: 15
+    clauses_per_standard: 5
+    repeat_runs: false
+
+  big:
+    organizations: 2
+    rprojects: 2
+    functions: 5
+    features: 40
+    releases: 3
+    lprojects: 3
+    libraries_per_release: [2, 4, 6, 8, 10]
+    streams: 2
+    components: 10
+    units_per_component: 12
+    requirements_per_unit: 10
+    standards: 15
+    clauses_per_standard: 5
+    repeat_runs: false
+
+# the first day of the first release; a release spans release_days and the
+# next starts the day after, a library library_days where they fit
+#
+# Fixed rather than taken from the clock, so that two runs produce the same
+# dates and a test can name one. Six libraries of 14 days are 84 of the 90 a
+# release lasts, so they fit and the last still ends inside it.
+start: '2024-01-08'
+release_days: 90
+library_days: 14
+
+# the libraries per release of every lproject but the first of the first
+# rproject, which follows libraries_per_release of its size
+other_lproject_libraries: 6
+
+# how many features a function carries, as a share of the features of the
+# size, function 1 first; 1.0 past the list
+#
+# The functions are not alike - the first is the big one. Over medium, whose
+# size says 10 features, the three come out at 15, 10 and 5. A share and not a
+# count, so that the sizes go on steering the size.
+function_weights: [1.5, 1.0, 0.5]
+
+# the features a function gains in a later release, and their launches
+#
+# The user's rule of 2026-10-17: function-1 gains a feature from release 3 on,
+# launched with 2 and 3, and another from release 5 on, launched with 3.
+later_features:
+  - {function: 1, from_release: 3, launches: [2, 3]}
+  - {function: 1, from_release: 5, launches: [3]}
+
+# the priorities of the SYS.1, in tenths, in the order they are generated
+priorities: {high: 3, medium: 5, low: 2}
+
+# how every requirement is shown to be met, as a source names it, and how every
+# test case was designed - what the requirements and the tests tab show beside
+# the key
+verification_method: [test]
+design_technique: equivalence partitioning
+
+# the SYS.2 that hang under more than one SYS.1: three in ten, under two to
+# four, another function first
+#
+# Measured against the real data, where 1823 of 5300 requirements in one
+# baseline carry more than one feature - a third of them.
+shared_sys2: {share_in_ten: 3, parents_min: 2, parents_max: 4}
+
+# what each revision holds, release 1 first; the last for every release past
+# the list
+#
+# The SYS.1 grow with every revision - 3, 4, 5, 6, 7, 8 - because every
+# release brings new functionality; they used to stop at five, and then nothing
+# new entered a library from the third release on. Testing follows a revision
+# behind: a release that has only written its requirements has nothing to run
+# yet, so revision 1 runs nothing, the second runs once, the third twice. Half
+# the runs fail until the fourth, where it drops to one in ten - the testing
+# catching up. The states mature alongside: all draft at first, then review,
+# and by the fourth three in five approved.
+#
+# Six entries for five releases, and that is the point of the last two. A
+# release reads its own shape and the next one, because the libraries inside
+# it are the steps between the two. With four entries the fourth and fifth
+# release read the same shape twice, and nothing moved from library to library
+# there at all.
+#
+# changed is the share of the test procedures of a library whose description
+# a tester or an AI reworks, among those the library before holds.
+revisions:
+  - {sys1_per_feature: 3, test_cases_per_requirement: 1, runs_per_test_case: 0, draft: 1.0, review: 0.0, approved: 0.0, failed: 0.5, changed: 0.1}
+  - {sys1_per_feature: 4, test_cases_per_requirement: 1, runs_per_test_case: 1, draft: 0.8, review: 0.2, approved: 0.0, failed: 0.5, changed: 0.1}
+  - {sys1_per_feature: 5, test_cases_per_requirement: 2, runs_per_test_case: 2, draft: 0.4, review: 0.3, approved: 0.3, failed: 0.5, changed: 0.1}
+  - {sys1_per_feature: 6, test_cases_per_requirement: 2, runs_per_test_case: 2, draft: 0.2, review: 0.2, approved: 0.6, failed: 0.1, changed: 0.1}
+  - {sys1_per_feature: 7, test_cases_per_requirement: 2, runs_per_test_case: 2, draft: 0.1, review: 0.1, approved: 0.8, failed: 0.05, changed: 0.1}
+  - {sys1_per_feature: 8, test_cases_per_requirement: 2, runs_per_test_case: 2, draft: 0.02, review: 0.03, approved: 0.95, failed: 0.02, changed: 0.1}
+
+# the launches of the SYS.1 of a release, release 1 first; the last for every
+# release past the list
+#
+# The user's rule of 2026-10-17: one launch in the first two releases, two in
+# the next two, all three from the fifth on.
+launches:
+  - [1]
+  - [1]
+  - [1, 2]
+  - [1, 2]
+  - [1, 2, 3]
+
+# how a subsystem is cut, subsystem 1 first; the last for every subsystem past
+# the list
+#
+# The subsystems of one vehicle project are not the same size. A size smaller
+# than the table caps both counts: tiny has two components of one unit each.
+components:
+  - {components: 5, units_min: 6, units_max: 8}
+  - {components: 3, units_min: 4, units_max: 6}
+  - {components: 2, units_min: 2, units_max: 4}
+
+# the two languages a component is written in, the first for the first half of
+# the components of a subsystem, rounded down; each with the extension
+# of its units, of their tests and of their source code
+#
+# A unit in Matlab is a model: its tests are written in TPT, and its source
+# code is the C generated from it.
+languages:
+  - {unit: .c, test: .cpp, source: .c}
+  - {unit: .m, test: .tpt, source: .c}
+
+# the stores and their categories
+stores:
+  s-1: {category: DOORS}
+  s-2: {category: DOORS}
+  s-3: {category: GIT}
+  s-4: {category: DOORS}
+  s-5: {category: SVN}
+  s-6: {category: DMS}
+  s-7: {category: JFROG}
+  s-8: {category: NORM}
+  s-9: {category: CODEBEAMER}
+
+# the levels, from the top down
+#
+# In module and path a placeholder stands in braces: {rp} the number of the
+# rproject, {lp} of the lproject in it, {p} of the platform, {s} of the
+# stream, {f} of the function, {standard} of the standard; {component} the
+# name of the component, {unit} that of the unit without its extension, and
+# {unit_ext}, {test_ext} and {source_ext} the extensions of the unit, of its
+# tests and of its source code from languages, e.g. .m, .tpt and .c.
+# per_parent is left out where a software requirement gives the count.
+# module_revisions are the revisions the module of each function runs
+# through, one more for every function past the list.
+#
+# What a level needs beyond these - its label, whether it is built per unit,
+# a count of its own - stays in the code and is matched by the name.
+levels:
+  - {name: SYS.1, key: r1, store: s-1, module: 'module-r1:function-{f}', module_revisions: [5, 6, 7], path: 'system/system-{rp}/requirements/stakeholder-specification/KuFu-{f}', category: Requirement}
+  - {name: VAL.1 TC, key: r1tc, under: SYS.1, per_parent: 1, per: platform, full: 2, store: s-4, module: 'module-r1tc:platform-{p}', path: 'system/system-{rp}/testcases/vehicle/KuFu', category: Testprocedure}
+  - {name: VAL.1 TR, key: r1tr, under: VAL.1 TC, per: platform, full: 2, store_per_platform: [s-5, s-6], module: 'module-r1tr:platform-{p}', path: 'system/system-{rp}/testresults/vehicle/KuFu_platform-{p}', category: Testreport}
+  - {name: SYS.2, key: r2, under: SYS.1, per_parent: 2, orphans: 3, store: s-1, module: module-r2, path: 'system/system-{rp}/requirements/specification/Systempflichtenheft', category: Requirement}
+  - {name: SYS.5 TC, key: r2tc, under: SYS.2, per_parent: 1, per: platform, full: 2, store: s-4, module: 'module-r2tc:platform-{p}', path: 'system/system-{rp}/testcases/system/S-HiL', category: Testprocedure}
+  - {name: SYS.5 TR, key: r2tr, under: SYS.5 TC, per: platform, full: 2, store_per_platform: [s-5, s-6], module: 'module-r2tr:platform-{p}', path: 'system/system-{rp}/testresults/system/S-HiL_platform-{p}', category: Testreport}
+  - {name: SYS.3, key: r3, under: SYS.2, per_parent: 2, store: s-1, module: 'module-r3:project-{lp}', path: 'system/system-{rp}/requirements/subsystem/Lastenheft-{lp}', category: Requirement}
+  - {name: SYS.4 TC, key: r3tc, under: SYS.3, per_parent: 1, per: platform, full: 2, store: s-4, module: 'module-r3tc:platform-{p}', path: 'system/system-{rp}/testcases/integration/G-HiL', category: Testprocedure}
+  - {name: SYS.4 TR HiL, key: r3tr, under: SYS.4 TC, per: platform, full: 2, store_per_platform: [s-5, s-6], module: 'module-r3tr:platform-{p}', path: 'system/system-{rp}/testresults/integration/G-HiL_platform-{p}', category: Testreport}
+  - {name: SYS.3=SWE.1, key: r4, under: SYS.3, per_parent: 1, store: s-2, module: 'module-r4:project-{lp}', path: 'system/system-{rp}/subsystem/subsystem-{lp}/requirements/Lastenheft', category: Requirement}
+  - {name: SWE.1, key: r5, under: SYS.3=SWE.1, per_parent: 2, orphans: 5, store: s-2, module: 'module-r5:project-{lp}', path: 'system/system-{rp}/subsystem/subsystem-{lp}/requirements/Pflichtenheft', category: Requirement}
+  - {name: SWE.6 TP, key: r5tp, under: SWE.1, per_parent: 1, per_library: true, store: s-4, module: 'module-r5tp:project-{lp}', path: 'system/system-{rp}/subsystem/subsystem-{lp}/testprocedures/Software-Qualification', category: Testprocedure}
+  - {name: SWE.6 TC, key: r5tc, under: SWE.1, per_parent: 1, per: stream, per_library: true, store: s-3, module: 'subsystem-{lp}_stream-{s}.cpp', path: 'system/system-{rp}/subsystem/subsystem-{lp}/implementation/subsystem-{lp}_stream-{s}.cpp', category: Testspecification}
+  - {name: SWE.6 TR PiL, key: r5tr, under: SWE.6 TC, per: stream, per_library: true, store: s-7, module: 'subsystem-{lp}_stream-{s}.xml', path: 'system/system-{rp}/subsystem/subsystem-{lp}/implementation/subsystem-{lp}_stream-{s}.xml', category: Testreport}
+  - {name: SWE.2, key: r6, under: SWE.1, store: s-2, module: 'module-r6:project-{lp}', path: 'system/system-{rp}/subsystem/subsystem-{lp}/architecture/Architecture', category: Requirement}
+  - {name: SWE.3, key: r7, under: SWE.1, per_library: true, store: s-3, module: '{unit}{unit_ext}', path: 'system/system-{rp}/subsystem/subsystem-{lp}/implementation/components/{component}/units/{unit}{unit_ext}', category: Requirement}
+  - {name: SC, key: sc1, under: SWE.3, per_library: true, store: s-3, module: 'src/{unit}{source_ext}', path: 'system/system-{rp}/subsystem/subsystem-{lp}/implementation/components/{component}/units/{unit}{unit_ext}', category: Sourcecode}
+  - {name: SWE.4 TC, key: r7tc, under: SWE.3, per_parent: 1, per: stream, per_library: true, store: s-3, module: '{unit}_stream-{s}{test_ext}', path: 'system/system-{rp}/subsystem/subsystem-{lp}/implementation/components/{component}/units/{unit}_stream-{s}{test_ext}', category: Testprocedure}
+  - {name: SWE.4 TR MiL, key: r7tr, under: SWE.4 TC, per: stream, per_library: true, store: s-7, module: '{unit}_stream-{s}.xml', path: 'system/system-{rp}/subsystem/subsystem-{lp}/implementation/components/{component}/units/{unit}_stream-{s}.xml', category: Testreport}
+  - {name: SWE.5 TC, key: r6tc, under: SWE.2, per_parent: 5, per: stream, per_library: true, store: s-3, module: '{component}_stream-{s}.cpp', path: 'system/system-{rp}/subsystem/subsystem-{lp}/implementation/components/{component}/{component}_stream-{s}.cpp', category: Testprocedure}
+  - {name: SWE.5 TR SiL, key: r6tr, under: SWE.5 TC, per: stream, per_library: true, store: s-7, module: '{component}_stream-{s}.xml', path: 'system/system-{rp}/subsystem/subsystem-{lp}/implementation/components/{component}/{component}_stream-{s}.xml', category: Testreport}
+  - {name: HARA, key: h1, store: s-9, module: module-hazard-log, path: risks/hazard-log, category: Hazard}
+  - {name: Safety Goal, key: h2, under: HARA, store: s-9, module: module-hazard-log, path: risks/hazard-log, category: Hazard}
+  - {name: Standards, key: n1, store: s-8, module: 'module-n1:standard-{standard}', path: 'standards/standard-{standard}', category: Normative}
+
+# the classes the hazards of a release take in turn, the first hazard of
+# function-1 the first, and the ranking they compare in, lowest first
+#
+# The ranking is ISO 26262's. Five hazards in a size of three functions, so
+# each class once. A SYS.1 no measure controls carries none.
+safety_classes: [B, QM, D, A, C]
+safety_ranking: [QM, A, B, C, D]
