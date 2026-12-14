@@ -41,8 +41,6 @@ func sameSet(t *testing.T, what string, got []string, want map[string]bool) {
 //
 //	Held against the hierarchy the data hold, and the libraries against the
 //	release they are delivered into.
-//
-// @implements TC_41@1.1.1
 func Test_TheScopeListsItsBaselinesOnce(t *testing.T) {
 
 	readOnlyData(t, "tiny")
@@ -101,8 +99,6 @@ func Test_TheScopeListsItsBaselinesOnce(t *testing.T) {
 //	Test_GetPriorities_TheOnesTheObjectsCarry; the safety classes are those of
 //	the hazards, which carry them down, in
 //	Test_GetSafetyClassesAreTheHazardsClasses.
-//
-// @implements TC_42@1.1.1, TC_43@1.1.1
 func Test_TheScopeListsWhatItsObjectsCarryOnce(t *testing.T) {
 
 	readOnlyData(t, "tiny")
