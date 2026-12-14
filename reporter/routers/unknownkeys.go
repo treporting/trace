@@ -22,7 +22,7 @@ var routeKeys = map[string][]string{
 	"/api/v1/configuration":           {"format"},
 	"/api/v1/configuration/artefacts": {"format", "organization", "rproject", "lproject", "process"},
 	"/api/v1/configuration/projects":  {"format", "organization"},
-	"/api/v1/configuration/baselines": {"format", "organization", "rproject"},
+	"/api/v1/configuration/baselines": {"format", "organization", "rproject", "lproject"},
 	"/api/v1/configuration/functions": {"format", "organization", "rproject", "release", "lproject", "library",
 		"level", "process"},
 	"/api/v1/configuration/safety":     {"format", "organization", "rproject", "release", "lproject", "library"},

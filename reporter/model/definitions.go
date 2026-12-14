@@ -2064,7 +2064,7 @@ func namesOfSystems(systems []*model.EdgedbSystem) string {
 	return strings.Join(names, ", ")
 }
 
-// @implements SR_43@1.3.1, SR_45@1.3.1, SR_116@1.1.1
+// @implements SR_43@1.3.1, SR_45@2.1.1, SR_116@1.1.1
 func GetBaselines(filterTrace model.FilterTrace) ([]*BaselineState, error) {
 
 	artifacts, err := model.Data.Artifacts(filterTrace.Organization)
@@ -2131,6 +2131,12 @@ func GetBaselines(filterTrace model.FilterTrace) ([]*BaselineState, error) {
 			continue
 		}
 		if ofRProject != nil && !ofRProject[b.Project] {
+			continue
+		}
+		//	the one lproject asked for, where one is: the libraries of the
+		//	others go, and the releases of the rproject stay, the lines its
+		//	libraries are read against. Empty or * is every lproject.
+		if one := filterTrace.LProject; one != "" && one != "*" && b.Category != "release" && b.Project != one {
 			continue
 		}
 

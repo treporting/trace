@@ -19,7 +19,7 @@ func (withLooseLibrary) Baselines() ([]*model.EdgedbBaseline, error) {
 // a library delivered into no release: it is listed with no release, not
 // dropped
 //
-// @implements TC_81@1.1.1
+// @implements TC_81@1.2.1
 func Test_ALibraryOfNoReleaseIsListedWithoutOne(t *testing.T) {
 
 	readOnlyData(t, "tiny")
