@@ -1,6 +1,7 @@
 package model
 
 import (
+	"reflect"
 	"testing"
 
 	generator "github.com/treporting/trace/generator"
@@ -236,96 +237,94 @@ func Test_GetArtifacts_AreInTheOrderTheTraceTableReads(t *testing.T) {
 		len(artifacts), levels)
 }
 
-// twoLProjects is tiny with a second rproject, rproject-1.2, of two lprojects:
-// the first rproject of a size has one lproject and every later one the
-// lprojects the size gives.
-func twoLProjects(t *testing.T) {
-	t.Helper()
+// withSecondLProject is tiny with a second lproject in rproject-1.1, and a
+// library of it in the first release
+type withSecondLProject struct{ model.Memory }
 
-	freshDataWith(t, "tiny", func(sizes *model.SyntheticSizeSet) {
-		sizes.RProjects = 2
-		sizes.LProjects = 2
-	})
+func (withSecondLProject) Hierarchy() ([]model.Organization, error) {
+	organizations, err := model.Memory{}.Hierarchy()
+	for o := range organizations {
+		for r := range organizations[o].RProjects {
+			if organizations[o].RProjects[r].Name == "rproject-1.1" {
+				organizations[o].RProjects[r].LProjects = append(organizations[o].RProjects[r].LProjects,
+					model.LProject{Name: "lproject-1.1.2"})
+			}
+		}
+	}
+	return organizations, err
 }
 
-// libraryProjects is the projects of the libraries among these rows, and how
-// many releases they hold.
-func libraryProjects(rows []*BaselineState) (map[string]int, int) {
+func (withSecondLProject) Baselines() ([]*model.EdgedbBaseline, error) {
+	baselines, err := model.Memory{}.Baselines()
+	second := &model.EdgedbBaseline{Organization: "organization-1", Project: "lproject-1.1.2",
+		Name: "library-1.1.2.1", Category: "library", StartAt: "2024-01-08", EndAt: "2024-02-08"}
+	return append(baselines, second), err
+}
 
-	libraries := map[string]int{}
-	releases := 0
-	for _, row := range rows {
-		if row.Category == "release" {
-			releases++
-			continue
-		}
-		libraries[row.Project]++
+// the baselines of rproject-1.1 by project, out of rows answered for it
+func countedByProject(t *testing.T, lproject string) map[string]int {
+	t.Helper()
+
+	rows, err := GetBaselines(model.FilterTrace{Organization: "organization-1", RProject: "rproject-1.1",
+		LProject: lproject})
+	if err != nil {
+		t.Fatalf("GetBaselines(%q): %v", lproject, err)
 	}
-
-	return libraries, releases
+	counted := map[string]int{}
+	for _, row := range rows {
+		counted[row.Category+" "+row.Project]++
+	}
+	return counted
 }
 
 // a project with two subsystems, one of them chosen: the releases of the
 // project are listed, and the libraries of that subsystem alone
 //
 // @implements TC_220@1.1.1
-func Test_GetBaselines_OfOneLProjectChosen(t *testing.T) {
+func Test_GetBaselines_OfOneLProjectListItsLibrariesAndTheReleases(t *testing.T) {
 
-	twoLProjects(t)
+	readOnlyData(t, "tiny")
+	was := model.Data
+	model.Data = withSecondLProject{}
+	t.Cleanup(func() { model.Data = was })
 
-	every, err := GetBaselines(model.FilterTrace{Organization: "organization-1", RProject: "rproject-1.2"})
-	if err != nil {
-		t.Fatalf("GetBaselines() error = %v", err)
+	every := countedByProject(t, "*")
+	if every["library lproject-1.1.1"] == 0 || every["library lproject-1.1.2"] == 0 || every["release rproject-1.1"] == 0 {
+		t.Fatalf("the two lprojects and the releases are not all there to begin with: %v", every)
 	}
-	ofEvery, releases := libraryProjects(every)
-	if len(ofEvery) < 2 {
-		t.Fatalf("the libraries of %d lproject(s), so a choice of one narrows nothing", len(ofEvery))
-	}
 
-	for lproject, libraries := range ofEvery {
-		rows, err := GetBaselines(model.FilterTrace{
-			Organization: "organization-1", RProject: "rproject-1.2", LProject: lproject})
-		if err != nil {
-			t.Fatalf("GetBaselines(%s) error = %v", lproject, err)
+	for _, chosen := range []string{"lproject-1.1.1", "lproject-1.1.2"} {
+		other := map[string]string{"lproject-1.1.1": "lproject-1.1.2", "lproject-1.1.2": "lproject-1.1.1"}[chosen]
+		got := countedByProject(t, chosen)
+		if got["library "+chosen] != every["library "+chosen] {
+			t.Errorf("%s chosen: %d of its %d libraries", chosen, got["library "+chosen], every["library "+chosen])
 		}
-		ofOne, releasesOfOne := libraryProjects(rows)
-		if releasesOfOne != releases {
-			t.Errorf("%s chosen: %d releases, every lproject: %d", lproject, releasesOfOne, releases)
+		if got["library "+other] != 0 {
+			t.Errorf("%s chosen: %d libraries of %s", chosen, got["library "+other], other)
 		}
-		if len(ofOne) != 1 || ofOne[lproject] != libraries {
-			t.Errorf("%s chosen: the libraries of %v, want the %d of %s alone", lproject, ofOne, libraries, lproject)
+		if got["release rproject-1.1"] != every["release rproject-1.1"] {
+			t.Errorf("%s chosen: %d of the %d releases", chosen, got["release rproject-1.1"], every["release rproject-1.1"])
 		}
 	}
 }
 
 // every subsystem chosen (`*`): the libraries of all subsystems are listed
 //
+//	And none chosen, which the route answers the same.
+//
 // @implements TC_221@1.1.1
-func Test_GetBaselines_OfEveryLProjectChosen(t *testing.T) {
+func Test_GetBaselines_OfEveryLProjectListAllTheirLibraries(t *testing.T) {
 
-	twoLProjects(t)
+	readOnlyData(t, "tiny")
+	was := model.Data
+	model.Data = withSecondLProject{}
+	t.Cleanup(func() { model.Data = was })
 
-	none, err := GetBaselines(model.FilterTrace{Organization: "organization-1", RProject: "rproject-1.2"})
-	if err != nil {
-		t.Fatalf("GetBaselines() error = %v", err)
+	every := countedByProject(t, "*")
+	if every["library lproject-1.1.1"] == 0 || every["library lproject-1.1.2"] != 1 {
+		t.Errorf("* chosen: %v, want the libraries of both lprojects", every)
 	}
-	star, err := GetBaselines(model.FilterTrace{Organization: "organization-1", RProject: "rproject-1.2", LProject: "*"})
-	if err != nil {
-		t.Fatalf("GetBaselines(*) error = %v", err)
-	}
-
-	ofNone, releases := libraryProjects(none)
-	ofStar, releasesOfStar := libraryProjects(star)
-	if len(ofStar) < 2 {
-		t.Fatalf("the libraries of %d lproject(s) with every one chosen, want two or more", len(ofStar))
-	}
-	if releasesOfStar != releases || len(star) != len(none) {
-		t.Errorf("* chosen: %d rows, %d releases; none chosen: %d rows, %d releases",
-			len(star), releasesOfStar, len(none), releases)
-	}
-	for lproject, libraries := range ofNone {
-		if ofStar[lproject] != libraries {
-			t.Errorf("* chosen: %d libraries of %s, none chosen: %d", ofStar[lproject], lproject, libraries)
-		}
+	if none := countedByProject(t, ""); !reflect.DeepEqual(none, every) {
+		t.Errorf("none chosen: %v, want what * answers: %v", none, every)
 	}
 }

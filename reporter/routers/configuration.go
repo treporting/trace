@@ -122,8 +122,8 @@ func GetConfiguration(c *fiber.Ctx) (err error) {
 //	  schema:
 //	    type: string
 //
-// Every release of an rproject, and the libraries of the lproject chosen or of
-// every lproject.
+// Every baseline of an rproject, its own and those of its lprojects - or of
+// the one lproject asked for, beside the releases of the rproject.
 //
 // csv answers the columns of the table, in their order. It was documented here
 // as json|csv and the handler took json alone, which the swagger gate does not

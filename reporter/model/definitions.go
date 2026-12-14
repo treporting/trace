@@ -2133,11 +2133,10 @@ func GetBaselines(filterTrace model.FilterTrace) ([]*BaselineState, error) {
 		if ofRProject != nil && !ofRProject[b.Project] {
 			continue
 		}
-		//	the libraries of the lproject chosen alone, and with none or `*`
-		//	those of every lproject; the releases of the rproject stay either
-		//	way, the lines the libraries are read against
-		if filterTrace.LProject != "" && filterTrace.LProject != "*" &&
-			b.Category != "release" && b.Project != filterTrace.LProject {
+		//	the one lproject asked for, where one is: the libraries of the
+		//	others go, and the releases of the rproject stay, the lines its
+		//	libraries are read against. Empty or * is every lproject.
+		if one := filterTrace.LProject; one != "" && one != "*" && b.Category != "release" && b.Project != one {
 			continue
 		}
 
