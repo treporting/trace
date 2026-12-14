@@ -137,14 +137,15 @@ requirements:
   verification_method:
   - test
 - object_key: SR_12
-  object_version: '1.3.1'
+  object_version: '2.1.1'
   component: links
-  object_text: hand every link read with its type and its two ends, also where an end is missing
+  object_text: hand every link read with its type and its two ends, and say how many links it read
+    whose end is missing
   source_ids:
   - ARC_66@4.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_13
