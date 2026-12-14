@@ -185,8 +185,39 @@ jobs:
       - name: linkcheck
         working-directory: .tools
         run: go run ./link/cmd/linkcheck -root .. -above ../.above -kinds ../kinds.yaml
-  #	the build steps of every repo, from tools
+  #	whether the pull request changes anything but specification: requirements, test cases,
+  #	architecture, review results and *.md; where it changes nothing else, or the files cannot be
+  #	found, test says so - true runs the tests
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      test: ${{ steps.files.outputs.test }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: the files changed
+        id: files
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          test=true
+          if files=$(git diff --name-only "$BASE" HEAD) && [ -n "$files" ]; then
+            test=false
+            while IFS= read -r file; do
+              case "$file" in
+                */requirements/*|*/testcases/*|*/architecture/*|reviews/*|*.md) ;;
+                *) test=true; break ;;
+              esac
+            done <<< "$files"
+          fi
+          echo "test=$test" >> "$GITHUB_OUTPUT"
+          echo "test=$test"
+  #	the build steps of every repo, from tools; the job test only where the pull request changes
+  #	more than specification
   build:
+    needs: changes
     uses: treporting/tools/.github/workflows/build.yml@main
     with:
+      test: ${{ needs.changes.outputs.test == 'true' }}
       go-version-file: .build-steps/go.mod
