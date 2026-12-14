@@ -92,7 +92,7 @@ func Test_CreateSyntheticData_Formats(t *testing.T) {
 						t.Errorf("%s: Header is empty", rproject.Name)
 					}
 
-					//	the subsystems belong to the vehicle project, not to one
+					//	the subsystems belong to the rproject, not to one
 					//	of its releases
 					if len(rproject.LProjects) == 0 {
 						t.Errorf("%s: no LProjects", rproject.Name)

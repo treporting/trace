@@ -172,7 +172,7 @@ type Source interface {
 	//	that a failing read would not report better.
 	Describe() string
 
-	//	Header is the trace table's head of one vehicle project.
+	//	Header is the trace table's head of one rproject.
 	//
 	//	The one place the head comes from. It stood in four until 2026-10-14 -
 	//	a constant, the json tags of ReactTraceRow, the positions in setValue
@@ -193,7 +193,7 @@ type Source interface {
 	//	what every project had when that constant was the only head there was.
 	Header(organization, rproject string) ([]EdgedbHeader, error)
 
-	//	LevelCounts is the levels one vehicle project's data carries, with
+	//	LevelCounts is the levels one rproject's data carries, with
 	//	how many objects carry each.
 	//
 	//	The other half of the check that the data and the head agree: a level
@@ -302,7 +302,7 @@ func (Memory) Hierarchy() ([]Organization, error) {
 	return HandedHierarchy(SyntheticData.Organizations), nil
 }
 
-// Header is the head the generated tree carries for this vehicle project.
+// Header is the head the generated tree carries for this rproject.
 //
 //	Out of the hierarchy it already holds, which is where CreateSyntheticData
 //	puts it - no read and no second copy. The tree stores the head as a
@@ -487,8 +487,8 @@ func (Memory) Tree(scope FilterTrace) ([]*EdgedbRequirement, error) {
 	//	the release this scope names, found by walking to it
 	//
 	//	Four names deep and not a lookup, because that is the shape the tree
-	//	has: a release belongs to a vehicle project of an organization, and two
-	//	vehicle projects of one organization may name a release alike - both
+	//	has: a release belongs to an rproject of an organization, and two
+	//	rprojects of one organization may name a release alike - both
 	//	had an "R110" until 2026-12-03.
 	for o := range SyntheticData.Organizations {
 		if SyntheticData.Organizations[o].Name != scope.Organization {

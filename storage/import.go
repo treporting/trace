@@ -44,7 +44,7 @@ type Import interface {
 	WriteCodeBatch(pieces []*EdgedbCode) error
 	WriteHeader(organization, project string, columns []EdgedbHeader) error
 
-	InsertLinkProjectProject(vehicle, subsystem EdgedbProject) error
+	InsertLinkProjectProject(rproject, subsystem EdgedbProject) error
 	InsertLinkSystemProject(system EdgedbSystem, project EdgedbProject) error
 	InsertLinkBaselineProject(baseline EdgedbBaseline, project EdgedbProject) error
 	InsertLinkBaselineBaseline(release, library EdgedbBaseline) error

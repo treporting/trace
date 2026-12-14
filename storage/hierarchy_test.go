@@ -9,15 +9,15 @@ import (
 // Rebuilding Organization -> RProject -> {Releases, LProjects} out of the rows.
 //
 //	Without a database, because the case that matters cannot be reached with
-//	one in reasonable time: it needs two vehicle projects under one
+//	one in reasonable time: it needs two rprojects under one
 //	organization, which is the medium preset and 108719 requirements to write.
 //	The round trip in roundtrip_test.go runs on tiny, where there is one
-//	vehicle project and this says nothing.
+//	rproject and this says nothing.
 //
 
-// a subsystem goes under the vehicle project that names it
+// a subsystem goes under the rproject that names it
 //
-//	Two vehicle projects of one organization. From 2026-10-11 to 2026-12-03
+//	Two rprojects of one organization. From 2026-10-11 to 2026-12-03
 //	their releases were called the same - R, the organization's number, the
 //	release's number and a nought - so the release name could not say which
 //	project a subsystem belongs to, and the baselines cannot either: a library
@@ -46,7 +46,7 @@ func Test_HierarchyOf_ASubsystemGoesWhereItsParentSays(t *testing.T) {
 			laa1, lab1, lab2,
 		},
 		Baselines: []*EdgedbBaseline{
-			//	two releases under each vehicle project
+			//	two releases under each rproject
 			{Organization: "organization-1", Project: "rproject-1.1", Name: "release-1.1.1", Category: "release",
 				StartAt: "2024-01-08", EndAt: "2024-04-06"},
 			{Organization: "organization-1", Project: "rproject-1.1", Name: "release-1.1.2", Category: "release",
@@ -66,7 +66,7 @@ func Test_HierarchyOf_ASubsystemGoesWhereItsParentSays(t *testing.T) {
 		t.Fatalf("got %d organizations, want the one organization-1: %+v", len(organizations), organizations)
 	}
 
-	//	what each vehicle project holds, written out
+	//	what each rproject holds, written out
 	got := map[string]string{}
 	for _, rproject := range organizations[0].RProjects {
 		var releases, lprojects string
@@ -91,7 +91,7 @@ func Test_HierarchyOf_ASubsystemGoesWhereItsParentSays(t *testing.T) {
 	}
 
 	if len(got) != len(want) {
-		t.Fatalf("got %d vehicle projects, want %d: %v", len(got), len(want), got)
+		t.Fatalf("got %d rprojects, want %d: %v", len(got), len(want), got)
 	}
 	for name, wanted := range want {
 		if got[name] != wanted {
@@ -102,7 +102,7 @@ func Test_HierarchyOf_ASubsystemGoesWhereItsParentSays(t *testing.T) {
 
 // the roots of a release are the requirements nobody has as a child
 //
-//	And they go under the vehicle project of their own project, which for a
+//	And they go under the rproject of their own project, which for a
 //	requirement below SYS.3 is the subsystem's. Two releases of one
 //	organization called R110, as until 2026-12-03, is what makes that a
 //	question: without the link the root would land under either.

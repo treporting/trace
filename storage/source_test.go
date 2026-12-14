@@ -228,18 +228,18 @@ func Test_Source_TheDefaultIsMemory(t *testing.T) {
 // Tree answers the release the scope names, and only that one
 //
 //	The failure this guards against is the walk that finds the wrong release,
-//	which is easy to write and hard to see: two vehicle projects of one
+//	which is easy to write and hard to see: two rprojects of one
 //	organization may name a release alike - both had an "R110" until
 //	2026-12-03 - so matching on the release name alone answers whichever
 //	comes first. It was the fault that made
 //	hierarchyOf necessary on 2026-10-12.
 func Test_Source_TreeIsTheReleaseTheScopeNames(t *testing.T) {
 
-	//	two vehicle projects and three releases, on tiny
+	//	two rprojects and three releases, on tiny
 	//
 	//	tiny has one of each, so the test it needs would have skipped - and a
 	//	skipped test is not a test. These are the two dimensions the failure
-	//	lives in: two releases to tell apart, and two vehicle projects whose
+	//	lives in: two releases to tell apart, and two rprojects whose
 	//	releases carry the same names.
 	freshDataWith(t, "tiny", func(s *storage.SyntheticSizeSet) {
 		s.RProjects = 2
@@ -253,7 +253,7 @@ func Test_Source_TreeIsTheReleaseTheScopeNames(t *testing.T) {
 		t.Fatalf("%d rproject(s) in the tree, want 2", len(organizations[0].RProjects))
 	}
 
-	//	the second vehicle project, not the first
+	//	the second rproject, not the first
 	//
 	//	The walk that matches on the release name alone answers the first
 	//	project's release whatever was asked for, and asking the first would
@@ -264,7 +264,7 @@ func Test_Source_TreeIsTheReleaseTheScopeNames(t *testing.T) {
 			rproject.Name, len(rproject.Releases))
 	}
 
-	//	the vehicle project and its subsystems, which is what a root may belong to
+	//	the rproject and its subsystems, which is what a root may belong to
 	ofRProject := map[string]bool{rproject.Name: true}
 	for _, lproject := range rproject.LProjects {
 		ofRProject[lproject.Name] = true
@@ -301,7 +301,7 @@ func Test_Source_TreeIsTheReleaseTheScopeNames(t *testing.T) {
 				}
 
 				//	the row's own project and baseline, which is what tells the
-				//	two vehicle projects apart
+				//	two rprojects apart
 				//
 				//	Added after the counter-proof: a walk that matched on the
 				//	release name alone was caught by
@@ -310,11 +310,11 @@ func Test_Source_TreeIsTheReleaseTheScopeNames(t *testing.T) {
 				//	the same number of roots with the same object keys, so the
 				//	comparison above passes on the wrong release.
 				//
-				//	The vehicle project or one of its subsystems, not the
-				//	vehicle project alone. A release's roots include the
+				//	The rproject or one of its subsystems, not the
+				//	rproject alone. A release's roots include the
 				//	subsystems' - hierarchyOf places a requirement under the
-				//	vehicle project its own project belongs to - and asking
-				//	for the vehicle project alone called 10 of 28 roots wrong
+				//	rproject its own project belongs to - and asking
+				//	for the rproject alone called 10 of 28 roots wrong
 				//	on the first run, which was the assertion being wrong
 				//	about the data rather than the data being wrong.
 				if !ofRProject[got[i].Project] {

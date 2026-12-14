@@ -6,7 +6,7 @@ package storage
 
 import "sync"
 
-// SyntheticHeader is the head the generator puts on every vehicle project.
+// SyntheticHeader is the head the generator puts on every rproject.
 //
 //	HeaderASPICE, and the generator's level table names its levels the way
 //	that head does: every name of its levels is a name of this header. That is what

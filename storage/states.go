@@ -78,7 +78,7 @@ func RequirementKey(r *EdgedbRequirement) string {
 }
 
 // StatesOf is what the table of one release and library is made of,
-// counted by state - out of the flat lists of the whole vehicle project: the
+// counted by state - out of the flat lists of the whole rproject: the
 // number of objects per mapped state, under "" those with none.
 //
 //	The table reads the tree of its release and library, because its cells
@@ -220,11 +220,11 @@ func StatesOf(data SyntheticDataModel, filterTrace FilterTrace, projects map[str
 // inRelease says whether an object belongs to the tree of one release and
 // library - the rule the tree is cut by, asked of a flat list.
 //
-//	The projects of the vehicle project first: release names may repeat
-//	across vehicle projects - every one had an R110 until 2026-12-03 - and
+//	The projects of the rproject first: release names may repeat
+//	across rprojects - every one had an R110 until 2026-12-03 - and
 //	the tree of a release is
 //	the tree of one of them. Without it the medium preset counted three
-//	vehicle projects into each bar.
+//	rprojects into each bar.
 //
 //	The library as cloneTree takes it: a requirement with none stays, a test
 //	with none stays where its level is not delivered per library, and nothing
@@ -236,7 +236,7 @@ type inRelease struct {
 	library  string
 }
 
-// of says whether a project is one of the vehicle project's.
+// of says whether a project is one of the rproject's.
 func (in inRelease) of(project string) bool {
 	return in.projects == nil || in.projects[project]
 }

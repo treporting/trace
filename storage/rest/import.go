@@ -332,8 +332,8 @@ func (r *Reporter) WriteHeader(organization, project string, columns []storage.E
 // links
 //
 
-func (r *Reporter) InsertLinkProjectProject(vehicle, subsystem storage.EdgedbProject) error {
-	return r.link("project-project", vehicle.ID, subsystem.ID)
+func (r *Reporter) InsertLinkProjectProject(rproject, subsystem storage.EdgedbProject) error {
+	return r.link("project-project", rproject.ID, subsystem.ID)
 }
 
 func (r *Reporter) InsertLinkSystemProject(system storage.EdgedbSystem, project storage.EdgedbProject) error {

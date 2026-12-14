@@ -1,6 +1,6 @@
 package storage
 
-// The trace table's head of one vehicle project, as a flat list.
+// The trace table's head of one rproject, as a flat list.
 //
 //	One column is one row and the head is the rows in order, the way the
 //	settings database carries streams, components and variants. Nothing is nested, so a head grows by a row
@@ -24,7 +24,7 @@ const readHeader = `select Header {
 	and .project = <str>$1
 order by .at`
 
-// ReadHeader is the head of one vehicle project, in its order.
+// ReadHeader is the head of one rproject, in its order.
 //
 //	Ordered by At in the query and not afterwards. A set has no order unless
 //	one is asked for, so reading first and sorting later is the same work with
@@ -309,7 +309,7 @@ func (head Head) StandsIn(key, view string) bool {
 	return false
 }
 
-// WriteHeadersOfHierarchy writes the head of every vehicle project of a tree.
+// WriteHeadersOfHierarchy writes the head of every rproject of a tree.
 //
 //	What the generated tree carries into a branch. CreateSyntheticData puts a
 //	head on every rproject and it was dropped on the way in until 2026-10-14:
@@ -369,7 +369,7 @@ func (s *Storage) WriteHeadersOfHierarchy(organizations []Organization) (written
 //	place.
 //
 //	headOf is Source.Header and Branch.Header without changing a thing: both
-//	answer the columns of one vehicle project.
+//	answer the columns of one rproject.
 //
 // @implements SR_39@1.1.1
 func SortArtifacts(artifacts []*EdgedbArtifact,

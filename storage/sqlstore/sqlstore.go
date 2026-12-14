@@ -146,7 +146,7 @@ var (
 	tableSystem      = newTable("system", storage.EdgedbSystem{})
 	tableProject     = newTable("project", storage.EdgedbProject{})
 
-	//	the head of a vehicle project, one row per column - no links
+	//	the head of an rproject, one row per column - no links
 	tableHeader = newTable("header", storage.EdgedbHeader{})
 
 	tables = []*table{tableRequirement, tableTest, tableTestresult, tableHazard, tableCode,

@@ -223,7 +223,7 @@ func Test_TheSchemaDeclaresBareNames(t *testing.T) {
 //	are flat since 2026-10-11, and working it out over the baselines is
 //	ambiguous - a library baseline names its release, a release baseline names
 //	its project, and until 2026-12-03 "R110" was the first release of every
-//	vehicle project of an organization. Measured on medium before this went
+//	rproject of an organization. Measured on medium before this went
 //	in: all four subsystems came back as belonging to both PAA and PAB.
 //
 //	So category is a property and the tree is parentOf, declared both ways and
@@ -306,7 +306,7 @@ func Test_EveryProjectSaysItsKindAndItsSubsystems(t *testing.T) {
 		}
 	}
 
-	//	and every subsystem is named by exactly one vehicle project - the
+	//	and every subsystem is named by exactly one rproject - the
 	//	question the baselines could not answer
 	namedBy := map[string][]string{}
 	for _, project := range storage.SyntheticData.Projects {
@@ -320,7 +320,7 @@ func Test_EveryProjectSaysItsKindAndItsSubsystems(t *testing.T) {
 			continue
 		}
 		if len(namedBy[key]) != 1 {
-			t.Errorf("subsystem %s is named by %v, want exactly one vehicle project",
+			t.Errorf("subsystem %s is named by %v, want exactly one rproject",
 				key, namedBy[key])
 		}
 	}

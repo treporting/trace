@@ -9,7 +9,7 @@ import (
 
 // the head of the generated data is the columns of what it generates
 //
-//	Every vehicle project carries the one head, and it has a column for each
+//	Every rproject carries the one head, and it has a column for each
 //	level of the configuration and for nothing else: a column of ASPICE the
 //	configuration makes no objects of - SWE.4 TP, the object code - would
 //	show empty in every table.
@@ -42,6 +42,6 @@ func Test_TheHeadIsTheLevelsGenerated(t *testing.T) {
 		}
 	}
 	if projects == 0 {
-		t.Fatal("no vehicle project generated")
+		t.Fatal("no rproject generated")
 	}
 }

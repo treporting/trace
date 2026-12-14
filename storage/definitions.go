@@ -496,10 +496,11 @@ type Organization struct {
 	RProjects []RProject `json:"rprojects"`
 }
 
-//	An rproject is a vehicle project - it is where SYS.1 to SYS.3 requirements
-//	come into being. At SYS.3 the work is split across subsystems, and in a
-//	vehicle every control unit is one, e.g. a steering unit and a camera. Those
-//	subsystems are the lprojects.
+//	An rproject is a release project: the project on the level of the system
+//	requirements, which are marked with a release - SYS.1 to SYS.3 come into
+//	being in it. At SYS.3 the work is split across subsystems, e.g. a control
+//	unit such as a steering unit or a camera. Those subsystems are the
+//	lprojects.
 //
 //	Each of the two carries its own states, and they are two branches beside
 //	one another rather than one inside the other:
@@ -530,13 +531,13 @@ type Organization struct {
 
 type RProject struct {
 	Name string `json:"name"`
-	//	the head this vehicle project uses, as a list of columns
+	//	the head this rproject uses, as a list of columns
 	//
 	//	A string of names until 2026-10-15. The key is the column and the name
 	//	is what this project calls it, so a list of pairs - see NamedColumn.
 	Header []NamedColumn `json:"header"`
 
-	//	the states of the vehicle project, and the subsystems it is split into
+	//	the states of the rproject, and the subsystems it is split into
 	Releases  []Release  `json:"releases"`
 	LProjects []LProject `json:"lprojects"`
 }
@@ -598,7 +599,7 @@ type Library struct {
 type ConfigurationModel struct {
 	Organization string `json:"organization"`
 
-	//	the trace table's head of the chosen vehicle project, twice
+	//	the trace table's head of the chosen rproject, twice
 	//
 	//	Header is the comma-separated names, which is what it always was and
 	//	what the status band shows. HeaderColumns is the same head with the key
@@ -902,11 +903,11 @@ func FilterChosen(wanted string) bool {
 //	EntriesOf rather than InList, because a requirement with no feature answers
 //	to EntryEmpty and InList knows nothing of that name.
 
-// ProjectsOfRProject is the vehicle project together with every subsystem cut
+// ProjectsOfRProject is the rproject together with every subsystem cut
 // from it, as the set of names a row's project is compared against.
 //
 //	Read off the tree, because the names no longer say it. Until 2026-10-11 a
-//	subsystem was called "o-1.rp-1.lp-1" and its vehicle project was the prefix
+//	subsystem was called "o-1.rp-1.lp-1" and its rproject was the prefix
 //	"o-1.rp-1", so one strings.HasPrefix answered this question. "LAA1" and
 //	"PAA" stood in no such relation until 2026-12-03; "lproject-1.1.1" and
 //	"rproject-1.1" do again, in their numbers - and comparing those would be
@@ -941,7 +942,7 @@ func ProjectsOfRProject(organizations []Organization, rproject string) map[strin
 	return wanted
 }
 
-// RProjectOfProject is the vehicle project each project name belongs to:
+// RProjectOfProject is the rproject each project name belongs to:
 // itself where it is one, and the one it was cut from where it is a subsystem.
 //
 //	The other direction of ProjectsOfRProject, and read off the same tree for

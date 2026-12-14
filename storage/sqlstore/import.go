@@ -345,8 +345,8 @@ func (s *Store) WriteHeader(organization, project string, columns []storage.Edge
 //	ends written are those the generator fills, so a file of the extractor
 //	is read as one of the generator is.
 
-func (s *Store) InsertLinkProjectProject(vehicle, subsystem storage.EdgedbProject) error {
-	return s.link(linkNamed(tableProject, "parent_of"), vehicle.ID, subsystem.ID)
+func (s *Store) InsertLinkProjectProject(rproject, subsystem storage.EdgedbProject) error {
+	return s.link(linkNamed(tableProject, "parent_of"), rproject.ID, subsystem.ID)
 }
 
 func (s *Store) InsertLinkSystemProject(system storage.EdgedbSystem, project storage.EdgedbProject) error {

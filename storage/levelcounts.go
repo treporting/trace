@@ -1,6 +1,6 @@
 package storage
 
-// The levels a vehicle project's data carries, with how many objects carry
+// The levels an rproject's data carries, with how many objects carry
 // each.
 //
 //	What the check that a project's data and its head agree reads - see
@@ -50,11 +50,11 @@ func countLevels(data SyntheticDataModel, projects map[string]bool) map[string]i
 	return counted
 }
 
-// LevelCounts is the levels the generated tree carries for this vehicle
-// project, with how many objects carry each.
+// LevelCounts is the levels the generated tree carries for this
+// rproject, with how many objects carry each.
 //
-//	Out of the three lists ScopedReduced gathers, narrowed to the vehicle
-//	project and its subsystems - a release holds the work of both.
+//	Out of the three lists ScopedReduced gathers, narrowed to the
+//	rproject and its subsystems - a release holds the work of both.
 func (m Memory) LevelCounts(organization, rproject string) (map[string]int, error) {
 
 	data, err := m.ScopedReduced(FilterTrace{Organization: organization, RProject: rproject},
@@ -72,7 +72,7 @@ type levelCount struct {
 	N     int64  `gel:"n"`
 }
 
-// LevelCounts is the levels this branch holds for this vehicle project, with
+// LevelCounts is the levels this branch holds for this rproject, with
 // how many objects carry each.
 //
 //	Counted in the query, one group per type: the rows themselves are 164,793

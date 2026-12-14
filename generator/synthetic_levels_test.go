@@ -306,12 +306,12 @@ func Test_AModuleHasOneRevisionPerBaseline(t *testing.T) {
 func Test_TheSysRequirementsAreApprovedInTheLastRelease(t *testing.T) {
 	data := *sharedDataOf(t, heavyPreset(t))
 
-	//	the last release of each vehicle project
+	//	the last release of each rproject
 	//
 	//	Read off the two fields the row carries, not cut out of the baseline
 	//	name: "R150" named the release and the organization and nothing else
-	//	until 2026-12-03, and release-1.1.5 holding the numbers of its vehicle
-	//	project is no reason to read them out of it.
+	//	until 2026-12-03, and release-1.1.5 holding the numbers of its
+	//	rproject is no reason to read them out of it.
 	last := map[string]string{}
 	for _, r := range data.Requirements {
 		key := r.Organization + "/" + r.Project

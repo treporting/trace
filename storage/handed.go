@@ -47,7 +47,7 @@ func oneStep[T any](linked []*T) []*T {
 }
 
 // HandedHierarchy is the hierarchy as Source.Hierarchy hands it: the names
-// and the spans of the vehicle projects, their releases, their subsystems and
+// and the spans of the rprojects, their releases, their subsystems and
 // the libraries of those, and nothing that hangs on a release or a library.
 //
 //	No head either: Source.Header answers it.

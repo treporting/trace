@@ -115,7 +115,7 @@ func Test_PresetSizes_LibrariesPerReleaseReachTheData(t *testing.T) {
 				sizes.LibrariesPerRelease = tt.list
 			}
 
-			//	the first subsystem of the first vehicle project is the one
+			//	the first subsystem of the first rproject is the one
 			//	that delivers at a rising rate; every other one delivers
 			//	other_lproject_libraries of configuration.yaml in every release
 			lproject := storage.LProject{

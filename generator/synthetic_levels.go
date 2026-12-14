@@ -49,9 +49,9 @@ type buildContext struct {
 	//	the numbers a module name is filled from
 	//
 	//	rprojectNumber is carried and not read out of ctx.rproject. It was
-	//	numberIn(ctx.rproject) until 2026-10-11, when a vehicle project was
+	//	numberIn(ctx.rproject) until 2026-10-11, when an rproject was
 	//	called "o-1.rp-2" and its number was the tail of that name. "PAB" has
-	//	no tail to read, numberIn answered 0, and every vehicle project got the
+	//	no tail to read, numberIn answered 0, and every rproject got the
 	//	path and the components of the first - silently, because a path that
 	//	exists for one project is a path.
 	stream         int
@@ -1037,7 +1037,7 @@ func (b *levelBuilder) emitN(lvl Level, parentReq *storage.EdgedbRequirement, pa
 //	where the subsystem's own work begins: its requirements and its testcases
 //	are written and checked into git, the tests are run and the results land in
 //	jfrog, and at every one of those steps the delivery they belong to is
-//	known. Above SWE.3 the work is the vehicle project's and is delivered per
+//	known. Above SWE.3 the work is the rproject's and is delivered per
 //	release, so there is no library to name.
 //
 //	Measured on a small branch on 2026-10-13, which is the same statement read
@@ -1265,7 +1265,7 @@ func (b *levelBuilder) labelsFor(lvl Level, ctx buildContext) []label {
 //
 // @implements SR_19@5.1.1, SR_50@2.2.1
 func (b *levelBuilder) register(lvl Level, ctx buildContext, system, moduleID, modulePath, prefix string) {
-	//	the vehicle project, or the subsystem where one was opened
+	//	the rproject, or the subsystem where one was opened
 	//
 	//	Which is what ctx.project now holds either way, so there is nothing to
 	//	choose here any more.
@@ -1281,11 +1281,11 @@ func (b *levelBuilder) register(lvl Level, ctx buildContext, system, moduleID, m
 
 		//	who the label belongs to
 		//
-		//	A release is the vehicle project's, a library the subsystem's. The
+		//	A release is the rproject's, a library the subsystem's. The
 		//	artifact's own project is not the answer: the levels inside an
 		//	lproject that still carry release baselines - SWE.1, SWE.2 - made
 		//	a second copy of every release under the subsystem, so the first
-		//	release existed once as the vehicle project's and once as the
+		//	release existed once as the rproject's and once as the
 		//	subsystem's. The two
 		//	were identical in every field, so nothing went wrong and nothing
 		//	said anything either; the baselines table simply showed each
@@ -1344,7 +1344,7 @@ func (b *levelBuilder) register(lvl Level, ctx buildContext, system, moduleID, m
 //	component between two snapshots of the same subsystem.
 //	how much of the design a subsystem carries
 //
-//	The subsystems of one vehicle project are not the same size. They used to
+//	The subsystems of one rproject are not the same size. They used to
 //	be, down to the count: ten components of eight to twelve units each, three
 //	times over, which made the components table the same ten names repeated and
 //	said nothing about where the work sits.
