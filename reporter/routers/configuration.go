@@ -97,6 +97,11 @@ func GetConfiguration(c *fiber.Ctx) (err error) {
 //     description: rproject
 //     type: string
 //     required: true
+//   - name: lproject
+//     in: query
+//     description: one lproject, or * or empty for every lproject of the rproject; the releases of the rproject are listed either way
+//     type: string
+//     required: false
 //
 // responses:
 //
@@ -117,14 +122,15 @@ func GetConfiguration(c *fiber.Ctx) (err error) {
 //	  schema:
 //	    type: string
 //
-// Every baseline of an rproject, its own and those of its subsystems.
+// Every release of an rproject, and the libraries of the lproject chosen or of
+// every lproject.
 //
 // csv answers the columns of the table, in their order. It was documented here
 // as json|csv and the handler took json alone, which the swagger gate does not
 // catch: it asks whether every query key is documented, not whether what the
 // description promises is answered.
 //
-// @implements SR_45@1.3.1, SR_116@1.1.1
+// @implements SR_45@2.1.1, SR_116@1.1.1
 func GetBaselines(c *fiber.Ctx) (err error) {
 
 	var filterTrace model.FilterTrace
@@ -141,10 +147,12 @@ func GetBaselines(c *fiber.Ctx) (err error) {
 
 	filterTrace.Organization = c.Query("organization")
 	filterTrace.RProject = c.Query("rproject")
+	filterTrace.LProject = c.Query("lproject")
 
 	AccessLogHandler("normal", c.IP()+":GetBaselines()",
 		"format = "+format+
-			", organization = "+filterTrace.Organization+", rproject = "+filterTrace.RProject)
+			", organization = "+filterTrace.Organization+", rproject = "+filterTrace.RProject+
+			", lproject = "+filterTrace.LProject)
 
 	baselines, err := localmodel.GetBaselines(filterTrace)
 	if err != nil {

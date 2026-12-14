@@ -92,7 +92,7 @@ func Test_ABaselineIsCountedUnderItsOwnProject(t *testing.T) {
 //	What this holds: a library never stands before the release whose stretch it
 //	lies in, and a release never stands after one that opens later.
 //
-// @implements TC_80@1.1.1, TC_97@1.3.1
+// @implements TC_80@1.2.1, TC_97@1.3.1
 func Test_GetBaselines_AreInTheOrderTheyWereDeliveredIn(t *testing.T) {
 
 	readOnlyData(t, "small")
@@ -234,4 +234,98 @@ func Test_GetArtifacts_AreInTheOrderTheTraceTableReads(t *testing.T) {
 	}
 	t.Logf("%d artifacts over %d level changes, in the header's order",
 		len(artifacts), levels)
+}
+
+// twoLProjects is tiny with a second rproject, rproject-1.2, of two lprojects:
+// the first rproject of a size has one lproject and every later one the
+// lprojects the size gives.
+func twoLProjects(t *testing.T) {
+	t.Helper()
+
+	freshDataWith(t, "tiny", func(sizes *model.SyntheticSizeSet) {
+		sizes.RProjects = 2
+		sizes.LProjects = 2
+	})
+}
+
+// libraryProjects is the projects of the libraries among these rows, and how
+// many releases they hold.
+func libraryProjects(rows []*BaselineState) (map[string]int, int) {
+
+	libraries := map[string]int{}
+	releases := 0
+	for _, row := range rows {
+		if row.Category == "release" {
+			releases++
+			continue
+		}
+		libraries[row.Project]++
+	}
+
+	return libraries, releases
+}
+
+// a project with two subsystems, one of them chosen: the releases of the
+// project are listed, and the libraries of that subsystem alone
+//
+// @implements TC_220@1.1.1
+func Test_GetBaselines_OfOneLProjectChosen(t *testing.T) {
+
+	twoLProjects(t)
+
+	every, err := GetBaselines(model.FilterTrace{Organization: "organization-1", RProject: "rproject-1.2"})
+	if err != nil {
+		t.Fatalf("GetBaselines() error = %v", err)
+	}
+	ofEvery, releases := libraryProjects(every)
+	if len(ofEvery) < 2 {
+		t.Fatalf("the libraries of %d lproject(s), so a choice of one narrows nothing", len(ofEvery))
+	}
+
+	for lproject, libraries := range ofEvery {
+		rows, err := GetBaselines(model.FilterTrace{
+			Organization: "organization-1", RProject: "rproject-1.2", LProject: lproject})
+		if err != nil {
+			t.Fatalf("GetBaselines(%s) error = %v", lproject, err)
+		}
+		ofOne, releasesOfOne := libraryProjects(rows)
+		if releasesOfOne != releases {
+			t.Errorf("%s chosen: %d releases, every lproject: %d", lproject, releasesOfOne, releases)
+		}
+		if len(ofOne) != 1 || ofOne[lproject] != libraries {
+			t.Errorf("%s chosen: the libraries of %v, want the %d of %s alone", lproject, ofOne, libraries, lproject)
+		}
+	}
+}
+
+// every subsystem chosen (`*`): the libraries of all subsystems are listed
+//
+// @implements TC_221@1.1.1
+func Test_GetBaselines_OfEveryLProjectChosen(t *testing.T) {
+
+	twoLProjects(t)
+
+	none, err := GetBaselines(model.FilterTrace{Organization: "organization-1", RProject: "rproject-1.2"})
+	if err != nil {
+		t.Fatalf("GetBaselines() error = %v", err)
+	}
+	star, err := GetBaselines(model.FilterTrace{Organization: "organization-1", RProject: "rproject-1.2", LProject: "*"})
+	if err != nil {
+		t.Fatalf("GetBaselines(*) error = %v", err)
+	}
+
+	ofNone, releases := libraryProjects(none)
+	ofStar, releasesOfStar := libraryProjects(star)
+	if len(ofStar) < 2 {
+		t.Fatalf("the libraries of %d lproject(s) with every one chosen, want two or more", len(ofStar))
+	}
+	if releasesOfStar != releases || len(star) != len(none) {
+		t.Errorf("* chosen: %d rows, %d releases; none chosen: %d rows, %d releases",
+			len(star), releasesOfStar, len(none), releases)
+	}
+	for lproject, libraries := range ofNone {
+		if ofStar[lproject] != libraries {
+			t.Errorf("* chosen: %d libraries of %s, none chosen: %d", ofStar[lproject], lproject, libraries)
+		}
+	}
 }
