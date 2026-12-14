@@ -39,7 +39,7 @@ func numberOf(t *testing.T, name string) int {
 // an organization, rproject, lproject, release and library named by its kind
 // and the numbers of its parents and its own
 //
-//	Small with a second rproject of three lprojects, see twoRprojectsData. A
+//	Tiny with a second rproject of three lprojects, see twoRprojectsData. A
 //	library is counted over all the releases of its lproject, so its numbers
 //	run on from one release to the next in the order they were delivered.
 //

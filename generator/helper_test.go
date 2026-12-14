@@ -127,20 +127,23 @@ func sharedDataWith(t *testing.T, name, format string, change func(*storage.Synt
 	return &shared.data
 }
 
-// twoRprojectsData is small with a second rproject of three lprojects,
-// generated once per test binary.
+// twoRprojectsData is tiny with a second rproject of three lprojects and four
+// releases, generated once per test binary.
 //
 //	The first rproject of a size has one lproject and every later one the
 //	lprojects the size gives, so this holds both shapes - which of the
-//	file's sizes only medium does. Medium held 11.3 GB with -race, and next
-//	to the tests of storage the package needed more memory than a runner of
-//	the build has.
+//	file's sizes only medium does. Three lprojects and four releases are
+//	what the test cases name: lproject-1.2.3, and library-1.1.1.20 after
+//	the 2, 4, 6 and 8 libraries of the first lproject. Medium held 11.3 GB
+//	with -race, and next to the tests of storage the package needed more
+//	memory than a runner of the build has.
 func twoRprojectsData(t *testing.T) *storage.SyntheticDataModel {
 	t.Helper()
 
-	return sharedDataWith(t, "small with two rprojects", "small", func(s *storage.SyntheticSizeSet) {
+	return sharedDataWith(t, "tiny with two rprojects", "tiny", func(s *storage.SyntheticSizeSet) {
 		s.RProjects = 2
 		s.LProjects = 3
+		s.Releases = 4
 	})
 }
 
