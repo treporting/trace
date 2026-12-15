@@ -1,0 +1,25 @@
+#
+# DATA_FILE=/path/to/small.json TRACE_API_PORT=8386 TRACE_VIEWER_PORT=8387 \
+# docker compose -f docker-compose.yml -f docker-compose.file.yml up -d --build
+#
+#	The same two images answering from the json file generated data were
+#	written to - reporter-trace -synthetic small -fd small.json writes one.
+#	Read once at startup, no generator; the hover over the version in the foot
+#	of the viewer says "file=/data/data.json".
+#
+#	The stack and its containers are named trace-mem-file, apart from those of
+#	the generated stack, which compose would otherwise replace; the ports go
+#	on the command line, see docker-compose.yml.
+#
+name: trace-mem-file
+
+services:
+
+  reporter-trace:
+    container_name: reporter-trace-mem-file
+    volumes:
+      - ${DATA_FILE:?set DATA_FILE to the json file of the data}:/data/data.json:ro
+    command: ["/app/server", "-fd", "/data/data.json"]
+
+  viewer-trace:
+    container_name: viewer-trace-mem-file

@@ -1,0 +1,21 @@
+#
+# What must not travel to the docker daemon.
+#
+#	The build context of reporter/Dockerfile is the root of trace, because
+#	go.mod is here. The image serves no pages - viewer-trace does that in its
+#	own image, whose context is viewer/ - so the viewer stays out, and with it
+#	its npm tree.
+#
+#	This file sits at the context root, which is where docker looks - not next
+#	to the Dockerfile.
+#
+viewer/
+**/node_modules/
+
+# git, editors, and the docker files themselves
+.git/
+**/.DS_Store
+**/Dockerfile
+**/.dockerignore
+**/docker-compose*.yml
+**/.env
