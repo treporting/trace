@@ -13,7 +13,7 @@
 #	git cannot be read inside the build - .git is not in the context - so it
 #	has to come from here.
 #
-#	The viewer is the one to open: http://localhost:8087/app-trace.html. Its
+#	The viewer is the one to open: http://localhost:8087/index.html. Its
 #	nginx proxies /api to reporter-trace:8080 over the network of this stack,
 #	which is why the service of the api has that name.
 #
