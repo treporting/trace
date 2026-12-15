@@ -15,25 +15,25 @@ import (
 // next test, annotation or declaration, for its change.
 func Test_ProceduresOf_TheTestsBelowTheirAnnotations(t *testing.T) {
 
-	content := []byte(`package check
+	content := []byte(annotated(`package check
 
-// @implements TC_75@1.1.1, TC_76@1.1.1
+// {at}implements TC_75@1.1.1, TC_76@1.1.1
 func TestAKindOnNeitherList(t *testing.T) {
 	found, unknown := find(t, map[string]string{
 		"a.go":      "// @implements SR_01\n",
 	})
 }
 
-// @verifies SR_24@3.1.1
+// {at}verifies SR_24@3.1.1
 //
 // a second line of comment
 func TestOnlyFirstInALineOfComment(t *testing.T) {}
 
 func TestWithoutAnnotation(t *testing.T) {}
 
-	// @implements TC_90@1.1.1
+	// {at}implements TC_90@1.1.1
 	it('draws the band', () => {})
-`)
+`))
 
 	got := proceduresOf("tools/annotation/check/check_test.go", content)
 	want := []procedure{
@@ -322,24 +322,24 @@ func Test_RequirementOf_ReadFirstThenNothingWithoutVersion(t *testing.T) {
 // @verifies is a test's, and no code.
 func Test_CodesOf_TheDeclarationBelowItsAnnotation(t *testing.T) {
 
-	content := []byte(`// Command annotationcheck checks the annotations.
+	content := []byte(annotated(`// Command annotationcheck checks the annotations.
 //
-// @implements SR_24@3.1.1, SR_25@2.2.1
+// {at}implements SR_24@3.1.1, SR_25@2.2.1
 package main
 
 // Annotation is one annotation.
 type Annotation struct{}
 
-// @implements SR_35@1.1.1
+// {at}implements SR_35@1.1.1
 //
 // what it does
 func (c *Checker) Find(paths []string) {}
 
-// @verifies SR_01@1.1.1
+// {at}verifies SR_01@1.1.1
 func Helper() {}
 
 func NotAnnotated() {}
-`)
+`))
 	got := withoutText(codesOf("annotation/cmd/annotationcheck/main.go", content))
 	want := []code{
 		{name: "annotation/cmd/annotationcheck/main.go", implements: []string{"SR_24", "SR_25"}},
@@ -367,20 +367,20 @@ func NotAnnotated() {}
 
 	//	a function of JavaScript takes parameters, is exported, or is a
 	//	constant; a class is read as a type, its methods are part of it
-	script := withoutText(codesOf("src/Table.jsx", []byte(`// @implements SR_60@1.1.1
+	script := withoutText(codesOf("src/Table.jsx", []byte(annotated(`// {at}implements SR_60@1.1.1
 import React from "react";
 
-// @implements SR_61@1.1.1
+// {at}implements SR_61@1.1.1
 export default function Table({ rows }) {
   return rows;
 }
 
-// @implements SR_62@1.1.1
+// {at}implements SR_62@1.1.1
 export const cellOf = (row, column) => row[column];
 
 const keyOf = async (row) => row.key;
 
-// @implements SR_63@1.1.1
+// {at}implements SR_63@1.1.1
 export class Loader {
   load(url) {
     return url;
@@ -392,7 +392,7 @@ class Unnamed {}
 function helper(a, b) {
   return a + b;
 }
-`)))
+`))))
 	if !reflect.DeepEqual(script, []code{
 		{name: "src/Table.jsx", implements: []string{"SR_60"}},
 		{name: "src/Table.jsx@Table", implements: []string{"SR_61"}},

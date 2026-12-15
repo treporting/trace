@@ -31,6 +31,13 @@ type run struct {
 var at = time.Date(2026, 12, 10, 12, 0, 0, 0, time.UTC)
 
 // file is the content of one file walked, and its revision
+// annotated writes @ where a fixture says {at}: a line of a fixture that
+// begins with an annotation is read by linkcheck as an annotation of trace,
+// and compared with the requirements of the extractor.
+func annotated(content string) string {
+	return strings.ReplaceAll(content, "{at}", "@")
+}
+
 func file(path, content string) []process.Request {
 	return []process.Request{
 		{Op: "content", Path: path, Content: []byte(content)},
@@ -93,19 +100,19 @@ testcases:
   target_ids: [SR_1@1.1.1]
   status: approved
 `),
-			file("/tag/T046.0/check/check.go", `package check
+			file("/tag/T046.0/check/check.go", annotated(`package check
 
-// @implements SR_1@1.1.1
+// {at}implements SR_1@1.1.1
 func Check() {}
-`),
-			file("/tag/T046.0/check/check_test.go", `package check
+`)),
+			file("/tag/T046.0/check/check_test.go", annotated(`package check
 
-// @implements TC_1@1.1.1
+// {at}implements TC_1@1.1.1
 func TestCheck(t *testing.T) {}
 
-// @verifies SR_2@1.1.1
+// {at}verifies SR_2@1.1.1
 func TestReport(t *testing.T) {}
-`),
+`)),
 			file("/tag/T046.0/reports/software.md", `# Test report
 
 ## Test execution
