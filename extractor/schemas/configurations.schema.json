@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/treporting/trace/blob/main/extractor/schemas/configurations.schema.json",
+  "title": "Configurations of treporting's own imports",
+  "description": "A configuration of extractor-trace for an import of treporting's own repositories, in extractor/cmd/extractor-trace/configurations. Its content is in the format of configuration.schema.json of specs-and-deploy-product, which connector-configuration checks when it reads the file, as configurations_test.go does; this schema only names the file and what every configuration holds.",
+  "type": "object",
+  "required": ["schema", "organization", "rproject"],
+  "properties": {
+    "schema": {
+      "description": "the path of this schema, relative to the root of trace",
+      "const": "extractor/schemas/configurations.schema.json"
+    },
+    "organization": {
+      "description": "the organization the data are kept for",
+      "type": "string",
+      "minLength": 1
+    },
+    "rproject": {
+      "description": "the rproject and its repositories, as configuration.schema.json says",
+      "type": "object"
+    }
+  }
+}

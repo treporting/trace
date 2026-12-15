@@ -1,0 +1,110 @@
+# The import of the product, as the operator gathered it: what the
+# repositories specs-and-deploy-product and trace do not say themselves. Read
+# by extractor-trace -config, one run per repository and per subsystem of
+# trace, the product first, which writes the releases:
+#
+#   -config product.yaml -repo specs-and-deploy-product -t '*'
+#   -config product.yaml -repo trace -lproject trace/extractor -t P048.0
+#   -config product.yaml -repo trace -lproject trace/storage -t P048.0
+#   -config product.yaml -repo trace -lproject trace/reporter -t P048.0
+#   -config product.yaml -repo trace -lproject trace/viewer -t P048.0
+#   -config product.yaml -repo trace -lproject trace/mcp -t P048.0
+#
+# Format: connector/configuration.
+
+schema: extractor/schemas/configurations.schema.json
+
+organization: treporting
+# the rproject and its repository, with the levels it holds: the
+# columns, in their order
+rproject:
+  name: product
+  repositories:
+    - name: specs-and-deploy-product
+      system: GITHUB
+      url: https://api.github.com/repos/treporting/specs-and-deploy-product
+      head:
+        - {key: h1, name: HAZ/THR}
+        - {key: h2, name: HAZC/THRC}
+        - {key: r1, name: UN, prefix: UN}
+        - {key: r2, name: SYS, prefix: SYS}
+        - {key: r3, name: ARC, prefix: ARC}
+        - {key: r5, name: SR, prefix: SR}
+        - {key: r6, name: SA, prefix: SA}
+        - {key: r7, name: SD, prefix: SD}
+        - {key: sc1, name: SC}
+        - {key: r7tc, name: MT}
+        - {key: r7tp, name: MT TP}
+        - {key: r7tr, name: MT TR}
+        - {key: r6tc, name: SwIT}
+        - {key: r6tp, name: SwIT TP}
+        - {key: r6tr, name: SwIT TR}
+        - {key: r5tc, name: SwVal, prefix: TC}
+        - {key: r5tp, name: SwVal TP}
+        - {key: r5tr, name: SwVal TR}
+        - {key: r3tc, name: SysIT}
+        - {key: r3tp, name: SysIT TP}
+        - {key: r3tr, name: SysIT TR}
+        - {key: r2tc, name: SysQT}
+        - {key: r2tp, name: SysQT TP}
+        - {key: r2tr, name: SysQT TR}
+        - {key: r1tc, name: Val}
+        - {key: r1tp, name: Val TP}
+        - {key: r1tr, name: Val TR}
+# the subsystems, each in a folder of trace: a run names one with -lproject
+# and reads its folder only - each has its own SR_1. A column a subsystem
+# holds is the column of the head above, said again the same.
+#
+# Each named as the requirements of the architecture name it in component,
+# by its repo - formats.md, Fields: "on r3 the subsystem, by its repo". They
+# were named by their folder alone, reporter beside the trace/reporter of the
+# ARC, so the subsystem of an ARC and the lproject of its SR were two names
+# for one thing; the user's call of 2026-12-03.
+lproject:
+  - name: trace/extractor
+    repository: trace
+    system: GITHUB
+    url: https://api.github.com/repos/treporting/trace
+    path: extractor
+    head:
+      - {key: r5, name: SR, prefix: SR}
+  - name: trace/storage
+    repository: trace
+    system: GITHUB
+    url: https://api.github.com/repos/treporting/trace
+    path: storage
+    head:
+      - {key: r5, name: SR, prefix: SR}
+  - name: trace/reporter
+    repository: trace
+    system: GITHUB
+    url: https://api.github.com/repos/treporting/trace
+    path: reporter
+    head:
+      - {key: r5, name: SR, prefix: SR}
+      - {key: r5tc, name: SwVal, prefix: TC}
+  - name: trace/viewer
+    repository: trace
+    system: GITHUB
+    url: https://api.github.com/repos/treporting/trace
+    path: viewer
+    head:
+      - {key: r5, name: SR, prefix: SR}
+      - {key: r5tc, name: SwVal, prefix: TC}
+  - name: trace/mcp
+    repository: trace
+    system: GITHUB
+    url: https://api.github.com/repos/treporting/trace
+    path: mcp
+    head:
+      - {key: r5, name: SR, prefix: SR}
+      - {key: r5tc, name: SwVal, prefix: TC}
+# the libraries each release delivers, by subsystem; in the order in time
+releases:
+  P0471:
+  P048:
+    trace/extractor: [P048.0]
+    trace/storage: [P048.0]
+    trace/reporter: [P048.0]
+    trace/viewer: [P048.0]
+    trace/mcp: [P048.0]
