@@ -8,6 +8,7 @@
 #   -config process-and-tools.yaml -repo tools -t T047.0
 #   -config process-and-tools.yaml -repo tools -t T0471.0
 #   -config process-and-tools.yaml -repo tools -t T048.0
+#   -config process-and-tools.yaml -repo tools -t T049.0
 #
 # Format: connector/configuration.
 
@@ -54,3 +55,5 @@ releases:
     tools: [T048.0]
   T049:
     tools: [T049.0]
+  T0491:
+  T050:
