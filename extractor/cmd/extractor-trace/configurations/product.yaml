@@ -4,11 +4,16 @@
 # trace, the product first, which writes the releases:
 #
 #   -config product.yaml -repo specs-and-deploy-product -t '*'
-#   -config product.yaml -repo trace -lproject trace/extractor -t P048.0
 #   -config product.yaml -repo trace -lproject trace/storage -t P048.0
 #   -config product.yaml -repo trace -lproject trace/reporter -t P048.0
 #   -config product.yaml -repo trace -lproject trace/viewer -t P048.0
 #   -config product.yaml -repo trace -lproject trace/mcp -t P048.0
+#   -config product.yaml -repo trace -lproject trace/extractor -t P050.0
+#   -config product.yaml -repo trace -lproject trace/generator -t P050.0
+#   -config product.yaml -repo trace -lproject trace/storage -t P050.0
+#   -config product.yaml -repo trace -lproject trace/reporter -t P050.0
+#   -config product.yaml -repo trace -lproject trace/viewer -t P050.0
+#   -config product.yaml -repo trace -lproject trace/mcp -t P050.0
 #
 # Format: connector/configuration.
 
@@ -68,6 +73,15 @@ lproject:
     path: extractor
     head:
       - {key: r5, name: SR, prefix: SR}
+      - {key: r5tc, name: SwVal, prefix: TC}
+  - name: trace/generator
+    repository: trace
+    system: GITHUB
+    url: https://api.github.com/repos/treporting/trace
+    path: generator
+    head:
+      - {key: r5, name: SR, prefix: SR}
+      - {key: r5tc, name: SwVal, prefix: TC}
   - name: trace/storage
     repository: trace
     system: GITHUB
@@ -75,6 +89,7 @@ lproject:
     path: storage
     head:
       - {key: r5, name: SR, prefix: SR}
+      - {key: r5tc, name: SwVal, prefix: TC}
   - name: trace/reporter
     repository: trace
     system: GITHUB
@@ -99,12 +114,79 @@ lproject:
     head:
       - {key: r5, name: SR, prefix: SR}
       - {key: r5tc, name: SwVal, prefix: TC}
+# the subsystems in the repo connector, each in a folder of it (ARC_6,
+# ARC_294, ARC_295, ARC_326, ARC_327): connector/system of the ARC is one
+# connector per system, each named after its system. No library yet, so
+# none in the releases below.
+  - name: connector/configuration
+    repository: connector
+    system: GITHUB
+    url: https://api.github.com/repos/treporting/connector
+    path: configuration
+    head:
+      - {key: r5, name: SR, prefix: SR}
+  - name: connector/file
+    repository: connector
+    system: GITHUB
+    url: https://api.github.com/repos/treporting/connector
+    path: file
+    head:
+      - {key: r5, name: SR, prefix: SR}
+  - name: connector/github
+    repository: connector
+    system: GITHUB
+    url: https://api.github.com/repos/treporting/connector
+    path: github
+    head:
+      - {key: r5, name: SR, prefix: SR}
+  - name: connector/jfrog
+    repository: connector
+    system: GITHUB
+    url: https://api.github.com/repos/treporting/connector
+    path: jfrog
+    head:
+      - {key: r5, name: SR, prefix: SR}
+  - name: connector/process
+    repository: connector
+    system: GITHUB
+    url: https://api.github.com/repos/treporting/connector
+    path: process
+    head:
+      - {key: r5, name: SR, prefix: SR}
+  - name: connector/reporter
+    repository: connector
+    system: GITHUB
+    url: https://api.github.com/repos/treporting/connector
+    path: reporter
+    head:
+      - {key: r5, name: SR, prefix: SR}
+  - name: connector/svn
+    repository: connector
+    system: GITHUB
+    url: https://api.github.com/repos/treporting/connector
+    path: svn
+    head:
+      - {key: r5, name: SR, prefix: SR}
+  - name: connector/viewer
+    repository: connector
+    system: GITHUB
+    url: https://api.github.com/repos/treporting/connector
+    path: viewer
+    head:
+      - {key: r5, name: SR, prefix: SR}
 # the libraries each release delivers, by subsystem; in the order in time
 releases:
   P0471:
+  # trace/extractor not: in P048.0 its folder was extractor-content
   P048:
-    trace/extractor: [P048.0]
     trace/storage: [P048.0]
     trace/reporter: [P048.0]
     trace/viewer: [P048.0]
     trace/mcp: [P048.0]
+  P050:
+    trace/extractor: [P050.0]
+    trace/generator: [P050.0]
+    trace/storage: [P050.0]
+    trace/reporter: [P050.0]
+    trace/viewer: [P050.0]
+    trace/mcp: [P050.0]
