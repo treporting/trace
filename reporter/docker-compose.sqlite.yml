@@ -1,0 +1,24 @@
+#
+# SQLITE_FILE=/path/to/medium.db TRACE_API_PORT=8286 TRACE_VIEWER_PORT=8287 \
+# docker compose -p trace-sqlite -f docker-compose.yml -f docker-compose.sqlite.yml up -d --build
+#
+#	The same two images answering from a sqlite file, read per request. The
+#	hover over the version in the foot of the viewer says
+#	"sqlite:/data/store.db".
+#
+#	-p keeps the containers apart from those of the generated stack, which
+#	compose would otherwise replace; the ports go on the command line, see
+#	docker-compose.yml.
+#
+# The file, mounted read-only as one file
+#
+#	The reporter only reads. sqlite opens a file on a read-only mount
+#	read-only by itself; written in journal mode "delete", a reader needs no
+#	-wal or -shm beside it.
+#
+services:
+
+  reporter-trace:
+    volumes:
+      - ${SQLITE_FILE:?set SQLITE_FILE to the sqlite file to read}:/data/store.db:ro
+    command: ["/app/server", "-sqlite", "/data/store.db"]

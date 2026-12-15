@@ -32,3 +32,4 @@ blacklist:
 - go.sum
 - .gitignore
 - .dockerignore
+- .env.example

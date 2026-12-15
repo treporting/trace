@@ -1,0 +1,69 @@
+#
+# reporter-trace and viewer-trace together, from this directory:
+#
+#	REVISION=$(sh cmd/reporter-trace/revision.sh) \
+#	BUILT=$(date -u +%Y-%m-%dT%H:%MZ) \
+#	VIEWER_BUILD=$(git rev-list --count HEAD) \
+#	docker compose -f docker-compose.yml up -d --build
+#
+#	Three, because both sides say what they are: the api its revision and
+#	build time, the viewer its count. The foot of the viewer reads
+#	"v551.f44d7a4" - a counter that only grows beside the revision it was
+#	served with. Without them the api answers "unknown" for both, on purpose.
+#	git cannot be read inside the build - .git is not in the context - so it
+#	has to come from here.
+#
+#	The viewer is the one to open: http://localhost:8087/app-trace.html. Its
+#	nginx proxies /api to reporter-trace:8080 over the network of this stack,
+#	which is why the service of the api has that name.
+#
+#	The data are generated at startup, as many as TRACE_FORMAT names. An
+#	overlay puts the same two images on another source, each under a project
+#	name and ports of its own:
+#
+#	    docker-compose.file.yml     the json file data were written to (-fd)
+#	    docker-compose.sqlite.yml   a sqlite file (-sqlite)
+#	    docker-compose.live.yml     a branch of a gel instance (-fo)
+#
+name: trace
+
+services:
+
+  reporter-trace:
+    image: reporter-trace
+    build:
+      dockerfile: reporter/Dockerfile
+      context: ..
+      args:
+        REVISION: ${REVISION:-unknown}
+        BUILT: ${BUILT:-unknown}
+    #	the size of the data generated at startup, medium unless TRACE_FORMAT
+    #	says otherwise; small builds in seconds and holds every kind of object
+    command: ["/app/server", "-synthetic", "${TRACE_FORMAT:-medium}"]
+    #	the host ports, 8086 and 8087 unless something says otherwise
+    #
+    #	Interpolated so that an overlay can run the same two images as a second
+    #	stack beside this one: a list in an overlay is appended to and not
+    #	replaced, so an overlay naming its own port would bind this one as well
+    #	and fail with "port is already allocated".
+    ports:
+      - ${TRACE_API_PORT:-8086}:8080
+    restart: on-failure
+    environment:
+      # -host defaults to localhost:5005, which inside a container binds the
+      # loopback and answers nobody. SERVER_ADDRESS overrules it.
+      SERVER_ADDRESS: :8080
+      LOG_LEVEL: ERROR
+
+  viewer-trace:
+    image: viewer-trace
+    build:
+      dockerfile: Dockerfile
+      context: ../viewer
+      args:
+        VIEWER_BUILD: ${VIEWER_BUILD:-}
+    ports:
+      - ${TRACE_VIEWER_PORT:-8087}:80
+    restart: on-failure
+    depends_on:
+      - reporter-trace
