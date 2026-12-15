@@ -71,7 +71,11 @@ func rowIDOf(t *table, id geltypes.UUID) (int64, error) {
 	return row, nil
 }
 
-// link writes one link after the ones its source has.
+// link writes one link after the ones its source has, and nothing where the
+// source has it already: gel keeps the links of an object as a set, and every
+// run of an import writes the links of the rproject to its lprojects again.
+//
+// @implements SR_19@1.1.1
 func (s *Store) link(k *link, source, target geltypes.UUID) error {
 
 	from, err := rowIDOf(k.source, source)
@@ -81,6 +85,13 @@ func (s *Store) link(k *link, source, target geltypes.UUID) error {
 	to, err := rowIDOf(k.target, target)
 	if err != nil {
 		return fmt.Errorf("%s: %w", k.name, err)
+	}
+	var there int64
+	if err := s.db.Table(k.name).Where("source = ? AND target = ?", from, to).Count(&there).Error; err != nil {
+		return fmt.Errorf("%s: %w", k.name, err)
+	}
+	if there > 0 {
+		return nil
 	}
 	var position int64
 	if err := s.db.Table(k.name).Where("source = ?", from).Count(&position).Error; err != nil {
