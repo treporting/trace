@@ -1,0 +1,56 @@
+# The import of process & tools, as the operator gathered it: what the
+# repositories specs-and-deploy-process and tools do not say themselves.
+# Read by extractor-trace -config, one run per repository, the process first:
+#
+#   -config process-and-tools.yaml -repo specs-and-deploy-process -t '*'
+#   -config process-and-tools.yaml -repo tools -t T046.0
+#   -config process-and-tools.yaml -repo tools -t T046.1
+#   -config process-and-tools.yaml -repo tools -t T047.0
+#   -config process-and-tools.yaml -repo tools -t T0471.0
+#   -config process-and-tools.yaml -repo tools -t T048.0
+#
+# Format: connector/configuration.
+
+schema: extractor/schemas/configurations.schema.json
+
+organization: treporting
+# the rproject and its repositories, each with the levels it holds:
+# a run reads those and no other - T044 and T045 of specs-and-deploy-process
+# still hold the product's UN, SYS, ARC and hazards, and the SRs of tools.
+# level is what the files call a level shown in another column.
+rproject:
+  name: process & tools
+  repositories:
+    - name: specs-and-deploy-process
+      system: GITHUB
+      url: https://api.github.com/repos/treporting/specs-and-deploy-process
+      head:
+        - {key: n1, name: REG, prefix: REG}
+        - {key: r1, name: PROC, prefix: PROC, level: rules, verification_method: false}
+        - {key: r2, name: TOOL, prefix: TOOL}
+# the subsystems, each in a repository of its own
+lproject:
+  - name: tools
+    repository: tools
+    system: GITHUB
+    url: https://api.github.com/repos/treporting/tools
+    head:
+      - {key: r5, name: SR, prefix: SR}
+      - {key: sc1, name: SC}
+      - {key: r5tc, name: SwVal, prefix: TC}
+      - {key: r5tp, name: SwVal TP}
+      - {key: r5tr, name: SwVal TR}
+# the libraries each release delivers, by subsystem; in the order in time
+releases:
+  T044:
+  T045:
+  T046:
+    tools: [T046.0, T046.1]
+  T047:
+    tools: [T047.0]
+  T0471:
+    tools: [T0471.0]
+  T048:
+    tools: [T048.0]
+  T049:
+    tools: [T049.0]

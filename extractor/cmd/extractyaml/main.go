@@ -1,0 +1,1939 @@
+// Extractor, a program of its own, for the requirements and the tests of
+// specs-and-deploy, in every baseline it is handed:
+//
+//	requirements     every yaml file whose type is requirements, and the
+//	                 requirements of one whose type is architecture - r3
+//	hazards          a yaml file whose type is hazards: the hazards (h1)
+//	                 and the measures that control them (h2), each joined to
+//	                 the hazards its source_ids name and to the requirements
+//	                 its controls name
+//	test cases       every yaml file whose type is testcases, each joined to
+//	                 the requirements its target_ids name
+//	test procedures  every test of a test file with an @implements or an
+//	                 @verifies above it: joined to the test cases it
+//	                 implements, or to the requirements it verifies
+//	test results     the table Test execution of a test report, one result
+//	                 of each test procedure that ran, with its verdict
+//	code             every declaration of a file of code with an
+//	                 @implements above it, or the file where none follows:
+//	                 joined to the requirements it implements, at the level
+//	                 sc1 - since 2026-11-13
+//
+// It writes them into the storage the configuration names (SR_30@1.1.1): a
+// branch of gel, or a sqlite file the operator then brings to the reporter
+// (SR_31@1.1.1) - or it hands them to a running reporter, which keeps them
+// in the storage it answers from (SR_32@1.1.1). By the same calls each way,
+// storages.Import. With them it
+// writes what the viewer reads them under - the project, the system, a baseline per tag and an artifact per
+// file and tag - and links each requirement to the ones its source_ids name,
+// within its release. The tests follow the three ways of testing:
+// automated with a test case, automated without one, and by hand.
+//
+// It is started by extractor-trace and speaks the protocol of
+// connector/process on stdin and stdout.
+//
+// Usage, as the program of -plugin:
+//
+//	extractYaml [-fo FileForOptionsEdgedb [-branch branch]] [-delete] [-v]
+//
+// -fo and -branch name the instance and the branch where the storage is gel;
+// a configuration that says storage: sqlite:<file> or reporter:<url> needs
+// neither. The
+// storage is opened once the walk is whole, since the configuration comes
+// with the greeting.
+//
+// -delete removes the requirements, test cases, test procedures, test
+// results, hazards, code, components, artifacts, baselines, systems, projects
+// and heads of the storage first: all of it, so only the
+// first run of an import is given it.
+//
+// One run is one repository, since 2026-11-15, and what the repository does
+// not say comes with the greeting: the configuration the operator gathered
+// for the project (connector/configuration). The repositories are the customer's,
+// so no levels.yaml of theirs is read. The configuration names the
+// rproject and its subsystems, and the head - a column per level, in its
+// order, with its name, the prefix of its keys, and the level the files say
+// where it is another: rules for r1. The head is written for the rproject
+// and each subsystem, by the first run; a later run finds it.
+//
+// A repository of a subsystem is read by library, and its label is
+// delivered into the release the configuration names: the files carry that
+// release and the label as their library. That release was written by the
+// run of the rproject's repository, before - a library of a release that is
+// not there is an error. An id a file names that this run has not read is
+// looked up in the branch: TOOL_03@3.3.4, which a software requirement of
+// tools names, is the requirement of that key and version in the same
+// release, at the level whose prefix is TOOL. Project, system, the
+// components and the units are found where an earlier run wrote them; a
+// release's design tree is all its libraries'.
+//
+// What a field is comes from definitions.md of specs-and-deploy-process: the repository is a project
+// where requirements are specified, an RProject, so each of its tags is a
+// release; a file is the item, so the artifact; and its revision is the
+// commit that last changed it up to that tag.
+package main
+
+import (
+	"bufio"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
+	"fmt"
+	"hash/fnv"
+	"maps"
+	"os"
+	"path"
+	"slices"
+	"strconv"
+	"strings"
+	"time"
+
+	"gopkg.in/yaml.v3"
+	"gorm.io/driver/sqlite"
+
+	configuration "github.com/treporting/connector/configuration"
+	process "github.com/treporting/connector/process"
+	storages "github.com/treporting/trace/storage"
+	"github.com/treporting/trace/storage/rest"
+	"github.com/treporting/trace/storage/sqlstore"
+)
+
+var name = "extractYaml v0.5"
+
+// File is a yaml file of specs-and-deploy, as far as it is read here
+type File struct {
+	Type         string        `yaml:"type"`
+	Level        string        `yaml:"level"`
+	Requirements []Requirement `yaml:"requirements"`
+	Rules        []Requirement `yaml:"rules"`
+	Testcases    []Testcase    `yaml:"testcases"`
+	Hazards      []Requirement `yaml:"hazards"`
+	Controls     []Requirement `yaml:"controls"`
+}
+type Requirement struct {
+	ObjectKey      string   `yaml:"object_key"`
+	ObjectVersion  string   `yaml:"object_version"`
+	Function       string   `yaml:"function"`
+	Feature        string   `yaml:"feature"`
+	Component      string   `yaml:"component"`
+	ObjectText     string   `yaml:"object_text"`
+	SourceIDs      []string `yaml:"source_ids"`
+	Controls       []string `yaml:"controls"`
+	Priority       string   `yaml:"priority"`
+	Safety         string   `yaml:"safety"`
+	Status         string   `yaml:"status"`
+	PlatformLaunch string   `yaml:"platform_launch"`
+
+	VerificationMethod []string `yaml:"verification_method"`
+}
+
+// label is a baseline as the host opens it, with the files kept in it: a
+// release, or a library of a subsystem delivered into the release name
+type label struct {
+	name    string
+	library string
+	date    time.Time
+	files   []*document
+}
+
+// document is one file in one baseline: a requirements file, a test
+// specification, a file of tests or a test report - one of the four lists is
+// filled, and category says which
+type document struct {
+	modulePath string
+	// the system of the repository the file is in, and its project: the
+	// rproject, or a subsystem with the label as its library
+	system   string
+	project  string
+	library  string
+	level    string
+	category string
+	revision string
+
+	requirements []*storages.EdgedbRequirement
+	sources      map[string][]string // the ids of source_ids, each with its version
+
+	testcases []*storages.EdgedbTest
+	targets   map[string][]string
+
+	procedures []procedure
+
+	verdicts []verdict
+
+	codes []code
+
+	// the hazards and the measures, each measure with the ids of the
+	// hazards it controls and of the requirements it asks for
+	hazards  []*storages.EdgedbHazard
+	causes   map[string][]string
+	controls map[string][]string
+
+	// what the head says of the level, the keys' prefix
+	prefix string
+}
+
+type extractor struct {
+	organization string
+	project      string
+	// the system of the repository whose files come now, and every one
+	// greeted, in order, with the project its files belong to
+	system    string
+	systems   []string
+	projectOf map[string]string
+	// the project of the first greeting, and the subsystems of it greeted
+	// after it, in order
+	rproject  string
+	lprojects []string
+
+	labels  []*label
+	current *label
+	// the files kept, by the path the connector names them, until their
+	// revision comes
+	kept map[string]*document
+
+	// what the operator gathered for the project, from the greeting
+	config *configuration.Configuration
+	// the levels each system greeted holds, by the head of its repository:
+	// what is read of it; and the column of each prefix that head names
+	reads          map[string]map[string]bool
+	columnOfPrefix map[string]map[string]string
+	// the requirements an earlier run wrote, as this one looked them up:
+	// nil where there is none
+	found map[string]*storages.EdgedbRequirement
+	// the files refused, each with why: one of them and nothing is written
+	refused []string
+}
+
+func main() {
+
+	//	stdout is the protocol. The storage prints its progress with fmt, so
+	//	everything printed goes to stderr from here on, and the answers are
+	//	written to the stdout kept aside.
+	protocol := bufio.NewWriter(os.Stdout)
+	os.Stdout = os.Stderr
+
+	var options, branch string
+	verbose, remove := false, false
+	args := os.Args[1:]
+	for i := 0; i < len(args); i++ {
+		switch {
+		case args[i] == "-fo" && i+1 < len(args):
+			i++
+			options = args[i]
+		case args[i] == "-branch" && i+1 < len(args):
+			i++
+			branch = args[i]
+		case args[i] == "-delete":
+			remove = true
+		case args[i] == "-v":
+			verbose = true
+		}
+	}
+
+	//	read the whole walk first: a file names keys of files that come later,
+	//	and a revision comes after its content
+	e := &extractor{kept: map[string]*document{}, found: map[string]*storages.EdgedbRequirement{}}
+	input := bufio.NewReaderSize(os.Stdin, 1<<20)
+	for {
+		line, err := input.ReadBytes('\n')
+		if len(line) > 0 {
+			var request process.Request
+			var answer process.Response
+			if err := json.Unmarshal(line, &request); err != nil {
+				answer.Error = "request is no JSON: " + err.Error()
+			} else {
+				answer = e.handle(request)
+			}
+			reply, _ := json.Marshal(answer)
+			//	extractor-trace is gone where its answer cannot be written
+			if _, err := protocol.Write(append(reply, '\n')); err != nil {
+				fail(err)
+			}
+			if err := protocol.Flush(); err != nil {
+				fail(err)
+			}
+		}
+		if err != nil {
+			break // stdin closed: the walk is over
+		}
+	}
+
+	//	the storage the configuration names, known since the greeting, and
+	//	not touched before the walk is whole: a refused file deletes nothing
+	if err := e.ready(); err != nil {
+		fail(err)
+	}
+	storage, done, err := open(e.config, options, branch, verbose)
+	if err != nil {
+		fail(err)
+	}
+	defer done()
+	if remove {
+		if err := clear(storage); err != nil {
+			fail(err)
+		}
+	}
+	if err := e.write(storage); err != nil {
+		fail(err)
+	}
+}
+
+// open is the storage of the mode the configuration names, and what lets go
+// of it (SR_30@1.1.1, SR_31@1.1.1): a branch of gel by the file of -fo, or
+// the sqlite file at the place the configuration names, created where there
+// is none - or a running reporter at the address it names, which keeps what
+// it is handed in the storage it answers from (SR_32@1.1.1). Each is written
+// by the same calls, storages.Import.
+//
+// @implements SR_32@1.1.1
+func open(config *configuration.Configuration, options, branch string, verbose bool) (
+	storages.Import, func(), error) {
+
+	mode, file, err := config.StorageMode()
+	if err != nil {
+		return nil, nil, err
+	}
+	if mode == "reporter" {
+		fmt.Printf("%s: handing to the reporter at %s\n", name, file)
+		return rest.NewReporter(file), func() {}, nil
+	}
+	if mode == "sqlite" {
+		store, err := sqlstore.Open(sqlite.Open(file), verbose)
+		if err != nil {
+			return nil, nil, fmt.Errorf("sqlite:%s: %w", file, err)
+		}
+		fmt.Printf("%s: writing sqlite:%s\n", name, file)
+		return store, func() {
+			if err := store.Close(); err != nil {
+				fmt.Fprintf(os.Stderr, "%s: closing sqlite:%s: %v\n", name, file, err)
+			}
+		}, nil
+	}
+	if options == "" {
+		return nil, nil, fmt.Errorf("the storage is gel, and -fo names no file of its instance")
+	}
+	storage := storages.New(verbose)
+	if err := storage.InitDatabases(options, branch); err != nil {
+		return nil, nil, err
+	}
+	return storage, func() {}, nil
+}
+
+// ready says whether the walk can be written: a greeting came, and no file
+// was refused
+func (e *extractor) ready() error {
+
+	if e.config == nil {
+		return fmt.Errorf("no greeting came, so there is no configuration")
+	}
+	if len(e.refused) > 0 {
+		return fmt.Errorf("nothing written, %d files refused:\n%s", len(e.refused), strings.Join(e.refused, "\n"))
+	}
+	return nil
+}
+
+func fail(err error) {
+	sayError(err.Error())
+	os.Exit(1)
+}
+
+// clear removes what an earlier run wrote into the storage
+func clear(storage storages.Import) error {
+
+	for _, remove := range []struct {
+		what string
+		run  func() (int, error)
+	}{
+		{"requirements", func() (int, error) { return storage.DeleteRequirement("") }},
+		{"test cases", func() (int, error) { return storage.DeleteTestcase("") }},
+		{"test procedures", func() (int, error) { return storage.DeleteTestprocedure("") }},
+		{"test results", func() (int, error) { return storage.DeleteTestresult("") }},
+		{"hazards and measures", func() (int, error) { return storage.DeleteHazard("") }},
+		{"code", storage.DeleteCode},
+		{"components", storage.DeleteComponent},
+		{"artifacts", storage.DeleteArtifact},
+		{"baselines", storage.DeleteBaseline},
+		{"systems", storage.DeleteSystem},
+		{"projects", storage.DeleteProject},
+		{"head columns", storage.DeleteHeader},
+	} {
+		count, err := remove.run()
+		if err != nil {
+			return fmt.Errorf("removing the %s: %w", remove.what, err)
+		}
+		fmt.Printf("%s: %d %s removed from the storage\n", name, count, remove.what)
+	}
+	return nil
+}
+
+func (e *extractor) handle(request process.Request) (answer process.Response) {
+
+	switch request.Op {
+	case "hello":
+		config, err := configuration.Parse(request.Configuration)
+		if err != nil {
+			answer.Error = "hello: " + err.Error()
+			break
+		}
+		e.config = config
+		e.organization, e.project, e.system = config.Organization, request.Project, request.System
+		e.rproject, e.lprojects = config.RProject.Name, config.SubsystemNames()
+		if e.project != e.rproject && !slices.Contains(e.lprojects, e.project) {
+			answer.Error = "hello: " + e.project + " is neither the rproject nor a subsystem of the configuration"
+			break
+		}
+		head := config.HeadOf(request.Repository, request.Project)
+		if len(head) == 0 {
+			answer.Error = "hello: the configuration gives the repository " + request.Repository + " no head"
+			break
+		}
+		if e.reads == nil {
+			e.reads, e.columnOfPrefix = map[string]map[string]bool{}, map[string]map[string]string{}
+		}
+		e.reads[request.System], e.columnOfPrefix[request.System] = map[string]bool{}, map[string]string{}
+		for _, column := range head {
+			e.reads[request.System][column.Key] = true
+			if column.Prefix != "" {
+				e.columnOfPrefix[request.System][column.Prefix] = column.Key
+			}
+		}
+		if !slices.Contains(e.systems, request.System) {
+			e.systems = append(e.systems, request.System)
+		}
+		if e.projectOf == nil {
+			e.projectOf = map[string]string{}
+		}
+		e.projectOf[request.System] = request.Project
+		answer.Name = name
+	case "tag":
+		if request.Release != "" {
+			e.open(request.Release, request.Path, request.StoredAt)
+		} else {
+			e.open(request.Path, "", request.StoredAt)
+		}
+	case "check":
+		answer.Want = request.Action != "delete" && wanted(request.Path)
+	case "content":
+		kept, err := e.extract(request)
+		if err != nil {
+			answer.Error = request.Path + ": " + err.Error()
+		}
+		answer.Want = kept
+	case "revision":
+		document, ok := e.kept[request.Path]
+		if !ok {
+			answer.Error = "revision of a file not kept: " + request.Path
+			break
+		}
+		document.revision = request.Revision
+		delete(e.kept, request.Path)
+	default:
+		answer.Error = "unknown op " + request.Op
+	}
+	return answer
+}
+
+// open makes a baseline the one whose files follow: a release, or a library
+// delivered into one - each library a label of its own, so that two of one
+// release are not one
+func (e *extractor) open(release, library string, date time.Time) {
+
+	for _, each := range e.labels {
+		if each.name == release && each.library == library {
+			e.current = each
+			return
+		}
+	}
+	e.current = &label{name: release, library: library, date: date}
+	e.labels = append(e.labels, e.current)
+}
+
+// wanted says whether a file may hold what is read here: a yaml file, a
+// file of tests, a markdown file - what it holds says the content
+func wanted(name string) bool {
+
+	if strings.HasSuffix(name, ".md") {
+		return true
+	}
+	return isTestFile(name) || isCodeFile(name)
+}
+
+// extract keeps what one file holds, if it holds anything read here
+//
+//	Its content says so, not its name or folder: a yaml file by its type -
+//	tools/software-requirements.yaml is one as much as
+//	requirements/user-needs.yaml - a file of tests by its annotations, a test
+//	report by its table Test execution.
+func (e *extractor) extract(request process.Request) (bool, error) {
+
+	if e.current == nil {
+		return false, fmt.Errorf("a file before any baseline")
+	}
+	current := e.current
+	//	the label the files were walked under: the release, or the tag of a
+	//	library delivered into it
+	walkedUnder := current.name
+	if current.library != "" {
+		walkedUnder = current.library
+	}
+	document := &document{modulePath: modulePathOf(request.Path, walkedUnder), system: e.system, project: e.project,
+		library: current.library}
+
+	switch {
+	case isTestFile(request.Path):
+		document.procedures = proceduresOf(document.modulePath, request.Content)
+		if len(document.procedures) == 0 {
+			return false, nil
+		}
+		document.category = "Testprocedure"
+		fmt.Printf("%s: %s %s, %d test procedures\n",
+			name, current.name, document.modulePath, len(document.procedures))
+
+	case strings.HasSuffix(request.Path, ".md"):
+		verdicts, isReport := verdictsOf(request.Content)
+		if !isReport {
+			return false, nil
+		}
+		document.verdicts = verdicts
+		document.category = "Testreport"
+		fmt.Printf("%s: %s %s, a test report of %d results\n",
+			name, current.name, document.modulePath, len(verdicts))
+
+	case !strings.HasSuffix(request.Path, ".yaml") && !strings.HasSuffix(request.Path, ".yml"):
+		if !e.codeOf(document, request.Content, current.name) {
+			return false, nil
+		}
+
+	default:
+		var file File
+		if err := yaml.Unmarshal(request.Content, &file); err != nil {
+			//	a yaml that is no map - a list, say - holds nothing read here
+			//	either; one that is broken is said, and passed over
+			sayWarning("%s is not read: %v", request.Path, err)
+			return false, nil
+		}
+		if file.Type == "" {
+			//	a yaml of no type of ours - a workflow, say - is code
+			if !e.codeOf(document, request.Content, current.name) {
+				return false, nil
+			}
+			break
+		}
+		document.level = file.Level
+		var err error
+		switch file.Type {
+		case "requirements", "architecture":
+			err = e.requirementsOf(document, file.Requirements, file.Level, current.name)
+		case "hazards":
+			err = e.hazardsOf(document, file, current.name)
+		case "rules":
+			err = e.requirementsOf(document, file.Rules, file.Level, current.name)
+		case "testcases":
+			err = e.testcasesOf(document, file, current.name)
+		default:
+			return false, nil
+		}
+		if err != nil {
+			e.refused = append(e.refused, current.name+" "+document.modulePath+": "+err.Error())
+			return false, err
+		}
+	}
+
+	current.files = append(current.files, document)
+	e.kept[request.Path] = document
+	return true, nil
+}
+
+// codeOf keeps the code of a file, and says whether it has any
+func (e *extractor) codeOf(document *document, content []byte, baseline string) bool {
+
+	document.codes = codesOf(document.modulePath, content)
+	if len(document.codes) == 0 {
+		return false
+	}
+	document.category = "Sourcecode"
+	document.level = "sc1"
+	fmt.Printf("%s: %s %s, %d pieces of code\n", name, baseline, document.modulePath, len(document.codes))
+	return true
+}
+
+// requirementsOf reads the requirements of a requirements file
+func (e *extractor) requirementsOf(document *document, list []Requirement, level, baseline string) error {
+
+	document.category = "Requirement"
+	document.sources = map[string][]string{}
+	numbers := numbers{}
+	for _, r := range list {
+		id, err := e.numberOf(numbers, document.system, r.ObjectKey)
+		if err != nil {
+			return err
+		}
+		keys := keysOf(r.SourceIDs)
+		var ids []string
+		for _, id := range r.SourceIDs {
+			ids = append(ids, strings.TrimSpace(id))
+		}
+		document.requirements = append(document.requirements, &storages.EdgedbRequirement{
+			Organization:   e.organization,
+			Project:        e.project,
+			System:         e.system,
+			ModuleID:       e.moduleIDOf(document),
+			Release:        baseline,
+			ObjectID:       id,
+			ObjectKey:      r.ObjectKey,
+			Version:        r.ObjectVersion,
+			Level:          level,
+			Function:       r.Function,
+			Feature:        r.Feature,
+			MFunction:      r.Function,
+			MFeature:       r.Feature,
+			Component:      r.Component,
+			ObjectText:     r.ObjectText,
+			Status:         labelled("Status", r.Status),
+			MStatus:        r.Status,
+			Priority:       labelled("Priority", r.Priority),
+			MPriority:      r.Priority,
+			Safety:         r.Safety,
+			MSafety:        r.Safety,
+			PlatformLaunch: r.PlatformLaunch,
+			//	the mapped value is the own one, written as the generator
+			//	writes it; where there is none, writeBaseline carries the
+			//	parents' down - this one and the five beside it
+			MPlatformLaunch: storages.MergedPlatformLaunch(r.PlatformLaunch, ""),
+			SourceIDs:       strings.Join(keys, ","),
+
+			VerificationMethod: strings.Join(r.VerificationMethod, ","),
+			IsRoot:             len(keys) == 0,
+		})
+		document.sources[r.ObjectKey] = ids
+	}
+	fmt.Printf("%s: %s %s, level %s, %d requirements\n",
+		name, baseline, document.modulePath, level, len(list))
+	return nil
+}
+
+// hazardsOf reads the hazards of a hazards file, at its level, and the
+// measures that control them, at the level below: h1 and h2
+//
+//	Hazard and measure share one identity in the schema, of which object_id
+//	is part, and HAZ_1 and HAZC_1 stand in one file. So the hazards keep the
+//	number their key ends in, and a measure is numbered by its key as a test
+//	procedure is.
+//
+// @implements SR_42@1.1.1
+func (e *extractor) hazardsOf(document *document, file File, baseline string) error {
+
+	level := file.Level
+	if level == "" {
+		level = "h1"
+	}
+	measureLevel := strings.TrimSuffix(level, "1") + "2"
+	document.category = "Hazard"
+	document.causes, document.controls = map[string][]string{}, map[string][]string{}
+	numbers := numbers{}
+	for _, list := range []struct {
+		level string
+		items []Requirement
+	}{{level, file.Hazards}, {measureLevel, file.Controls}} {
+		for _, h := range list.items {
+			id := objectID(h.ObjectKey)
+			if list.level == level {
+				var err error
+				if id, err = numbers.of(h.ObjectKey); err != nil {
+					return err
+				}
+			}
+			document.hazards = append(document.hazards, &storages.EdgedbHazard{
+				Organization: e.organization,
+				Project:      e.project,
+				System:       e.system,
+				ModuleID:     e.moduleIDOf(document),
+				Release:      baseline,
+				ModulePrefix: prefix(h.ObjectKey),
+				ObjectID:     id,
+				ObjectKey:    h.ObjectKey,
+				Version:      h.ObjectVersion,
+				ObjectText:   h.ObjectText,
+				Category:     "Hazard",
+				Level:        list.level,
+				Function:     h.Function,
+				Feature:      h.Feature,
+				MFunction:    h.Function,
+				MFeature:     h.Feature,
+				Status:       labelled("Status", h.Status),
+				MStatus:      h.Status,
+				Priority:     labelled("Priority", h.Priority),
+				MPriority:    h.Priority,
+				Safety:       h.Safety,
+				MSafety:      h.Safety,
+			})
+			if list.level != level {
+				document.causes[h.ObjectKey] = trimmed(h.SourceIDs)
+				document.controls[h.ObjectKey] = trimmed(h.Controls)
+			}
+		}
+	}
+	fmt.Printf("%s: %s %s, level %s, %d hazards and %d measures\n",
+		name, baseline, document.modulePath, level, len(file.Hazards), len(file.Controls))
+	return nil
+}
+
+// trimmed is ids without the spaces around them
+func trimmed(ids []string) []string {
+
+	var kept []string
+	for _, id := range ids {
+		kept = append(kept, strings.TrimSpace(id))
+	}
+	return kept
+}
+
+// labelled is a value as the requirement side writes it beside the bare one,
+// "Status = approved" beside approved: the filters compare the bare one
+// (MStatus, MPriority), the trace shows this one - as the generated data has
+// both, see EdgedbTest.Priority
+func labelled(label, value string) string {
+	if value == "" {
+		return ""
+	}
+	return label + " = " + value
+}
+
+// keysOf is the keys of ids, each without what follows its @: SR_01 of
+// SR_01@1.1.3
+func keysOf(ids []string) []string {
+
+	var keys []string
+	for _, id := range ids {
+		keys = append(keys, strings.SplitN(strings.TrimSpace(id), "@", 2)[0])
+	}
+	return keys
+}
+
+// moduleIDOf is the module_id of a file: a hash over organization, project
+// and path, the first 8 hex digits of its sha256 - the user's call of
+// 2026-11-19. The path itself is the artifact's module_path.
+//
+//	The id is part of every object's identity, whose object_id is unique per
+//	file only, so it cannot be left empty.
+func (e *extractor) moduleIDOf(document *document) string {
+
+	sum := sha256.Sum256([]byte(e.organization + "\x00" + document.project + "\x00" + document.modulePath))
+	return hex.EncodeToString(sum[:])[:8]
+}
+
+// modulePathOf is the path of the file in the repository, without the label the
+// connector puts in front: "/tag/T045/requirements/user-needs.yaml" is
+// "requirements/user-needs.yaml" in the baseline T045.
+func modulePathOf(connectorPath, baseline string) string {
+
+	for _, kind := range []string{"/tag/", "/branch/"} {
+		if rest, ok := strings.CutPrefix(connectorPath, kind+baseline+"/"); ok {
+			return rest
+		}
+	}
+	return connectorPath
+}
+
+// numbers are the object_ids one file has given, each with its key
+type numbers map[int64]string
+
+// of is the object_id of a requirement or a test case: the number its key
+// ends in, 57 of SR_57, so that the ids sort as the keys count - the user's
+// call of 2026-11-17
+//
+//	A key without one, or a number another key of the file has, is refused
+//	rather than given a number of some other kind: the id is unique per file,
+//	and no rule guessed here would keep it so.
+func (n numbers) of(key string) (int64, error) {
+
+	underscore := strings.LastIndex(key, "_")
+	number, err := strconv.ParseUint(key[underscore+1:], 10, 63)
+	if underscore < 0 || err != nil {
+		return 0, fmt.Errorf("the key %q ends in no number, so it has no object_id", key)
+	}
+	if other, taken := n[int64(number)]; taken {
+		return 0, fmt.Errorf("the keys %s and %s have the same number %d", other, key, number)
+	}
+	n[int64(number)] = key
+	return int64(number), nil
+}
+
+// numberOf is the object_id of a key the head of the system's repository
+// names, see numbers.of; a key of a prefix it does not name is given none
+//
+//	That key is dropped before anything is written, keepTheRepositorysLevels:
+//	the UN that T044 of specs-and-deploy-process still holds are not read, so
+//	their numbers are no one's to refuse - the user's call of 2026-11-18.
+func (e *extractor) numberOf(n numbers, system, key string) (int64, error) {
+
+	if _, held := e.columnOfPrefix[system][prefix(key)]; !held {
+		return 0, nil
+	}
+	return n.of(key)
+}
+
+// objectID is the name of a test procedure, a test result or a piece of
+// code as the number the schema asks for
+//
+//	A hash of the name, as these have no number of their own; it stays from
+//	one tag to the next wherever the thing moves in its file. 63 bits, as the
+//	id is signed.
+func objectID(key string) int64 {
+
+	hash := fnv.New64a()
+	_, _ = hash.Write([]byte(key)) // a hash never fails to write
+	return int64(hash.Sum64() & (1<<63 - 1))
+}
+
+// prefix is what a key begins with, as the head names it: UN for UN_TRACE_05
+func prefix(key string) string {
+
+	if key == "" {
+		return ""
+	}
+	return storages.ObjectKeyPrefix(strings.SplitN(key, "_", 2)[0])
+}
+
+// write puts the walk into the branch: project, subsystems and system where
+// no earlier run wrote them, then per label its baseline and what its files
+// hold, see writeBaseline
+func (e *extractor) write(storage storages.Import) error {
+
+	if err := e.ready(); err != nil {
+		return err
+	}
+	project := e.projectNamed(e.rproject, "rproject")
+	if err := findOrWrite(storage.FindProject, storage.WriteProject, project); err != nil {
+		return fmt.Errorf("project %s: %w", e.rproject, err)
+	}
+	projects := map[string]*storages.EdgedbProject{e.rproject: project}
+	for _, name := range e.lprojects {
+		subsystem := e.projectNamed(name, "lproject")
+		if err := findOrWrite(storage.FindProject, storage.WriteProject, subsystem); err != nil {
+			return fmt.Errorf("project %s: %w", name, err)
+		}
+		if err := storage.InsertLinkProjectProject(*project, *subsystem); err != nil {
+			return err
+		}
+		projects[name] = subsystem
+	}
+	systems := map[string]*storages.EdgedbSystem{}
+	for _, systemName := range e.systems {
+		//	the category is the system the name begins with, e.g. SVN of
+		//	SVN/<host>/<path>; it was GITHUB for every one
+		category, _, _ := strings.Cut(systemName, "/")
+		system := &storages.EdgedbSystem{Name: systemName, Organization: e.organization, Category: category}
+		if err := findOrWrite(storage.FindSystem, storage.WriteSystem, system); err != nil {
+			return fmt.Errorf("system %s: %w", systemName, err)
+		}
+		if err := storage.InsertLinkSystemProject(*system, *projects[e.projectOf[systemName]]); err != nil {
+			return err
+		}
+		systems[systemName] = system
+	}
+
+	var total counts
+	for i, current := range e.labels {
+
+		release, library, err := e.baselinesOf(storage, i, projects)
+		if err != nil {
+			return err
+		}
+		libraries := map[string]*storages.EdgedbBaseline{}
+		if library != nil {
+			libraries[library.Project] = library
+		}
+
+		written, err := e.writeBaseline(storage, current, release, libraries, systems)
+		if err != nil {
+			return err
+		}
+		total.add(written)
+		fmt.Printf("%s: %s, %d files, %s\n", name, labelOf(current), len(current.files), written)
+	}
+
+	fmt.Printf("%s: %d baselines, %s\n", name, len(e.labels), total)
+
+	return e.writeHead(storage)
+}
+
+// projectNamed is a project to write, with the rankings of the configuration
+// one per line, lowest first - written where a run writes it: one an earlier
+// run wrote keeps its own, as its head does.
+//
+// @implements SR_29@1.2.1
+func (e *extractor) projectNamed(name, category string) *storages.EdgedbProject {
+	ranks := e.rankings()
+	return &storages.EdgedbProject{Name: name, Organization: e.organization, Category: category,
+		Priorities: strings.Join(ranks.priorities, "\n"), Safeties: strings.Join(ranks.safeties, "\n")}
+}
+
+// labelOf is a label as the log says it: T046, or T046.1 into T046
+func labelOf(current *label) string {
+
+	if current.library != "" {
+		return current.library + " into " + current.name
+	}
+	return current.name
+}
+
+// libraryTime is the end of a library: the day, as a release, and the time
+// of its tag
+const libraryTime = "2006-01-02T15:04:05"
+
+// findOrWrite finds what an earlier run wrote, and writes it where none did
+func findOrWrite[T any](find func(*T) (bool, error), write func(*T) error, object *T) error {
+
+	found, err := find(object)
+	if err != nil || found {
+		return err
+	}
+	return write(object)
+}
+
+// baselinesOf is the release of the label at i, and its library where it is
+// one: a release this run reads it writes, a release a library is delivered
+// into it finds - written by the run of the rproject's repository, before
+//
+//	A release runs from the release before it to its own tag: the label
+//	before in this run, or else the release before in the configuration,
+//	where an earlier run wrote it. A library runs from the library before
+//	it to its own tag, to the second: two libraries tagged on one day are
+//	still one after the other, and the reporter counts the newest.
+func (e *extractor) baselinesOf(storage storages.Import, i int, projects map[string]*storages.EdgedbProject) (
+	release, library *storages.EdgedbBaseline, err error) {
+
+	current := e.labels[i]
+	release = &storages.EdgedbBaseline{
+		Name:         current.name,
+		Organization: e.organization,
+		Project:      e.rproject,
+		Category:     "release",
+	}
+
+	if current.library == "" {
+		start := current.date.Format("2006-01-02")
+		if i > 0 && e.labels[i-1].library == "" {
+			start = e.labels[i-1].date.Format("2006-01-02")
+		} else if name, ok := e.config.ReleaseBefore(current.name); ok {
+			before := &storages.EdgedbBaseline{Name: name, Organization: e.organization, Project: e.rproject,
+				Category: "release"}
+			found, err := storage.FindBaseline(before)
+			if err != nil {
+				return nil, nil, err
+			}
+			if found {
+				start = before.EndAt
+			}
+		}
+		release.StartAt, release.EndAt = start, current.date.Format("2006-01-02")
+		if err := storage.WriteBaseline(release); err != nil {
+			return nil, nil, fmt.Errorf("baseline %s: %w", current.name, err)
+		}
+		if err := storage.InsertLinkBaselineProject(*release, *projects[e.rproject]); err != nil {
+			return nil, nil, err
+		}
+		return release, nil, nil
+	}
+
+	found, err := storage.FindBaseline(release)
+	if err != nil {
+		return nil, nil, err
+	}
+	if !found {
+		return nil, nil, fmt.Errorf("%s of %s is delivered into release %s, which is not in the branch: "+
+			"read the repository of %s at %s first", current.library, e.project, current.name, e.rproject, current.name)
+	}
+	start := release.StartAt
+	if i > 0 && e.labels[i-1].library != "" {
+		start = e.labels[i-1].date.Format(libraryTime)
+	} else if name, _, ok := e.config.LibraryBefore(e.project, current.library); ok {
+		before := &storages.EdgedbBaseline{Name: name, Organization: e.organization, Project: e.project,
+			Category: "library"}
+		found, err := storage.FindBaseline(before)
+		if err != nil {
+			return nil, nil, err
+		}
+		if found {
+			start = before.EndAt
+		}
+	}
+	library = &storages.EdgedbBaseline{
+		Name:         current.library,
+		Organization: e.organization,
+		Project:      e.project,
+		Category:     "library",
+		StartAt:      start,
+		EndAt:        current.date.Format(libraryTime),
+	}
+	if err := storage.WriteBaseline(library); err != nil {
+		return nil, nil, fmt.Errorf("library %s of %s: %w", current.library, e.project, err)
+	}
+	if err := storage.InsertLinkBaselineProject(*library, *projects[e.project]); err != nil {
+		return nil, nil, err
+	}
+	if err := storage.InsertLinkBaselineBaseline(*release, *library); err != nil {
+		return nil, nil, err
+	}
+	return release, library, nil
+}
+
+// counts is what a baseline wrote, and what its files name that was not read
+type counts struct {
+	requirements, hazards, links, testcases, procedures, results, codes int
+	// ids naming nothing read here: a REG, say, or a requirement of a tag
+	// that does not hold it
+	missing int
+	// a test procedure whose ids name nothing read, a verdict whose
+	// procedure was not read
+	unplaced int
+}
+
+func (c *counts) add(o counts) {
+	c.requirements += o.requirements
+	c.hazards += o.hazards
+	c.links += o.links
+	c.testcases += o.testcases
+	c.procedures += o.procedures
+	c.results += o.results
+	c.codes += o.codes
+	c.missing += o.missing
+	c.unplaced += o.unplaced
+}
+
+func (c counts) String() string {
+	return fmt.Sprintf("%d requirements, %d hazards and measures, %d links, %d test cases, %d test procedures, "+
+		"%d test results, %d pieces of code, %d ids naming nothing read, %d tests or verdicts with nothing to hang on",
+		c.requirements, c.hazards, c.links, c.testcases, c.procedures, c.results, c.codes, c.missing, c.unplaced)
+}
+
+// keepTheRepositorysLevels drops what a label holds of levels the head of
+// its repository does not name, and says how many it dropped of each: by
+// prefix for a requirement or a test case, by level for code
+//
+//	The column of a requirement or a test case is the one whose prefix its
+//	key has, in the head of the repository, and not the level the file
+//	gives: that changed under the same name - T044 of
+//	specs-and-deploy-process calls its UN r1, its SYS r2 and its TOOL tool,
+//	T046 its TOOL r2. The user's call 2026-11-16.
+//
+//	An old tag holds what has moved elsewhere since: T044 of
+//	specs-and-deploy-process the UN, SYS and ARC of the product and the
+//	SRs of tools. What is not the repository's is said, not written - the
+//	user's call 2026-11-16.
+func (e *extractor) keepTheRepositorysLevels(current *label) (skipped map[string]int) {
+
+	skipped = map[string]int{}
+	var files []*document
+	for _, document := range current.files {
+		reads, columnOf := e.reads[document.system], e.columnOfPrefix[document.system]
+		held := len(document.requirements) + len(document.testcases) + len(document.codes)
+		var requirements []*storages.EdgedbRequirement
+		for _, requirement := range document.requirements {
+			if key, ok := columnOf[prefix(requirement.ObjectKey)]; ok {
+				requirement.Level = key
+				requirements = append(requirements, requirement)
+				continue
+			}
+			skipped[prefix(requirement.ObjectKey)]++
+			delete(document.sources, requirement.ObjectKey)
+		}
+		var testcases []*storages.EdgedbTest
+		for _, tc := range document.testcases {
+			if key, ok := columnOf[prefix(tc.ObjectKey)]; ok {
+				tc.Level = key
+				testcases = append(testcases, tc)
+				continue
+			}
+			skipped[prefix(tc.ObjectKey)]++
+			delete(document.targets, tc.ObjectKey)
+		}
+		document.requirements, document.testcases = requirements, testcases
+		switch {
+		case len(requirements) > 0:
+			document.level = requirements[0].Level
+		case len(testcases) > 0:
+			document.level = testcases[0].Level
+		}
+		if len(document.codes) > 0 && !reads[document.level] {
+			skipped[document.level] += len(document.codes)
+			document.codes = nil
+		}
+		//	a file that held something and holds nothing of the repository's
+		//	now is no artifact of it either
+		if held > 0 && len(document.requirements)+len(document.testcases)+len(document.codes) == 0 {
+			continue
+		}
+		files = append(files, document)
+	}
+	current.files = files
+	return skipped
+}
+
+// writeBaseline writes the objects of one baseline in the order their links
+// need them: requirements, test cases, test procedures, test results - each
+// joined to what it names within the baseline - and then the artifacts,
+// whose level the tests only have once they are placed
+//
+// @implements SR_42@1.1.1
+func (e *extractor) writeBaseline(storage storages.Import, current *label,
+	baseline *storages.EdgedbBaseline, libraries map[string]*storages.EdgedbBaseline,
+	systems map[string]*storages.EdgedbSystem) (written counts, err error) {
+
+	for _, document := range current.files {
+		if document.revision == "" {
+			return written, fmt.Errorf("%s in %s came without its revision", document.modulePath, current.name)
+		}
+		//	the level as the head has it: r1 for rules
+		document.level = e.columnOf(document.level)
+		for _, requirement := range document.requirements {
+			requirement.Level = e.columnOf(requirement.Level)
+			requirement.Library = document.library
+		}
+		for _, tc := range document.testcases {
+			tc.Level = e.columnOf(tc.Level)
+			tc.Library = document.library
+		}
+	}
+
+	skipped := e.keepTheRepositorysLevels(current)
+	for _, level := range slices.Sorted(maps.Keys(skipped)) {
+		sayWarning("%s: %d of %s not read, the head of the repository has no such column",
+			current.name, skipped[level], level)
+	}
+
+	//	the requirements, and the links between them
+	//
+	//	A requirement's unit is derived, the files its code stands in
+	//	(formats.md, Breakdown): every one of them, so a requirement counts
+	//	under each unit that realizes it - the user's call 2026-11-14.
+	unitsOfKey := unitsOfRequirements(current.files)
+	requirements := map[string]*storages.EdgedbRequirement{}
+	sources := map[string][]string{}
+	for _, document := range current.files {
+		for _, requirement := range document.requirements {
+			requirements[requirement.ObjectKey] = requirement
+		}
+		for key, ids := range document.sources {
+			sources[key] = append(sources[key], ids...)
+		}
+	}
+	if err := e.carryMapped(storage, requirements, sources, current.name); err != nil {
+		return written, err
+	}
+	for _, document := range current.files {
+		for _, requirement := range document.requirements {
+			requirement.Revision = document.revision
+			requirement.Unit = strings.Join(unitsOfKey[requirement.ObjectKey], "\n")
+			if err := storage.WriteRequirement(requirement); err != nil {
+				return written, fmt.Errorf("%s in %s: %w", requirement.ObjectKey, current.name, err)
+			}
+			written.requirements++
+		}
+		if len(document.requirements) > 0 {
+			document.prefix = prefix(document.requirements[0].ObjectKey)
+		}
+	}
+	for _, document := range current.files {
+		for key, sources := range document.sources {
+			for _, source := range sources {
+				parent, ok, err := e.requirementOf(storage, requirements, source, current.name)
+				if err != nil {
+					return written, err
+				}
+				if !ok {
+					written.missing++
+					continue
+				}
+				if err := storage.InsertLinkRequirement(*parent, *requirements[key]); err != nil {
+					sayWarning("link %s -> %s in %s: %v", source, key, current.name, err)
+					continue
+				}
+				written.links++
+			}
+		}
+	}
+
+	//	the hazards and their measures: each measure joined to the hazards it
+	//	controls and to the requirements it asks for - SYS of this run, or
+	//	looked up in the release as an id of a requirement is
+	for _, document := range current.files {
+		if len(document.hazards) == 0 {
+			continue
+		}
+		var kept []*storages.EdgedbHazard
+		for _, hazard := range document.hazards {
+			hazard.Level = e.columnOf(hazard.Level)
+			if !e.reads[document.system][hazard.Level] {
+				sayWarning("%s in %s: %s of level %s not read, the head of the repository has no such level",
+					document.modulePath, current.name, hazard.ObjectKey, hazard.Level)
+				continue
+			}
+			hazard.Library, hazard.Revision = document.library, document.revision
+			kept = append(kept, hazard)
+		}
+		if err := storage.WriteHazardBatch(kept); err != nil {
+			return written, fmt.Errorf("hazards of %s in %s: %w", document.modulePath, current.name, err)
+		}
+		written.hazards += len(kept)
+		byKey := map[string]*storages.EdgedbHazard{}
+		for _, hazard := range kept {
+			byKey[hazard.ObjectKey] = hazard
+		}
+		for _, key := range slices.Sorted(maps.Keys(document.causes)) {
+			measure, ok := byKey[key]
+			if !ok {
+				continue
+			}
+			for _, id := range document.causes[key] {
+				hazard, ok := byKey[strings.SplitN(id, "@", 2)[0]]
+				if !ok {
+					written.missing++
+					continue
+				}
+				if err := storage.InsertLinkHazardHazard(*hazard, *measure); err != nil {
+					return written, err
+				}
+				written.links++
+			}
+			for _, id := range document.controls[key] {
+				requirement, ok, err := e.requirementOf(storage, requirements, id, current.name)
+				if err != nil {
+					return written, err
+				}
+				if !ok {
+					written.missing++
+					continue
+				}
+				if err := storage.InsertLinkHazardRequirement(*measure, *requirement); err != nil {
+					return written, err
+				}
+				written.links++
+			}
+		}
+		if len(kept) > 0 {
+			document.prefix = prefix(kept[0].ObjectKey)
+		}
+	}
+
+	//	the test cases, each joined to the requirements it verifies
+	//
+	//	A test case has no function, feature, priority or safety of its own:
+	//	it takes those of the first requirement it verifies, as the
+	//	generated data does (EdgedbTest, "the three it inherits").
+	testcases := map[string]*storages.EdgedbTest{}
+	for _, document := range current.files {
+		for _, tc := range document.testcases {
+			targets := document.targets[tc.ObjectKey]
+			var verified []*storages.EdgedbRequirement
+			for _, key := range targets {
+				if requirement, ok := requirements[key]; ok {
+					verified = append(verified, requirement)
+				}
+			}
+			inheritFromRequirements(tc, verified, e.rankings())
+			tc.Revision = document.revision
+			if err := storage.WriteTestcase(tc); err != nil {
+				return written, fmt.Errorf("%s in %s: %w", tc.ObjectKey, current.name, err)
+			}
+			testcases[tc.ObjectKey] = tc
+			written.testcases++
+			for _, key := range targets {
+				requirement, ok := requirements[key]
+				if !ok {
+					written.missing++
+					continue
+				}
+				if err := storage.InsertLinkRequirementTestcase(*requirement, *tc); err != nil {
+					return written, err
+				}
+			}
+		}
+		if len(document.testcases) > 0 {
+			document.prefix = prefix(document.testcases[0].ObjectKey)
+		}
+	}
+
+	//	the test procedures: the cases they carry out, or the requirements
+	//	they verify where they carry out none - the first and the second way
+	//	of testing. The level is the one of what they hang on, with tp for
+	//	tc, or tp after the requirement's: SWE.6 TP, r5tp, both ways.
+	//
+	//	By name, as a verdict names them; a name may be the name of two, one
+	//	in each package, and their key is their file and name
+	procedures := map[string][]carried{}
+	taken := map[string]bool{}
+	testsBefore, err := e.testsBefore(storage, current)
+	if err != nil {
+		return written, err
+	}
+	for _, document := range current.files {
+		for _, p := range document.procedures {
+			var cases []*storages.EdgedbTest
+			for _, key := range p.implements {
+				if tc, ok := testcases[key]; ok {
+					cases = append(cases, tc)
+				} else {
+					written.missing++
+				}
+			}
+			var verified []*storages.EdgedbRequirement
+			for _, key := range p.verifies {
+				if requirement, ok := requirements[key]; ok {
+					verified = append(verified, requirement)
+				} else {
+					written.missing++
+				}
+			}
+
+			tp := &storages.EdgedbTest{
+				Organization: e.organization,
+				Project:      document.project,
+				Library:      document.library,
+				System:       document.system,
+				ModuleID:     e.moduleIDOf(document),
+				Revision:     document.revision,
+				Release:      current.name,
+				ObjectID:     objectID(document.modulePath + "#" + p.name),
+				//	folder/file@TestID, as a piece of code is named - the
+				//	user's call of 2026-11-19; the verdict still finds it by
+				//	its name alone (procedures)
+				ObjectKey:  document.modulePath + "@" + p.name,
+				ObjectText: bodyOf(p.text),
+				TargetIDs:  strings.Join(append(append([]string{}, p.implements...), p.verifies...), ","),
+				//	the test is code, and its state is its change against
+				//	the label before, as the code's is - the user's call of
+				//	2026-11-16. Approved from 2026-11-13 until then, by the
+				//	rule that code reaches main only through a reviewed pull
+				//	request (harness.md).
+				Digest: digestOf(p.text),
+			}
+			tp.MStatus = changeOf(testsBefore, tp.ObjectKey, tp.Digest)
+			tp.Status = labelled("Status", tp.MStatus)
+			switch {
+			case len(cases) > 0:
+				tp.Level = strings.TrimSuffix(cases[0].Level, "tc") + "tp"
+				inheritFromTests(tp, cases, e.rankings())
+			case len(verified) > 0:
+				tp.Level = verified[0].Level + "tp"
+				inheritFromRequirements(tp, verified, e.rankings())
+			default:
+				written.unplaced++
+				continue
+			}
+			if !e.reads[document.system][tp.Level] {
+				sayWarning("%s in %s: test procedure %s of level %s not read, the head of the repository "+
+					"has no such level", document.modulePath, current.name, p.name, tp.Level)
+				continue
+			}
+			if taken[tp.ObjectKey] {
+				//	two tests of one name in one file, as Vitest allows: the
+				//	key could not tell the second from the first
+				sayWarning("%s in %s: a second test procedure %s, %s - not read",
+					document.modulePath, current.name, p.name, tp.Level)
+				written.unplaced++
+				continue
+			}
+			if err := storage.WriteTestcase(tp); err != nil {
+				return written, fmt.Errorf("%s in %s: %w", tp.ObjectKey, current.name, err)
+			}
+			taken[tp.ObjectKey] = true
+			procedures[p.name] = append(procedures[p.name], carried{tp, p.implements, p.verifies})
+			written.procedures++
+			if document.level == "" {
+				document.level = tp.Level
+			}
+			for _, tc := range cases {
+				if err := storage.InsertLinkTestprocedureTestcase(*tp, *tc); err != nil {
+					return written, err
+				}
+			}
+			for _, requirement := range verified {
+				if err := storage.InsertLinkRequirementTestcase(*requirement, *tp); err != nil {
+					return written, err
+				}
+			}
+		}
+	}
+
+	//	the test results, one of each procedure that ran: a procedure that
+	//	carries two cases is one row of the report per case and one run
+	for _, document := range current.files {
+		done := map[string]bool{}
+		for _, v := range document.verdicts {
+			tp := procedureOf(procedures, v)
+			if tp == nil {
+				if len(procedures[v.procedure]) > 1 {
+					fmt.Printf("%s: %s in %s: a verdict of %s names none of its %d test procedures by its "+
+						"test case or requirement - not read\n",
+						name, document.modulePath, current.name, v.procedure, len(procedures[v.procedure]))
+				}
+				written.unplaced++
+				continue
+			}
+			if done[tp.ObjectKey] {
+				continue
+			}
+			done[tp.ObjectKey] = true
+			//	its object_id by the procedure's key: two of one name are
+			//	two results of one report, and the id is unique per file
+			tr := &storages.EdgedbTestresult{
+				Organization: e.organization,
+				Project:      document.project,
+				Library:      document.library,
+				System:       document.system,
+				ModuleID:     e.moduleIDOf(document),
+				Revision:     document.revision,
+				Release:      current.name,
+				ObjectID:     objectID(document.modulePath + "#" + tp.ObjectKey),
+				ObjectKey:    v.procedure,
+				ObjectText:   v.procedure,
+				Level:        strings.TrimSuffix(tp.Level, "tp") + "tr",
+				Status:       labelled("Status", v.verdict),
+				MStatus:      v.verdict,
+				//	the mapped values of its test procedure only: a result has
+				//	none of its own
+				MFeature:  tp.MFeature,
+				MFunction: tp.MFunction,
+				MPriority: tp.MPriority,
+				MSafety:   tp.MSafety,
+			}
+			if err := storage.WriteTestresult(tr); err != nil {
+				return written, fmt.Errorf("result of %s in %s: %w", v.procedure, current.name, err)
+			}
+			if err := storage.InsertLinkTestcaseTestresult(*tp, *tr); err != nil {
+				return written, err
+			}
+			written.results++
+			if document.level == "" {
+				document.level = tr.Level
+			}
+		}
+	}
+
+	//	the code, each joined to the requirements it implements
+	//
+	//	Its status is its change against the label before, as generated code
+	//	carries it: new where that label has no piece of the name, changed
+	//	where its text differs, unchanged else - the user's call 2026-11-14.
+	//	What it carries it takes from the first requirement it implements, as
+	//	a test does.
+	//
+	//	Its component is that of the first requirement it implements, the
+	//	field component of an SR, and its unit is its file (formats.md,
+	//	Breakdown): units gathers them per subsystem, for the design tree
+	//	written below.
+	before, err := e.codeBefore(storage, current)
+	if err != nil {
+		return written, err
+	}
+	units := map[string]*designOfSubsystem{}
+	for _, document := range current.files {
+		var pieces []*storages.EdgedbCode
+		var implemented [][]*storages.EdgedbRequirement
+		for _, c := range document.codes {
+			piece := &storages.EdgedbCode{
+				Organization: e.organization,
+				Project:      document.project,
+				Library:      document.library,
+				System:       document.system,
+				ModuleID:     e.moduleIDOf(document),
+				Revision:     document.revision,
+				Release:      current.name,
+				ObjectID:     objectID(c.name),
+				ObjectKey:    c.name,
+				ObjectText:   bodyOf(c.text),
+				Digest:       digestOf(c.text),
+				Level:        "sc1",
+			}
+			//	the change only, and no status: neither the code nor git nor
+			//	GitHub keeps a state of a function, so there is no original
+			//	to write - see attributes.md, the original as a source writes
+			//	it, or empty
+			piece.MStatus = changeOf(before, c.name, piece.Digest)
+			var these []*storages.EdgedbRequirement
+			for _, key := range c.implements {
+				requirement, ok := requirements[key]
+				if !ok {
+					written.missing++
+					continue
+				}
+				if len(these) == 0 {
+					piece.Component = requirement.Component
+				}
+				these = append(these, requirement)
+			}
+			//	the mapped values only: code has no feature, function,
+			//	priority or safety of its own, so the originals stay empty
+			m := mapped{ranks: e.rankings()}
+			for _, requirement := range these {
+				m.add(requirement.MFunction, requirement.MFeature, requirement.MPriority, requirement.MSafety)
+			}
+			piece.MFunction, piece.MFeature, piece.MPriority, piece.MSafety = m.function, m.feature, m.priority, m.safety
+			pieces = append(pieces, piece)
+			implemented = append(implemented, these)
+			if piece.Component != "" {
+				unitsAdded(units, document.project, piece.Component, these[0].Level, document.modulePath)
+			}
+		}
+		if len(pieces) == 0 {
+			continue
+		}
+		//	a function that implements nothing stands under the component of
+		//	its file: the one most of the file's other functions name, as the
+		//	design tree places the file - so a filter on the component finds
+		//	it with the rest of the file, the user's call of 2026-11-18. A file
+		//	none of whose functions implements anything has no component.
+		counts := map[string]int{}
+		for _, piece := range pieces {
+			if piece.Component != "" {
+				counts[piece.Component]++
+			}
+		}
+		if len(counts) > 0 {
+			component, _ := componentOfUnit(counts)
+			for i, piece := range pieces {
+				if len(implemented[i]) == 0 && piece.Component == "" {
+					piece.Component = component
+				}
+			}
+		}
+		if err := storage.WriteCodeBatch(pieces); err != nil {
+			return written, fmt.Errorf("code of %s in %s: %w", document.modulePath, current.name, err)
+		}
+		for i, piece := range pieces {
+			for _, requirement := range implemented[i] {
+				if err := storage.InsertLinkRequirementCode(*requirement, *piece); err != nil {
+					return written, err
+				}
+			}
+		}
+		written.codes += len(pieces)
+	}
+	if err := writeDesignTree(storage, e.organization, current.name, units); err != nil {
+		return written, err
+	}
+
+	//	the artifacts, one per file
+	for _, document := range current.files {
+		artifact := &storages.EdgedbArtifact{
+			Name:         strings.TrimSuffix(path.Base(document.modulePath), path.Ext(document.modulePath)),
+			Organization: e.organization,
+			Project:      document.project,
+			System:       document.system,
+			ModuleID:     e.moduleIDOf(document),
+			ModulePath:   document.modulePath,
+			Revision:     document.revision,
+			Baseline:     baselineOf(current.name, document.library),
+			Category:     document.category,
+			Level:        document.level,
+			Prefix:       document.prefix,
+		}
+		if err := storage.WriteArtifact(artifact); err != nil {
+			return written, fmt.Errorf("artifact %s in %s: %w", document.modulePath, current.name, err)
+		}
+		into := baseline
+		if document.library != "" {
+			into = libraries[document.project]
+		}
+		if err := storage.InsertLinkArtifactBaseline(*artifact, *into); err != nil {
+			return written, err
+		}
+		if err := storage.InsertLinkArtifactSystem(*artifact, *systems[document.system]); err != nil {
+			return written, err
+		}
+	}
+
+	return written, nil
+}
+
+// requirementOf is the requirement an id names: one this run read, by its
+// key, or else one an earlier run wrote into the same release - of the key
+// of the id and the first place of its version, at the level whose prefix
+// the key begins with, in the rproject or a subsystem of it
+//
+//	TOOL_03@3.3.4, which an SR of tools names, is the tool requirement the
+//	run of specs-and-deploy-process wrote into T046: the run of tools reads
+//	it there, the user's call of 2026-11-15. It is 3.3.5 there, and the link
+//	needs only the first place - the user's call too: 77 of the 117 ids of
+//	the SR of tools T046.0 name an older version of the same first place.
+//	An id without a version, or whose prefix the head has no column for,
+//	names nothing outside this run.
+func (e *extractor) requirementOf(storage storages.Import, read map[string]*storages.EdgedbRequirement,
+	id, release string) (*storages.EdgedbRequirement, bool, error) {
+
+	key, version, _ := strings.Cut(id, "@")
+	if requirement, ok := read[key]; ok {
+		return requirement, true, nil
+	}
+	level, ok := e.config.LevelOfPrefix(prefix(key))
+	if version == "" || !ok {
+		return nil, false, nil
+	}
+	at := release + "|" + id
+	if requirement, asked := e.found[at]; asked {
+		return requirement, requirement != nil, nil
+	}
+	all, err := storage.FindRequirements(e.organization, append([]string{e.rproject}, e.lprojects...),
+		release, key, level)
+	if err != nil {
+		return nil, false, err
+	}
+	requirement, err := ofFirstPlace(all, id, version)
+	if err != nil {
+		return nil, false, err
+	}
+	e.found[at] = requirement
+	return requirement, requirement != nil, nil
+}
+
+// carryMapped gives each requirement, for each of platform_launch, feature,
+// function, priority and safety it has no value of its own for, the value of
+// its parents: the union of their platforms and launches, features and
+// functions, the higher of their priorities and safety classes
+// (attributes.md, the mapped value: "where the original is empty, it is the
+// mapped value of the parent"). A parent of this run is carried first, one
+// of an earlier run is looked up as its link is.
+//
+//	It carried platform_launch alone until 2026-12-03, when the user asked
+//	that every object with one of these has the mapped one beside it, taken
+//	from the parents where it has none of its own. Without it the release
+//	has no platforms - summarizeBaselines reads them off the mapped value of
+//	its roots - and the software requirements of a subsystem, which set none
+//	of the five, would pass no filter on them.
+//
+//	The status is not carried: every requirement has one of its own.
+func (e *extractor) carryMapped(storage storages.Import,
+	requirements map[string]*storages.EdgedbRequirement, sources map[string][]string, release string) error {
+
+	ranks := e.rankings()
+	done := map[string]bool{}
+	var carry func(key string) error
+	carry = func(key string) error {
+		if done[key] {
+			return nil
+		}
+		done[key] = true
+		requirement := requirements[key]
+		//	which of the five it takes from its parents: those it has no
+		//	value of its own for
+		launch, feature, function := requirement.MPlatformLaunch == "", requirement.MFeature == "", requirement.MFunction == ""
+		priority, safety := requirement.MPriority == "", requirement.MSafety == ""
+		if !launch && !feature && !function && !priority && !safety {
+			return nil
+		}
+		for _, id := range sources[key] {
+			if parentKey, _, _ := strings.Cut(id, "@"); requirements[parentKey] != nil {
+				if err := carry(parentKey); err != nil {
+					return err
+				}
+			}
+			parent, ok, err := e.requirementOf(storage, requirements, id, release)
+			if err != nil {
+				return err
+			}
+			if !ok {
+				continue
+			}
+			if launch {
+				requirement.MPlatformLaunch = storages.MergedPlatformLaunch(
+					requirement.MPlatformLaunch, parent.MPlatformLaunch)
+			}
+			if feature {
+				for _, entry := range storages.ListOf(parent.MFeature) {
+					requirement.MFeature = storages.AddedToList(requirement.MFeature, entry)
+				}
+			}
+			if function {
+				for _, entry := range storages.ListOf(parent.MFunction) {
+					requirement.MFunction = storages.AddedToList(requirement.MFunction, entry)
+				}
+			}
+			//	the higher in the order of the configuration - see rankings
+			if priority {
+				requirement.MPriority = storages.HigherIn(requirement.MPriority, parent.MPriority, ranks.priorities)
+			}
+			if safety {
+				requirement.MSafety = storages.HigherIn(requirement.MSafety, parent.MSafety, ranks.safeties)
+			}
+		}
+		return nil
+	}
+	for _, key := range slices.Sorted(maps.Keys(requirements)) {
+		if err := carry(key); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// ofFirstPlace is the one of requirements whose version has the first place
+// of version: 3.3.5 for 3.3.4, none for 4.0.0; two are an error
+func ofFirstPlace(requirements []storages.EdgedbRequirement, id, version string) (*storages.EdgedbRequirement, error) {
+
+	first := func(v string) string { return strings.SplitN(v, ".", 2)[0] }
+	var match *storages.EdgedbRequirement
+	for i := range requirements {
+		if first(requirements[i].Version) != first(version) {
+			continue
+		}
+		if match != nil {
+			return nil, fmt.Errorf("%s names %s@%s and %s@%s", id,
+				match.ObjectKey, match.Version, requirements[i].ObjectKey, requirements[i].Version)
+		}
+		match = &requirements[i]
+	}
+	return match, nil
+}
+
+// testsBefore is the digest of each test procedure of the label before this
+// one, as codeBefore is of the code
+func (e *extractor) testsBefore(storage storages.Import, current *label) (map[string]string, error) {
+
+	if current.library != "" {
+		library, release, ok := e.config.LibraryBefore(e.project, current.library)
+		if !ok {
+			return map[string]string{}, nil
+		}
+		return storage.TestDigests(e.organization, e.project, release, library)
+	}
+	release, ok := e.config.ReleaseBefore(current.name)
+	if !ok {
+		return map[string]string{}, nil
+	}
+	return storage.TestDigests(e.organization, e.project, release, "")
+}
+
+// codeBefore is the digest of each piece of code of the label before this
+// one, by its name: of the library before, for a library, of the release
+// before, for a release - as the configuration orders them, and as an
+// earlier run, or this one, wrote it. None where there is no label before.
+func (e *extractor) codeBefore(storage storages.Import, current *label) (map[string]string, error) {
+
+	if current.library != "" {
+		library, release, ok := e.config.LibraryBefore(e.project, current.library)
+		if !ok {
+			return map[string]string{}, nil
+		}
+		return storage.CodeDigests(e.organization, e.project, release, library)
+	}
+	release, ok := e.config.ReleaseBefore(current.name)
+	if !ok {
+		return map[string]string{}, nil
+	}
+	return storage.CodeDigests(e.organization, e.project, release, "")
+}
+
+// bodyOf is the object_text of a test procedure or a piece of code: the
+// function, from its declaration to the brace that closes it - the user's
+// call of 2026-11-18; its name alone stood there until then
+//
+//	The text read for its change runs on to the next declaration or
+//	annotation, so it holds the comment above the next function too: the
+//	function ends at the first line that is a closing brace alone, as gofmt
+//	and the shell write it. Code that is the file, a yaml say, has no such
+//	line and is the file.
+func bodyOf(text string) string {
+
+	lines := strings.Split(text, "\n")
+	for i, line := range lines {
+		if i > 0 && strings.TrimRight(line, " \t") == "}" {
+			return strings.Join(lines[:i+1], "\n")
+		}
+	}
+	return strings.TrimRight(text, " \t\n")
+}
+
+// changeOf is the change of a piece of code against the label before: new
+// where that has none of the name, changed where its digest differs
+func changeOf(before map[string]string, name, digest string) string {
+
+	was, known := before[name]
+	switch {
+	case !known:
+		return storages.ChangeNew
+	case was != digest:
+		return storages.ChangeChanged
+	}
+	return storages.ChangeUnchanged
+}
+
+// digestOf is the hash of the text of a piece of code, which the branch keeps
+// for the change in the label after it
+func digestOf(text string) string {
+
+	hash := fnv.New64a()
+	_, _ = hash.Write([]byte(text)) // a hash never fails to write
+	return fmt.Sprintf("%016x", hash.Sum64())
+}
+
+// baselineOf is the baseline a file of a release stands in: its library, where
+// it is the work of a subsystem, and else the release.
+func baselineOf(release, library string) string {
+
+	if library != "" {
+		return library
+	}
+	return release
+}
+
+// mapped is what an object takes from its parents: the union of their
+// functions and features, the higher of their priorities and safety classes
+// - as carryMapped gives it a requirement.
+//
+//	A test, a test procedure and a piece of code took the values of their
+//	first parent alone until 2026-12-09; the user's call: every parent, and
+//	the parents are the immediate ones - each has its values from above
+//	already.
+type mapped struct {
+	function, feature, priority, safety string
+
+	ranks rankings
+}
+
+// rankings is the order of the priorities and of the safety classes of the
+// project, each lowest first: the configuration's, the defaults where it
+// names none.
+type rankings struct{ priorities, safeties []string }
+
+// rankings is the extractor's - see Configuration.Priorities.
+//
+// @implements SR_29@1.2.1
+func (e *extractor) rankings() rankings {
+	return rankingsOf(e.config)
+}
+
+// rankingsOf is the rankings a configuration gives, the defaults where it
+// names none or there is none.
+//
+// @implements SR_29@1.2.1
+func rankingsOf(config *configuration.Configuration) rankings {
+	r := rankings{priorities: storages.DefaultPriorities, safeties: storages.DefaultSafeties}
+	if config != nil && len(config.Priorities) > 0 {
+		r.priorities = config.Priorities
+	}
+	if config != nil && len(config.Safety) > 0 {
+		r.safeties = config.Safety
+	}
+	return r
+}
+
+// add takes one parent's values in: the union of the functions and the
+// features, the higher priority and safety class in the order of the
+// rankings. A value the ranking does not name stands below every one it
+// does, and is kept where it stands alone.
+//
+// @implements SR_26@2.1.1, SR_27@2.1.1
+func (m *mapped) add(function, feature, priority, safety string) {
+
+	for _, entry := range storages.ListOf(function) {
+		m.function = storages.AddedToList(m.function, entry)
+	}
+	for _, entry := range storages.ListOf(feature) {
+		m.feature = storages.AddedToList(m.feature, entry)
+	}
+	m.priority = storages.HigherIn(m.priority, priority, m.ranks.priorities)
+	m.safety = storages.HigherIn(m.safety, safety, m.ranks.safeties)
+}
+
+// inheritFromRequirements gives a test the function, feature, priority and
+// safety of the requirements it verifies - as mapped values: a test has none
+// of its own, so the originals stay empty
+//
+// @implements SR_26@2.1.1, SR_27@2.1.1
+func inheritFromRequirements(test *storages.EdgedbTest, requirements []*storages.EdgedbRequirement, ranks rankings) {
+	m := mapped{ranks: ranks}
+	for _, r := range requirements {
+		m.add(r.MFunction, r.MFeature, r.MPriority, r.MSafety)
+	}
+	test.MFunction, test.MFeature, test.MPriority, test.MSafety = m.function, m.feature, m.priority, m.safety
+}
+
+// inheritFromTests gives a test procedure what the test cases it carries out
+// took from their requirements
+//
+// @implements SR_26@2.1.1, SR_27@2.1.1
+func inheritFromTests(test *storages.EdgedbTest, from []*storages.EdgedbTest, ranks rankings) {
+	m := mapped{ranks: ranks}
+	for _, t := range from {
+		m.add(t.MFunction, t.MFeature, t.MPriority, t.MSafety)
+	}
+	test.MFunction, test.MFeature, test.MPriority, test.MSafety = m.function, m.feature, m.priority, m.safety
+}
+
+// columnOf is the column a level of the data is written at: the one the
+// configuration shows it in, rules in r1, else itself
+func (e *extractor) columnOf(level string) string {
+
+	return e.config.ColumnOf(level)
+}
+
+// writeHead writes the head of the configuration for the rproject and each
+// subsystem, where no earlier run wrote it
+//
+//	The configuration's, in its order, with its names, prefixes and views:
+//	the operator says what the project calls the work product of a level and
+//	which views it stands in, the repositories do not. A level of the data
+//	that no column has is said - its cells would be read by nothing.
+//
+// @implements SR_41@1.1.1
+func (e *extractor) writeHead(storage storages.Import) error {
+
+	columns, err := columnsOfHead(e.config.Head)
+	if err != nil {
+		return err
+	}
+	shown := map[string]bool{}
+	for _, column := range columns {
+		shown[column.Key] = true
+	}
+	for _, current := range e.labels {
+		for _, document := range current.files {
+			if document.level != "" && !shown[document.level] {
+				fmt.Printf("%s: level %s of %s has no column in the head\n", name, document.level, document.modulePath)
+			}
+		}
+	}
+
+	for _, project := range append([]string{e.rproject}, e.lprojects...) {
+		head, err := storage.ReadHeader(e.organization, project)
+		if err != nil {
+			return fmt.Errorf("head of %s: %w", project, err)
+		}
+		if len(head) > 0 {
+			continue // an earlier run of the project wrote it
+		}
+		own := slices.Clone(columns)
+		if err := storage.WriteHeader(e.organization, project, own); err != nil {
+			return fmt.Errorf("head of %s: %w", project, err)
+		}
+		fmt.Printf("%s: head of %s, %d columns\n", name, project, len(own))
+	}
+	return nil
+}
+
+// columnsOfHead is the head of the configuration as the storage keeps it:
+// each column with its name, prefix and verification, and its views where
+// the configuration names them - the key's otherwise, see ColumnsOfHeader.
+//
+// @implements SR_41@1.1.1
+func columnsOfHead(head []configuration.Column) ([]storages.EdgedbHeader, error) {
+
+	var named []storages.NamedColumn
+	for _, column := range head {
+		named = append(named, storages.NamedColumn{Key: column.Key, Name: column.Name})
+	}
+	columns, err := storages.ColumnsOfHeader(named)
+	if err != nil {
+		return nil, err
+	}
+	for i, column := range head {
+		columns[i].Prefix = column.Prefix
+		columns[i].VerificationMethod = column.Verified()
+		if column.Views != "" {
+			columns[i].Views = column.Views
+		}
+	}
+	return columns, nil
+}
