@@ -16,10 +16,12 @@ permissions:
 jobs:
   baseline:
     if: github.event.label.name == 'baseline'
-    uses: treporting/tools/.github/workflows/baseline.yml@15d840d798725a005f87bf39a83cc970016b5ac8 # T051.0
+    uses: treporting/tools/.github/workflows/baseline.yml@afac05caad6b9c9a0e23ccdba6a8ffe4185ba1c6 # T051.1
     with:
-      tools-ref: T051.0
+      tools-ref: T051.1
       go-version-file: .build-steps/go.mod
       above: treporting/specs-and-deploy-process
       above-ref: T051
+      tests-above: treporting/specs-and-deploy-product
+      tests-above-ref: P051
     secrets: inherit
