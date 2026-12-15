@@ -239,3 +239,37 @@ func Test_AnOlderFileReadsWithoutTheNewColumns(t *testing.T) {
 		}
 	}
 }
+
+// a link written twice is kept once, as gel keeps it: each run of an import
+// writes the links of the rproject to its lprojects again
+//
+// @verifies SR_19@1.1.1
+func Test_ALinkWrittenTwiceIsKeptOnce(t *testing.T) {
+
+	store, err := Open(sqlite.Open(filepath.Join(t.TempDir(), "trace.db")), false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = store.Close() })
+
+	rproject := &storage.EdgedbProject{Name: "product", Organization: "treporting", Category: "rproject"}
+	lproject := &storage.EdgedbProject{Name: "trace/reporter", Organization: "treporting", Category: "lproject"}
+	for _, p := range []*storage.EdgedbProject{rproject, lproject} {
+		if err := store.WriteProject(p); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for run := 0; run < 2; run++ {
+		if err := store.InsertLinkProjectProject(*rproject, *lproject); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	var rows int64
+	if err := store.db.Table("project_parent_of").Count(&rows).Error; err != nil {
+		t.Fatal(err)
+	}
+	if rows != 1 {
+		t.Errorf("project_parent_of holds %d rows, want 1", rows)
+	}
+}
