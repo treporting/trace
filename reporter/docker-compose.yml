@@ -17,29 +17,43 @@
 #	nginx proxies /api to reporter-trace:8080 over the network of this stack,
 #	which is why the service of the api has that name.
 #
-#	The data are generated at startup, as many as TRACE_FORMAT names. An
-#	overlay puts the same two images on another source, each under a project
-#	name and ports of its own:
+#	The data are generated at startup, as many as TRACE_FORMAT names, small
+#	where it names none. An overlay puts the same two images on another
+#	source, each a stack of its own beside this one:
 #
-#	    docker-compose.file.yml     the json file data were written to (-fd)
-#	    docker-compose.sqlite.yml   a sqlite file (-sqlite)
-#	    docker-compose.live.yml     a branch of a gel instance (-fo)
+#	    trace-mem-small     docker-compose.yml alone, -synthetic
+#	    trace-mem-file      + docker-compose.file.yml, -fd
+#	    trace-live-sqlite   + docker-compose.sqlite.yml, -sqlite
+#	    trace-live-gel      + docker-compose.live.yml, -fo
 #
-name: trace
+#	and the containers of a stack are reporter-<stack> and viewer-<stack>, e.g.
+#	reporter-trace-mem-small and viewer-trace-mem-small.
+#
+# The names, which say the source
+#
+#	The stack is named after the source of its data, and so are its
+#	containers: a name of a container holds for the whole docker daemon, so
+#	two stacks running at once need names of their own. Each overlay sets
+#	both again. The names of the services stay the same in every stack - each
+#	stack has a network of its own, in which nginx finds reporter-trace.
+#
+name: trace-mem-${TRACE_FORMAT:-small}
 
 services:
 
   reporter-trace:
     image: reporter-trace
+    container_name: reporter-trace-mem-${TRACE_FORMAT:-small}
     build:
       dockerfile: reporter/Dockerfile
       context: ..
       args:
         REVISION: ${REVISION:-unknown}
         BUILT: ${BUILT:-unknown}
-    #	the size of the data generated at startup, medium unless TRACE_FORMAT
-    #	says otherwise; small builds in seconds and holds every kind of object
-    command: ["/app/server", "-synthetic", "${TRACE_FORMAT:-medium}"]
+    #	the size of the data generated at startup, small unless TRACE_FORMAT
+    #	says otherwise: small builds in seconds and holds every kind of object,
+    #	medium holds about two million and takes about 3 GiB
+    command: ["/app/server", "-synthetic", "${TRACE_FORMAT:-small}"]
     #	the host ports, 8086 and 8087 unless something says otherwise
     #
     #	Interpolated so that an overlay can run the same two images as a second
@@ -57,6 +71,7 @@ services:
 
   viewer-trace:
     image: viewer-trace
+    container_name: viewer-trace-mem-${TRACE_FORMAT:-small}
     build:
       dockerfile: Dockerfile
       context: ../viewer

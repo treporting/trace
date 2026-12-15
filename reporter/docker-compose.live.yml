@@ -1,14 +1,14 @@
 #
 # TRACE_API_PORT=8186 TRACE_VIEWER_PORT=8187 \
-# docker compose -p trace-live -f docker-compose.yml -f docker-compose.live.yml up -d --build
+# docker compose -f docker-compose.yml -f docker-compose.live.yml up -d --build
 #
 #	The same two images answering from a branch of a gel instance, read per
 #	request. The hover over the version in the foot of the viewer says which:
-#	"gel:testdata" here, "mem=medium" on the generated stack.
+#	"gel:testdata" here, "mem=small" on the generated stack.
 #
-#	-p keeps the containers apart from those of the generated stack, which
-#	compose would otherwise replace; the ports go on the command line, see
-#	docker-compose.yml.
+#	The stack and its containers are named trace-live-gel, apart from those of
+#	the generated stack, which compose would otherwise replace; the ports go
+#	on the command line, see docker-compose.yml.
 #
 # The options file, mounted read-only as one file
 #
@@ -24,9 +24,15 @@
 #	so another branch cannot be damaged - but naming it here keeps the
 #	reporter and what wrote the branch talking about the same one.
 #
+name: trace-live-gel
+
 services:
 
   reporter-trace:
+    container_name: reporter-trace-live-gel
     volumes:
       - ${GEL_OPTIONS:?set GEL_OPTIONS in .env to the options file naming the gel instance}:/app/instance.json:ro
     command: ["/app/server", "-fo", "/app/instance.json", "-branch", "${GEL_BRANCH:-testdata}"]
+
+  viewer-trace:
+    container_name: viewer-trace-live-gel
