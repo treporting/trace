@@ -130,7 +130,10 @@ func newApp(method, route string, handler fiber.Handler) *fiber.App {
 func do(t *testing.T, app *fiber.App, req *http.Request) (int, string) {
 	t.Helper()
 
-	resp, err := app.Test(req, 10000)
+	//	no timeout of its own: with -race and the coverage of every package, as
+	//	in a baseline, a request on medium takes longer than ten seconds, and
+	//	go test -timeout bounds the run
+	resp, err := app.Test(req, -1)
 	if err != nil {
 		t.Fatalf("app.Test(%s %s) error = %v", req.Method, req.URL, err)
 	}

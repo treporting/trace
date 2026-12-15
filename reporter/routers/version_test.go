@@ -28,7 +28,7 @@ func Test_GetVersion(t *testing.T) {
 	router := fiber.New()
 	router.Get("/version", GetVersion)
 
-	resp, err := router.Test(httptest.NewRequest("GET", "/version", nil), 10000)
+	resp, err := router.Test(httptest.NewRequest("GET", "/version", nil), -1)
 	if err != nil {
 		t.Fatalf("request error = %v", err)
 	}
@@ -111,7 +111,7 @@ func Test_AnEmptyStampIsAnsweredAsUnknown(t *testing.T) {
 
 	router := fiber.New()
 	router.Get("/version", GetVersion)
-	resp, err := router.Test(httptest.NewRequest("GET", "/version", nil), 10000)
+	resp, err := router.Test(httptest.NewRequest("GET", "/version", nil), -1)
 	if err != nil {
 		t.Fatalf("request error = %v", err)
 	}

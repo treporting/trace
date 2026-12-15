@@ -382,7 +382,7 @@ func Test_newRouter(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 
-			resp, err := router.Test(httptest.NewRequest(tt.method, tt.route, nil), 10000)
+			resp, err := router.Test(httptest.NewRequest(tt.method, tt.route, nil), -1)
 			if err != nil {
 				t.Fatalf("%s %s error = %v", tt.method, tt.route, err)
 			}
@@ -419,7 +419,7 @@ func Test_newRouter_OffersExactlyTheOperations(t *testing.T) {
 	}
 
 	for _, route := range []string{"/favicon.ico", "/api/v1/favicon.ico", "/"} {
-		resp, err := router.Test(httptest.NewRequest(http.MethodGet, route, nil), 10000)
+		resp, err := router.Test(httptest.NewRequest(http.MethodGet, route, nil), -1)
 		if err != nil {
 			t.Fatalf("GET %s: %v", route, err)
 		}
