@@ -114,6 +114,66 @@ lproject:
     head:
       - {key: r5, name: SR, prefix: SR}
       - {key: r5tc, name: SwVal, prefix: TC}
+# the subsystems in the repo connector, each in a folder of it (ARC_6,
+# ARC_294, ARC_295, ARC_326, ARC_327): connector/system of the ARC is one
+# connector per system, each named after its system. No library yet, so
+# none in the releases below.
+  - name: connector/configuration
+    repository: connector
+    system: GITHUB
+    url: https://api.github.com/repos/treporting/connector
+    path: configuration
+    head:
+      - {key: r5, name: SR, prefix: SR}
+  - name: connector/file
+    repository: connector
+    system: GITHUB
+    url: https://api.github.com/repos/treporting/connector
+    path: file
+    head:
+      - {key: r5, name: SR, prefix: SR}
+  - name: connector/github
+    repository: connector
+    system: GITHUB
+    url: https://api.github.com/repos/treporting/connector
+    path: github
+    head:
+      - {key: r5, name: SR, prefix: SR}
+  - name: connector/jfrog
+    repository: connector
+    system: GITHUB
+    url: https://api.github.com/repos/treporting/connector
+    path: jfrog
+    head:
+      - {key: r5, name: SR, prefix: SR}
+  - name: connector/process
+    repository: connector
+    system: GITHUB
+    url: https://api.github.com/repos/treporting/connector
+    path: process
+    head:
+      - {key: r5, name: SR, prefix: SR}
+  - name: connector/reporter
+    repository: connector
+    system: GITHUB
+    url: https://api.github.com/repos/treporting/connector
+    path: reporter
+    head:
+      - {key: r5, name: SR, prefix: SR}
+  - name: connector/svn
+    repository: connector
+    system: GITHUB
+    url: https://api.github.com/repos/treporting/connector
+    path: svn
+    head:
+      - {key: r5, name: SR, prefix: SR}
+  - name: connector/viewer
+    repository: connector
+    system: GITHUB
+    url: https://api.github.com/repos/treporting/connector
+    path: viewer
+    head:
+      - {key: r5, name: SR, prefix: SR}
 # the libraries each release delivers, by subsystem; in the order in time
 releases:
   P0471:
