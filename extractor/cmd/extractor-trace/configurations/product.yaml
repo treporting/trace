@@ -82,6 +82,8 @@ lproject:
       - {key: r5, name: SR, prefix: SR}
       - {key: sc1, name: SC}
       - {key: r5tc, name: SwVal, prefix: TC}
+      - {key: r5tp, name: SwVal TP}
+      - {key: r5tr, name: SwVal TR}
   - name: trace/generator
     repository: trace
     system: GITHUB
@@ -91,6 +93,8 @@ lproject:
       - {key: r5, name: SR, prefix: SR}
       - {key: sc1, name: SC}
       - {key: r5tc, name: SwVal, prefix: TC}
+      - {key: r5tp, name: SwVal TP}
+      - {key: r5tr, name: SwVal TR}
   - name: trace/storage
     repository: trace
     system: GITHUB
@@ -100,6 +104,8 @@ lproject:
       - {key: r5, name: SR, prefix: SR}
       - {key: sc1, name: SC}
       - {key: r5tc, name: SwVal, prefix: TC}
+      - {key: r5tp, name: SwVal TP}
+      - {key: r5tr, name: SwVal TR}
   - name: trace/reporter
     repository: trace
     system: GITHUB
@@ -109,6 +115,8 @@ lproject:
       - {key: r5, name: SR, prefix: SR}
       - {key: sc1, name: SC}
       - {key: r5tc, name: SwVal, prefix: TC}
+      - {key: r5tp, name: SwVal TP}
+      - {key: r5tr, name: SwVal TR}
   - name: trace/viewer
     repository: trace
     system: GITHUB
@@ -118,6 +126,8 @@ lproject:
       - {key: r5, name: SR, prefix: SR}
       - {key: sc1, name: SC}
       - {key: r5tc, name: SwVal, prefix: TC}
+      - {key: r5tp, name: SwVal TP}
+      - {key: r5tr, name: SwVal TR}
   - name: trace/mcp
     repository: trace
     system: GITHUB
@@ -127,6 +137,8 @@ lproject:
       - {key: r5, name: SR, prefix: SR}
       - {key: sc1, name: SC}
       - {key: r5tc, name: SwVal, prefix: TC}
+      - {key: r5tp, name: SwVal TP}
+      - {key: r5tr, name: SwVal TR}
 # the subsystems in the repo connector, each in a folder of it (ARC_6,
 # ARC_294, ARC_295, ARC_326, ARC_327): connector/system of the ARC is one
 # connector per system, each named after its system.
