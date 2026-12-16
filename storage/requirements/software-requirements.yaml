@@ -638,3 +638,16 @@ requirements:
   status: approved
   verification_method:
   - test
+- object_key: SR_54
+  object_version: '1.1.1'
+  component: import
+  object_text: remove on request the data of one release of a project - the release, the libraries it
+    delivers and what they hold - and leave every other release and project, and a library another
+    release delivers too, as it is
+  source_ids:
+  - ARC_74@3.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test

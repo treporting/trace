@@ -507,3 +507,15 @@ requirements:
   status: approved
   verification_method:
   - test
+- object_key: SR_43
+  object_version: '1.1.1'
+  component: configuration
+  object_text: remove the data of the release the command line names from the storage before the first
+    library of the run is handed, so that a release imported again is held once
+  source_ids:
+  - ARC_89@2.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test

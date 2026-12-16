@@ -13,7 +13,7 @@ written for whoever builds and tests the storage.
 | gaps | marks the places of the trace where a link, a test case, an implementation or a test result is missing, and the hazards and threats without a measure or without a passed test result | SR_1 to SR_5, SR_10, SR_11 |
 | verification | counts a passed inspection of the realization of a requirement as its verification | SR_18 |
 | maturity | gives the maturity of a requirement, of a group, and of a level, a feature or a release | SR_13 to SR_17 |
-| import | keeps the information the extractor hands in the storage of the mode configured, the same way for every mode | SR_19 |
+| import | keeps the information the extractor hands in the storage of the mode configured, the same way for every mode, and removes on request the data of one release | SR_19, SR_53, SR_54 |
 | states | counts the states of the requirements, of the tests and of the code, per release and per library, under the narrowing the trace answers under | SR_6, SR_8, SR_9, SR_26 |
 | narrowing | narrows requirements, tests and code by function, feature, priority, safety class, platform, launch and stream, an entry found exactly, by the values an object carries from its parents; and the code by component and unit | SR_27 to SR_32, SR_37 |
 | features | groups the data by feature, one group per feature or combination of features, with the states of each level below it per release | SR_25, SR_49 |
@@ -54,3 +54,4 @@ says what an answer rests on, and errors records what went wrong.
 | 2.1.1 | 2026-12-10 | import: the information of the extractor kept in the mode configured, SR_19 | #166 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 3.1.1 | 2026-12-12 | narrowing, features, process, objects, modes, provenance and errors: what the storage does for the reporter; trace and states: the trace from any level, counted under its narrowing | #208 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 4.1.1 | 2026-12-12 | The software requirements of the reporter the storage meets, SR_20 to SR_52 | #208 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 5.1.1 | 2026-12-16 | import: the data of one release removed on request, SR_54; SR_53 named in the table | #274 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
