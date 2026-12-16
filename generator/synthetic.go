@@ -978,7 +978,8 @@ func markRoots(syntheticData *generated) {
 //	testcase the features and functions of every requirement that reaches it.
 //	Copying at creation time took the value from before that pass: 22,251 of
 //	80,927 results carried a feature their testcase did not, which
-//	Test_TestresultsCarryTheTestcasesFields found - on its third form, because
+//	Test_TestresultsCarryTheTestcasesFields found, now
+//	Test_TestresultsCarryTheirTestproceduresFields - on its third form, because
 //	the first two asked a testresult about .resultFor, and that link is only
 //	written with -back-reference.
 //

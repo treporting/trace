@@ -289,7 +289,7 @@ func Test_ReadScopeLibrary_IsTheClonerPredicates(t *testing.T) {
 				continue
 			}
 
-			c := &cloner{library: library.Name}
+			c := &cloner{libraries: []string{library.Name}}
 
 			byRead := map[string][]int64{}
 			for _, r := range narrow.Requirements {

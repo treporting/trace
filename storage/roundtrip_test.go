@@ -22,16 +22,16 @@ import (
 )
 
 import (
-	"flag"
 	"fmt"
 	"sort"
 	"strings"
 	"testing"
 )
 
+// the flags of the gel tests, declared inside the package
 var (
-	gelOptions = flag.String("gel-options", "", "the options file for the instance")
-	gelBranch  = flag.String("gel-branch", "", "the branch to write and read")
+	gelOptions = storage.GelOptions
+	gelBranch  = storage.GelBranch
 )
 
 // the data survives a write and a read
@@ -48,8 +48,8 @@ func Test_RoundTrip(t *testing.T) {
 		t.Skip("-gel-options and -gel-branch are both needed")
 	}
 
-	storage := storage.New(false)
-	if err := storage.InitDatabases(*gelOptions, *gelBranch); err != nil {
+	gel := storage.New(false)
+	if err := gel.InitDatabases(*gelOptions, *gelBranch); err != nil {
 		t.Fatalf("InitDatabases: %v", err)
 	}
 
@@ -59,25 +59,25 @@ func Test_RoundTrip(t *testing.T) {
 
 	//	an empty branch, so that what comes back is what this run wrote
 	for _, remove := range []func() (int, error){
-		func() (int, error) { return storage.DeleteRequirement("") },
-		func() (int, error) { return storage.DeleteTestcase("") },
-		func() (int, error) { return storage.DeleteTestprocedure("") },
-		func() (int, error) { return storage.DeleteTestresult("") },
-		func() (int, error) { return storage.DeleteArtifact() },
-		func() (int, error) { return storage.DeleteBaseline() },
-		func() (int, error) { return storage.DeleteComponent() },
-		func() (int, error) { return storage.DeleteSystem() },
-		func() (int, error) { return storage.DeleteProject() },
-		func() (int, error) { return storage.DeleteHeader() },
+		func() (int, error) { return gel.DeleteRequirement("") },
+		func() (int, error) { return gel.DeleteTestcase("") },
+		func() (int, error) { return gel.DeleteTestprocedure("") },
+		func() (int, error) { return gel.DeleteTestresult("") },
+		func() (int, error) { return gel.DeleteArtifact() },
+		func() (int, error) { return gel.DeleteBaseline() },
+		func() (int, error) { return gel.DeleteComponent() },
+		func() (int, error) { return gel.DeleteSystem() },
+		func() (int, error) { return gel.DeleteProject() },
+		func() (int, error) { return gel.DeleteHeader() },
 	} {
 		if _, err := remove(); err != nil {
 			t.Fatalf("emptying the branch: %v", err)
 		}
 	}
 
-	writeAll(t, storage, &written)
+	writeAll(t, gel, &written)
 
-	read, err := storage.ReadSyntheticData()
+	read, err := gel.ReadSyntheticData()
 	if err != nil {
 		t.Fatalf("ReadSyntheticData: %v", err)
 	}
@@ -145,7 +145,7 @@ func Test_RoundTrip(t *testing.T) {
 }
 
 // writeAll sends the objects and then the links, the way the generator's run does
-func writeAll(t *testing.T, storage *storage.Storage, data *storage.SyntheticDataModel) {
+func writeAll(t *testing.T, gel *storage.Storage, data *storage.SyntheticDataModel) {
 	t.Helper()
 
 	//	in batches, the way the generator's run does since 2026-10-13
@@ -182,33 +182,33 @@ func writeAll(t *testing.T, storage *storage.Storage, data *storage.SyntheticDat
 		}
 	}
 
-	if err := storage.WriteRequirementBatch(requirements); err != nil {
+	if err := gel.WriteRequirementBatch(requirements); err != nil {
 		t.Fatalf("WriteRequirementBatch: %v", err)
 	}
-	if err := storage.WriteTestcaseBatch(testcases); err != nil {
+	if err := gel.WriteTestcaseBatch(testcases); err != nil {
 		t.Fatalf("WriteTestcaseBatch: %v", err)
 	}
-	if err := storage.WriteTestresultBatch(testresults); err != nil {
+	if err := gel.WriteTestresultBatch(testresults); err != nil {
 		t.Fatalf("WriteTestresultBatch: %v", err)
 	}
-	if err := storage.WriteComponentBatch(data.Components); err != nil {
+	if err := gel.WriteComponentBatch(data.Components); err != nil {
 		t.Fatalf("WriteComponentBatch: %v", err)
 	}
-	if err := storage.WriteArtifactBatch(data.Artifacts); err != nil {
+	if err := gel.WriteArtifactBatch(data.Artifacts); err != nil {
 		t.Fatalf("WriteArtifactBatch: %v", err)
 	}
 	for _, baseline := range data.Baselines {
-		if err := storage.WriteBaseline(baseline); err != nil {
+		if err := gel.WriteBaseline(baseline); err != nil {
 			t.Fatalf("WriteBaseline: %v", err)
 		}
 	}
 	for _, system := range data.Systems {
-		if err := storage.WriteSystem(system); err != nil {
+		if err := gel.WriteSystem(system); err != nil {
 			t.Fatalf("WriteSystem: %v", err)
 		}
 	}
 	for _, project := range data.Projects {
-		if err := storage.WriteProject(project); err != nil {
+		if err := gel.WriteProject(project); err != nil {
 			t.Fatalf("WriteProject: %v", err)
 		}
 	}
@@ -216,21 +216,21 @@ func writeAll(t *testing.T, storage *storage.Storage, data *storage.SyntheticDat
 	//	the project tree and the delivery, after every object exists
 	for _, project := range data.Projects {
 		for _, subsystem := range project.ParentOf {
-			if err := storage.InsertLinkProjectProject(*project, *subsystem); err != nil {
+			if err := gel.InsertLinkProjectProject(*project, *subsystem); err != nil {
 				t.Fatalf("InsertLinkProjectProject: %v", err)
 			}
 		}
 	}
 	for _, baseline := range data.Baselines {
 		for _, delivered := range baseline.ParentOf {
-			if err := storage.InsertLinkBaselineBaseline(*baseline, *delivered); err != nil {
+			if err := gel.InsertLinkBaselineBaseline(*baseline, *delivered); err != nil {
 				t.Fatalf("InsertLinkBaselineBaseline: %v", err)
 			}
 		}
 	}
 	for _, baseline := range data.Baselines {
 		for _, project := range baseline.AssignedTo {
-			if err := storage.InsertLinkBaselineProject(*baseline, *project); err != nil {
+			if err := gel.InsertLinkBaselineProject(*baseline, *project); err != nil {
 				t.Fatalf("InsertLinkBaselineProject: %v", err)
 			}
 		}
@@ -241,21 +241,21 @@ func writeAll(t *testing.T, storage *storage.Storage, data *storage.SyntheticDat
 		for p := range data.Organizations[o].RProjects {
 			for r := range data.Organizations[o].RProjects[p].Releases {
 				for _, root := range data.Organizations[o].RProjects[p].Releases[r].Requirements {
-					linkDown(t, storage, root)
+					linkDown(t, gel, root)
 				}
 			}
 		}
 	}
 }
 
-func linkDown(t *testing.T, storage *storage.Storage, requirement *storage.EdgedbRequirement) {
+func linkDown(t *testing.T, gel *storage.Storage, requirement *storage.EdgedbRequirement) {
 	t.Helper()
 
 	for _, under := range requirement.ParentOf {
-		if err := storage.InsertLinkRequirement(*requirement, *under); err != nil {
+		if err := gel.InsertLinkRequirement(*requirement, *under); err != nil {
 			t.Fatalf("InsertLinkRequirement: %v", err)
 		}
-		linkDown(t, storage, under)
+		linkDown(t, gel, under)
 	}
 }
 
