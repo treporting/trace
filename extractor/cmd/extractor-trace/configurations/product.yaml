@@ -1,7 +1,8 @@
 # The import of the product, as the operator gathered it: what the
-# repositories specs-and-deploy-product and trace do not say themselves. Read
-# by extractor-trace -config, one run per repository and per subsystem of
-# trace, the product first, which writes the releases:
+# repositories specs-and-deploy-product, trace and connector do not say
+# themselves. Read by extractor-trace -config, one run per repository and per
+# subsystem of trace and connector, the product first, which writes the
+# releases:
 #
 #   -config product.yaml -repo specs-and-deploy-product -t '*'
 #   -config product.yaml -repo trace -lproject trace/storage -t P048.0
@@ -14,6 +15,20 @@
 #   -config product.yaml -repo trace -lproject trace/reporter -t P050.0
 #   -config product.yaml -repo trace -lproject trace/viewer -t P050.0
 #   -config product.yaml -repo trace -lproject trace/mcp -t P050.0
+#   -config product.yaml -repo trace -lproject trace/extractor -t P051.0
+#   -config product.yaml -repo trace -lproject trace/generator -t P051.0
+#   -config product.yaml -repo trace -lproject trace/storage -t P051.0
+#   -config product.yaml -repo trace -lproject trace/reporter -t P051.0
+#   -config product.yaml -repo trace -lproject trace/viewer -t P051.0
+#   -config product.yaml -repo trace -lproject trace/mcp -t P051.0
+#   -config product.yaml -repo connector -lproject connector/configuration -t P051.0
+#   -config product.yaml -repo connector -lproject connector/file -t P051.0
+#   -config product.yaml -repo connector -lproject connector/github -t P051.0
+#   -config product.yaml -repo connector -lproject connector/jfrog -t P051.0
+#   -config product.yaml -repo connector -lproject connector/process -t P051.0
+#   -config product.yaml -repo connector -lproject connector/reporter -t P051.0
+#   -config product.yaml -repo connector -lproject connector/svn -t P051.0
+#   -config product.yaml -repo connector -lproject connector/viewer -t P051.0
 #
 # Format: connector/configuration.
 
@@ -108,8 +123,7 @@ lproject:
       - {key: r5tc, name: SwVal, prefix: TC}
 # the subsystems in the repo connector, each in a folder of it (ARC_6,
 # ARC_294, ARC_295, ARC_326, ARC_327): connector/system of the ARC is one
-# connector per system, each named after its system. No library yet, so
-# none in the releases below.
+# connector per system, each named after its system.
   - name: connector/configuration
     repository: connector
     system: GITHUB
@@ -182,3 +196,18 @@ releases:
     trace/reporter: [P050.0]
     trace/viewer: [P050.0]
     trace/mcp: [P050.0]
+  P051:
+    trace/extractor: [P051.0]
+    trace/generator: [P051.0]
+    trace/storage: [P051.0]
+    trace/reporter: [P051.0]
+    trace/viewer: [P051.0]
+    trace/mcp: [P051.0]
+    connector/configuration: [P051.0]
+    connector/file: [P051.0]
+    connector/github: [P051.0]
+    connector/jfrog: [P051.0]
+    connector/process: [P051.0]
+    connector/reporter: [P051.0]
+    connector/svn: [P051.0]
+    connector/viewer: [P051.0]
