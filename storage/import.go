@@ -71,6 +71,14 @@ type Import interface {
 	DeleteSystem() (int, error)
 	DeleteProject() (int, error)
 	DeleteHeader() (int, error)
+
+	//	DeleteRelease removes one release of an rproject: the release, the
+	//	libraries it delivers and what they hold - every object of the
+	//	release in the rproject and its subsystems, and their artifacts. A
+	//	library another release delivers too stays, with what it holds, and
+	//	so does every other release and project, the systems and the heads.
+	//	A release the store does not hold removes nothing.
+	DeleteRelease(organization, rproject, release string) (int, error)
 }
 
 var _ Import = (*Storage)(nil)

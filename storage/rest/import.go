@@ -410,3 +410,13 @@ func (r *Reporter) DeleteBaseline() (int, error)  { return r.remove("/baselines"
 func (r *Reporter) DeleteSystem() (int, error)    { return r.remove("/systems", "") }
 func (r *Reporter) DeleteProject() (int, error)   { return r.remove("/projects", "") }
 func (r *Reporter) DeleteHeader() (int, error)    { return r.remove("/head", "") }
+
+// ErrNoReleaseRemoval is the answer of a running reporter to the removal of
+// a release: rest-api.json names no operation for it.
+var ErrNoReleaseRemoval = fmt.Errorf("the REST API of the reporter removes no release: " +
+	"name a storage of gel or sqlite in the configuration to remove one")
+
+// DeleteRelease removes nothing and says so - see ErrNoReleaseRemoval.
+func (r *Reporter) DeleteRelease(organization, rproject, release string) (int, error) {
+	return 0, ErrNoReleaseRemoval
+}
