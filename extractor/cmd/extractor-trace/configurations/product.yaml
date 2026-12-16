@@ -80,6 +80,7 @@ lproject:
     path: extractor
     head:
       - {key: r5, name: SR, prefix: SR}
+      - {key: sc1, name: SC}
       - {key: r5tc, name: SwVal, prefix: TC}
   - name: trace/generator
     repository: trace
@@ -88,6 +89,7 @@ lproject:
     path: generator
     head:
       - {key: r5, name: SR, prefix: SR}
+      - {key: sc1, name: SC}
       - {key: r5tc, name: SwVal, prefix: TC}
   - name: trace/storage
     repository: trace
@@ -96,6 +98,7 @@ lproject:
     path: storage
     head:
       - {key: r5, name: SR, prefix: SR}
+      - {key: sc1, name: SC}
       - {key: r5tc, name: SwVal, prefix: TC}
   - name: trace/reporter
     repository: trace
@@ -104,6 +107,7 @@ lproject:
     path: reporter
     head:
       - {key: r5, name: SR, prefix: SR}
+      - {key: sc1, name: SC}
       - {key: r5tc, name: SwVal, prefix: TC}
   - name: trace/viewer
     repository: trace
@@ -112,6 +116,7 @@ lproject:
     path: viewer
     head:
       - {key: r5, name: SR, prefix: SR}
+      - {key: sc1, name: SC}
       - {key: r5tc, name: SwVal, prefix: TC}
   - name: trace/mcp
     repository: trace
@@ -120,6 +125,7 @@ lproject:
     path: mcp
     head:
       - {key: r5, name: SR, prefix: SR}
+      - {key: sc1, name: SC}
       - {key: r5tc, name: SwVal, prefix: TC}
 # the subsystems in the repo connector, each in a folder of it (ARC_6,
 # ARC_294, ARC_295, ARC_326, ARC_327): connector/system of the ARC is one
@@ -131,6 +137,7 @@ lproject:
     path: configuration
     head:
       - {key: r5, name: SR, prefix: SR}
+      - {key: sc1, name: SC}
   - name: connector/file
     repository: connector
     system: GITHUB
@@ -138,6 +145,7 @@ lproject:
     path: file
     head:
       - {key: r5, name: SR, prefix: SR}
+      - {key: sc1, name: SC}
   - name: connector/github
     repository: connector
     system: GITHUB
@@ -145,6 +153,7 @@ lproject:
     path: github
     head:
       - {key: r5, name: SR, prefix: SR}
+      - {key: sc1, name: SC}
   - name: connector/jfrog
     repository: connector
     system: GITHUB
@@ -152,6 +161,7 @@ lproject:
     path: jfrog
     head:
       - {key: r5, name: SR, prefix: SR}
+      - {key: sc1, name: SC}
   - name: connector/process
     repository: connector
     system: GITHUB
@@ -159,6 +169,7 @@ lproject:
     path: process
     head:
       - {key: r5, name: SR, prefix: SR}
+      - {key: sc1, name: SC}
   - name: connector/reporter
     repository: connector
     system: GITHUB
@@ -166,6 +177,7 @@ lproject:
     path: reporter
     head:
       - {key: r5, name: SR, prefix: SR}
+      - {key: sc1, name: SC}
   - name: connector/svn
     repository: connector
     system: GITHUB
@@ -173,6 +185,7 @@ lproject:
     path: svn
     head:
       - {key: r5, name: SR, prefix: SR}
+      - {key: sc1, name: SC}
   - name: connector/viewer
     repository: connector
     system: GITHUB
@@ -180,6 +193,7 @@ lproject:
     path: viewer
     head:
       - {key: r5, name: SR, prefix: SR}
+      - {key: sc1, name: SC}
 # the libraries each release delivers, by subsystem; in the order in time
 releases:
   P0471:
