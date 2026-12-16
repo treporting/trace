@@ -5,12 +5,14 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 
 ## Test environment
 
-- Label: P051.0
-- Commit: 60f4df1
-- Date: 2026-12-15
+- Label: P051.1
+- Commit: 45ec9ad
+- Date: 2026-12-16
 - Operating system: linux/amd64
-- Runner: GitHub Actions 1000015216
+- Runner: GitHub Actions 1000015484
 - Go go1.25.0
+- Node v24.22.3
+- Vitest 5.0.3
 
 ## Original data
 
@@ -18,6 +20,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 |---|---|---|
 | root-integration.xml | `gotestsum --junitfile root-integration.xml -- -race -timeout 90m -tags integration -coverpkg=./... -coverprofile=/home/runner/work/_temp/coverage/root-integration.out ./...` | - |
 | root-unit.xml | `gotestsum --junitfile root-unit.xml -- -race -timeout 90m -coverpkg=./... -coverprofile=/home/runner/work/_temp/coverage/root-unit.out ./...` | - |
+| viewer-vitest.xml | `cd viewer && npm test -- --reporter=default --reporter=junit --outputFile.junit=viewer-vitest.xml --coverage --coverage.reporter=json --coverage.reportsDirectory=/home/runner/work/_temp/coverage/viewer` | - |
 
 ## Test specification
 
@@ -76,6 +79,8 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_31@1.2.1 | TC_51@1.1.1 | negative case: the mode sqlite with no place named: the run does not start, and says that the place is missing | approved |
 | SR_32@1.1.1 | TC_52@1.1.1 | a storage named: the information is handed to the storage | approved |
 | SR_32@1.1.1 | TC_53@1.1.1 | a running reporter named by its address: the information is handed to it over its REST | approved |
+| SR_43@1.1.1 | TC_54@1.1.1 | a release named on the command line whose data the storage holds already: its data is removed before the first library is handed, and after the run the release is held once | approved |
+| SR_43@1.1.1 | TC_55@1.1.1 | no release named on the command line: nothing is removed from the storage | approved |
 
 ## Test implementation
 
@@ -111,6 +116,8 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_26@2.1.1 | TC_2@1.2.1 | Test_TheHighestComesDownInTheOrderOfTheConfiguration | extractor/cmd/extractyaml/rankings_test.go |
 | SR_26@2.1.1 | TC_3@1.2.1 | Test_TheHighestComesDownInTheOrderOfTheConfiguration | extractor/cmd/extractyaml/rankings_test.go |
 | SR_27@2.1.1 | TC_10@1.1.1 | Test_TheHighestComesDownInTheOrderOfTheConfiguration | extractor/cmd/extractyaml/rankings_test.go |
+| SR_43@1.1.1 | TC_54@1.1.1 | Test_Release_ImportedAgainIsHeldOnce | extractor/cmd/extractyaml/release_test.go |
+| SR_43@1.1.1 | TC_55@1.1.1 | Test_Release_NoneNamedRemovesNothing | extractor/cmd/extractyaml/release_test.go |
 | SR_30@1.1.1 | TC_11@1.1.1 | Test_Storage_GelAndSqliteKeepTheSame | extractor/cmd/extractyaml/storage_gel_test.go |
 | SR_31@1.2.1 | TC_50@1.1.1 | Test_Storage_TheSqliteFileTheConfigurationNames | extractor/cmd/extractyaml/storage_test.go |
 | SR_32@1.1.1 | TC_52@1.1.1 | Test_Storage_TheSqliteFileTheConfigurationNames | extractor/cmd/extractyaml/storage_test.go |
@@ -122,6 +129,43 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 
 | Requirement | Test case | Test procedure | Verdict |
 |---|---|---|---|
+| SR_33@2.1.1 | TC_12@1.2.1 | Test_Run_EveryLibraryOldestFirst | passed |
+| SR_33@2.1.1 | TC_13@1.2.1 | Test_Run_TheLibraryNamed | passed |
+| SR_33@2.1.1 | TC_26@1.2.1 | Test_Run_TheLibraryNamed | passed |
+| SR_34@1.1.1 | TC_14@1.1.1 | Test_Run_TheFolderOfTheSubsystemNamed | passed |
+| SR_36@2.1.1 | TC_17@1.2.1 | Test_Run_TheFolderOfTheSubsystemNamed | passed |
+| SR_35@2.1.1 | TC_15@2.2.1 | Test_Prepare_WhatTheConfigurationDoesNotName | passed |
+| SR_35@2.1.1 | TC_16@2.2.1 | Test_Prepare_WhatTheConfigurationDoesNotName | passed |
+| SR_37@1.1.1 | TC_18@1.1.1 | Test_Run_AFileHandedWithItsPathKindContentAndRevision | passed |
+| SR_38@1.1.1 | TC_19@1.1.1 | Test_Run_ContentFetchedOnceAndOnlyWhereWanted | passed |
+| SR_38@1.1.1 | TC_20@1.1.1 | Test_Run_ContentFetchedOnceAndOnlyWhereWanted | passed |
+| SR_39@1.1.1 | TC_21@2.1.1 | Test_Run_ALibraryThatFails | passed |
+| SR_39@1.1.1 | TC_22@1.1.1 | Test_Run_ALibraryThatFails | passed |
+| SR_40@1.1.1 | TC_23@2.1.1 | Test_Prepare_TheConnectorOfGithubAtItsUrl | passed |
+| SR_40@1.1.1 | TC_24@1.1.1 | Test_Prepare_ASystemWithNoConnector | passed |
+| SR_33@2.1.1 | TC_28@1.1.1 | Test_LibrariesOf_TheFolderAndRevisionNamed | passed |
+| SR_35@2.1.1 | TC_29@1.1.1 | Test_Extract_ALibraryWithNoReleaseNamed | passed |
+| SR_36@2.1.1 | TC_30@1.1.1 | Test_Extract_TheReleaseOfTheCommandLine | passed |
+| SR_22@1.3.1 | TC_45@1.1.1 | Test_Run_AFileNotReadIsSaidWithItsTimeAndCause | passed |
+| SR_42@1.1.1 |  | Test_HazardsOf_HazardsAndTheirMeasures | passed |
+| SR_41@1.1.1 |  | Test_ColumnsOfHeadTakeTheViewsOfTheConfiguration | passed |
+| SR_28@1.2.1 | TC_6@1.2.1 | Test_CarryPlatformLaunch | passed |
+| SR_28@1.2.1 | TC_7@1.2.1 | Test_CarryPlatformLaunch | passed |
+| SR_27@2.1.1 | TC_4@1.2.1 | Test_CarryFeatureFunctionPrioritySafety | passed |
+| SR_24@1.3.1 | TC_48@1.1.1 | Test_CarryFeatureFunctionPrioritySafety | passed |
+| SR_29@1.1.1 | TC_8@1.1.1 | Test_AProjectTakesTheDefaultRankings | passed |
+| SR_29@1.1.1 | TC_9@1.1.1 | Test_AProjectTakesTheRankingsOfItsConfiguration | passed |
+| SR_26@2.1.1 | TC_1@1.2.1 | Test_TheHighestComesDownInTheOrderOfTheConfiguration | passed |
+| SR_26@2.1.1 | TC_2@1.2.1 | Test_TheHighestComesDownInTheOrderOfTheConfiguration | passed |
+| SR_26@2.1.1 | TC_3@1.2.1 | Test_TheHighestComesDownInTheOrderOfTheConfiguration | passed |
+| SR_27@2.1.1 | TC_10@1.1.1 | Test_TheHighestComesDownInTheOrderOfTheConfiguration | passed |
+| SR_43@1.1.1 | TC_54@1.1.1 | Test_Release_ImportedAgainIsHeldOnce | passed |
+| SR_43@1.1.1 | TC_55@1.1.1 | Test_Release_NoneNamedRemovesNothing | passed |
+| SR_31@1.2.1 | TC_50@1.1.1 | Test_Storage_TheSqliteFileTheConfigurationNames | passed |
+| SR_32@1.1.1 | TC_52@1.1.1 | Test_Storage_TheSqliteFileTheConfigurationNames | passed |
+| SR_32@1.1.1 | TC_53@1.1.1 | Test_Storage_ARunningReporterTheConfigurationNames | passed |
+| SR_30@1.2.1 | TC_25@1.1.1 | Test_Storage_AModeNotKnownIsRefused | passed |
+| SR_31@1.2.1 | TC_51@1.1.1 | Test_Storage_AModeNotKnownIsRefused | passed |
 
 ## Deviations
 
@@ -152,45 +196,11 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_23@1.3.1 | TC_46@1.1.1 | approved | - | - |
 | SR_24@1.3.1 | TC_47@1.1.1 | approved | - | - |
 | SR_25@1.3.1 | TC_49@1.1.1 | approved | - | - |
-| SR_33@2.1.1 | TC_12@1.2.1 | approved | Test_Run_EveryLibraryOldestFirst | no test result |
-| SR_33@2.1.1 | TC_13@1.2.1 | approved | Test_Run_TheLibraryNamed | no test result |
-| SR_33@2.1.1 | TC_26@1.2.1 | approved | Test_Run_TheLibraryNamed | no test result |
-| SR_34@1.1.1 | TC_14@1.1.1 | approved | Test_Run_TheFolderOfTheSubsystemNamed | no test result |
-| SR_36@2.1.1 | TC_17@1.2.1 | approved | Test_Run_TheFolderOfTheSubsystemNamed | no test result |
-| SR_35@2.1.1 | TC_15@2.2.1 | approved | Test_Prepare_WhatTheConfigurationDoesNotName | no test result |
-| SR_35@2.1.1 | TC_16@2.2.1 | approved | Test_Prepare_WhatTheConfigurationDoesNotName | no test result |
-| SR_37@1.1.1 | TC_18@1.1.1 | approved | Test_Run_AFileHandedWithItsPathKindContentAndRevision | no test result |
-| SR_38@1.1.1 | TC_19@1.1.1 | approved | Test_Run_ContentFetchedOnceAndOnlyWhereWanted | no test result |
-| SR_38@1.1.1 | TC_20@1.1.1 | approved | Test_Run_ContentFetchedOnceAndOnlyWhereWanted | no test result |
-| SR_39@1.1.1 | TC_21@2.1.1 | approved | Test_Run_ALibraryThatFails | no test result |
-| SR_39@1.1.1 | TC_22@1.1.1 | approved | Test_Run_ALibraryThatFails | no test result |
-| SR_40@1.1.1 | TC_23@2.1.1 | approved | Test_Prepare_TheConnectorOfGithubAtItsUrl | no test result |
-| SR_40@1.1.1 | TC_24@1.1.1 | approved | Test_Prepare_ASystemWithNoConnector | no test result |
-| SR_33@2.1.1 | TC_28@1.1.1 | approved | Test_LibrariesOf_TheFolderAndRevisionNamed | no test result |
-| SR_35@2.1.1 | TC_29@1.1.1 | approved | Test_Extract_ALibraryWithNoReleaseNamed | no test result |
-| SR_36@2.1.1 | TC_30@1.1.1 | approved | Test_Extract_TheReleaseOfTheCommandLine | no test result |
-| SR_22@1.3.1 | TC_45@1.1.1 | approved | Test_Run_AFileNotReadIsSaidWithItsTimeAndCause | no test result |
-| SR_42@1.1.1 |  |  | Test_HazardsOf_HazardsAndTheirMeasures | no test result |
-| SR_41@1.1.1 |  |  | Test_ColumnsOfHeadTakeTheViewsOfTheConfiguration | no test result |
-| SR_28@1.2.1 | TC_6@1.2.1 | approved | Test_CarryPlatformLaunch | no test result |
-| SR_28@1.2.1 | TC_7@1.2.1 | approved | Test_CarryPlatformLaunch | no test result |
-| SR_27@2.1.1 | TC_4@1.2.1 | approved | Test_CarryFeatureFunctionPrioritySafety | no test result |
-| SR_24@1.3.1 | TC_48@1.1.1 | approved | Test_CarryFeatureFunctionPrioritySafety | no test result |
-| SR_29@1.1.1 | TC_8@1.1.1 | approved | Test_AProjectTakesTheDefaultRankings | no test result |
-| SR_29@1.1.1 | TC_9@1.1.1 | approved | Test_AProjectTakesTheRankingsOfItsConfiguration | no test result |
-| SR_26@2.1.1 | TC_1@1.2.1 | approved | Test_TheHighestComesDownInTheOrderOfTheConfiguration | no test result |
-| SR_26@2.1.1 | TC_2@1.2.1 | approved | Test_TheHighestComesDownInTheOrderOfTheConfiguration | no test result |
-| SR_26@2.1.1 | TC_3@1.2.1 | approved | Test_TheHighestComesDownInTheOrderOfTheConfiguration | no test result |
-| SR_27@2.1.1 | TC_10@1.1.1 | approved | Test_TheHighestComesDownInTheOrderOfTheConfiguration | no test result |
 | SR_30@1.1.1 | TC_11@1.1.1 | approved | Test_Storage_GelAndSqliteKeepTheSame | no test result |
-| SR_31@1.2.1 | TC_50@1.1.1 | approved | Test_Storage_TheSqliteFileTheConfigurationNames | no test result |
-| SR_32@1.1.1 | TC_52@1.1.1 | approved | Test_Storage_TheSqliteFileTheConfigurationNames | no test result |
-| SR_32@1.1.1 | TC_53@1.1.1 | approved | Test_Storage_ARunningReporterTheConfigurationNames | no test result |
-| SR_30@1.2.1 | TC_25@1.1.1 | approved | Test_Storage_AModeNotKnownIsRefused | no test result |
-| SR_31@1.2.1 | TC_51@1.1.1 | approved | Test_Storage_AModeNotKnownIsRefused | no test result |
 
 ## Change history
 
 | Version | Date | Change | Reason | By |
 |---|---|---|---|---|
 | 1.1.1 | 2026-12-15 | P051.0 | #252 | testreport 43c5439 |
+| 2.1.1 | 2026-12-16 | P051.1 | #286 | testreport 5495d6f |

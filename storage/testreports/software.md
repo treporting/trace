@@ -5,12 +5,14 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 
 ## Test environment
 
-- Label: P051.0
-- Commit: 60f4df1
-- Date: 2026-12-15
+- Label: P051.1
+- Commit: 45ec9ad
+- Date: 2026-12-16
 - Operating system: linux/amd64
-- Runner: GitHub Actions 1000015216
+- Runner: GitHub Actions 1000015484
 - Go go1.25.0
+- Node v24.22.3
+- Vitest 5.0.3
 
 ## Original data
 
@@ -18,6 +20,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 |---|---|---|
 | root-integration.xml | `gotestsum --junitfile root-integration.xml -- -race -timeout 90m -tags integration -coverpkg=./... -coverprofile=/home/runner/work/_temp/coverage/root-integration.out ./...` | - |
 | root-unit.xml | `gotestsum --junitfile root-unit.xml -- -race -timeout 90m -coverpkg=./... -coverprofile=/home/runner/work/_temp/coverage/root-unit.out ./...` | - |
+| viewer-vitest.xml | `cd viewer && npm test -- --reporter=default --reporter=junit --outputFile.junit=viewer-vitest.xml --coverage --coverage.reporter=json --coverage.reportsDirectory=/home/runner/work/_temp/coverage/viewer` | - |
 
 ## Test specification
 
@@ -89,6 +92,9 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_20@1.1.1 | TC_64@1.1.1 | a request for the trace from a test result level: one row per test result of that level, with the test it is a result of and the requirement it was written for with what is linked below that | approved |
 | SR_39@1.1.1 | TC_65@1.1.1 | a project whose configuration gives the safety classes QM, A and B: the safety classes answered in that order | approved |
 | SR_53@1.1.1 | TC_66@1.1.1 | negative case: a work product with the baseline and revision of one already kept in another store: it is refused | approved |
+| SR_54@1.1.1 | TC_67@1.1.1 | a request to remove one release of a project: the release, the libraries it delivers and what they hold are gone, and every other release of that project and every other project are kept | approved |
+| SR_54@1.1.1 | TC_68@1.1.1 | a library the removed release delivers that another release delivers too: the library and what it holds are kept | approved |
+| SR_54@1.1.1 | TC_69@1.1.1 | negative case: a request to remove a release the storage does not hold: nothing is removed | approved |
 
 ## Test implementation
 
@@ -127,6 +133,12 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_34@1.1.1 | TC_31@1.1.1 | Test_ALevelTheModelLacksIsLeftOutAndWalkedThrough | storage/process_levels_test.go |
 | SR_34@1.1.1 | TC_32@1.1.1 | Test_AModelWithEveryLevelLeavesNoneOut | storage/process_levels_test.go |
 | SR_39@1.1.1 | TC_65@1.1.1 | Test_TheRankingOfTheProjectOrdersItsLists | storage/rankings_test.go |
+| SR_54@1.1.1 | TC_67@1.1.1 | Test_DeleteRelease_Sqlite | storage/release_ext_test.go |
+| SR_54@1.1.1 | TC_68@1.1.1 | Test_DeleteRelease_Sqlite | storage/release_ext_test.go |
+| SR_54@1.1.1 | TC_69@1.1.1 | Test_DeleteRelease_Sqlite | storage/release_ext_test.go |
+| SR_54@1.1.1 | TC_67@1.1.1 | Test_DeleteRelease_Gel | storage/release_roundtrip_test.go |
+| SR_54@1.1.1 | TC_68@1.1.1 | Test_DeleteRelease_Gel | storage/release_roundtrip_test.go |
+| SR_54@1.1.1 | TC_69@1.1.1 | Test_DeleteRelease_Gel | storage/release_roundtrip_test.go |
 | SR_42@1.1.1 | TC_44@1.1.1 | Test_RoundTrip | storage/roundtrip_test.go |
 | SR_30@1.1.1 | TC_26@1.1.1 | Test_TheSafetyReachesEveryLevel | storage/safety_test.go |
 | SR_30@1.1.1 | TC_27@1.1.1 | Test_TheSafetyReachesEveryLevel | storage/safety_test.go |
@@ -173,6 +185,80 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 
 | Requirement | Test case | Test procedure | Verdict |
 |---|---|---|---|
+| SR_48@2.1.1 | TC_52@2.1.1 | Test_WithoutAProcessTheChainIsASPICEs | passed |
+| SR_48@2.1.1 | TC_53@1.2.1 | Test_AProcessChainHasALevelForSourceAndObjectCode | passed |
+| SR_40@1.1.1 | TC_40@1.1.1 | Test_CloneTree_NarrowingLeavesTheDataAlone | passed |
+| SR_40@1.1.1 | TC_41@1.1.1 | Test_CloneTree_ARefusedReadLeavesTheDataAlone | passed |
+| SR_41@1.1.1 | TC_42@1.1.1 | Test_TheCountsAreTheObjectsEachOnce | passed |
+| SR_41@1.1.1 | TC_43@1.1.1 | Test_NoHazardsAreCountedAsZero | passed |
+| SR_27@1.1.1 | TC_19@1.1.1 | Test_FilterWantedIsNotAPrefixTest | passed |
+| SR_27@1.1.1 | TC_18@1.1.1 | Test_FilterWantedEntry_AChosenNameMeansThatName | passed |
+| SR_27@1.1.1 | TC_20@1.1.1 | Test_FilterWantedEntry_AChosenNameMeansThatName | passed |
+| SR_25@1.1.1 | TC_15@2.1.1 | Test_AFeatureWithNothingOnALevelHasNoCellThere | passed |
+| SR_51@1.1.1 | TC_58@1.1.1 | Test_ARequirementRowCarriesItsVerificationMethod | passed |
+| SR_51@1.1.1 | TC_59@1.1.1 | Test_ARequirementRowCarriesItsVerificationMethod | passed |
+| SR_22@1.1.1 | TC_61@1.1.1 | Test_ARequirementsRowNamesWhatStandsAboveWhereAsked | passed |
+| SR_22@1.1.1 | TC_62@1.1.1 | Test_AMeasuresRowNamesItsHazardWhereAsked | passed |
+| SR_50@1.1.1 | TC_56@1.1.1 | Test_AnObjectHandsItsValueAsReadUnderItsName | passed |
+| SR_50@1.1.1 | TC_57@1.1.1 | Test_AnObjectHandsItsMappedValueBesideIt | passed |
+| SR_44@1.1.1 | TC_48@1.1.1 | Test_MemoryGeneratedTwiceWithOneSizeHandsTheSameData | passed |
+| SR_44@1.1.1 | TC_49@1.1.1 | Test_MemoryGeneratedWithTwoSizesCountsDiffer | passed |
+| SR_45@1.1.1 | TC_50@1.1.1 | Test_EachModeAnswersInTheSameForm | passed |
+| SR_45@1.1.1 | TC_51@1.1.1 | Test_EachModeAnswersTheSameRows | passed |
+| SR_42@1.1.1 | TC_45@1.1.1 | Test_AnUnreachableServerFailsTheReadWithTheError | passed |
+| SR_43@1.1.1 | TC_46@1.1.1 | Test_TheFileModeHandsTheDataSetOfTheFile | passed |
+| SR_43@1.1.1 | TC_47@1.1.1 | Test_AFileThatCannotBeReadFailsWithTheError | passed |
+| SR_28@1.1.1 | TC_24@1.1.1 | Test_ARequirementOfAnotherPlatformBelowIsNotAnswered | passed |
+| SR_30@1.1.1 | TC_28@1.1.1 | Test_ARequirementIsAnsweredWithItsOwnSafetyClass | passed |
+| SR_32@1.1.1 | TC_29@1.1.1 | Test_ARequirementWithParentsOfTwoPlatformsIsAnsweredWithBoth | passed |
+| SR_32@1.1.1 | TC_30@1.1.1 | Test_ARequirementIsAnsweredWithTheLaunchOfItsParent | passed |
+| SR_21@1.1.1 | TC_4@1.1.1 | Test_OnLevel_TheTraceStartsAtTheLevelOfTheKey | passed |
+| SR_34@1.1.1 | TC_31@1.1.1 | Test_ALevelTheModelLacksIsLeftOutAndWalkedThrough | passed |
+| SR_34@1.1.1 | TC_32@1.1.1 | Test_AModelWithEveryLevelLeavesNoneOut | passed |
+| SR_39@1.1.1 | TC_65@1.1.1 | Test_TheRankingOfTheProjectOrdersItsLists | passed |
+| SR_54@1.1.1 | TC_67@1.1.1 | Test_DeleteRelease_Sqlite | passed |
+| SR_54@1.1.1 | TC_68@1.1.1 | Test_DeleteRelease_Sqlite | passed |
+| SR_54@1.1.1 | TC_69@1.1.1 | Test_DeleteRelease_Sqlite | passed |
+| SR_30@1.1.1 | TC_26@1.1.1 | Test_TheSafetyReachesEveryLevel | passed |
+| SR_30@1.1.1 | TC_27@1.1.1 | Test_TheSafetyReachesEveryLevel | passed |
+| SR_27@1.1.1 | TC_21@1.1.1 | Test_Filter_Requirements_Safety | passed |
+| SR_38@1.1.1 | TC_38@1.1.1 | Test_TheSameRequestGetsTheSameAnswer | passed |
+| SR_46@1.1.1 |  | Test_Source_TreeOfAnUnknownScopeIsEmpty | passed |
+| SR_19@1.1.1 |  | Test_ALinkWrittenTwiceIsKeptOnce | passed |
+| SR_26@1.1.1 | TC_16@1.1.1 | Test_TheStatesCountWhatTheTraceAnswers | passed |
+| SR_26@1.1.1 | TC_17@1.1.1 | Test_TheStatesLeaveOutWhatTheNarrowingLeavesOut | passed |
+| SR_28@1.1.1 | TC_22@1.1.1 | Test_Filter_Requirements__VernetzungAndAnlaufMatch | passed |
+| SR_28@1.1.1 | TC_22@1.1.1 | Test_Filter_Requirements__VernetzungAndAnlauf_NoMatch | passed |
+| SR_29@1.1.1 | TC_25@1.1.1 | Test_Filter_Requirements_AStarIsEveryPlatformAndLaunch | passed |
+| SR_22@1.1.1 | TC_7@1.1.1 | Test_ARowEnteredAtSwe1NamesTheChainAboveIt | passed |
+| SR_22@1.1.1 | TC_8@1.1.1 | Test_NoChainWritesNothingAbove | passed |
+| SR_20@1.1.1 | TC_60@1.1.1 | Test_ARowOfTheCodeTabIsAFunctionAndItsChain | passed |
+| SR_37@1.1.1 | TC_35@1.1.1 | Test_TheCodeTabFiltersOnTheFunction | passed |
+| SR_37@1.1.1 | TC_36@1.1.1 | Test_TheCodeTabFiltersOnTheFunction | passed |
+| SR_37@1.1.1 | TC_37@1.1.1 | Test_TheCodeTabFiltersOnTheFunction | passed |
+| SR_37@1.1.1 | TC_36@1.1.1 | Test_CodeInUnit_OwnFileOrTheDesignsModule | passed |
+| SR_28@1.1.1 | TC_23@1.1.1 | Test_ATestcaseOfAnotherPlatformIsFilteredAway | passed |
+| SR_28@1.1.1 | TC_23@1.1.1 | Test_AResultIsOnItsTestcasesPlatform | passed |
+| SR_25@1.1.1 | TC_14@1.1.1 | Test_ARequirementWithTwoFeaturesIsFoundUnderBoth | passed |
+| SR_27@1.1.1 | TC_20@1.1.1 | Test_ARequirementWithTwoFeaturesIsFoundUnderBoth | passed |
+| SR_49@1.1.1 | TC_55@1.1.1 | Test_ARequirementWithTwoFeaturesIsFoundUnderBoth | passed |
+| SR_27@1.1.1 | TC_19@1.1.1 | Test_APrefixOfAFeatureFindsNothing | passed |
+| SR_28@1.1.1 | TC_23@1.1.1 | Test_ASweTestcaseOfAnotherStreamIsFilteredAtTheRoot | passed |
+| SR_24@1.1.1 | TC_11@1.1.1 | Test_SWE3MissesItsImplementationAndNeverALink | passed |
+| SR_20@1.1.1 | TC_3@1.1.1 | Test_ModeTestcases_OneRowPerTestcase | passed |
+| SR_20@1.1.1 | TC_3@1.1.1 | Test_ModeTestcases_TheOtherLevelsStay | passed |
+| SR_20@1.1.1 | TC_3@1.1.1 | Test_ModeTestcases_TheResultFollowsItsTestcase | passed |
+| SR_20@1.1.1 | TC_1@1.1.1 | Test_ModeRequirements_StaysOneRowPerRequirement | passed |
+| SR_25@1.1.1 | TC_13@1.1.1 | Test_ModeFeature_StaysOneRowPerFeature | passed |
+| SR_49@1.1.1 | TC_54@1.1.1 | Test_ModeFeature_StaysOneRowPerFeature | passed |
+| SR_20@1.1.1 | TC_63@1.1.1 | Test_TheTraceFromATestProcedureLevel | passed |
+| SR_20@1.1.1 | TC_64@1.1.1 | Test_TheTraceFromATestResultLevel | passed |
+| SR_20@1.1.1 | TC_2@1.1.1 | Test_TheTraceFromAHazard | passed |
+| SR_23@1.1.1 | TC_9@1.1.1 | Test_KeysOfSubject | passed |
+| SR_23@1.1.1 | TC_10@1.1.1 | Test_WithoutTheKeysNoCellNamesAKey | passed |
+| SR_24@1.1.1 | TC_12@1.1.1 | Test_WithTheKeysNoCellCountsPerState | passed |
+| SR_20@1.1.1 | TC_1@1.1.1 | Test_PrintRequirement_WalksTheTree | passed |
+| SR_24@1.1.1 | TC_11@1.1.1 | Test_PrintRequirement_WalksTheTree | passed |
 
 ## Deviations
 
@@ -188,83 +274,16 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_21@1.1.1 | TC_6@1.1.1 | obsolete | - | - |
 | SR_38@1.1.1 | TC_39@1.1.1 | obsolete | - | - |
 | SR_53@1.1.1 | TC_66@1.1.1 | approved | - | - |
-| SR_48@2.1.1 | TC_52@2.1.1 | approved | Test_WithoutAProcessTheChainIsASPICEs | no test result |
-| SR_48@2.1.1 | TC_53@1.2.1 | approved | Test_AProcessChainHasALevelForSourceAndObjectCode | no test result |
-| SR_40@1.1.1 | TC_40@1.1.1 | approved | Test_CloneTree_NarrowingLeavesTheDataAlone | no test result |
-| SR_40@1.1.1 | TC_41@1.1.1 | approved | Test_CloneTree_ARefusedReadLeavesTheDataAlone | no test result |
-| SR_41@1.1.1 | TC_42@1.1.1 | approved | Test_TheCountsAreTheObjectsEachOnce | no test result |
-| SR_41@1.1.1 | TC_43@1.1.1 | approved | Test_NoHazardsAreCountedAsZero | no test result |
-| SR_27@1.1.1 | TC_19@1.1.1 | approved | Test_FilterWantedIsNotAPrefixTest | no test result |
-| SR_27@1.1.1 | TC_18@1.1.1 | approved | Test_FilterWantedEntry_AChosenNameMeansThatName | no test result |
-| SR_27@1.1.1 | TC_20@1.1.1 | approved | Test_FilterWantedEntry_AChosenNameMeansThatName | no test result |
-| SR_25@1.1.1 | TC_15@2.1.1 | approved | Test_AFeatureWithNothingOnALevelHasNoCellThere | no test result |
-| SR_51@1.1.1 | TC_58@1.1.1 | approved | Test_ARequirementRowCarriesItsVerificationMethod | no test result |
-| SR_51@1.1.1 | TC_59@1.1.1 | approved | Test_ARequirementRowCarriesItsVerificationMethod | no test result |
-| SR_22@1.1.1 | TC_61@1.1.1 | approved | Test_ARequirementsRowNamesWhatStandsAboveWhereAsked | no test result |
-| SR_22@1.1.1 | TC_62@1.1.1 | approved | Test_AMeasuresRowNamesItsHazardWhereAsked | no test result |
 | SR_36@1.1.1 | TC_33@1.1.1 | approved | Test_BranchAnswersTheHeadPerProject | no test result |
 | SR_36@1.1.1 | TC_34@1.1.1 | approved | Test_BranchAnswersTheHeadPerProject | no test result |
-| SR_50@1.1.1 | TC_56@1.1.1 | approved | Test_AnObjectHandsItsValueAsReadUnderItsName | no test result |
-| SR_50@1.1.1 | TC_57@1.1.1 | approved | Test_AnObjectHandsItsMappedValueBesideIt | no test result |
-| SR_44@1.1.1 | TC_48@1.1.1 | approved | Test_MemoryGeneratedTwiceWithOneSizeHandsTheSameData | no test result |
-| SR_44@1.1.1 | TC_49@1.1.1 | approved | Test_MemoryGeneratedWithTwoSizesCountsDiffer | no test result |
-| SR_45@1.1.1 | TC_50@1.1.1 | approved | Test_EachModeAnswersInTheSameForm | no test result |
-| SR_45@1.1.1 | TC_51@1.1.1 | approved | Test_EachModeAnswersTheSameRows | no test result |
-| SR_42@1.1.1 | TC_45@1.1.1 | approved | Test_AnUnreachableServerFailsTheReadWithTheError | no test result |
-| SR_43@1.1.1 | TC_46@1.1.1 | approved | Test_TheFileModeHandsTheDataSetOfTheFile | no test result |
-| SR_43@1.1.1 | TC_47@1.1.1 | approved | Test_AFileThatCannotBeReadFailsWithTheError | no test result |
-| SR_28@1.1.1 | TC_24@1.1.1 | approved | Test_ARequirementOfAnotherPlatformBelowIsNotAnswered | no test result |
-| SR_30@1.1.1 | TC_28@1.1.1 | approved | Test_ARequirementIsAnsweredWithItsOwnSafetyClass | no test result |
-| SR_32@1.1.1 | TC_29@1.1.1 | approved | Test_ARequirementWithParentsOfTwoPlatformsIsAnsweredWithBoth | no test result |
-| SR_32@1.1.1 | TC_30@1.1.1 | approved | Test_ARequirementIsAnsweredWithTheLaunchOfItsParent | no test result |
-| SR_21@1.1.1 | TC_4@1.1.1 | approved | Test_OnLevel_TheTraceStartsAtTheLevelOfTheKey | no test result |
-| SR_34@1.1.1 | TC_31@1.1.1 | approved | Test_ALevelTheModelLacksIsLeftOutAndWalkedThrough | no test result |
-| SR_34@1.1.1 | TC_32@1.1.1 | approved | Test_AModelWithEveryLevelLeavesNoneOut | no test result |
-| SR_39@1.1.1 | TC_65@1.1.1 | approved | Test_TheRankingOfTheProjectOrdersItsLists | no test result |
+| SR_54@1.1.1 | TC_67@1.1.1 | approved | Test_DeleteRelease_Gel | no test result |
+| SR_54@1.1.1 | TC_68@1.1.1 | approved | Test_DeleteRelease_Gel | no test result |
+| SR_54@1.1.1 | TC_69@1.1.1 | approved | Test_DeleteRelease_Gel | no test result |
 | SR_42@1.1.1 | TC_44@1.1.1 | approved | Test_RoundTrip | no test result |
-| SR_30@1.1.1 | TC_26@1.1.1 | approved | Test_TheSafetyReachesEveryLevel | no test result |
-| SR_30@1.1.1 | TC_27@1.1.1 | approved | Test_TheSafetyReachesEveryLevel | no test result |
-| SR_27@1.1.1 | TC_21@1.1.1 | approved | Test_Filter_Requirements_Safety | no test result |
-| SR_38@1.1.1 | TC_38@1.1.1 | approved | Test_TheSameRequestGetsTheSameAnswer | no test result |
-| SR_46@1.1.1 |  |  | Test_Source_TreeOfAnUnknownScopeIsEmpty | no test result |
-| SR_19@1.1.1 |  |  | Test_ALinkWrittenTwiceIsKeptOnce | no test result |
-| SR_26@1.1.1 | TC_16@1.1.1 | approved | Test_TheStatesCountWhatTheTraceAnswers | no test result |
-| SR_26@1.1.1 | TC_17@1.1.1 | approved | Test_TheStatesLeaveOutWhatTheNarrowingLeavesOut | no test result |
-| SR_28@1.1.1 | TC_22@1.1.1 | approved | Test_Filter_Requirements__VernetzungAndAnlaufMatch | no test result |
-| SR_28@1.1.1 | TC_22@1.1.1 | approved | Test_Filter_Requirements__VernetzungAndAnlauf_NoMatch | no test result |
-| SR_29@1.1.1 | TC_25@1.1.1 | approved | Test_Filter_Requirements_AStarIsEveryPlatformAndLaunch | no test result |
-| SR_22@1.1.1 | TC_7@1.1.1 | approved | Test_ARowEnteredAtSwe1NamesTheChainAboveIt | no test result |
-| SR_22@1.1.1 | TC_8@1.1.1 | approved | Test_NoChainWritesNothingAbove | no test result |
-| SR_20@1.1.1 | TC_60@1.1.1 | approved | Test_ARowOfTheCodeTabIsAFunctionAndItsChain | no test result |
-| SR_37@1.1.1 | TC_35@1.1.1 | approved | Test_TheCodeTabFiltersOnTheFunction | no test result |
-| SR_37@1.1.1 | TC_36@1.1.1 | approved | Test_TheCodeTabFiltersOnTheFunction | no test result |
-| SR_37@1.1.1 | TC_37@1.1.1 | approved | Test_TheCodeTabFiltersOnTheFunction | no test result |
-| SR_37@1.1.1 | TC_36@1.1.1 | approved | Test_CodeInUnit_OwnFileOrTheDesignsModule | no test result |
-| SR_28@1.1.1 | TC_23@1.1.1 | approved | Test_ATestcaseOfAnotherPlatformIsFilteredAway | no test result |
-| SR_28@1.1.1 | TC_23@1.1.1 | approved | Test_AResultIsOnItsTestcasesPlatform | no test result |
-| SR_25@1.1.1 | TC_14@1.1.1 | approved | Test_ARequirementWithTwoFeaturesIsFoundUnderBoth | no test result |
-| SR_27@1.1.1 | TC_20@1.1.1 | approved | Test_ARequirementWithTwoFeaturesIsFoundUnderBoth | no test result |
-| SR_49@1.1.1 | TC_55@1.1.1 | approved | Test_ARequirementWithTwoFeaturesIsFoundUnderBoth | no test result |
-| SR_27@1.1.1 | TC_19@1.1.1 | approved | Test_APrefixOfAFeatureFindsNothing | no test result |
-| SR_28@1.1.1 | TC_23@1.1.1 | approved | Test_ASweTestcaseOfAnotherStreamIsFilteredAtTheRoot | no test result |
-| SR_24@1.1.1 | TC_11@1.1.1 | approved | Test_SWE3MissesItsImplementationAndNeverALink | no test result |
-| SR_20@1.1.1 | TC_3@1.1.1 | approved | Test_ModeTestcases_OneRowPerTestcase | no test result |
-| SR_20@1.1.1 | TC_3@1.1.1 | approved | Test_ModeTestcases_TheOtherLevelsStay | no test result |
-| SR_20@1.1.1 | TC_3@1.1.1 | approved | Test_ModeTestcases_TheResultFollowsItsTestcase | no test result |
-| SR_20@1.1.1 | TC_1@1.1.1 | approved | Test_ModeRequirements_StaysOneRowPerRequirement | no test result |
-| SR_25@1.1.1 | TC_13@1.1.1 | approved | Test_ModeFeature_StaysOneRowPerFeature | no test result |
-| SR_49@1.1.1 | TC_54@1.1.1 | approved | Test_ModeFeature_StaysOneRowPerFeature | no test result |
-| SR_20@1.1.1 | TC_63@1.1.1 | approved | Test_TheTraceFromATestProcedureLevel | no test result |
-| SR_20@1.1.1 | TC_64@1.1.1 | approved | Test_TheTraceFromATestResultLevel | no test result |
-| SR_20@1.1.1 | TC_2@1.1.1 | approved | Test_TheTraceFromAHazard | no test result |
-| SR_23@1.1.1 | TC_9@1.1.1 | approved | Test_KeysOfSubject | no test result |
-| SR_23@1.1.1 | TC_10@1.1.1 | approved | Test_WithoutTheKeysNoCellNamesAKey | no test result |
-| SR_24@1.1.1 | TC_12@1.1.1 | approved | Test_WithTheKeysNoCellCountsPerState | no test result |
-| SR_20@1.1.1 | TC_1@1.1.1 | approved | Test_PrintRequirement_WalksTheTree | no test result |
-| SR_24@1.1.1 | TC_11@1.1.1 | approved | Test_PrintRequirement_WalksTheTree | no test result |
 
 ## Change history
 
 | Version | Date | Change | Reason | By |
 |---|---|---|---|---|
 | 1.1.1 | 2026-12-15 | P051.0 | #252 | testreport 43c5439 |
+| 2.1.1 | 2026-12-16 | P051.1 | #286 | testreport 5495d6f |
