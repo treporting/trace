@@ -34,7 +34,7 @@
 //
 // Usage, as the program of -plugin:
 //
-//	extractYaml [-fo FileForOptionsEdgedb [-branch branch]] [-delete] [-v]
+//	extractYaml [-fo FileForOptionsEdgedb [-branch branch]] [-delete] [-delete-release release] [-v]
 //
 // -fo and -branch name the instance and the branch where the storage is gel;
 // a configuration that says storage: sqlite:<file> or reporter:<url> needs
@@ -46,6 +46,12 @@
 // results, hazards, code, components, artifacts, baselines, systems, projects
 // and heads of the storage first: all of it, so only the
 // first run of an import is given it.
+//
+// -delete-release removes one release of the rproject first - the release,
+// the libraries it delivers and what they hold - so that a release imported
+// again is held once, and every other release stays as it is. A running
+// reporter removes none: the run then ends at its greeting, before any file
+// is read.
 //
 // One run is one repository, since 2026-11-15, and what the repository does
 // not say comes with the greeting: the configuration the operator gathered
@@ -202,6 +208,9 @@ type extractor struct {
 	found map[string]*storages.EdgedbRequirement
 	// the files refused, each with why: one of them and nothing is written
 	refused []string
+	// the release of the rproject to remove before anything is written,
+	// from -delete-release; empty where none is
+	removing string
 }
 
 func main() {
@@ -212,7 +221,7 @@ func main() {
 	protocol := bufio.NewWriter(os.Stdout)
 	os.Stdout = os.Stderr
 
-	var options, branch string
+	var options, branch, release string
 	verbose, remove := false, false
 	args := os.Args[1:]
 	for i := 0; i < len(args); i++ {
@@ -225,6 +234,9 @@ func main() {
 			branch = args[i]
 		case args[i] == "-delete":
 			remove = true
+		case args[i] == "-delete-release" && i+1 < len(args):
+			i++
+			release = args[i]
 		case args[i] == "-v":
 			verbose = true
 		}
@@ -232,7 +244,8 @@ func main() {
 
 	//	read the whole walk first: a file names keys of files that come later,
 	//	and a revision comes after its content
-	e := &extractor{kept: map[string]*document{}, found: map[string]*storages.EdgedbRequirement{}}
+	e := &extractor{kept: map[string]*document{}, found: map[string]*storages.EdgedbRequirement{},
+		removing: release}
 	input := bufio.NewReaderSize(os.Stdin, 1<<20)
 	for {
 		line, err := input.ReadBytes('\n')
@@ -272,6 +285,9 @@ func main() {
 		if err := clear(storage); err != nil {
 			fail(err)
 		}
+	}
+	if err := e.removeRelease(storage); err != nil {
+		fail(err)
 	}
 	if err := e.write(storage); err != nil {
 		fail(err)
@@ -366,12 +382,54 @@ func clear(storage storages.Import) error {
 	return nil
 }
 
+// removable is an error, at the greeting and so before any file is read,
+// where a release is to be removed and the storage is a running reporter,
+// which removes none.
+//
+// @implements SR_43@1.1.1
+func removable(config *configuration.Configuration, release string) error {
+
+	if release == "" {
+		return nil
+	}
+	mode, _, err := config.StorageMode()
+	if err != nil {
+		return err
+	}
+	if mode == "reporter" {
+		return fmt.Errorf("-delete-release %s: %w", release, rest.ErrNoReleaseRemoval)
+	}
+	return nil
+}
+
+// removeRelease removes the release -delete-release names from the storage,
+// before the first library is handed to it, so that a release imported again
+// is held once. Where it names none, nothing is removed.
+//
+// @implements SR_43@1.1.1
+func (e *extractor) removeRelease(storage storages.Import) error {
+
+	if e.removing == "" {
+		return nil
+	}
+	count, err := storage.DeleteRelease(e.organization, e.rproject, e.removing)
+	if err != nil {
+		return err
+	}
+	fmt.Printf("%s: release %s of %s, %d objects removed from the storage\n", name, e.removing, e.rproject, count)
+	return nil
+}
+
 func (e *extractor) handle(request process.Request) (answer process.Response) {
 
 	switch request.Op {
 	case "hello":
 		config, err := configuration.Parse(request.Configuration)
 		if err != nil {
+			answer.Error = "hello: " + err.Error()
+			break
+		}
+		if err := removable(config, e.removing); err != nil {
 			answer.Error = "hello: " + err.Error()
 			break
 		}
