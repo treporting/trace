@@ -540,3 +540,24 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_56
+  object_version: '1.1.1'
+  object_text: 'an architecture file with elements - a subsystem, an interface, a model - and
+    decisions - a rationale, a decision: each is handed as a requirement of the level of the file,
+    with its key, its text and its state, beside the requirements of the file'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_44@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_57
+  object_version: '1.1.1'
+  object_text: 'an architecture file with requirements only, no elements and no decisions: its
+    requirements are handed, and nothing beside them'
+  design_technique: boundary value analysis
+  target_ids:
+  - SR_44@1.1.1
+  status: approved
+  verification_method:
+  - review
