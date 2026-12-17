@@ -1,10 +1,10 @@
 # Software requirements of generator-trace (r5)
 
 What the generator has to do, each requirement one behaviour that a test can verify. A requirement
-names as uplink one requirement of the architecture (r3) on the generator: the subsystem itself
-(ARC_291) for the sizes, the data set of known content (ARC_129) for what the data holds and the
-faults, and the interface to the storage (ARC_292) for the baselines, the revisions and what keeps
-two objects apart. These lie in
+names as uplink one requirement of the architecture (r3) on the generator: the sizes (ARC_332),
+the data set of known content (ARC_129) for what the data holds and the faults, and the complete
+tree handed to the storage (ARC_333) for the baselines, the revisions and what keeps two objects
+apart. These lie in
 [specs-and-deploy-product](https://github.com/treporting/specs-and-deploy-product), in
 `architecture/system-architecture.yaml`. The document is written for whoever builds and tests the
 generator.
@@ -200,3 +200,4 @@ fault it looks for.
 | 7.1.1 | 2026-12-05 | Table levels: h1, h2 and n1 named as the head of the process names them, HARA, Safety Goal and Standards | #93 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 8.1.1 | 2026-12-06 | Changes: the state of source code and of test procedures, its change against the last revision | #119 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 9.1.1 | 2026-12-07 | Table revisions: the share of changed test procedures | #123 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 10.1.1 | 2026-12-17 | The uplinks: the sizes ARC_332 and the complete tree ARC_333 in place of the elements ARC_291 and ARC_292 | #295 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
