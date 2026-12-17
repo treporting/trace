@@ -76,9 +76,9 @@ documents:
 - name: extractor/architecture/software-architecture.md
   type: explanation
   level: r6
-  object_version: '11.1.1'
+  object_version: '12.1.1'
   object_hash: '5f07c4b'
-  status: approved
+  status: draft
   verification_method: [review]
 - name: generator/requirements/software-requirements.md
   type: explanation
