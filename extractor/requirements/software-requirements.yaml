@@ -519,3 +519,15 @@ requirements:
   status: approved
   verification_method:
   - test
+- object_key: SR_44
+  object_version: '1.1.1'
+  component: requirements
+  object_text: hand every element and every decision of an architecture read - subsystem, interface,
+    model, rationale, decision - as a requirement of its level, with its key, its text and its state
+  source_ids:
+  - ARC_65@4.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test

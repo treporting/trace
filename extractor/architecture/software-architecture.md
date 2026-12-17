@@ -11,7 +11,7 @@ document is written for whoever builds and tests extractor-trace.
 |---|---|---|
 | configuration | takes the configuration - the file through connector-configuration -, checks it before any file is read, chooses the libraries and the folder of a subsystem, takes the releases of the libraries, the mapping of the fields, the priorities and safety classes and the head of a project, removes first the data of a release the command line names, and writes to the storage of the mode it names or to a running reporter | SR_1 to SR_4, SR_29 to SR_35, SR_41, SR_43 |
 | plug-ins | runs the extraction: starts a package for each kind of content through connector-process, names each library before its files, hands each package the files of its kind, fetched once, makes the links once a baseline is complete, and ends with an error where a library or a package failed | SR_6 to SR_8, SR_36 to SR_39 |
-| requirements | hands every requirement read | SR_9 |
+| requirements | hands every requirement read, and every element and decision of an architecture as a requirement of its level | SR_9, SR_44 |
 | tests | hands every test case, test procedure and test result read | SR_10 |
 | code | hands every piece of code that names the requirements it implements | SR_11 |
 | links | hands every link read with its two ends | SR_12 |
@@ -58,3 +58,4 @@ intermediate form, and integrity keeps count of what was read and what was not.
 | 8.1.1 | 2026-12-12 | the file of the configuration through connector-configuration, the start of a package through connector-process; SR_5 obsolete | #198 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 9.1.1 | 2026-12-14 | configuration: the head of a project, SR_41; hazards, a component of its own, SR_42 | #243 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 10.1.1 | 2026-12-16 | configuration: the data of a release removed before it is imported again, SR_43 | #274 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 11.1.1 | 2026-12-17 | requirements: the elements and decisions of an architecture, SR_44 | #289 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
