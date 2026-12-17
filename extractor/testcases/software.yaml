@@ -573,3 +573,35 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_59
+  object_version: '1.1.1'
+  object_text: 'a release written by two runs, of an rproject and of an lproject, its requirements
+    with platforms and launches and a hazard with a safety class: after the second run the release
+    carries the platforms, launches and safety classes of its objects'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_45@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_60
+  object_version: '1.1.1'
+  object_text: 'a release whose first run wrote no platform, and whose second run writes requirements
+    with one: after the first run the release carries none, after the second the platform of the
+    second'
+  design_technique: boundary value analysis
+  target_ids:
+  - SR_45@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_61
+  object_version: '1.1.1'
+  object_text: 'negative case: a store holding two releases, a run writing into the second: the
+    baselines of the first keep the values they carried'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_45@1.1.1
+  status: draft
+  verification_method:
+  - review
