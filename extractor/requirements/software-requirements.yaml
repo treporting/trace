@@ -97,7 +97,7 @@ requirements:
   - ARC_64@5.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_9
@@ -145,7 +145,7 @@ requirements:
   - ARC_66@6.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_13
