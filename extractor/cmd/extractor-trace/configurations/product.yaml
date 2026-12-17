@@ -16,11 +16,17 @@
 #   -config product.yaml -repo trace -lproject trace/viewer -t P050.0
 #   -config product.yaml -repo trace -lproject trace/mcp -t P050.0
 #   -config product.yaml -repo trace -lproject trace/extractor -t P051.0
+#   -config product.yaml -repo trace -lproject trace/extractor -t P051.1
 #   -config product.yaml -repo trace -lproject trace/generator -t P051.0
+#   -config product.yaml -repo trace -lproject trace/generator -t P051.1
 #   -config product.yaml -repo trace -lproject trace/storage -t P051.0
+#   -config product.yaml -repo trace -lproject trace/storage -t P051.1
 #   -config product.yaml -repo trace -lproject trace/reporter -t P051.0
+#   -config product.yaml -repo trace -lproject trace/reporter -t P051.1
 #   -config product.yaml -repo trace -lproject trace/viewer -t P051.0
+#   -config product.yaml -repo trace -lproject trace/viewer -t P051.1
 #   -config product.yaml -repo trace -lproject trace/mcp -t P051.0
+#   -config product.yaml -repo trace -lproject trace/mcp -t P051.1
 #   -config product.yaml -repo connector -lproject connector/configuration -t P051.0
 #   -config product.yaml -repo connector -lproject connector/file -t P051.0
 #   -config product.yaml -repo connector -lproject connector/github -t P051.0
@@ -223,12 +229,12 @@ releases:
     trace/viewer: [P050.0]
     trace/mcp: [P050.0]
   P051:
-    trace/extractor: [P051.0]
-    trace/generator: [P051.0]
-    trace/storage: [P051.0]
-    trace/reporter: [P051.0]
-    trace/viewer: [P051.0]
-    trace/mcp: [P051.0]
+    trace/extractor: [P051.0, P051.1]
+    trace/generator: [P051.0, P051.1]
+    trace/storage: [P051.0, P051.1]
+    trace/reporter: [P051.0, P051.1]
+    trace/viewer: [P051.0, P051.1]
+    trace/mcp: [P051.0, P051.1]
     connector/configuration: [P051.0]
     connector/file: [P051.0]
     connector/github: [P051.0]
