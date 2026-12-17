@@ -10,6 +10,11 @@
 #	those of the generated stack, which compose would otherwise replace; the
 #	ports go on the command line, see docker-compose.yml.
 #
+#	The stack also runs mcp-trace, which an assistant reaches through the
+#	viewer at /mcp, e.g. http://localhost:8287/mcp. It asks for the
+#	organization TRACE_ORGANIZATION names, treporting where it names none:
+#	the one our own import writes.
+#
 # The file, mounted read-only as one file
 #
 #	The reporter only reads. sqlite opens a file on a read-only mount
@@ -28,3 +33,18 @@ services:
 
   viewer-trace:
     container_name: viewer-trace-live-sqlite
+
+  mcp-trace:
+    image: mcp-trace
+    container_name: mcp-trace-live-sqlite
+    build:
+      dockerfile: mcp/Dockerfile
+      context: ..
+    #	the reporter of this stack by the name of its service, and the viewer
+    #	by the address the assistant opens it at
+    command: ["/app/mcp-trace", "-http", ":8080", "-host", "http://reporter-trace:8080",
+      "-organization", "${TRACE_ORGANIZATION:-treporting}",
+      "-viewer", "http://localhost:${TRACE_VIEWER_PORT:-8087}/app-trace.html"]
+    restart: on-failure
+    depends_on:
+      - reporter-trace
