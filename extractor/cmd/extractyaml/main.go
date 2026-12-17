@@ -909,11 +909,15 @@ func (e *extractor) write(storage storages.Import) error {
 	}
 
 	var total counts
+	var releases []string
 	for i, current := range e.labels {
 
 		release, library, err := e.baselinesOf(storage, i, projects)
 		if err != nil {
 			return err
+		}
+		if !slices.Contains(releases, release.Name) {
+			releases = append(releases, release.Name)
 		}
 		libraries := map[string]*storages.EdgedbBaseline{}
 		if library != nil {
@@ -930,7 +934,10 @@ func (e *extractor) write(storage storages.Import) error {
 
 	fmt.Printf("%s: %d baselines, %s\n", name, len(e.labels), total)
 
-	return e.writeHead(storage)
+	if err := e.writeHead(storage); err != nil {
+		return err
+	}
+	return e.summarize(storage, releases)
 }
 
 // projectNamed is a project to write, with the rankings of the configuration
