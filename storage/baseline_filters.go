@@ -106,6 +106,55 @@ func SummarizeSource(source Source) ([]*EdgedbBaseline, error) {
 	return baselines, nil
 }
 
+// SummarizeRelease fills the filter values of one release baseline and of the
+// libraries delivered into it, and answers those baselines - none where the
+// source holds no such release.
+//
+//	For the extractor at the end of a run: the release it wrote then holds
+//	the objects of this run and of every run before it, so after the last run
+//	the values are those of the whole release. A library takes the streams of
+//	this release alone; one the extractor reads goes into one release.
+func SummarizeRelease(source Source, organization, rproject, release string) ([]*EdgedbBaseline, error) {
+
+	baselines, err := source.Baselines()
+	if err != nil {
+		return nil, err
+	}
+	inList := map[string]*EdgedbBaseline{}
+	var the *EdgedbBaseline
+	for _, b := range baselines {
+		inList[b.Organization+"|"+b.Project+"|"+b.Name] = b
+		if b.Category == "release" && b.Organization == organization && b.Project == rproject && b.Name == release {
+			the = b
+		}
+	}
+	if the == nil {
+		return nil, nil
+	}
+	summarized := []*EdgedbBaseline{the}
+	libraryOf := func(delivered *EdgedbBaseline) *EdgedbBaseline {
+		return inList[delivered.Organization+"|"+delivered.Project+"|"+delivered.Name]
+	}
+	for _, delivered := range the.ParentOf {
+		if library := libraryOf(delivered); library != nil {
+			library.Platforms, library.Safeties, library.Streams = "", "", ""
+			summarized = append(summarized, library)
+		}
+	}
+
+	scope := FilterTrace{Organization: organization, RProject: rproject, Release: release}
+	roots, err := source.Roots(scope)
+	if err != nil {
+		return nil, fmt.Errorf("the roots of %s %s: %w", rproject, release, err)
+	}
+	hazards, err := source.Hazards(scope)
+	if err != nil {
+		return nil, fmt.Errorf("the hazards of %s %s: %w", rproject, release, err)
+	}
+	summarizeRelease(the, roots, hazards, libraryOf)
+	return summarized, nil
+}
+
 // summarizeRelease sets the values of one release baseline and adds to those of
 // the libraries delivered into it - each the one libraryOf finds for it, or
 // none where it finds none.
