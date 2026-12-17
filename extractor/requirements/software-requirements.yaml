@@ -531,3 +531,15 @@ requirements:
   status: approved
   verification_method:
   - test
+- object_key: SR_45
+  object_version: '1.1.1'
+  component: as read
+  object_text: write, at the end of a run, the platforms, launches, safety classes and streams of every
+    baseline of the release it wrote, out of the objects the release then holds
+  source_ids:
+  - ARC_316@2.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test

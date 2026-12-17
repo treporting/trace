@@ -18,7 +18,7 @@ document is written for whoever builds and tests extractor-trace.
 | hazards | hands every hazard, threat and measure read with its links | SR_42 |
 | work products | hands each file read as a work product | SR_13 |
 | reviews | hands the status, the reviews and the findings of the customer per work product | SR_14 to SR_16 |
-| as read | hands every value as the file holds it, with its mapped (`M`) and intermediate (`I`) value | SR_17, SR_18, SR_24 to SR_28 |
+| as read | hands every value as the file holds it, with its mapped (`M`) and intermediate (`I`) value, and at the end of a run the platforms, launches, safety classes and streams of the baselines of its release | SR_17, SR_18, SR_24 to SR_28, SR_45 |
 | integrity | names what it could not read, counts what it read and refused, and hands its errors and warnings; the same files give the same information | SR_19 to SR_22 |
 | performance | extracts a data set of size large within the time given | SR_23 |
 
@@ -60,3 +60,4 @@ intermediate form, and integrity keeps count of what was read and what was not.
 | 10.1.1 | 2026-12-16 | configuration: the data of a release removed before it is imported again, SR_43 | #274 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 11.1.1 | 2026-12-17 | requirements: the elements and decisions of an architecture, SR_44 | #289 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
 | 12.1.1 | 2026-12-17 | requirements: the rationale and decisions of an architecture only, not its elements, SR_44 | #289 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
+| 13.1.1 | 2026-12-17 | as read: SR_45, the filter values of the baselines of a release at the end of a run | #306 | Claude Opus 5.5, author; Mathias Fischer, reviewer |
