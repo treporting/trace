@@ -299,23 +299,24 @@ testcases:
   verification_method:
   - review
 - object_key: TC_31
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   object_text: 'a requirement whose uplink names a requirement read: the link is handed with its type
     and its two ends'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_12@2.1.1
-  status: approved
+  - SR_12@3.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_32
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   object_text: 'negative case: a requirement whose uplink names a requirement in no file read: the
-    link is not handed, and the count of links whose end is missing says one'
+    link is not handed, and it is said with the key, the version and the status of the requirement,
+    and the id it names as not read'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_12@2.1.1
-  status: approved
+  - SR_12@3.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_33
@@ -559,5 +560,16 @@ testcases:
   target_ids:
   - SR_44@2.1.1
   status: approved
+  verification_method:
+  - review
+- object_key: TC_58
+  object_version: '1.1.1'
+  object_text: 'negative case: a requirement whose uplink names a requirement read with another first
+    number of its version: the link is not handed, and it is said with the key, the version and the
+    status of the requirement, the id it names, and the version and the status read'
+  design_technique: boundary value analysis
+  target_ids:
+  - SR_12@3.1.1
+  status: draft
   verification_method:
   - review
