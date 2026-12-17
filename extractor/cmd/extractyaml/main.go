@@ -1219,6 +1219,11 @@ func (e *extractor) writeBaseline(storage storages.Import, current *label,
 				}
 				if !ok {
 					written.missing++
+					target, err := e.readAs(storage, requirements, source, current.name)
+					if err != nil {
+						return written, err
+					}
+					sayMissing(current.name, ofRequirement(key, requirements[key]), source, target)
 					continue
 				}
 				if err := storage.InsertLinkRequirement(*parent, *requirements[key]); err != nil {
@@ -1265,6 +1270,7 @@ func (e *extractor) writeBaseline(storage storages.Import, current *label,
 				hazard, ok := byKey[strings.SplitN(id, "@", 2)[0]]
 				if !ok {
 					written.missing++
+					sayMissing(current.name, ofObject(measure.ObjectKey, measure.Version, measure.MStatus), id, notRead)
 					continue
 				}
 				if err := storage.InsertLinkHazardHazard(*hazard, *measure); err != nil {
@@ -1279,6 +1285,11 @@ func (e *extractor) writeBaseline(storage storages.Import, current *label,
 				}
 				if !ok {
 					written.missing++
+					target, err := e.readAs(storage, requirements, id, current.name)
+					if err != nil {
+						return written, err
+					}
+					sayMissing(current.name, ofObject(measure.ObjectKey, measure.Version, measure.MStatus), id, target)
 					continue
 				}
 				if err := storage.InsertLinkHazardRequirement(*measure, *requirement); err != nil {
@@ -1318,6 +1329,7 @@ func (e *extractor) writeBaseline(storage storages.Import, current *label,
 				requirement, ok := requirements[key]
 				if !ok {
 					written.missing++
+					sayMissing(current.name, ofObject(tc.ObjectKey, tc.Version, tc.MStatus), key, notRead)
 					continue
 				}
 				if err := storage.InsertLinkRequirementTestcase(*requirement, *tc); err != nil {
@@ -1351,6 +1363,7 @@ func (e *extractor) writeBaseline(storage storages.Import, current *label,
 					cases = append(cases, tc)
 				} else {
 					written.missing++
+					sayMissing(current.name, document.modulePath+"@"+p.name, key, notRead)
 				}
 			}
 			var verified []*storages.EdgedbRequirement
@@ -1359,6 +1372,7 @@ func (e *extractor) writeBaseline(storage storages.Import, current *label,
 					verified = append(verified, requirement)
 				} else {
 					written.missing++
+					sayMissing(current.name, document.modulePath+"@"+p.name, key, notRead)
 				}
 			}
 
@@ -1532,6 +1546,7 @@ func (e *extractor) writeBaseline(storage storages.Import, current *label,
 				requirement, ok := requirements[key]
 				if !ok {
 					written.missing++
+					sayMissing(current.name, c.name, key, notRead)
 					continue
 				}
 				if len(these) == 0 {
