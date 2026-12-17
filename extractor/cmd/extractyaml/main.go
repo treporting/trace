@@ -115,6 +115,7 @@ type File struct {
 	Testcases    []Testcase    `yaml:"testcases"`
 	Hazards      []Requirement `yaml:"hazards"`
 	Controls     []Requirement `yaml:"controls"`
+	Decisions    []Requirement `yaml:"decisions"`
 }
 type Requirement struct {
 	ObjectKey      string   `yaml:"object_key"`
@@ -580,8 +581,10 @@ func (e *extractor) extract(request process.Request) (bool, error) {
 		document.level = file.Level
 		var err error
 		switch file.Type {
-		case "requirements", "architecture":
+		case "requirements":
 			err = e.requirementsOf(document, file.Requirements, file.Level, current.name)
+		case "architecture":
+			err = e.architectureOf(document, file, current.name)
 		case "hazards":
 			err = e.hazardsOf(document, file, current.name)
 		case "rules":
@@ -668,6 +671,20 @@ func (e *extractor) requirementsOf(document *document, list []Requirement, level
 	fmt.Printf("%s: %s %s, level %s, %d requirements\n",
 		name, baseline, document.modulePath, level, len(list))
 	return nil
+}
+
+// architectureOf reads the requirements of an architecture file, and its
+// rationale and decisions as requirements of its level beside them
+//
+//	Its elements - the subsystems, interfaces and models - are not read: a
+//	requirement names them by its component and its interface, and no uplink
+//	names them (formats.md, Software requirements).
+//
+// @implements SR_44@2.1.1
+func (e *extractor) architectureOf(document *document, file File, baseline string) error {
+
+	list := append(slices.Clone(file.Requirements), file.Decisions...)
+	return e.requirementsOf(document, list, file.Level, baseline)
 }
 
 // hazardsOf reads the hazards of a hazards file, at its level, and the

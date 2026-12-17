@@ -111,3 +111,98 @@ elements:
 		t.Errorf("sources %v", document.sources)
 	}
 }
+
+// An architecture file with a rationale and decisions: each is read as a
+// requirement of the level of the file, with its key, its text and its
+// state, beside the requirements of the file.
+//
+// @implements TC_56@2.1.1
+func Test_ArchitectureFile_HoldsItsRationaleAndDecisions(t *testing.T) {
+
+	e := greetedForProduct(t)
+	kept, err := e.extract(process.Request{Op: "content", Path: "/tag/P048/architecture/system-architecture.yaml",
+		Content: []byte(`
+type: architecture
+level: r3
+requirements:
+- object_key: ARC_59
+  object_version: '2.1.1'
+  component: connector/system
+  object_text: count of its own
+  source_ids: [SYS_23@2.1.1, ARCD_1@2.1.1]
+  status: approved
+decisions:
+- object_key: ARCR_1
+  object_version: '1.1.1'
+  object_text: Read only
+  status: approved
+- object_key: ARCD_1
+  object_version: '2.1.1'
+  object_text: Independent count (SYS_23)
+  status: draft
+`)})
+	if err != nil || !kept {
+		t.Fatalf("kept %v, %v", kept, err)
+	}
+	got := map[string]string{}
+	for _, r := range e.current.files[0].requirements {
+		got[r.ObjectKey] = r.Level + " | " + r.ObjectText + " | " + r.MStatus
+	}
+	want := map[string]string{
+		"ARC_59": "r3 | count of its own | approved",
+		"ARCR_1": "r3 | Read only | approved",
+		"ARCD_1": "r3 | Independent count (SYS_23) | draft",
+	}
+	if !reflect.DeepEqual(got, want) {
+		t.Errorf("requirements %v, want %v", got, want)
+	}
+}
+
+// An architecture file with requirements and elements - a subsystem, an
+// interface, a model -, no rationale and no decision: its requirements are
+// read, and nothing beside them.
+//
+// @implements TC_57@2.1.1
+func Test_ArchitectureFile_LeavesItsElements(t *testing.T) {
+
+	e := greetedForProduct(t)
+	kept, err := e.extract(process.Request{Op: "content", Path: "/tag/P048/architecture/system-architecture.yaml",
+		Content: []byte(`
+type: architecture
+level: r3
+requirements:
+- object_key: ARC_129
+  object_version: '3.1.1'
+  component: trace/generator
+  object_text: build in every fault
+  source_ids: [SYS_27@2.1.1]
+  status: approved
+elements:
+- object_key: ARC_291
+  object_version: '2.1.1'
+  kind: subsystem
+  repo: trace/generator
+  object_text: generates a data set of known content
+  status: approved
+- object_key: ARC_292
+  object_version: '2.1.1'
+  kind: interface
+  object_text: generated data generator-trace - storage-trace
+  status: approved
+- object_key: ARC_21
+  object_version: '1.6.1'
+  kind: model
+  object_text: the information model
+  status: approved
+`)})
+	if err != nil || !kept {
+		t.Fatalf("kept %v, %v", kept, err)
+	}
+	var keys []string
+	for _, r := range e.current.files[0].requirements {
+		keys = append(keys, r.ObjectKey)
+	}
+	if !reflect.DeepEqual(keys, []string{"ARC_129"}) {
+		t.Errorf("requirements %v, want only ARC_129", keys)
+	}
+}
