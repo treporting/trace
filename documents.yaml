@@ -77,8 +77,8 @@ documents:
   type: explanation
   level: r6
   object_version: '11.1.1'
-  object_hash: 'd998767'
-  status: draft
+  object_hash: '5f07c4b'
+  status: approved
   verification_method: [review]
 - name: generator/requirements/software-requirements.md
   type: explanation
