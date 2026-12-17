@@ -5,12 +5,14 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 
 ## Test environment
 
-- Label: P051.0
-- Commit: 60f4df1
-- Date: 2026-12-15
+- Label: P051.1
+- Commit: 45ec9ad
+- Date: 2026-12-16
 - Operating system: linux/amd64
-- Runner: GitHub Actions 1000015216
+- Runner: GitHub Actions 1000015484
 - Go go1.25.0
+- Node v24.22.3
+- Vitest 5.0.3
 
 ## Original data
 
@@ -18,6 +20,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 |---|---|---|
 | root-integration.xml | `gotestsum --junitfile root-integration.xml -- -race -timeout 90m -tags integration -coverpkg=./... -coverprofile=/home/runner/work/_temp/coverage/root-integration.out ./...` | - |
 | root-unit.xml | `gotestsum --junitfile root-unit.xml -- -race -timeout 90m -coverpkg=./... -coverprofile=/home/runner/work/_temp/coverage/root-unit.out ./...` | - |
+| viewer-vitest.xml | `cd viewer && npm test -- --reporter=default --reporter=junit --outputFile.junit=viewer-vitest.xml --coverage --coverage.reporter=json --coverage.reportsDirectory=/home/runner/work/_temp/coverage/viewer` | - |
 
 ## Test specification
 
@@ -301,169 +304,167 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 
 | Requirement | Test case | Test procedure | Verdict |
 |---|---|---|---|
+| SR_48@3.1.1 | TC_116@1.1.1 | Test_AFunctionImplementsTwoSwe3OfItsUnit | passed |
+| SR_48@3.1.1, SR_7@3.1.1 | TC_117@1.1.1 | Test_AFunctionImplementsOneAloneWhereTheOtherIsMissing | passed |
+| SR_32@3.1.1 | TC_81@1.1.1 | Test_OnlyTheDesignAndTheArchitectureNameAComponent | passed |
+| SR_32@3.1.1 | TC_77@1.1.1 | Test_TheComponentsCarryTheirShare | passed |
+| SR_32@3.1.1 | TC_78@1.1.1 | Test_ARequirementKeepsItsComponent | passed |
+| SR_32@3.1.1 | TC_80@1.1.1 | Test_EveryComponentNamedExists | passed |
+| SR_31@4.1.1 | TC_74@1.1.1 | Test_AComponentCarriesItsAttributes | passed |
+| SR_31@4.1.1 | TC_73@1.1.1 | Test_AComponentIsCutIntoUnits | passed |
+| SR_19@5.1.1 | TC_39@1.3.1 | Test_TheDesignIsWrittenPerUnit | passed |
+| SR_22@4.1.1 | TC_49@1.1.1 | Test_AUnitNamesItsComponent | passed |
+| SR_22@4.1.1 | TC_50@1.1.1 | Test_HalfTheComponentsAreWrittenInC | passed |
+| SR_19@5.1.1, SR_22@4.1.1 | TC_40@1.3.1 | Test_TheTestsSitInTheUnitTheyTest | passed |
+| SR_19@5.1.1 | TC_38@2.2.1 | Test_EveryArtifactIsNamedAfterItsLevel | passed |
+| SR_19@5.1.1 | TC_37@1.3.1 | Test_TheUnitPlaceholders | passed |
+| SR_19@5.1.1, SR_22@4.1.1 | TC_40@1.3.1 | Test_TheUnitPlaceholders | passed |
+| SR_35@4.1.1 | TC_90@1.1.1 | Test_EachStreamRunsHalfOfTheOneBefore | passed |
+| SR_35@4.1.1 | TC_90@1.1.1 | Test_AStreamRunsTheSameInEveryLibrary | passed |
+| SR_35@4.1.1 | TC_91@2.1.1 | Test_TheMilResultsRunOnBothStreams | passed |
+| SR_19@5.1.1 | TC_37@1.3.1 | Test_EachLevelSitsWhereTheArchitecturePutsIt | passed |
+| SR_32@3.1.1 | TC_81@1.1.1 | Test_TheArchitectureDescribesTheComponents | passed |
+| SR_32@3.1.1, SR_52@1.2.1 | TC_82@1.1.1 | Test_TheArchitectureDescribesTheComponents | passed |
+| SR_19@5.1.1 | TC_118@1.1.1 | Test_AnArtifactSaysItsLevel | passed |
+| SR_19@5.1.1 | TC_38@2.2.1 | Test_AnArtifactSaysItsCategory | passed |
+| SR_49@1.2.1, SR_51@1.2.1 | TC_21@1.1.1 | Test_ABaselineExistsOnce | passed |
+| SR_10@1.1.1 | TC_6@1.1.1 | Test_ALibraryEndsInsideItsRelease | passed |
+| SR_49@1.2.1, SR_51@1.2.1 | TC_21@1.1.1 | Test_ALibraryEndsInsideItsRelease | passed |
+| SR_19@5.1.1 | TC_37@1.3.1 | Test_TheVehicleSideSitsUnderTheSystem | passed |
+| SR_31@4.1.1 | TC_73@1.1.1 | Test_AComponentBelongsToASubsystemThatExists | passed |
+| SR_32@3.1.1 | TC_79@1.1.1 | Test_EveryUnitIsWrittenFor | passed |
+| SR_54@1.2.1, SR_31@4.1.1 | TC_30@1.1.1 | Test_AComponentHoldsItsUnits | passed |
+| SR_31@4.1.1 | TC_73@1.1.1 | Test_AComponentHoldsItsUnits | passed |
+| SR_27@3.1.1 | TC_65@1.1.1 | Test_TheUnitTestsOutnumberTheIntegrationTests | passed |
+| SR_19@5.1.1 | TC_41@2.2.1 | Test_AResultFileNamesItsStreamOnce | passed |
+| SR_40@4.1.1 | TC_102@1.1.1 | Test_Read | passed |
+| SR_3@3.2.1 | TC_14@1.1.1 | Test_AMissingObject | passed |
+| SR_6@2.2.1 | TC_18@1.1.1 | Test_ASpellingThatDiffers | passed |
+| SR_53@1.2.1 | TC_20@1.1.1 | Test_AKeyGivenTwice | passed |
+| SR_7@3.1.1 | TC_19@1.1.1 | Test_AMissingImplementation | passed |
+| SR_5@2.1.1 | TC_16@1.1.1 | Test_AnUnknownVerdict | passed |
+| SR_5@2.1.1, SR_8@2.2.1 | TC_17@1.1.1 | Test_AReleaseThatHoldsNoResult | passed |
+| SR_43@1.2.1 | TC_110@1.1.1 | Test_AFunctionHasItsHazardsMeasuresAndControlledSys1 | passed |
+| SR_44@1.2.1 | TC_111@1.1.1 | Test_TheHazardsTakeTheClassesInTurn | passed |
+| SR_44@1.2.1 | TC_112@1.1.1 | Test_ASys1NoMeasureControlsHasNoClass | passed |
+| SR_10@1.1.1 | TC_7@1.1.1 | Test_LibrariesThatDoNotFitShareTheirRelease | passed |
+| SR_11@1.1.1 | TC_8@1.1.1 | Test_OnlyTheFirstRprojectHasOneLproject | passed |
+| SR_12@1.1.1 | TC_10@1.1.1 | Test_EveryOtherLprojectDeliversTheFilesLibraries | passed |
+| SR_29@1.2.1 | TC_68@1.1.1 | Test_FromSys3DownTheLevelsStandInEachLproject | passed |
+| SR_54@1.2.1 | TC_29@1.1.1 | Test_TheLinksAreHandedFromAbove | passed |
+| SR_52@1.2.1 | TC_88@1.1.1 | Test_TheFirstSwe1CarryTheSwe2 | passed |
+| SR_33@4.1.1 | TC_83@1.1.1 | Test_TheSwe1HaveTwoSwe3WhileTheShareLasts | passed |
+| SR_27@3.1.1 | TC_66@1.1.1 | Test_AReleaseIsGeneratedTreeByTree | passed |
+| SR_14@1.1.1 | TC_13@1.1.1 | Test_TheSys1CarryTheLaunchesOfTheirRelease | passed |
+| SR_23@3.2.1 | TC_51@1.1.1 | Test_TheSys1CarryTheLaunchesOfTheirRelease | passed |
+| SR_23@3.2.1, SR_14@1.1.1 | TC_52@1.1.1 | Test_TheSys1CarryTheLaunchesOfTheirRelease | passed |
+| SR_25@2.2.1, SR_34@2.2.1 | TC_56@1.1.1 | Test_TheLaunchComesDownTheTree | passed |
+| SR_25@2.2.1, SR_34@2.2.1 | TC_56@1.1.1 | Test_MergedPlatformLaunch | passed |
+| SR_24@1.2.1 | TC_54@1.1.1 | Test_TheVersionChangesWithTheLaunches | passed |
+| SR_27@3.1.1 | TC_63@1.1.1 | Test_EveryParentCarriesTheCountOfItsLevel | passed |
+| SR_27@3.1.1 | TC_63@1.1.1 | Test_ALevelOfCountZeroIsNotBuilt | passed |
+| SR_27@3.1.1, SR_36@2.1.1 | TC_64@2.1.1 | Test_ARequirementHoldsAllItsTestCasesInTheLastLibrary | passed |
+| SR_50@2.2.1 | TC_25@2.1.1 | Test_ASys1ModuleRunsThroughItsRevisions | passed |
+| SR_50@2.2.1 | TC_26@1.1.1 | Test_AHazardAndAClauseCarryTheirRelease | passed |
+| SR_15@1.2.1 | TC_31@1.1.1 | Test_TheHierarchyIsNamedByItsNumbers | passed |
+| SR_16@1.2.1 | TC_32@1.1.1 | Test_TheFunctionsAndFeaturesAreNamedByTheirNumbers | passed |
+| SR_17@1.2.1 | TC_33@1.1.1 | Test_ThePlatformsAndStreamsAreNamedByTheirNumbers | passed |
+| SR_20@2.2.1 | TC_45@1.1.1 | Test_TheHazardsAndClausesAreKeyedByTheirNumbers | passed |
+| SR_21@3.1.1 | TC_48@1.1.1 | Test_TheHazardsClausesAndCodeReadTheirNumbers | passed |
+| SR_55@1.2.1 | TC_89@1.1.1 | Test_TheClausesOfTheNormsAreAddressed | passed |
+| SR_45@2.2.1 | TC_113@1.1.1 | Test_TheClausesOfTheNormsAreAddressed | passed |
+| SR_18@3.2.1, SR_47@2.2.1 | TC_35@1.1.1 | Test_TheStandardsAndTheHazardLogAreArtifacts | passed |
+| SR_47@2.2.1 | TC_115@1.1.1 | Test_TheStandardsAndTheHazardLogAreArtifacts | passed |
+| SR_50@2.2.1 | TC_24@1.1.1 | Test_EveryLibraryBaselineIsARevisionOn | passed |
+| SR_42@6.1.1, SR_46@1.2.1 | TC_109@1.1.1 | Test_AClauseHasItsOwnStatus | passed |
+| SR_46@1.2.1 | TC_114@1.1.1 | Test_AClauseHasItsOwnStatus | passed |
+| SR_35@4.1.1, SR_17@1.2.1 | TC_92@2.1.1 | Test_BothPlatformsHaveTestsOnEveryLevel | passed |
+| SR_23@3.2.1 | TC_53@1.1.1 | Test_OneStreamStillLaunchesOnBothPlatforms | passed |
+| SR_35@4.1.1 | TC_93@1.1.1 | Test_OneStreamRunsEveryTestcase | passed |
+| SR_26@2.2.1, SR_34@2.2.1 | TC_61@1.1.1 | Test_Priorities | passed |
+| SR_26@2.2.1, SR_34@2.2.1 | TC_61@1.1.1 | Test_HigherPriority | passed |
+| SR_26@2.2.1 | TC_58@1.1.1 | Test_PriorityOf_Shares | passed |
+| SR_26@2.2.1 | TC_58@1.1.1 | Test_TheRootsCarryTheShares | passed |
+| SR_26@2.2.1 | TC_59@1.1.1 | Test_ThePriorityComesDownTheTree | passed |
+| SR_34@2.2.1 | TC_87@1.1.1 | Test_ASharedRequirementTakesTheHighestPriority | passed |
+| SR_26@2.2.1 | TC_60@1.1.1 | Test_AResultCarriesTheMappedPriorityOfItsTestcase | passed |
+| SR_40@4.1.1 | TC_102@1.1.1 | Test_TheSharesOfARevisionAddToOne | passed |
+| SR_40@4.1.1 | TC_103@1.1.1 | Test_TheStatesComeOutAtTheirShare | passed |
+| SR_38@5.1.1, SR_40@4.1.1 | TC_99@1.1.1 | Test_AShareBetweenRevisionsIsExact | passed |
+| SR_25@2.2.1 | TC_55@1.1.1 | Test_TheFeatureReachesSWE1 | passed |
+| SR_34@2.2.1 | TC_84@1.1.1 | Test_SomeSys2HangFromSeveralSys1 | passed |
+| SR_34@2.2.1 | TC_85@1.1.1 | Test_ASharedSys2CarriesItsParentsFeatures | passed |
+| SR_34@2.2.1 | TC_86@1.1.1 | Test_ASharedSys2SpreadsAcrossFunctions | passed |
+| SR_18@3.2.1 | TC_34@1.1.1 | Test_EachLevelIsKeptInItsStore | passed |
+| SR_18@3.2.1 | TC_36@1.1.1 | Test_AStoreThatHoldsNothingIsLeftOut | passed |
+| SR_1@2.1.1, SR_9@1.3.1 | TC_1@1.1.1 | Test_PresetSizes | passed |
+| SR_1@2.1.1 | TC_2@1.1.1 | Test_PresetSizes | passed |
+| SR_1@2.1.1 | TC_3@2.1.1 | Test_PresetSizes | passed |
+| SR_12@1.1.1 | TC_9@1.1.1 | Test_PresetSizes_LibrariesPerReleaseReachTheData | passed |
+| SR_2@1.2.1 | TC_4@1.1.1 | Test_APresetIsTheSameWhateverRanBefore | passed |
+| SR_10@1.1.1 | TC_5@1.1.1 | Test_UseConfigurationFile | passed |
+| SR_2@1.2.1 | TC_4@1.1.1 | Test_PresetSizes_HandsOutACopy | passed |
+| SR_13@1.1.1 | TC_11@1.1.1 | Test_TheFunctionsCarryTheirShareOfTheFeatures | passed |
+| SR_13@1.1.1 | TC_12@1.1.1 | Test_TheFunctionsCarryTheirShareOfTheFeatures | passed |
+| SR_19@5.1.1 | TC_37@1.3.1 | Test_EveryArtifactSitsWhereTheFileSays | passed |
+| SR_28@1.2.1 | TC_67@1.1.1 | Test_RevisionAt | passed |
+| SR_1@2.1.1, SR_9@1.3.1 | TC_1@1.1.1 | Test_CreateSyntheticData_Formats | passed |
+| SR_1@2.1.1 | TC_3@2.1.1 | Test_CreateSyntheticData_Formats | passed |
+| SR_1@2.1.1 | TC_2@1.1.1 | Test_CreateSyntheticData_FormatBig | skipped |
+| SR_31@4.1.1 | TC_73@1.1.1 | Test_CreateSyntheticData_ComponentCounterWrapsAround | passed |
+| SR_31@4.1.1 | TC_76@1.1.1 | Test_CreateSyntheticData_ComponentCounterWrapsAround | passed |
+| SR_51@1.2.1 | TC_27@1.1.1 | Test_addProjectSystemBaselineArtifactFromObjects | passed |
+| SR_20@2.2.1 | TC_43@1.1.1 | Test_EveryModuleCountsFromOne | passed |
+| SR_20@2.2.1 | TC_44@1.1.1 | Test_TheArtifactCarriesThePrefix | passed |
+| SR_19@5.1.1 | TC_119@1.1.1 | Test_AnArtifactSaysItsPlatformOrItsStream | passed |
+| SR_27@3.1.1 | TC_63@1.1.1 | Test_BuildFromLevelsFollowsTheTable | passed |
+| SR_27@3.1.1 | TC_63@1.1.1 | Test_BuildFromLevelsBuildsSWE5 | passed |
+| SR_50@2.2.1 | TC_22@1.1.1 | Test_ABaselineIsHandedOutOnce | passed |
+| SR_50@2.2.1 | TC_23@1.1.1 | Test_AModuleHasOneRevisionPerBaseline | passed |
+| SR_41@1.2.1 | TC_106@1.1.1 | Test_TheSysRequirementsAreApprovedInTheLastRelease | passed |
+| SR_4@2.2.1, SR_27@3.1.1 | TC_15@1.1.1 | Test_TheOrphansHangFromNothing | passed |
+| SR_38@5.1.1 | TC_98@1.1.1 | Test_TheStatusMovesFromLibraryToLibrary | passed |
+| SR_40@4.1.1 | TC_104@1.1.1 | Test_TheStatusMovesFromLibraryToLibrary | passed |
+| SR_30@4.1.1 | TC_71@1.1.1 | Test_ATestGoesWhereItsRequirementWent | passed |
+| SR_27@3.1.1, SR_36@2.1.1 | TC_64@2.1.1 | Test_TheDataFollowsTheRevisionShape | passed |
+| SR_37@1.2.1 | TC_95@1.1.1 | Test_TheDataFollowsTheRevisionShape | passed |
+| SR_36@2.1.1 | TC_94@1.1.1 | Test_RepeatRunsDecidesTheNumberOfRuns | passed |
+| SR_37@1.2.1 | TC_95@1.1.1 | Test_RepeatRunsDecidesTheNumberOfRuns | passed |
+| SR_51@1.2.1, SR_37@1.2.1 | TC_28@1.1.1 | Test_AnArtifactHoldsOneResultPerRevision | passed |
+| SR_37@1.2.1 | TC_95@1.1.1 | Test_AnArtifactHoldsOneResultPerRevision | passed |
+| SR_37@1.2.1 | TC_96@1.1.1 | Test_OnlyTheLastRunIsInABaseline | passed |
+| SR_37@1.2.1 | TC_96@1.1.1 | Test_InNoBaseline | passed |
+| SR_38@5.1.1 | TC_98@1.1.1 | Test_TheDeliveredRunsCarryTheFailureShare | passed |
+| SR_38@5.1.1 | TC_100@1.1.1 | Test_TheTwoRunsAreNotCopies | passed |
+| SR_25@2.2.1, SR_26@2.2.1 | TC_57@1.1.1 | Test_TestcasesCarryFeatureFunctionAndPriority | passed |
+| SR_40@4.1.1, SR_38@5.1.1 | TC_105@1.1.1 | Test_TinyCarriesASettledStateAndBothVerdicts | passed |
+| SR_19@5.1.1 | TC_42@1.3.1 | Test_EveryFunctionHasASys1ModuleOfItsOwn | passed |
+| SR_30@4.1.1 | TC_69@1.1.1 | Test_AnOldObjectStandsInEveryLibrary | passed |
+| SR_30@4.1.1, SR_21@3.1.1 | TC_70@1.1.1 | Test_ATestcaseIsTheSameInEveryLibrary | passed |
+| SR_21@3.1.1 | TC_46@3.1.1 | Test_TheTestcasesOfARequirementAreNumberedOverEveryStream | passed |
+| SR_21@3.1.1 | TC_47@1.1.1 | Test_ARootIsNumberedOverEveryLprojectOfItsRelease | passed |
+| SR_31@4.1.1 | TC_75@1.1.1 | Test_AComponentIsLinkedToNoRequirement | passed |
+| SR_42@6.1.1, SR_48@3.1.1 | TC_107@1.1.1 | Test_TheChangeIsAgainstTheLastRevision | passed |
+| SR_42@6.1.1 | TC_108@1.1.1 | Test_ATestProcedureChangesAtTheShareOfItsRevision | passed |
+| SR_30@4.1.1, SR_39@2.2.1 | TC_72@1.1.1 | Test_ATestProcedureStandsWithTheCasesItCarries | passed |
+| SR_56@1.1.1 | TC_62@1.1.1 | Test_TheMethodsComeFromTheFile | passed |
+| SR_30@4.1.1, SR_39@2.2.1 | TC_72@1.1.1 | Test_ImplementCases_EveryProcedureCarriesItsCases | passed |
+| SR_39@2.2.1 | TC_101@1.1.1 | Test_ImplementCases_EveryProcedureCarriesItsCases | passed |
+| SR_38@5.1.1 | TC_97@1.1.1 | Test_ATestresultHasItsOwnVerdict | passed |
+| SR_40@4.1.1, SR_38@5.1.1 | TC_105@1.1.1 | Test_ATestresultHasItsOwnVerdict | passed |
+| SR_38@5.1.1 | TC_97@1.1.1 | Test_MappedVerdict | passed |
 
 ## Deviations
 
-`<empty>`
+- `Test_CreateSyntheticData_FormatBig` (generator/synthetic_formats_test.go) - skipped
 
 ## Open
 
-**Table open** - every test case and test procedure without a test result
-
-| Requirement | Test case | Test case status | Test procedure | Test procedure status |
-|---|---|---|---|---|
-| SR_48@3.1.1 | TC_116@1.1.1 | approved | Test_AFunctionImplementsTwoSwe3OfItsUnit | no test result |
-| SR_48@3.1.1, SR_7@3.1.1 | TC_117@1.1.1 | approved | Test_AFunctionImplementsOneAloneWhereTheOtherIsMissing | no test result |
-| SR_32@3.1.1 | TC_81@1.1.1 | approved | Test_OnlyTheDesignAndTheArchitectureNameAComponent | no test result |
-| SR_32@3.1.1 | TC_77@1.1.1 | approved | Test_TheComponentsCarryTheirShare | no test result |
-| SR_32@3.1.1 | TC_78@1.1.1 | approved | Test_ARequirementKeepsItsComponent | no test result |
-| SR_32@3.1.1 | TC_80@1.1.1 | approved | Test_EveryComponentNamedExists | no test result |
-| SR_31@4.1.1 | TC_74@1.1.1 | approved | Test_AComponentCarriesItsAttributes | no test result |
-| SR_31@4.1.1 | TC_73@1.1.1 | approved | Test_AComponentIsCutIntoUnits | no test result |
-| SR_19@5.1.1 | TC_39@1.3.1 | approved | Test_TheDesignIsWrittenPerUnit | no test result |
-| SR_22@4.1.1 | TC_49@1.1.1 | approved | Test_AUnitNamesItsComponent | no test result |
-| SR_22@4.1.1 | TC_50@1.1.1 | approved | Test_HalfTheComponentsAreWrittenInC | no test result |
-| SR_19@5.1.1, SR_22@4.1.1 | TC_40@1.3.1 | approved | Test_TheTestsSitInTheUnitTheyTest | no test result |
-| SR_19@5.1.1 | TC_38@2.2.1 | approved | Test_EveryArtifactIsNamedAfterItsLevel | no test result |
-| SR_19@5.1.1 | TC_37@1.3.1 | approved | Test_TheUnitPlaceholders | no test result |
-| SR_19@5.1.1, SR_22@4.1.1 | TC_40@1.3.1 | approved | Test_TheUnitPlaceholders | no test result |
-| SR_35@4.1.1 | TC_90@1.1.1 | approved | Test_EachStreamRunsHalfOfTheOneBefore | no test result |
-| SR_35@4.1.1 | TC_90@1.1.1 | approved | Test_AStreamRunsTheSameInEveryLibrary | no test result |
-| SR_35@4.1.1 | TC_91@2.1.1 | approved | Test_TheMilResultsRunOnBothStreams | no test result |
-| SR_19@5.1.1 | TC_37@1.3.1 | approved | Test_EachLevelSitsWhereTheArchitecturePutsIt | no test result |
-| SR_32@3.1.1 | TC_81@1.1.1 | approved | Test_TheArchitectureDescribesTheComponents | no test result |
-| SR_32@3.1.1, SR_52@1.2.1 | TC_82@1.1.1 | approved | Test_TheArchitectureDescribesTheComponents | no test result |
-| SR_19@5.1.1 | TC_118@1.1.1 | approved | Test_AnArtifactSaysItsLevel | no test result |
-| SR_19@5.1.1 | TC_38@2.2.1 | approved | Test_AnArtifactSaysItsCategory | no test result |
-| SR_49@1.2.1, SR_51@1.2.1 | TC_21@1.1.1 | approved | Test_ABaselineExistsOnce | no test result |
-| SR_10@1.1.1 | TC_6@1.1.1 | approved | Test_ALibraryEndsInsideItsRelease | no test result |
-| SR_49@1.2.1, SR_51@1.2.1 | TC_21@1.1.1 | approved | Test_ALibraryEndsInsideItsRelease | no test result |
-| SR_19@5.1.1 | TC_37@1.3.1 | approved | Test_TheVehicleSideSitsUnderTheSystem | no test result |
-| SR_31@4.1.1 | TC_73@1.1.1 | approved | Test_AComponentBelongsToASubsystemThatExists | no test result |
-| SR_32@3.1.1 | TC_79@1.1.1 | approved | Test_EveryUnitIsWrittenFor | no test result |
-| SR_54@1.2.1, SR_31@4.1.1 | TC_30@1.1.1 | approved | Test_AComponentHoldsItsUnits | no test result |
-| SR_31@4.1.1 | TC_73@1.1.1 | approved | Test_AComponentHoldsItsUnits | no test result |
-| SR_27@3.1.1 | TC_65@1.1.1 | approved | Test_TheUnitTestsOutnumberTheIntegrationTests | no test result |
-| SR_19@5.1.1 | TC_41@2.2.1 | approved | Test_AResultFileNamesItsStreamOnce | no test result |
-| SR_40@4.1.1 | TC_102@1.1.1 | approved | Test_Read | no test result |
-| SR_3@3.2.1 | TC_14@1.1.1 | approved | Test_AMissingObject | no test result |
-| SR_6@2.2.1 | TC_18@1.1.1 | approved | Test_ASpellingThatDiffers | no test result |
-| SR_53@1.2.1 | TC_20@1.1.1 | approved | Test_AKeyGivenTwice | no test result |
-| SR_7@3.1.1 | TC_19@1.1.1 | approved | Test_AMissingImplementation | no test result |
-| SR_5@2.1.1 | TC_16@1.1.1 | approved | Test_AnUnknownVerdict | no test result |
-| SR_5@2.1.1, SR_8@2.2.1 | TC_17@1.1.1 | approved | Test_AReleaseThatHoldsNoResult | no test result |
-| SR_43@1.2.1 | TC_110@1.1.1 | approved | Test_AFunctionHasItsHazardsMeasuresAndControlledSys1 | no test result |
-| SR_44@1.2.1 | TC_111@1.1.1 | approved | Test_TheHazardsTakeTheClassesInTurn | no test result |
-| SR_44@1.2.1 | TC_112@1.1.1 | approved | Test_ASys1NoMeasureControlsHasNoClass | no test result |
-| SR_10@1.1.1 | TC_7@1.1.1 | approved | Test_LibrariesThatDoNotFitShareTheirRelease | no test result |
-| SR_11@1.1.1 | TC_8@1.1.1 | approved | Test_OnlyTheFirstRprojectHasOneLproject | no test result |
-| SR_12@1.1.1 | TC_10@1.1.1 | approved | Test_EveryOtherLprojectDeliversTheFilesLibraries | no test result |
-| SR_29@1.2.1 | TC_68@1.1.1 | approved | Test_FromSys3DownTheLevelsStandInEachLproject | no test result |
-| SR_54@1.2.1 | TC_29@1.1.1 | approved | Test_TheLinksAreHandedFromAbove | no test result |
-| SR_52@1.2.1 | TC_88@1.1.1 | approved | Test_TheFirstSwe1CarryTheSwe2 | no test result |
-| SR_33@4.1.1 | TC_83@1.1.1 | approved | Test_TheSwe1HaveTwoSwe3WhileTheShareLasts | no test result |
-| SR_27@3.1.1 | TC_66@1.1.1 | approved | Test_AReleaseIsGeneratedTreeByTree | no test result |
-| SR_14@1.1.1 | TC_13@1.1.1 | approved | Test_TheSys1CarryTheLaunchesOfTheirRelease | no test result |
-| SR_23@3.2.1 | TC_51@1.1.1 | approved | Test_TheSys1CarryTheLaunchesOfTheirRelease | no test result |
-| SR_23@3.2.1, SR_14@1.1.1 | TC_52@1.1.1 | approved | Test_TheSys1CarryTheLaunchesOfTheirRelease | no test result |
-| SR_25@2.2.1, SR_34@2.2.1 | TC_56@1.1.1 | approved | Test_TheLaunchComesDownTheTree | no test result |
-| SR_25@2.2.1, SR_34@2.2.1 | TC_56@1.1.1 | approved | Test_MergedPlatformLaunch | no test result |
-| SR_24@1.2.1 | TC_54@1.1.1 | approved | Test_TheVersionChangesWithTheLaunches | no test result |
-| SR_27@3.1.1 | TC_63@1.1.1 | approved | Test_EveryParentCarriesTheCountOfItsLevel | no test result |
-| SR_27@3.1.1 | TC_63@1.1.1 | approved | Test_ALevelOfCountZeroIsNotBuilt | no test result |
-| SR_27@3.1.1, SR_36@2.1.1 | TC_64@2.1.1 | approved | Test_ARequirementHoldsAllItsTestCasesInTheLastLibrary | no test result |
-| SR_50@2.2.1 | TC_25@2.1.1 | approved | Test_ASys1ModuleRunsThroughItsRevisions | no test result |
-| SR_50@2.2.1 | TC_26@1.1.1 | approved | Test_AHazardAndAClauseCarryTheirRelease | no test result |
-| SR_15@1.2.1 | TC_31@1.1.1 | approved | Test_TheHierarchyIsNamedByItsNumbers | no test result |
-| SR_16@1.2.1 | TC_32@1.1.1 | approved | Test_TheFunctionsAndFeaturesAreNamedByTheirNumbers | no test result |
-| SR_17@1.2.1 | TC_33@1.1.1 | approved | Test_ThePlatformsAndStreamsAreNamedByTheirNumbers | no test result |
-| SR_20@2.2.1 | TC_45@1.1.1 | approved | Test_TheHazardsAndClausesAreKeyedByTheirNumbers | no test result |
-| SR_21@3.1.1 | TC_48@1.1.1 | approved | Test_TheHazardsClausesAndCodeReadTheirNumbers | no test result |
-| SR_55@1.2.1 | TC_89@1.1.1 | approved | Test_TheClausesOfTheNormsAreAddressed | no test result |
-| SR_45@2.2.1 | TC_113@1.1.1 | approved | Test_TheClausesOfTheNormsAreAddressed | no test result |
-| SR_18@3.2.1, SR_47@2.2.1 | TC_35@1.1.1 | approved | Test_TheStandardsAndTheHazardLogAreArtifacts | no test result |
-| SR_47@2.2.1 | TC_115@1.1.1 | approved | Test_TheStandardsAndTheHazardLogAreArtifacts | no test result |
-| SR_50@2.2.1 | TC_24@1.1.1 | approved | Test_EveryLibraryBaselineIsARevisionOn | no test result |
-| SR_42@6.1.1, SR_46@1.2.1 | TC_109@1.1.1 | approved | Test_AClauseHasItsOwnStatus | no test result |
-| SR_46@1.2.1 | TC_114@1.1.1 | approved | Test_AClauseHasItsOwnStatus | no test result |
-| SR_35@4.1.1, SR_17@1.2.1 | TC_92@2.1.1 | approved | Test_BothPlatformsHaveTestsOnEveryLevel | no test result |
-| SR_23@3.2.1 | TC_53@1.1.1 | approved | Test_OneStreamStillLaunchesOnBothPlatforms | no test result |
-| SR_35@4.1.1 | TC_93@1.1.1 | approved | Test_OneStreamRunsEveryTestcase | no test result |
-| SR_26@2.2.1, SR_34@2.2.1 | TC_61@1.1.1 | approved | Test_Priorities | no test result |
-| SR_26@2.2.1, SR_34@2.2.1 | TC_61@1.1.1 | approved | Test_HigherPriority | no test result |
-| SR_26@2.2.1 | TC_58@1.1.1 | approved | Test_PriorityOf_Shares | no test result |
-| SR_26@2.2.1 | TC_58@1.1.1 | approved | Test_TheRootsCarryTheShares | no test result |
-| SR_26@2.2.1 | TC_59@1.1.1 | approved | Test_ThePriorityComesDownTheTree | no test result |
-| SR_34@2.2.1 | TC_87@1.1.1 | approved | Test_ASharedRequirementTakesTheHighestPriority | no test result |
-| SR_26@2.2.1 | TC_60@1.1.1 | approved | Test_AResultCarriesTheMappedPriorityOfItsTestcase | no test result |
-| SR_40@4.1.1 | TC_102@1.1.1 | approved | Test_TheSharesOfARevisionAddToOne | no test result |
-| SR_40@4.1.1 | TC_103@1.1.1 | approved | Test_TheStatesComeOutAtTheirShare | no test result |
-| SR_38@5.1.1, SR_40@4.1.1 | TC_99@1.1.1 | approved | Test_AShareBetweenRevisionsIsExact | no test result |
-| SR_25@2.2.1 | TC_55@1.1.1 | approved | Test_TheFeatureReachesSWE1 | no test result |
-| SR_34@2.2.1 | TC_84@1.1.1 | approved | Test_SomeSys2HangFromSeveralSys1 | no test result |
-| SR_34@2.2.1 | TC_85@1.1.1 | approved | Test_ASharedSys2CarriesItsParentsFeatures | no test result |
-| SR_34@2.2.1 | TC_86@1.1.1 | approved | Test_ASharedSys2SpreadsAcrossFunctions | no test result |
-| SR_18@3.2.1 | TC_34@1.1.1 | approved | Test_EachLevelIsKeptInItsStore | no test result |
-| SR_18@3.2.1 | TC_36@1.1.1 | approved | Test_AStoreThatHoldsNothingIsLeftOut | no test result |
-| SR_1@2.1.1, SR_9@1.3.1 | TC_1@1.1.1 | approved | Test_PresetSizes | no test result |
-| SR_1@2.1.1 | TC_2@1.1.1 | approved | Test_PresetSizes | no test result |
-| SR_1@2.1.1 | TC_3@2.1.1 | approved | Test_PresetSizes | no test result |
-| SR_12@1.1.1 | TC_9@1.1.1 | approved | Test_PresetSizes_LibrariesPerReleaseReachTheData | no test result |
-| SR_2@1.2.1 | TC_4@1.1.1 | approved | Test_APresetIsTheSameWhateverRanBefore | no test result |
-| SR_10@1.1.1 | TC_5@1.1.1 | approved | Test_UseConfigurationFile | no test result |
-| SR_2@1.2.1 | TC_4@1.1.1 | approved | Test_PresetSizes_HandsOutACopy | no test result |
-| SR_13@1.1.1 | TC_11@1.1.1 | approved | Test_TheFunctionsCarryTheirShareOfTheFeatures | no test result |
-| SR_13@1.1.1 | TC_12@1.1.1 | approved | Test_TheFunctionsCarryTheirShareOfTheFeatures | no test result |
-| SR_19@5.1.1 | TC_37@1.3.1 | approved | Test_EveryArtifactSitsWhereTheFileSays | no test result |
-| SR_28@1.2.1 | TC_67@1.1.1 | approved | Test_RevisionAt | no test result |
-| SR_1@2.1.1, SR_9@1.3.1 | TC_1@1.1.1 | approved | Test_CreateSyntheticData_Formats | no test result |
-| SR_1@2.1.1 | TC_3@2.1.1 | approved | Test_CreateSyntheticData_Formats | no test result |
-| SR_1@2.1.1 | TC_2@1.1.1 | approved | Test_CreateSyntheticData_FormatBig | no test result |
-| SR_31@4.1.1 | TC_73@1.1.1 | approved | Test_CreateSyntheticData_ComponentCounterWrapsAround | no test result |
-| SR_31@4.1.1 | TC_76@1.1.1 | approved | Test_CreateSyntheticData_ComponentCounterWrapsAround | no test result |
-| SR_51@1.2.1 | TC_27@1.1.1 | approved | Test_addProjectSystemBaselineArtifactFromObjects | no test result |
-| SR_20@2.2.1 | TC_43@1.1.1 | approved | Test_EveryModuleCountsFromOne | no test result |
-| SR_20@2.2.1 | TC_44@1.1.1 | approved | Test_TheArtifactCarriesThePrefix | no test result |
-| SR_19@5.1.1 | TC_119@1.1.1 | approved | Test_AnArtifactSaysItsPlatformOrItsStream | no test result |
-| SR_27@3.1.1 | TC_63@1.1.1 | approved | Test_BuildFromLevelsFollowsTheTable | no test result |
-| SR_27@3.1.1 | TC_63@1.1.1 | approved | Test_BuildFromLevelsBuildsSWE5 | no test result |
-| SR_50@2.2.1 | TC_22@1.1.1 | approved | Test_ABaselineIsHandedOutOnce | no test result |
-| SR_50@2.2.1 | TC_23@1.1.1 | approved | Test_AModuleHasOneRevisionPerBaseline | no test result |
-| SR_41@1.2.1 | TC_106@1.1.1 | approved | Test_TheSysRequirementsAreApprovedInTheLastRelease | no test result |
-| SR_4@2.2.1, SR_27@3.1.1 | TC_15@1.1.1 | approved | Test_TheOrphansHangFromNothing | no test result |
-| SR_38@5.1.1 | TC_98@1.1.1 | approved | Test_TheStatusMovesFromLibraryToLibrary | no test result |
-| SR_40@4.1.1 | TC_104@1.1.1 | approved | Test_TheStatusMovesFromLibraryToLibrary | no test result |
-| SR_30@4.1.1 | TC_71@1.1.1 | approved | Test_ATestGoesWhereItsRequirementWent | no test result |
-| SR_27@3.1.1, SR_36@2.1.1 | TC_64@2.1.1 | approved | Test_TheDataFollowsTheRevisionShape | no test result |
-| SR_37@1.2.1 | TC_95@1.1.1 | approved | Test_TheDataFollowsTheRevisionShape | no test result |
-| SR_36@2.1.1 | TC_94@1.1.1 | approved | Test_RepeatRunsDecidesTheNumberOfRuns | no test result |
-| SR_37@1.2.1 | TC_95@1.1.1 | approved | Test_RepeatRunsDecidesTheNumberOfRuns | no test result |
-| SR_51@1.2.1, SR_37@1.2.1 | TC_28@1.1.1 | approved | Test_AnArtifactHoldsOneResultPerRevision | no test result |
-| SR_37@1.2.1 | TC_95@1.1.1 | approved | Test_AnArtifactHoldsOneResultPerRevision | no test result |
-| SR_37@1.2.1 | TC_96@1.1.1 | approved | Test_OnlyTheLastRunIsInABaseline | no test result |
-| SR_37@1.2.1 | TC_96@1.1.1 | approved | Test_InNoBaseline | no test result |
-| SR_38@5.1.1 | TC_98@1.1.1 | approved | Test_TheDeliveredRunsCarryTheFailureShare | no test result |
-| SR_38@5.1.1 | TC_100@1.1.1 | approved | Test_TheTwoRunsAreNotCopies | no test result |
-| SR_25@2.2.1, SR_26@2.2.1 | TC_57@1.1.1 | approved | Test_TestcasesCarryFeatureFunctionAndPriority | no test result |
-| SR_40@4.1.1, SR_38@5.1.1 | TC_105@1.1.1 | approved | Test_TinyCarriesASettledStateAndBothVerdicts | no test result |
-| SR_19@5.1.1 | TC_42@1.3.1 | approved | Test_EveryFunctionHasASys1ModuleOfItsOwn | no test result |
-| SR_30@4.1.1 | TC_69@1.1.1 | approved | Test_AnOldObjectStandsInEveryLibrary | no test result |
-| SR_30@4.1.1, SR_21@3.1.1 | TC_70@1.1.1 | approved | Test_ATestcaseIsTheSameInEveryLibrary | no test result |
-| SR_21@3.1.1 | TC_46@3.1.1 | approved | Test_TheTestcasesOfARequirementAreNumberedOverEveryStream | no test result |
-| SR_21@3.1.1 | TC_47@1.1.1 | approved | Test_ARootIsNumberedOverEveryLprojectOfItsRelease | no test result |
-| SR_31@4.1.1 | TC_75@1.1.1 | approved | Test_AComponentIsLinkedToNoRequirement | no test result |
-| SR_42@6.1.1, SR_48@3.1.1 | TC_107@1.1.1 | approved | Test_TheChangeIsAgainstTheLastRevision | no test result |
-| SR_42@6.1.1 | TC_108@1.1.1 | approved | Test_ATestProcedureChangesAtTheShareOfItsRevision | no test result |
-| SR_30@4.1.1, SR_39@2.2.1 | TC_72@1.1.1 | approved | Test_ATestProcedureStandsWithTheCasesItCarries | no test result |
-| SR_56@1.1.1 | TC_62@1.1.1 | approved | Test_TheMethodsComeFromTheFile | no test result |
-| SR_30@4.1.1, SR_39@2.2.1 | TC_72@1.1.1 | approved | Test_ImplementCases_EveryProcedureCarriesItsCases | no test result |
-| SR_39@2.2.1 | TC_101@1.1.1 | approved | Test_ImplementCases_EveryProcedureCarriesItsCases | no test result |
-| SR_38@5.1.1 | TC_97@1.1.1 | approved | Test_ATestresultHasItsOwnVerdict | no test result |
-| SR_40@4.1.1, SR_38@5.1.1 | TC_105@1.1.1 | approved | Test_ATestresultHasItsOwnVerdict | no test result |
-| SR_38@5.1.1 | TC_97@1.1.1 | approved | Test_MappedVerdict | no test result |
+`<empty>`
 
 ## Change history
 
 | Version | Date | Change | Reason | By |
 |---|---|---|---|---|
 | 1.1.1 | 2026-12-15 | P051.0 | #252 | testreport 43c5439 |
+| 2.1.1 | 2026-12-16 | P051.1 | #286 | testreport 5495d6f |

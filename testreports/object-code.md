@@ -6,14 +6,14 @@ objectcode (TOOL_35) and not edited by hand.
 
 ## Build
 
-- Label: P051.0
-- Commit: 60f4df1
-- Date: 2026-12-15
+- Label: P051.1
+- Commit: 45ec9ad
+- Date: 2026-12-16
 
 ## extractor-trace
 
 - Binary: extractor-trace (extractor/cmd/extractor-trace)
-- Go go1.25.0, linux/amd64, commit 60f4df1
+- Go go1.25.0, linux/amd64, commit 45ec9ad
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -41,34 +41,34 @@ objectcode (TOOL_35) and not edited by hand.
 ## extractyaml
 
 - Binary: extractyaml (extractor/cmd/extractyaml)
-- Go go1.25.0, linux/amd64, commit 60f4df1
+- Go go1.25.0, linux/amd64, commit 45ec9ad
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
 | extractor/cmd/extractyaml/code.go@added | - | no | - | yes | 7/7 |
-| extractor/cmd/extractyaml/code.go@codesOf | main.codesOf | yes | 99771bf7 | yes | 46/47 |
+| extractor/cmd/extractyaml/code.go@codesOf | main.codesOf | yes | e0ff852c | yes | 46/47 |
 | extractor/cmd/extractyaml/code.go@declarationOf | main.declarationOf | yes | 1c69e595 | yes | 3/3 |
 | extractor/cmd/extractyaml/code.go@isCodeFile | main.isCodeFile | yes | 2ff2c9f2 | yes | 5/6 |
 | extractor/cmd/extractyaml/code.go@unitsOfRequirements | main.unitsOfRequirements | yes | ca55b831 | yes | 9/9 |
 | extractor/cmd/extractyaml/design.go@componentOfUnit | main.componentOfUnit | yes | 3ea87d94 | yes | 7/7 |
 | extractor/cmd/extractyaml/design.go@designTreeOf | main.designTreeOf | yes | c97b6cac | yes | 14/14 |
 | extractor/cmd/extractyaml/design.go@unitsAdded | - | no | - | yes | 9/9 |
-| extractor/cmd/extractyaml/design.go@writeDesignTree | main.writeDesignTree | yes | 026aa838 | yes | 4/12 |
+| extractor/cmd/extractyaml/design.go@writeDesignTree | main.writeDesignTree | yes | 403e5185 | yes | 4/12 |
 | extractor/cmd/extractyaml/main.go@baselineOf | - | no | - | yes | 3/3 |
 | extractor/cmd/extractyaml/main.go@bodyOf | main.bodyOf | yes | 4afa5167 | yes | 5/5 |
 | extractor/cmd/extractyaml/main.go@changeOf | - | no | - | yes | 5/5 |
-| extractor/cmd/extractyaml/main.go@clear | main.clear | yes | 6a096599 | no | 0/11 |
+| extractor/cmd/extractyaml/main.go@clear | main.clear | yes | d3d17064 | no | 0/11 |
 | extractor/cmd/extractyaml/main.go@columnsOfHead | main.columnsOfHead | yes | 6c252646 | yes | 11/12 |
 | extractor/cmd/extractyaml/main.go@counts.String | main.counts.String | yes | b6d7fccb | yes | 1/1 |
 | extractor/cmd/extractyaml/main.go@counts.add | - | no | - | yes | 9/9 |
 | extractor/cmd/extractyaml/main.go@digestOf | main.digestOf | yes | d876f518 | yes | 3/3 |
-| extractor/cmd/extractyaml/main.go@extractor.baselinesOf | main.(*extractor).baselinesOf | yes | 06fd0a0c | yes | 21/42 |
+| extractor/cmd/extractyaml/main.go@extractor.baselinesOf | main.(*extractor).baselinesOf | yes | 034aac84 | yes | 21/42 |
 | extractor/cmd/extractyaml/main.go@extractor.carryMapped | main.(*extractor).carryMapped | yes | 2076ff34 | yes | 34/38 |
 | extractor/cmd/extractyaml/main.go@extractor.codeBefore | main.(*extractor).codeBefore | yes | f3a9f2da | yes | 7/9 |
 | extractor/cmd/extractyaml/main.go@extractor.codeOf | main.(*extractor).codeOf | yes | 246850da | yes | 6/7 |
 | extractor/cmd/extractyaml/main.go@extractor.columnOf | - | no | - | yes | 1/1 |
 | extractor/cmd/extractyaml/main.go@extractor.extract | main.(*extractor).extract | yes | 58ab853a | yes | 31/43 |
-| extractor/cmd/extractyaml/main.go@extractor.handle | main.(*extractor).handle | yes | 784ba9e8 | yes | 39/44 |
+| extractor/cmd/extractyaml/main.go@extractor.handle | main.(*extractor).handle | yes | d7e8c44e | yes | 42/47 |
 | extractor/cmd/extractyaml/main.go@extractor.hazardsOf | main.(*extractor).hazardsOf | yes | 3d92764a | yes | 18/20 |
 | extractor/cmd/extractyaml/main.go@extractor.keepTheRepositorysLevels | main.(*extractor).keepTheRepositorysLevels | yes | 808ac802 | yes | 29/33 |
 | extractor/cmd/extractyaml/main.go@extractor.moduleIDOf | main.(*extractor).moduleIDOf | yes | fec3919e | yes | 2/2 |
@@ -77,12 +77,13 @@ objectcode (TOOL_35) and not edited by hand.
 | extractor/cmd/extractyaml/main.go@extractor.projectNamed | main.(*extractor).projectNamed | yes | 9a494680 | yes | 2/2 |
 | extractor/cmd/extractyaml/main.go@extractor.rankings | - | no | - | yes | 1/1 |
 | extractor/cmd/extractyaml/main.go@extractor.ready | main.(*extractor).ready | yes | c9c20505 | yes | 3/5 |
-| extractor/cmd/extractyaml/main.go@extractor.requirementOf | main.(*extractor).requirementOf | yes | 6afcd25a | yes | 15/17 |
+| extractor/cmd/extractyaml/main.go@extractor.removeRelease | main.(*extractor).removeRelease | yes | 9bf53b52 | yes | 6/7 |
+| extractor/cmd/extractyaml/main.go@extractor.requirementOf | main.(*extractor).requirementOf | yes | 8e0d4557 | yes | 15/17 |
 | extractor/cmd/extractyaml/main.go@extractor.requirementsOf | main.(*extractor).requirementsOf | yes | 264e04a7 | yes | 14/15 |
-| extractor/cmd/extractyaml/main.go@extractor.testsBefore | main.(*extractor).testsBefore | yes | f733bed7 | yes | 7/9 |
-| extractor/cmd/extractyaml/main.go@extractor.write | main.(*extractor).write | yes | 17837838 | yes | 29/37 |
-| extractor/cmd/extractyaml/main.go@extractor.writeBaseline | main.(*extractor).writeBaseline | yes | b573d49f | yes | 149/235 |
-| extractor/cmd/extractyaml/main.go@extractor.writeHead | main.(*extractor).writeHead | yes | 533aa856 | yes | 17/21 |
+| extractor/cmd/extractyaml/main.go@extractor.testsBefore | main.(*extractor).testsBefore | yes | be45916b | yes | 7/9 |
+| extractor/cmd/extractyaml/main.go@extractor.write | main.(*extractor).write | yes | fca6c29c | yes | 29/37 |
+| extractor/cmd/extractyaml/main.go@extractor.writeBaseline | main.(*extractor).writeBaseline | yes | d143666c | yes | 149/235 |
+| extractor/cmd/extractyaml/main.go@extractor.writeHead | main.(*extractor).writeHead | yes | 9eba3a1b | yes | 17/21 |
 | extractor/cmd/extractyaml/main.go@fail | main.fail | yes | 3c5bac3d | no | 0/2 |
 | extractor/cmd/extractyaml/main.go@findOrWrite | - | no | - | yes | 4/4 |
 | extractor/cmd/extractyaml/main.go@inheritFromRequirements | main.inheritFromRequirements | yes | b8c4645b | yes | 4/4 |
@@ -90,7 +91,7 @@ objectcode (TOOL_35) and not edited by hand.
 | extractor/cmd/extractyaml/main.go@keysOf | main.keysOf | yes | 3cb5f335 | yes | 4/4 |
 | extractor/cmd/extractyaml/main.go@labelOf | - | no | - | yes | 3/3 |
 | extractor/cmd/extractyaml/main.go@labelled | - | no | - | yes | 3/3 |
-| extractor/cmd/extractyaml/main.go@main | main.main | yes | 2d5f0dc5 | no | 0/41 |
+| extractor/cmd/extractyaml/main.go@main | main.main | yes | 0d5f3f18 | no | 0/45 |
 | extractor/cmd/extractyaml/main.go@mapped.add | main.(*mapped).add | yes | 15b8cb4b | yes | 6/6 |
 | extractor/cmd/extractyaml/main.go@modulePathOf | - | no | - | yes | 3/4 |
 | extractor/cmd/extractyaml/main.go@numbers.of | main.numbers.of | yes | c3e3de76 | yes | 8/8 |
@@ -99,10 +100,11 @@ objectcode (TOOL_35) and not edited by hand.
 | extractor/cmd/extractyaml/main.go@open | main.open | yes | 558b6eb1 | yes | 13/20 |
 | extractor/cmd/extractyaml/main.go@prefix | main.prefix | yes | ac90e8f8 | yes | 2/3 |
 | extractor/cmd/extractyaml/main.go@rankingsOf | - | no | - | yes | 6/6 |
+| extractor/cmd/extractyaml/main.go@removable | main.removable | yes | 4f6285a3 | yes | 7/8 |
 | extractor/cmd/extractyaml/main.go@trimmed | - | no | - | yes | 4/4 |
 | extractor/cmd/extractyaml/main.go@wanted | main.wanted | yes | a5398a33 | yes | 3/3 |
-| extractor/cmd/extractyaml/messages.go@sayError | main.sayError | yes | 08f3e7fc | no | 0/1 |
-| extractor/cmd/extractyaml/messages.go@sayWarning | main.sayWarning | yes | ee38df93 | no | 0/1 |
+| extractor/cmd/extractyaml/messages.go@sayError | main.sayError | yes | 97b9ad77 | no | 0/1 |
+| extractor/cmd/extractyaml/messages.go@sayWarning | main.sayWarning | yes | cf0c52fb | no | 0/1 |
 | extractor/cmd/extractyaml/messages.go@stamp | main.stamp | yes | 72ff255d | no | 0/1 |
 | extractor/cmd/extractyaml/tests.go@extractor.testcasesOf | main.(*extractor).testcasesOf | yes | 4c8d5fbb | yes | 11/12 |
 | extractor/cmd/extractyaml/tests.go@idsOf | main.idsOf | yes | a2940e2c | yes | 3/3 |
@@ -304,8 +306,8 @@ objectcode (TOOL_35) and not edited by hand.
 | storage/procedures.go@containsResult | - | no | - | yes | 4/4 |
 | storage/procedures.go@containsTest | - | no | - | yes | 4/4 |
 | storage/procedures.go@sameStream | - | no | - | yes | 1/1 |
-| storage/read.go@Storage.ReadRequirementByOPBN | github.com/treporting/trace/storage.(*Storage).ReadRequirementByOPBN | yes | aadcf268 | no | 0/10 |
-| storage/read.go@Storage.ReadTestcaseByOPBN | github.com/treporting/trace/storage.(*Storage).ReadTestcaseByOPBN | yes | b9780ce7 | no | 0/10 |
+| storage/read.go@Storage.ReadRequirementByOPBN | github.com/treporting/trace/storage.(*Storage).ReadRequirementByOPBN | yes | 967064d8 | no | 0/10 |
+| storage/read.go@Storage.ReadTestcaseByOPBN | github.com/treporting/trace/storage.(*Storage).ReadTestcaseByOPBN | yes | 232b0d8f | no | 0/10 |
 | storage/read_narrow.go@PerLibraryLevels | github.com/treporting/trace/storage.PerLibraryLevels | yes | 219e68d7 | yes | 6/6 |
 | storage/read_narrow.go@ReadScope.libraryFilter | github.com/treporting/trace/storage.ReadScope.libraryFilter | yes | 0fc11e52 | yes | 10/11 |
 | storage/read_narrow.go@ReadScope.where | github.com/treporting/trace/storage.ReadScope.where | yes | 0376bdba | yes | 9/16 |
@@ -325,9 +327,10 @@ objectcode (TOOL_35) and not edited by hand.
 | storage/read_narrow.go@sortTestresults | - | no | - | yes | 2/2 |
 | storage/read_narrow.go@typesOfKind | - | no | - | yes | 8/8 |
 | storage/read_synthetic.go@HierarchyOf | - | no | - | yes | 1/1 |
-| storage/read_synthetic.go@Storage.ReadSyntheticData | github.com/treporting/trace/storage.(*Storage).ReadSyntheticData | yes | 3f09cfa0 | no | 0/35 |
-| storage/read_synthetic.go@Storage.hangLinks | github.com/treporting/trace/storage.(*Storage).hangLinks | yes | 80a0babb | no | 0/122 |
+| storage/read_synthetic.go@Storage.ReadSyntheticData | github.com/treporting/trace/storage.(*Storage).ReadSyntheticData | yes | cf026490 | no | 0/35 |
+| storage/read_synthetic.go@Storage.hangLinks | github.com/treporting/trace/storage.(*Storage).hangLinks | yes | 75770b23 | no | 0/122 |
 | storage/read_synthetic.go@hierarchyOf | github.com/treporting/trace/storage.hierarchyOf | yes | 6d82d9f5 | yes | 72/73 |
+| storage/release.go@Storage.DeleteRelease | github.com/treporting/trace/storage.(*Storage).DeleteRelease | yes | c60e3f91 | no | 0/51 |
 | storage/rest/import.go@NewReporter | - | no | - | yes | 1/1 |
 | storage/rest/import.go@Reporter.CodeDigests | github.com/treporting/trace/storage/rest.(*Reporter).CodeDigests | yes | d51ca84e | yes | 2/2 |
 | storage/rest/import.go@Reporter.DeleteArtifact | github.com/treporting/trace/storage/rest.(*Reporter).DeleteArtifact | yes | d0406151 | no | 0/1 |
@@ -337,6 +340,7 @@ objectcode (TOOL_35) and not edited by hand.
 | storage/rest/import.go@Reporter.DeleteHazard | github.com/treporting/trace/storage/rest.(*Reporter).DeleteHazard | yes | 6370c343 | yes | 1/1 |
 | storage/rest/import.go@Reporter.DeleteHeader | github.com/treporting/trace/storage/rest.(*Reporter).DeleteHeader | yes | 5998e2ea | no | 0/1 |
 | storage/rest/import.go@Reporter.DeleteProject | github.com/treporting/trace/storage/rest.(*Reporter).DeleteProject | yes | 860d1c21 | no | 0/1 |
+| storage/rest/import.go@Reporter.DeleteRelease | github.com/treporting/trace/storage/rest.(*Reporter).DeleteRelease | yes | ba991c09 | no | 0/1 |
 | storage/rest/import.go@Reporter.DeleteRequirement | github.com/treporting/trace/storage/rest.(*Reporter).DeleteRequirement | yes | e641aacf | yes | 1/1 |
 | storage/rest/import.go@Reporter.DeleteSystem | github.com/treporting/trace/storage/rest.(*Reporter).DeleteSystem | yes | 60089456 | no | 0/1 |
 | storage/rest/import.go@Reporter.DeleteTestcase | github.com/treporting/trace/storage/rest.(*Reporter).DeleteTestcase | yes | 254da6b4 | no | 0/1 |
@@ -399,7 +403,7 @@ objectcode (TOOL_35) and not edited by hand.
 | storage/source.go@ReadError.Error | - | no | - | yes | 1/1 |
 | storage/source.go@ReadError.Unwrap | - | no | - | no | 0/1 |
 | storage/source.go@SetDataPending | - | no | - | yes | 1/1 |
-| storage/sqlstore/import.go@Store.CodeDigests | github.com/treporting/trace/storage/sqlstore.(*Store).CodeDigests | yes | 4a1d4c32 | yes | 6/7 |
+| storage/sqlstore/import.go@Store.CodeDigests | github.com/treporting/trace/storage/sqlstore.(*Store).CodeDigests | yes | ff1c10ae | yes | 6/7 |
 | storage/sqlstore/import.go@Store.DeleteArtifact | github.com/treporting/trace/storage/sqlstore.(*Store).DeleteArtifact | yes | 3d1c86f2 | no | 0/1 |
 | storage/sqlstore/import.go@Store.DeleteBaseline | github.com/treporting/trace/storage/sqlstore.(*Store).DeleteBaseline | yes | d0aaa63a | no | 0/1 |
 | storage/sqlstore/import.go@Store.DeleteCode | github.com/treporting/trace/storage/sqlstore.(*Store).DeleteCode | yes | ddf3df6b | yes | 1/1 |
@@ -413,11 +417,11 @@ objectcode (TOOL_35) and not edited by hand.
 | storage/sqlstore/import.go@Store.DeleteTestprocedure | github.com/treporting/trace/storage/sqlstore.(*Store).DeleteTestprocedure | yes | d9e3f25e | yes | 1/1 |
 | storage/sqlstore/import.go@Store.DeleteTestresult | github.com/treporting/trace/storage/sqlstore.(*Store).DeleteTestresult | yes | ea5bd8b3 | no | 0/1 |
 | storage/sqlstore/import.go@Store.Find | github.com/treporting/trace/storage/sqlstore.(*Store).Find | yes | b367fae0 | yes | 19/23 |
-| storage/sqlstore/import.go@Store.FindBaseline | github.com/treporting/trace/storage/sqlstore.(*Store).FindBaseline | yes | db8cede2 | yes | 4/4 |
-| storage/sqlstore/import.go@Store.FindComponent | github.com/treporting/trace/storage/sqlstore.(*Store).FindComponent | yes | 4478d5ab | no | 0/4 |
-| storage/sqlstore/import.go@Store.FindProject | github.com/treporting/trace/storage/sqlstore.(*Store).FindProject | yes | 0d799e57 | yes | 4/4 |
-| storage/sqlstore/import.go@Store.FindRequirements | github.com/treporting/trace/storage/sqlstore.(*Store).FindRequirements | yes | 716a03f6 | yes | 7/8 |
-| storage/sqlstore/import.go@Store.FindSystem | github.com/treporting/trace/storage/sqlstore.(*Store).FindSystem | yes | 7bca35e3 | yes | 3/4 |
+| storage/sqlstore/import.go@Store.FindBaseline | github.com/treporting/trace/storage/sqlstore.(*Store).FindBaseline | yes | 6f1bdafe | yes | 4/4 |
+| storage/sqlstore/import.go@Store.FindComponent | github.com/treporting/trace/storage/sqlstore.(*Store).FindComponent | yes | de1d6c9f | no | 0/4 |
+| storage/sqlstore/import.go@Store.FindProject | github.com/treporting/trace/storage/sqlstore.(*Store).FindProject | yes | f47c9f9c | yes | 4/4 |
+| storage/sqlstore/import.go@Store.FindRequirements | github.com/treporting/trace/storage/sqlstore.(*Store).FindRequirements | yes | 321a2b35 | yes | 7/8 |
+| storage/sqlstore/import.go@Store.FindSystem | github.com/treporting/trace/storage/sqlstore.(*Store).FindSystem | yes | 20fefc5c | yes | 4/4 |
 | storage/sqlstore/import.go@Store.InsertLinkArtifactBaseline | github.com/treporting/trace/storage/sqlstore.(*Store).InsertLinkArtifactBaseline | yes | a6893f07 | yes | 1/1 |
 | storage/sqlstore/import.go@Store.InsertLinkArtifactSystem | github.com/treporting/trace/storage/sqlstore.(*Store).InsertLinkArtifactSystem | yes | b3d14e05 | yes | 1/1 |
 | storage/sqlstore/import.go@Store.InsertLinkBaselineBaseline | github.com/treporting/trace/storage/sqlstore.(*Store).InsertLinkBaselineBaseline | yes | b6e177fa | yes | 1/1 |
@@ -432,13 +436,13 @@ objectcode (TOOL_35) and not edited by hand.
 | storage/sqlstore/import.go@Store.InsertLinkSystemProject | github.com/treporting/trace/storage/sqlstore.(*Store).InsertLinkSystemProject | yes | b177d5a1 | yes | 2/3 |
 | storage/sqlstore/import.go@Store.InsertLinkTestcaseTestresult | github.com/treporting/trace/storage/sqlstore.(*Store).InsertLinkTestcaseTestresult | yes | aac9a2e0 | yes | 1/1 |
 | storage/sqlstore/import.go@Store.InsertLinkTestprocedureTestcase | github.com/treporting/trace/storage/sqlstore.(*Store).InsertLinkTestprocedureTestcase | yes | 1f6186ec | yes | 2/3 |
-| storage/sqlstore/import.go@Store.ReadHeader | github.com/treporting/trace/storage/sqlstore.(*Store).ReadHeader | yes | 57223275 | yes | 7/8 |
-| storage/sqlstore/import.go@Store.TestDigests | github.com/treporting/trace/storage/sqlstore.(*Store).TestDigests | yes | 1abf72a5 | yes | 7/8 |
+| storage/sqlstore/import.go@Store.ReadHeader | github.com/treporting/trace/storage/sqlstore.(*Store).ReadHeader | yes | 54ecc221 | yes | 7/8 |
+| storage/sqlstore/import.go@Store.TestDigests | github.com/treporting/trace/storage/sqlstore.(*Store).TestDigests | yes | dda71355 | yes | 7/8 |
 | storage/sqlstore/import.go@Store.WriteArtifact | github.com/treporting/trace/storage/sqlstore.(*Store).WriteArtifact | yes | 06375596 | yes | 1/1 |
 | storage/sqlstore/import.go@Store.WriteBaseline | github.com/treporting/trace/storage/sqlstore.(*Store).WriteBaseline | yes | 83571786 | yes | 1/1 |
 | storage/sqlstore/import.go@Store.WriteBaselineFilters | github.com/treporting/trace/storage/sqlstore.(*Store).WriteBaselineFilters | yes | 4da13303 | no | 0/9 |
 | storage/sqlstore/import.go@Store.WriteCodeBatch | github.com/treporting/trace/storage/sqlstore.(*Store).WriteCodeBatch | yes | 3d001b46 | yes | 3/4 |
-| storage/sqlstore/import.go@Store.WriteComponent | github.com/treporting/trace/storage/sqlstore.(*Store).WriteComponent | yes | a2bd6c00 | no | 0/1 |
+| storage/sqlstore/import.go@Store.WriteComponent | github.com/treporting/trace/storage/sqlstore.(*Store).WriteComponent | yes | a2bd6c00 | yes | 1/1 |
 | storage/sqlstore/import.go@Store.WriteHazardBatch | github.com/treporting/trace/storage/sqlstore.(*Store).WriteHazardBatch | yes | 9f17d755 | yes | 3/4 |
 | storage/sqlstore/import.go@Store.WriteHeader | github.com/treporting/trace/storage/sqlstore.(*Store).WriteHeader | yes | f4f665fd | yes | 6/7 |
 | storage/sqlstore/import.go@Store.WriteProject | github.com/treporting/trace/storage/sqlstore.(*Store).WriteProject | yes | 0fcae275 | yes | 1/1 |
@@ -466,6 +470,7 @@ objectcode (TOOL_35) and not edited by hand.
 | storage/sqlstore/read.go@Store.targetsOf | - | no | - | yes | 2/2 |
 | storage/sqlstore/read.go@and | - | no | - | yes | 4/4 |
 | storage/sqlstore/read.go@list | github.com/treporting/trace/storage/sqlstore.list | yes | aa05732b | yes | 6/6 |
+| storage/sqlstore/release.go@Store.DeleteRelease | github.com/treporting/trace/storage/sqlstore.(*Store).DeleteRelease | yes | fc95deb0 | yes | 47/55 |
 | storage/sqlstore/source.go@Source.Artifacts | - | no | - | yes | 3/4 |
 | storage/sqlstore/source.go@Source.Baselines | - | no | - | yes | 3/4 |
 | storage/sqlstore/source.go@Source.Components | - | no | - | yes | 3/4 |
@@ -511,7 +516,7 @@ objectcode (TOOL_35) and not edited by hand.
 | storage/states.go@inRelease.testcase | - | no | - | yes | 6/7 |
 | storage/states.go@inRelease.testresult | - | no | - | yes | 5/7 |
 | storage/states.go@testcaseColumnOf | - | no | - | yes | 8/9 |
-| storage/synthetic_file.go@SyntheticDataModel.Read | github.com/treporting/trace/storage.(*SyntheticDataModel).Read | yes | c5ba70e2 | yes | 25/28 |
+| storage/synthetic_file.go@SyntheticDataModel.Read | github.com/treporting/trace/storage.(*SyntheticDataModel).Read | yes | 600e71cb | yes | 25/28 |
 | storage/synthetic_file.go@SyntheticDataModel.Write | github.com/treporting/trace/storage.SyntheticDataModel.Write | yes | b9d362ea | yes | 34/37 |
 | storage/synthetic_file.go@fileDecoder.read | github.com/treporting/trace/storage.(*fileDecoder).read | yes | 730d3726 | yes | 23/52 |
 | storage/synthetic_file.go@fileEncoder.find | github.com/treporting/trace/storage.(*fileEncoder).find | yes | f29a34dd | yes | 14/18 |
@@ -618,7 +623,7 @@ objectcode (TOOL_35) and not edited by hand.
 | storage/write.go@Storage.WriteHeaderColumn | github.com/treporting/trace/storage.(*Storage).WriteHeaderColumn | yes | 7283098d | no | 0/5 |
 | storage/write.go@Storage.WriteNormativeBatch | github.com/treporting/trace/storage.(*Storage).WriteNormativeBatch | yes | d5bb81f0 | no | 0/3 |
 | storage/write.go@Storage.WriteProject | github.com/treporting/trace/storage.(*Storage).WriteProject | yes | 2d9c1b04 | no | 0/5 |
-| storage/write.go@Storage.WriteRequirement | github.com/treporting/trace/storage.(*Storage).WriteRequirement | yes | 8d28609b | no | 0/6 |
+| storage/write.go@Storage.WriteRequirement | github.com/treporting/trace/storage.(*Storage).WriteRequirement | yes | 94848d32 | no | 0/6 |
 | storage/write.go@Storage.WriteRequirementBatch | github.com/treporting/trace/storage.(*Storage).WriteRequirementBatch | yes | d6db442a | no | 0/3 |
 | storage/write.go@Storage.WriteSystem | github.com/treporting/trace/storage.(*Storage).WriteSystem | yes | 1802fc39 | no | 0/5 |
 | storage/write.go@Storage.WriteTestcase | github.com/treporting/trace/storage.(*Storage).WriteTestcase | yes | 6ce28e82 | no | 0/8 |
@@ -635,7 +640,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## mcp-trace
 
 - Binary: mcp-trace (mcp/cmd/mcp-trace)
-- Go go1.25.0, linux/amd64, commit 60f4df1
+- Go go1.25.0, linux/amd64, commit 45ec9ad
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -684,7 +689,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## reporter-trace
 
 - Binary: reporter-trace (reporter/cmd/reporter-trace)
-- Go go1.25.0, linux/amd64, commit 60f4df1
+- Go go1.25.0, linux/amd64, commit 45ec9ad
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -938,7 +943,7 @@ objectcode (TOOL_35) and not edited by hand.
 | reporter/routers/import.go@refusal.Error | github.com/treporting/trace/reporter/routers.(*refusal).Error | yes | d411b6fa | no | 0/1 |
 | reporter/routers/import.go@testsOf | - | no | - | yes | 6/6 |
 | reporter/routers/import.go@withStore | github.com/treporting/trace/reporter/routers.withStore | yes | 86c46dc5 | yes | 13/15 |
-| reporter/routers/import.go@writeHead | github.com/treporting/trace/reporter/routers.writeHead | yes | 345df7d2 | yes | 8/9 |
+| reporter/routers/import.go@writeHead | github.com/treporting/trace/reporter/routers.writeHead | yes | 97ca2d23 | yes | 8/9 |
 | reporter/routers/import.go@written | github.com/treporting/trace/reporter/routers.written | yes | 800fb299 | yes | 7/7 |
 | reporter/routers/import_routes.go@DeleteImportArtifacts | github.com/treporting/trace/reporter/routers.DeleteImportArtifacts | yes | 8b3ad174 | no | 0/2 |
 | reporter/routers/import_routes.go@DeleteImportBaselines | github.com/treporting/trace/reporter/routers.DeleteImportBaselines | yes | 27b7c0d6 | no | 0/2 |
@@ -947,11 +952,11 @@ objectcode (TOOL_35) and not edited by hand.
 | reporter/routers/import_routes.go@DeleteImportHazards | github.com/treporting/trace/reporter/routers.DeleteImportHazards | yes | 8ffc30ba | yes | 2/2 |
 | reporter/routers/import_routes.go@DeleteImportHead | github.com/treporting/trace/reporter/routers.DeleteImportHead | yes | 8e96fd8d | no | 0/2 |
 | reporter/routers/import_routes.go@DeleteImportProjects | github.com/treporting/trace/reporter/routers.DeleteImportProjects | yes | f1e88c9d | no | 0/2 |
-| reporter/routers/import_routes.go@DeleteImportRequirements | github.com/treporting/trace/reporter/routers.DeleteImportRequirements | yes | e0bd3644 | yes | 2/2 |
-| reporter/routers/import_routes.go@DeleteImportSystems | github.com/treporting/trace/reporter/routers.DeleteImportSystems | yes | 4672068a | no | 0/2 |
-| reporter/routers/import_routes.go@DeleteImportTestcases | github.com/treporting/trace/reporter/routers.DeleteImportTestcases | yes | 57800ea3 | no | 0/2 |
-| reporter/routers/import_routes.go@DeleteImportTestprocedures | github.com/treporting/trace/reporter/routers.DeleteImportTestprocedures | yes | b4030d1e | yes | 2/2 |
-| reporter/routers/import_routes.go@DeleteImportTestresults | github.com/treporting/trace/reporter/routers.DeleteImportTestresults | yes | 54f3e2cc | no | 0/2 |
+| reporter/routers/import_routes.go@DeleteImportRequirements | github.com/treporting/trace/reporter/routers.DeleteImportRequirements | yes | d695c51e | yes | 2/2 |
+| reporter/routers/import_routes.go@DeleteImportSystems | github.com/treporting/trace/reporter/routers.DeleteImportSystems | yes | ed24f4e7 | no | 0/2 |
+| reporter/routers/import_routes.go@DeleteImportTestcases | github.com/treporting/trace/reporter/routers.DeleteImportTestcases | yes | 73072975 | no | 0/2 |
+| reporter/routers/import_routes.go@DeleteImportTestprocedures | github.com/treporting/trace/reporter/routers.DeleteImportTestprocedures | yes | 7b4f50a2 | yes | 2/2 |
+| reporter/routers/import_routes.go@DeleteImportTestresults | github.com/treporting/trace/reporter/routers.DeleteImportTestresults | yes | 4c6b50ec | no | 0/2 |
 | reporter/routers/import_routes.go@FindImportArtifacts | github.com/treporting/trace/reporter/routers.FindImportArtifacts | yes | 4bc5332f | yes | 3/3 |
 | reporter/routers/import_routes.go@FindImportBaselines | github.com/treporting/trace/reporter/routers.FindImportBaselines | yes | ed0ead77 | yes | 3/3 |
 | reporter/routers/import_routes.go@FindImportCode | github.com/treporting/trace/reporter/routers.FindImportCode | yes | f5a40328 | yes | 6/6 |
@@ -1203,8 +1208,8 @@ objectcode (TOOL_35) and not edited by hand.
 | storage/procedures.go@containsResult | - | no | - | yes | 4/4 |
 | storage/procedures.go@containsTest | - | no | - | yes | 4/4 |
 | storage/procedures.go@sameStream | - | no | - | yes | 1/1 |
-| storage/read.go@Storage.ReadRequirementByOPBN | github.com/treporting/trace/storage.(*Storage).ReadRequirementByOPBN | yes | b5a1d59c | no | 0/10 |
-| storage/read.go@Storage.ReadTestcaseByOPBN | github.com/treporting/trace/storage.(*Storage).ReadTestcaseByOPBN | yes | aa873672 | no | 0/10 |
+| storage/read.go@Storage.ReadRequirementByOPBN | github.com/treporting/trace/storage.(*Storage).ReadRequirementByOPBN | yes | a5222216 | no | 0/10 |
+| storage/read.go@Storage.ReadTestcaseByOPBN | github.com/treporting/trace/storage.(*Storage).ReadTestcaseByOPBN | yes | 3ec9baae | no | 0/10 |
 | storage/read_narrow.go@PerLibraryLevels | github.com/treporting/trace/storage.PerLibraryLevels | yes | 219e68d7 | yes | 6/6 |
 | storage/read_narrow.go@ReadScope.libraryFilter | github.com/treporting/trace/storage.ReadScope.libraryFilter | yes | 0fc11e52 | yes | 10/11 |
 | storage/read_narrow.go@ReadScope.where | github.com/treporting/trace/storage.ReadScope.where | yes | 0376bdba | yes | 9/16 |
@@ -1224,9 +1229,10 @@ objectcode (TOOL_35) and not edited by hand.
 | storage/read_narrow.go@sortTestresults | - | no | - | yes | 2/2 |
 | storage/read_narrow.go@typesOfKind | - | no | - | yes | 8/8 |
 | storage/read_synthetic.go@HierarchyOf | - | no | - | yes | 1/1 |
-| storage/read_synthetic.go@Storage.ReadSyntheticData | github.com/treporting/trace/storage.(*Storage).ReadSyntheticData | yes | 3f09cfa0 | no | 0/35 |
-| storage/read_synthetic.go@Storage.hangLinks | github.com/treporting/trace/storage.(*Storage).hangLinks | yes | 80a0babb | no | 0/122 |
+| storage/read_synthetic.go@Storage.ReadSyntheticData | github.com/treporting/trace/storage.(*Storage).ReadSyntheticData | yes | cf026490 | no | 0/35 |
+| storage/read_synthetic.go@Storage.hangLinks | github.com/treporting/trace/storage.(*Storage).hangLinks | yes | 75770b23 | no | 0/122 |
 | storage/read_synthetic.go@hierarchyOf | github.com/treporting/trace/storage.hierarchyOf | yes | 6d82d9f5 | yes | 72/73 |
+| storage/release.go@Storage.DeleteRelease | github.com/treporting/trace/storage.(*Storage).DeleteRelease | yes | c60e3f91 | no | 0/51 |
 | storage/revisions.go@RunsPerTestcase | - | no | - | yes | 3/3 |
 | storage/source.go@DataIsPending | - | no | - | yes | 1/1 |
 | storage/source.go@Memory.Artifacts | github.com/treporting/trace/storage.Memory.Artifacts | yes | e860179e | yes | 5/5 |
@@ -1244,7 +1250,7 @@ objectcode (TOOL_35) and not edited by hand.
 | storage/source.go@ReadError.Error | github.com/treporting/trace/storage.(*ReadError).Error | yes | 3fb0d1cb | yes | 1/1 |
 | storage/source.go@ReadError.Unwrap | github.com/treporting/trace/storage.(*ReadError).Unwrap | yes | d411b6fa | no | 0/1 |
 | storage/source.go@SetDataPending | - | no | - | yes | 1/1 |
-| storage/sqlstore/import.go@Store.CodeDigests | github.com/treporting/trace/storage/sqlstore.(*Store).CodeDigests | yes | 4a1d4c32 | yes | 6/7 |
+| storage/sqlstore/import.go@Store.CodeDigests | github.com/treporting/trace/storage/sqlstore.(*Store).CodeDigests | yes | ff1c10ae | yes | 6/7 |
 | storage/sqlstore/import.go@Store.DeleteArtifact | github.com/treporting/trace/storage/sqlstore.(*Store).DeleteArtifact | yes | 3d1c86f2 | no | 0/1 |
 | storage/sqlstore/import.go@Store.DeleteBaseline | github.com/treporting/trace/storage/sqlstore.(*Store).DeleteBaseline | yes | d0aaa63a | no | 0/1 |
 | storage/sqlstore/import.go@Store.DeleteCode | github.com/treporting/trace/storage/sqlstore.(*Store).DeleteCode | yes | ddf3df6b | yes | 1/1 |
@@ -1258,11 +1264,11 @@ objectcode (TOOL_35) and not edited by hand.
 | storage/sqlstore/import.go@Store.DeleteTestprocedure | github.com/treporting/trace/storage/sqlstore.(*Store).DeleteTestprocedure | yes | d9e3f25e | yes | 1/1 |
 | storage/sqlstore/import.go@Store.DeleteTestresult | github.com/treporting/trace/storage/sqlstore.(*Store).DeleteTestresult | yes | ea5bd8b3 | no | 0/1 |
 | storage/sqlstore/import.go@Store.Find | github.com/treporting/trace/storage/sqlstore.(*Store).Find | yes | b367fae0 | yes | 19/23 |
-| storage/sqlstore/import.go@Store.FindBaseline | github.com/treporting/trace/storage/sqlstore.(*Store).FindBaseline | yes | db8cede2 | yes | 4/4 |
-| storage/sqlstore/import.go@Store.FindComponent | github.com/treporting/trace/storage/sqlstore.(*Store).FindComponent | yes | 4478d5ab | no | 0/4 |
-| storage/sqlstore/import.go@Store.FindProject | github.com/treporting/trace/storage/sqlstore.(*Store).FindProject | yes | 0d799e57 | yes | 4/4 |
-| storage/sqlstore/import.go@Store.FindRequirements | github.com/treporting/trace/storage/sqlstore.(*Store).FindRequirements | yes | 716a03f6 | yes | 7/8 |
-| storage/sqlstore/import.go@Store.FindSystem | github.com/treporting/trace/storage/sqlstore.(*Store).FindSystem | yes | 7bca35e3 | yes | 3/4 |
+| storage/sqlstore/import.go@Store.FindBaseline | github.com/treporting/trace/storage/sqlstore.(*Store).FindBaseline | yes | 6f1bdafe | yes | 4/4 |
+| storage/sqlstore/import.go@Store.FindComponent | github.com/treporting/trace/storage/sqlstore.(*Store).FindComponent | yes | de1d6c9f | no | 0/4 |
+| storage/sqlstore/import.go@Store.FindProject | github.com/treporting/trace/storage/sqlstore.(*Store).FindProject | yes | f47c9f9c | yes | 4/4 |
+| storage/sqlstore/import.go@Store.FindRequirements | github.com/treporting/trace/storage/sqlstore.(*Store).FindRequirements | yes | 321a2b35 | yes | 7/8 |
+| storage/sqlstore/import.go@Store.FindSystem | github.com/treporting/trace/storage/sqlstore.(*Store).FindSystem | yes | 20fefc5c | yes | 4/4 |
 | storage/sqlstore/import.go@Store.InsertLinkArtifactBaseline | github.com/treporting/trace/storage/sqlstore.(*Store).InsertLinkArtifactBaseline | yes | a6893f07 | yes | 1/1 |
 | storage/sqlstore/import.go@Store.InsertLinkArtifactSystem | github.com/treporting/trace/storage/sqlstore.(*Store).InsertLinkArtifactSystem | yes | b3d14e05 | yes | 1/1 |
 | storage/sqlstore/import.go@Store.InsertLinkBaselineBaseline | github.com/treporting/trace/storage/sqlstore.(*Store).InsertLinkBaselineBaseline | yes | b6e177fa | yes | 1/1 |
@@ -1277,13 +1283,13 @@ objectcode (TOOL_35) and not edited by hand.
 | storage/sqlstore/import.go@Store.InsertLinkSystemProject | github.com/treporting/trace/storage/sqlstore.(*Store).InsertLinkSystemProject | yes | b177d5a1 | yes | 2/3 |
 | storage/sqlstore/import.go@Store.InsertLinkTestcaseTestresult | github.com/treporting/trace/storage/sqlstore.(*Store).InsertLinkTestcaseTestresult | yes | aac9a2e0 | yes | 1/1 |
 | storage/sqlstore/import.go@Store.InsertLinkTestprocedureTestcase | github.com/treporting/trace/storage/sqlstore.(*Store).InsertLinkTestprocedureTestcase | yes | 1f6186ec | yes | 2/3 |
-| storage/sqlstore/import.go@Store.ReadHeader | github.com/treporting/trace/storage/sqlstore.(*Store).ReadHeader | yes | 57223275 | yes | 7/8 |
-| storage/sqlstore/import.go@Store.TestDigests | github.com/treporting/trace/storage/sqlstore.(*Store).TestDigests | yes | 1abf72a5 | yes | 7/8 |
+| storage/sqlstore/import.go@Store.ReadHeader | github.com/treporting/trace/storage/sqlstore.(*Store).ReadHeader | yes | 54ecc221 | yes | 7/8 |
+| storage/sqlstore/import.go@Store.TestDigests | github.com/treporting/trace/storage/sqlstore.(*Store).TestDigests | yes | dda71355 | yes | 7/8 |
 | storage/sqlstore/import.go@Store.WriteArtifact | github.com/treporting/trace/storage/sqlstore.(*Store).WriteArtifact | yes | 06375596 | yes | 1/1 |
 | storage/sqlstore/import.go@Store.WriteBaseline | github.com/treporting/trace/storage/sqlstore.(*Store).WriteBaseline | yes | 83571786 | yes | 1/1 |
 | storage/sqlstore/import.go@Store.WriteBaselineFilters | github.com/treporting/trace/storage/sqlstore.(*Store).WriteBaselineFilters | yes | 4da13303 | no | 0/9 |
 | storage/sqlstore/import.go@Store.WriteCodeBatch | github.com/treporting/trace/storage/sqlstore.(*Store).WriteCodeBatch | yes | 3d001b46 | yes | 3/4 |
-| storage/sqlstore/import.go@Store.WriteComponent | github.com/treporting/trace/storage/sqlstore.(*Store).WriteComponent | yes | a2bd6c00 | no | 0/1 |
+| storage/sqlstore/import.go@Store.WriteComponent | github.com/treporting/trace/storage/sqlstore.(*Store).WriteComponent | yes | a2bd6c00 | yes | 1/1 |
 | storage/sqlstore/import.go@Store.WriteHazardBatch | github.com/treporting/trace/storage/sqlstore.(*Store).WriteHazardBatch | yes | 9f17d755 | yes | 3/4 |
 | storage/sqlstore/import.go@Store.WriteHeader | github.com/treporting/trace/storage/sqlstore.(*Store).WriteHeader | yes | f4f665fd | yes | 6/7 |
 | storage/sqlstore/import.go@Store.WriteProject | github.com/treporting/trace/storage/sqlstore.(*Store).WriteProject | yes | 0fcae275 | yes | 1/1 |
@@ -1311,18 +1317,19 @@ objectcode (TOOL_35) and not edited by hand.
 | storage/sqlstore/read.go@Store.targetsOf | - | no | - | yes | 2/2 |
 | storage/sqlstore/read.go@and | - | no | - | yes | 4/4 |
 | storage/sqlstore/read.go@list | github.com/treporting/trace/storage/sqlstore.list | yes | 9de3b7d1 | yes | 6/6 |
+| storage/sqlstore/release.go@Store.DeleteRelease | github.com/treporting/trace/storage/sqlstore.(*Store).DeleteRelease | yes | fc95deb0 | yes | 47/55 |
 | storage/sqlstore/source.go@Source.Artifacts | github.com/treporting/trace/storage/sqlstore.Source.Artifacts | yes | af3fb045 | yes | 3/4 |
 | storage/sqlstore/source.go@Source.Baselines | github.com/treporting/trace/storage/sqlstore.Source.Baselines | yes | ede4a464 | yes | 3/4 |
 | storage/sqlstore/source.go@Source.Components | github.com/treporting/trace/storage/sqlstore.Source.Components | yes | 2f303d0f | yes | 3/4 |
 | storage/sqlstore/source.go@Source.Counts | github.com/treporting/trace/storage/sqlstore.Source.Counts | yes | 8aa31103 | yes | 12/14 |
 | storage/sqlstore/source.go@Source.Describe | github.com/treporting/trace/storage/sqlstore.Source.Describe | yes | da7125ef | yes | 1/1 |
 | storage/sqlstore/source.go@Source.Hazards | github.com/treporting/trace/storage/sqlstore.Source.Hazards | yes | d709d7e8 | yes | 16/18 |
-| storage/sqlstore/source.go@Source.Header | github.com/treporting/trace/storage/sqlstore.Source.Header | yes | c23d5e89 | yes | 10/11 |
+| storage/sqlstore/source.go@Source.Header | github.com/treporting/trace/storage/sqlstore.Source.Header | yes | cbd62d84 | yes | 10/11 |
 | storage/sqlstore/source.go@Source.Hierarchy | github.com/treporting/trace/storage/sqlstore.Source.Hierarchy | yes | d1bc49aa | yes | 4/5 |
 | storage/sqlstore/source.go@Source.LevelCounts | github.com/treporting/trace/storage/sqlstore.Source.LevelCounts | yes | f31787ac | yes | 9/11 |
 | storage/sqlstore/source.go@Source.Normatives | github.com/treporting/trace/storage/sqlstore.Source.Normatives | yes | a8b977a2 | yes | 7/9 |
 | storage/sqlstore/source.go@Source.Projects | github.com/treporting/trace/storage/sqlstore.Source.Projects | yes | eb60bb0c | yes | 3/4 |
-| storage/sqlstore/source.go@Source.Roots | github.com/treporting/trace/storage/sqlstore.Source.Roots | yes | 506056f1 | yes | 9/12 |
+| storage/sqlstore/source.go@Source.Roots | github.com/treporting/trace/storage/sqlstore.Source.Roots | yes | ef438018 | yes | 9/12 |
 | storage/sqlstore/source.go@Source.ScopedReduced | github.com/treporting/trace/storage/sqlstore.Source.ScopedReduced | yes | 54cd5722 | yes | 5/7 |
 | storage/sqlstore/source.go@Source.Systems | github.com/treporting/trace/storage/sqlstore.Source.Systems | yes | 03bf228d | yes | 3/4 |
 | storage/sqlstore/source.go@Source.Tree | github.com/treporting/trace/storage/sqlstore.Source.Tree | yes | fbe73fdb | yes | 16/18 |
@@ -1356,7 +1363,7 @@ objectcode (TOOL_35) and not edited by hand.
 | storage/states.go@inRelease.testcase | github.com/treporting/trace/storage.inRelease.testcase | yes | 85aa3d4f | yes | 6/7 |
 | storage/states.go@inRelease.testresult | github.com/treporting/trace/storage.inRelease.testresult | yes | 95657264 | yes | 5/7 |
 | storage/states.go@testcaseColumnOf | github.com/treporting/trace/storage.testcaseColumnOf | yes | 64c5ab9d | yes | 8/9 |
-| storage/synthetic_file.go@SyntheticDataModel.Read | github.com/treporting/trace/storage.(*SyntheticDataModel).Read | yes | c5ba70e2 | yes | 25/28 |
+| storage/synthetic_file.go@SyntheticDataModel.Read | github.com/treporting/trace/storage.(*SyntheticDataModel).Read | yes | 600e71cb | yes | 25/28 |
 | storage/synthetic_file.go@SyntheticDataModel.Write | github.com/treporting/trace/storage.SyntheticDataModel.Write | yes | b9d362ea | yes | 34/37 |
 | storage/synthetic_file.go@fileDecoder.read | github.com/treporting/trace/storage.(*fileDecoder).read | yes | 730d3726 | yes | 23/52 |
 | storage/synthetic_file.go@fileEncoder.find | github.com/treporting/trace/storage.(*fileEncoder).find | yes | f29a34dd | yes | 14/18 |
@@ -1366,7 +1373,7 @@ objectcode (TOOL_35) and not edited by hand.
 | storage/synthetic_file.go@sticky.bytes | - | no | - | yes | 1/1 |
 | storage/synthetic_file.go@sticky.char | - | no | - | yes | 1/1 |
 | storage/synthetic_file.go@sticky.str | - | no | - | yes | 1/1 |
-| storage/trace.go@FilterOnState | github.com/treporting/trace/storage.FilterOnState | yes | 59e4fbba | yes | 24/24 |
+| storage/trace.go@FilterOnState | github.com/treporting/trace/storage.FilterOnState | yes | fe9406bd | yes | 24/24 |
 | storage/trace.go@FilterTrace.Covers | github.com/treporting/trace/storage.FilterTrace.Covers | yes | 17d852fb | yes | 1/1 |
 | storage/trace.go@FilterTrace.HoldsLibrary | github.com/treporting/trace/storage.FilterTrace.HoldsLibrary | yes | d89d9782 | yes | 2/2 |
 | storage/trace.go@FilterTrace.LibrariesOf | github.com/treporting/trace/storage.FilterTrace.LibrariesOf | yes | 39ca2d14 | yes | 4/4 |
@@ -1463,7 +1470,7 @@ objectcode (TOOL_35) and not edited by hand.
 | storage/write.go@Storage.WriteHeaderColumn | github.com/treporting/trace/storage.(*Storage).WriteHeaderColumn | yes | 7283098d | no | 0/5 |
 | storage/write.go@Storage.WriteNormativeBatch | github.com/treporting/trace/storage.(*Storage).WriteNormativeBatch | yes | d5bb81f0 | no | 0/3 |
 | storage/write.go@Storage.WriteProject | github.com/treporting/trace/storage.(*Storage).WriteProject | yes | 2d9c1b04 | no | 0/5 |
-| storage/write.go@Storage.WriteRequirement | github.com/treporting/trace/storage.(*Storage).WriteRequirement | yes | dff3df97 | no | 0/6 |
+| storage/write.go@Storage.WriteRequirement | github.com/treporting/trace/storage.(*Storage).WriteRequirement | yes | 6494b1b4 | no | 0/6 |
 | storage/write.go@Storage.WriteRequirementBatch | github.com/treporting/trace/storage.(*Storage).WriteRequirementBatch | yes | d6db442a | no | 0/3 |
 | storage/write.go@Storage.WriteSystem | github.com/treporting/trace/storage.(*Storage).WriteSystem | yes | 1802fc39 | no | 0/5 |
 | storage/write.go@Storage.WriteTestcase | github.com/treporting/trace/storage.(*Storage).WriteTestcase | yes | 6ce28e82 | no | 0/8 |
@@ -1480,7 +1487,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## swaggerkeys
 
 - Binary: swaggerkeys (reporter/cmd/swaggerkeys)
-- Go go1.25.0, linux/amd64, commit 60f4df1
+- Go go1.25.0, linux/amd64, commit 45ec9ad
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -1506,7 +1513,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## gelinserts
 
 - Binary: gelinserts (storage/cmd/gelinserts)
-- Go go1.25.0, linux/amd64, commit 60f4df1
+- Go go1.25.0, linux/amd64, commit 45ec9ad
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -1522,7 +1529,7 @@ objectcode (TOOL_35) and not edited by hand.
 ## maturity.js
 
 - Bundle: maturity.js (viewer)
-- node v24.22.3, webpack 5.111.1, vite 8.3.4, @babel/core 7.29.7, terser 5.51.2, configuration 567f7243, commit 60f4df1
+- node v24.22.3, webpack 5.111.1, vite 8.3.4, @babel/core 7.29.7, terser 5.51.2, configuration 567f7243, commit 45ec9ad
 
 No source map: maturity.js.map is not there.
 
@@ -1531,3 +1538,4 @@ No source map: maturity.js.map is not there.
 | Version | Date | Change | Reason | By |
 |---|---|---|---|---|
 | 1.1.1 | 2026-12-15 | P051.0 | #252 | objectcode 43c5439 |
+| 2.1.1 | 2026-12-16 | P051.1 | #286 | objectcode 5495d6f |

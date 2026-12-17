@@ -5,12 +5,14 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 
 ## Test environment
 
-- Label: P051.0
-- Commit: 60f4df1
-- Date: 2026-12-15
+- Label: P051.1
+- Commit: 45ec9ad
+- Date: 2026-12-16
 - Operating system: linux/amd64
-- Runner: GitHub Actions 1000015216
+- Runner: GitHub Actions 1000015484
 - Go go1.25.0
+- Node v24.22.3
+- Vitest 5.0.3
 
 ## Original data
 
@@ -18,6 +20,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 |---|---|---|
 | root-integration.xml | `gotestsum --junitfile root-integration.xml -- -race -timeout 90m -tags integration -coverpkg=./... -coverprofile=/home/runner/work/_temp/coverage/root-integration.out ./...` | - |
 | root-unit.xml | `gotestsum --junitfile root-unit.xml -- -race -timeout 90m -coverpkg=./... -coverprofile=/home/runner/work/_temp/coverage/root-unit.out ./...` | - |
+| viewer-vitest.xml | `cd viewer && npm test -- --reporter=default --reporter=junit --outputFile.junit=viewer-vitest.xml --coverage --coverage.reporter=json --coverage.reportsDirectory=/home/runner/work/_temp/coverage/viewer` | - |
 
 ## Test specification
 
@@ -131,6 +134,47 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 
 | Requirement | Test case | Test procedure | Verdict |
 |---|---|---|---|
+| SR_19@1.1.1 | TC_56@1.1.1 | Test_instructions_sayWhereTheViewerIs | passed |
+| SR_19@1.1.1 | TC_57@1.1.1 | Test_instructions_sayWhereTheViewerIs | passed |
+| SR_2@1.3.1 | TC_4@1.2.1 | Test_projects_needsNoProject | passed |
+| SR_7@1.3.1 | TC_27@1.2.1 | Test_systems | passed |
+| SR_17@1.1.1 | TC_54@1.1.1 | Test_version | passed |
+| SR_6@1.3.1 | TC_24@2.1.1 | Test_baselines_refusesAnUnknownProject | passed |
+| SR_2@1.3.1 | TC_6@1.2.1 | Test_artifacts_answersTheLatestBaselineByDefault | passed |
+| SR_5@1.2.1 | TC_18@1.1.1 | Test_artifacts_answersTheLatestBaselineByDefault | passed |
+| SR_7@1.3.1 | TC_27@1.2.1 | Test_artifacts_sendTheProcess | passed |
+| SR_5@1.2.1 | TC_18@1.1.1 | Test_artifacts_namesTheSubsystemTheReporterChose | passed |
+| SR_3@1.2.1 | TC_10@1.2.1 | Test_artifacts_namedBaselineAndLimit | passed |
+| SR_15@1.2.1 | TC_13@1.2.1 | Test_artifacts_namedBaselineAndLimit | passed |
+| SR_2@1.3.1 | TC_7@1.2.1 | Test_artifacts_saysWhenNoArtifactCarriesTheBaseline | passed |
+| SR_13@1.3.1 | TC_45@2.1.1 | Test_reporterError_isHandedOn | passed |
+| SR_13@1.3.1 | TC_47@2.1.1 | Test_reporterError_isHandedOn | passed |
+| SR_14@2.1.1 | TC_49@2.1.1 | Test_parseOptions | passed |
+| SR_14@2.1.1 | TC_50@3.1.1 | Test_parseOptions | passed |
+| SR_18@1.1.1 | TC_55@1.1.1 | Test_http_answersLikeStdio | passed |
+| SR_2@1.3.1 | TC_5@1.2.1 | Test_maturity_choosesAsTheViewerDoes | passed |
+| SR_5@1.2.1 | TC_18@1.1.1 | Test_maturity_choosesAsTheViewerDoes | passed |
+| SR_6@1.3.1 | TC_20@1.2.1 | Test_maturity_choosesAsTheViewerDoes | passed |
+| SR_8@1.3.1 | TC_30@1.2.1 | Test_maturity_choosesAsTheViewerDoes | passed |
+| SR_8@1.3.1 | TC_32@1.2.1 | Test_maturity_choosesAsTheViewerDoes | passed |
+| SR_9@1.3.1 | TC_35@1.2.1 | Test_maturity_choosesAsTheViewerDoes | passed |
+| SR_9@1.3.1 | TC_33@1.2.1 | Test_maturity_namedLevelPlatformAndFilters | passed |
+| SR_6@1.3.1 | TC_24@2.1.1 | Test_maturity_refusesWhatTheProjectDoesNotHave | passed |
+| SR_9@1.3.1 | TC_36@2.1.1 | Test_maturity_refusesWhatTheProjectDoesNotHave | passed |
+| SR_1@1.2.1 | TC_2@1.2.1 | Test_requirements_tableIsOneBaseline | passed |
+| SR_2@1.3.1 | TC_5@1.2.1 | Test_requirements_tableIsOneBaseline | passed |
+| SR_9@1.3.1 | TC_33@1.2.1 | Test_requirements_tableIsOneBaseline | passed |
+| SR_2@1.3.1 | TC_7@1.2.1 | Test_requirements_oneRequirement | passed |
+| SR_1@1.2.1 | TC_3@2.1.1 | Test_requirements_chartIsOverTheReleases | passed |
+| SR_9@1.3.1 | TC_34@1.2.1 | Test_tests_askTheTestColumnOfTheLevel | passed |
+| SR_10@1.3.1 | TC_37@1.2.1 | Test_code_asksTheColumnOfTheKind | passed |
+| SR_6@1.3.1 | TC_22@1.2.1 | Test_components_ofTheChosenSubsystemOfARelease | passed |
+| SR_11@1.3.1 | TC_39@1.2.1 | Test_requirementsAndTests_aboveOnlyWhereNamed | passed |
+| SR_11@1.3.1 | TC_40@1.2.1 | Test_requirementsAndTests_aboveOnlyWhereNamed | passed |
+| SR_11@1.3.1 | TC_41@2.1.1 | Test_requirementsAndTests_aboveOnlyWhereNamed | passed |
+| SR_12@1.3.1 | TC_42@1.2.1 | Test_requirementsTestsAndCode_keysOnlyWhereNamed | passed |
+| SR_12@1.3.1 | TC_43@1.2.1 | Test_requirementsTestsAndCode_keysOnlyWhereNamed | passed |
+| SR_12@1.3.1 | TC_44@2.1.1 | Test_requirementsTestsAndCode_keysOnlyWhereNamed | passed |
 
 ## Deviations
 
@@ -165,50 +209,10 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_16@2.1.1 | TC_51@2.2.1 | draft | - | - |
 | SR_14@1.2.1 | TC_52@1.1.1 | obsolete | - | - |
 | SR_16@2.1.1 | TC_53@1.2.1 | draft | - | - |
-| SR_19@1.1.1 | TC_56@1.1.1 | approved | Test_instructions_sayWhereTheViewerIs | no test result |
-| SR_19@1.1.1 | TC_57@1.1.1 | approved | Test_instructions_sayWhereTheViewerIs | no test result |
-| SR_2@1.3.1 | TC_4@1.2.1 | approved | Test_projects_needsNoProject | no test result |
-| SR_7@1.3.1 | TC_27@1.2.1 | approved | Test_systems | no test result |
-| SR_17@1.1.1 | TC_54@1.1.1 | approved | Test_version | no test result |
-| SR_6@1.3.1 | TC_24@2.1.1 | approved | Test_baselines_refusesAnUnknownProject | no test result |
-| SR_2@1.3.1 | TC_6@1.2.1 | approved | Test_artifacts_answersTheLatestBaselineByDefault | no test result |
-| SR_5@1.2.1 | TC_18@1.1.1 | approved | Test_artifacts_answersTheLatestBaselineByDefault | no test result |
-| SR_7@1.3.1 | TC_27@1.2.1 | approved | Test_artifacts_sendTheProcess | no test result |
-| SR_5@1.2.1 | TC_18@1.1.1 | approved | Test_artifacts_namesTheSubsystemTheReporterChose | no test result |
-| SR_3@1.2.1 | TC_10@1.2.1 | approved | Test_artifacts_namedBaselineAndLimit | no test result |
-| SR_15@1.2.1 | TC_13@1.2.1 | approved | Test_artifacts_namedBaselineAndLimit | no test result |
-| SR_2@1.3.1 | TC_7@1.2.1 | approved | Test_artifacts_saysWhenNoArtifactCarriesTheBaseline | no test result |
-| SR_13@1.3.1 | TC_45@2.1.1 | approved | Test_reporterError_isHandedOn | no test result |
-| SR_13@1.3.1 | TC_47@2.1.1 | approved | Test_reporterError_isHandedOn | no test result |
-| SR_14@2.1.1 | TC_49@2.1.1 | approved | Test_parseOptions | no test result |
-| SR_14@2.1.1 | TC_50@3.1.1 | approved | Test_parseOptions | no test result |
-| SR_18@1.1.1 | TC_55@1.1.1 | approved | Test_http_answersLikeStdio | no test result |
-| SR_2@1.3.1 | TC_5@1.2.1 | approved | Test_maturity_choosesAsTheViewerDoes | no test result |
-| SR_5@1.2.1 | TC_18@1.1.1 | approved | Test_maturity_choosesAsTheViewerDoes | no test result |
-| SR_6@1.3.1 | TC_20@1.2.1 | approved | Test_maturity_choosesAsTheViewerDoes | no test result |
-| SR_8@1.3.1 | TC_30@1.2.1 | approved | Test_maturity_choosesAsTheViewerDoes | no test result |
-| SR_8@1.3.1 | TC_32@1.2.1 | approved | Test_maturity_choosesAsTheViewerDoes | no test result |
-| SR_9@1.3.1 | TC_35@1.2.1 | approved | Test_maturity_choosesAsTheViewerDoes | no test result |
-| SR_9@1.3.1 | TC_33@1.2.1 | approved | Test_maturity_namedLevelPlatformAndFilters | no test result |
-| SR_6@1.3.1 | TC_24@2.1.1 | approved | Test_maturity_refusesWhatTheProjectDoesNotHave | no test result |
-| SR_9@1.3.1 | TC_36@2.1.1 | approved | Test_maturity_refusesWhatTheProjectDoesNotHave | no test result |
-| SR_1@1.2.1 | TC_2@1.2.1 | approved | Test_requirements_tableIsOneBaseline | no test result |
-| SR_2@1.3.1 | TC_5@1.2.1 | approved | Test_requirements_tableIsOneBaseline | no test result |
-| SR_9@1.3.1 | TC_33@1.2.1 | approved | Test_requirements_tableIsOneBaseline | no test result |
-| SR_2@1.3.1 | TC_7@1.2.1 | approved | Test_requirements_oneRequirement | no test result |
-| SR_1@1.2.1 | TC_3@2.1.1 | approved | Test_requirements_chartIsOverTheReleases | no test result |
-| SR_9@1.3.1 | TC_34@1.2.1 | approved | Test_tests_askTheTestColumnOfTheLevel | no test result |
-| SR_10@1.3.1 | TC_37@1.2.1 | approved | Test_code_asksTheColumnOfTheKind | no test result |
-| SR_6@1.3.1 | TC_22@1.2.1 | approved | Test_components_ofTheChosenSubsystemOfARelease | no test result |
-| SR_11@1.3.1 | TC_39@1.2.1 | approved | Test_requirementsAndTests_aboveOnlyWhereNamed | no test result |
-| SR_11@1.3.1 | TC_40@1.2.1 | approved | Test_requirementsAndTests_aboveOnlyWhereNamed | no test result |
-| SR_11@1.3.1 | TC_41@2.1.1 | approved | Test_requirementsAndTests_aboveOnlyWhereNamed | no test result |
-| SR_12@1.3.1 | TC_42@1.2.1 | approved | Test_requirementsTestsAndCode_keysOnlyWhereNamed | no test result |
-| SR_12@1.3.1 | TC_43@1.2.1 | approved | Test_requirementsTestsAndCode_keysOnlyWhereNamed | no test result |
-| SR_12@1.3.1 | TC_44@2.1.1 | approved | Test_requirementsTestsAndCode_keysOnlyWhereNamed | no test result |
 
 ## Change history
 
 | Version | Date | Change | Reason | By |
 |---|---|---|---|---|
 | 1.1.1 | 2026-12-15 | P051.0 | #252 | testreport 43c5439 |
+| 2.1.1 | 2026-12-16 | P051.1 | #286 | testreport 5495d6f |

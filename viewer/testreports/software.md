@@ -5,12 +5,14 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 
 ## Test environment
 
-- Label: P051.0
-- Commit: 60f4df1
-- Date: 2026-12-15
+- Label: P051.1
+- Commit: 45ec9ad
+- Date: 2026-12-16
 - Operating system: linux/amd64
-- Runner: GitHub Actions 1000015216
+- Runner: GitHub Actions 1000015484
 - Go go1.25.0
+- Node v24.22.3
+- Vitest 5.0.3
 
 ## Original data
 
@@ -18,6 +20,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 |---|---|---|
 | root-integration.xml | `gotestsum --junitfile root-integration.xml -- -race -timeout 90m -tags integration -coverpkg=./... -coverprofile=/home/runner/work/_temp/coverage/root-integration.out ./...` | - |
 | root-unit.xml | `gotestsum --junitfile root-unit.xml -- -race -timeout 90m -coverpkg=./... -coverprofile=/home/runner/work/_temp/coverage/root-unit.out ./...` | - |
+| viewer-vitest.xml | `cd viewer && npm test -- --reporter=default --reporter=junit --outputFile.junit=viewer-vitest.xml --coverage --coverage.reporter=json --coverage.reportsDirectory=/home/runner/work/_temp/coverage/viewer` | - |
 
 ## Test specification
 
@@ -368,6 +371,184 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 
 | Requirement | Test case | Test procedure | Verdict |
 |---|---|---|---|
+| SR_16@2.1.1 | TC_33@2.1.1 | hands componentsUrl the chosen library, wherever it calls it | passed |
+| SR_16@2.1.1 | TC_34@1.2.1 | resets the library to empty, not to a star | passed |
+| SR_4@1.2.1 | TC_9@1.1.1 | hands requirementsUrl the switch of the levels above, wherever it lists the keys | passed |
+| SR_56@1.2.1 | TC_95@2.1.1 | asks the reporter for the priorities and offers them in its order | passed |
+| SR_56@1.2.1 | TC_96@2.1.1 | asks the reporter for the priorities and offers them in its order | passed |
+| SR_78@3.1.1 | TC_39@3.2.1 | asks the reporter for the priorities and offers them in its order | passed |
+| SR_5@1.2.1 | TC_12@1.1.1 | hands requirementsUrl the switch of the keys, the code tab too | passed |
+| SR_33@1.2.1 | TC_66@1.1.1 | hands every url that carries the process the chosen one, wherever it calls it | passed |
+| SR_57@1.2.1 | TC_97@2.1.1 | shows the reason of a refusal in place of the view | passed |
+| SR_15@1.2.1 | TC_31@1.1.1 | offers in each list exactly what the reporter answers | passed |
+| SR_33@1.2.1 | TC_67@1.1.1 | shows the model the reporter reads with when none was chosen | passed |
+| SR_2@1.2.1 | TC_5@1.1.1 | asks for the level chosen and draws the rows answered for it | passed |
+| SR_2@1.2.1 | TC_6@1.1.1 | starts at the first requirement level of the head and shows it | passed |
+| SR_3@1.2.1 | TC_7@1.1.1 | sends the key of the column whose name was chosen | passed |
+| SR_2@1.2.1 | TC_4@2.1.1 | offers the requirement and hazard levels by name, and a test level as the level it verifies with a kind | passed |
+| SR_8@1.2.1 | TC_20@1.1.1 | counts the states of the release chosen | passed |
+| SR_11@1.2.1 | TC_24@1.1.1 | charts the states of the test cases | passed |
+| SR_11@1.2.1 | TC_25@1.1.1 | charts the states of the kind chosen, each time it is loaded | passed |
+| SR_15@1.2.1 | TC_32@1.1.1 | offers the subsystems, releases and libraries answered for the project | passed |
+| SR_23@1.2.1 | TC_48@1.1.1 | shows every filter the table and the chart of the requirements are loaded with | passed |
+| SR_25@1.2.1 | TC_53@1.1.1 | loads the table and the chart with the same narrowing after it changed | passed |
+| SR_54@1.2.1 | TC_92@1.1.1 | spins the magnifier until the answer is there | passed |
+| SR_92@1.1.1 | TC_147@1.1.1 | loads nothing on a change of a filter and says how to load | passed |
+| SR_85@2.1.1 | TC_133@1.2.1 | asks for no tree without a feature and says to choose one | passed |
+| SR_86@1.1.1 | TC_135@1.1.1 | offers no kind the head has no column for | passed |
+| SR_55@1.2.1 | TC_93@2.1.1 | asks again by itself and fills the screen once the data are there | passed |
+| SR_55@1.2.1 | TC_94@2.1.1 | asks again for the view whose answer was not there yet | passed |
+| SR_62@3.1.1 | TC_102@3.1.1 | asks every question at the host its page came from | passed |
+| SR_94@2.1.1 | TC_149@2.1.1 | names the csv of the tests tab after the tests | passed |
+| SR_26@1.2.1 | TC_54@1.1.1 | draws the rows of its table as rings, by baselines or by artifacts | passed |
+| SR_41@2.1.1 | TC_77@2.1.1 | shows every entry it was given, with its name | passed |
+| SR_41@2.1.1 | TC_77@2.1.1 | drops a row with no value | passed |
+| SR_56@1.2.1 | TC_95@2.1.1 | is red, with the glyph white against it | passed |
+| SR_56@1.2.1 | TC_95@2.1.1 | says what is wrong | passed |
+| SR_44@1.2.1 | TC_82@1.1.1 | shows each item on a line of its own, and leaves an empty list out | passed |
+| SR_36@2.1.1 | TC_71@2.1.1 | makes a row for every level the answer has | passed |
+| SR_36@2.1.1 | TC_71@2.1.1 | counts every artifact once | passed |
+| SR_36@2.1.1 | TC_71@2.1.1 | keeps the levels of one artifact | passed |
+| SR_39@1.2.1 | TC_75@1.1.1 | draws the libraries as spans in time and the releases as lines | passed |
+| SR_17@1.2.1 | TC_35@1.1.1 | shows the time of the three releases of the span chosen and not the other two | passed |
+| SR_17@1.2.1 | TC_35@1.1.1 | keeps the bar on the span chosen when the chart is drawn anew | passed |
+| SR_32@1.2.1 | TC_65@1.1.1 | stacks the open, addressed and verified clauses per release | passed |
+| SR_17@1.2.1 | TC_35@1.1.1 | shows the three releases of the span chosen and not the other two | passed |
+| SR_40@1.2.1 | TC_76@1.1.1 | draws subsystems, their components and their units as rings | passed |
+| SR_86@1.1.1 | TC_134@1.1.1 | shows the counted test case states and colours a component by its state with the rule | passed |
+| SR_85@2.1.1 | TC_131@1.2.1 | draws the requirements of a feature as a tree coloured by state | passed |
+| SR_85@2.1.1 | TC_132@2.1.1 | names the features beside a requirement that does not carry the one chosen | passed |
+| SR_40@1.2.1 | TC_76@1.1.1 | draws each rproject inside and its lprojects around it | passed |
+| SR_26@1.2.1 | TC_54@1.1.1 | counts the baselines or the artifacts of the table, an rproject with its own | passed |
+| SR_10@2.1.1 | TC_22@2.1.1 | draws a point per release with the states stacked | passed |
+| SR_10@2.1.1 | TC_23@1.2.1 | says that nothing of the level carries a state | passed |
+| SR_12@2.1.1 | TC_26@2.1.1 | shows the code states per library with its release | passed |
+| SR_93@1.1.1 | TC_148@1.1.1 | marks where the second release begins and not the first | passed |
+| SR_94@2.1.1 | TC_150@2.1.1 | names the png of the tests tab after the tests | passed |
+| SR_17@1.2.1 | TC_35@1.1.1 | shows the three baselines of the span chosen and not the other two | passed |
+| SR_17@1.2.1 | TC_36@1.1.1 | shows the one baseline of a span of one | passed |
+| SR_84@1.1.1 | TC_129@1.1.1 | shows each store with its category and a count per level | passed |
+| SR_84@1.1.1 | TC_130@1.1.1 | shows a store of one level with that level alone | passed |
+| SR_53@1.2.1 | TC_91@1.1.1 | takes the head back home when it is pressed | passed |
+| SR_24@1.2.1 | TC_50@1.1.1 | marks the filters the tab applies, and only those | passed |
+| SR_34@2.1.1 | TC_68@2.1.1 | offers the six the reporter answers, no other | passed |
+| SR_35@2.1.1 | TC_69@2.1.1 | shows each work product with its store, level, kind, revision and baseline | passed |
+| SR_35@2.1.1 | TC_70@2.1.1 | shows a work product no baseline holds, with the baseline empty | passed |
+| SR_38@1.2.1 | TC_74@1.1.1 | shows each release and library with its start and end, a library with its release | passed |
+| SR_91@1.1.1 | TC_145@1.1.1 | puts its rows in the order of the column whose header is clicked | passed |
+| SR_91@1.1.1 | TC_145@1.1.1 | keeps its rows in their order whichever header is clicked | passed |
+| SR_31@1.2.1 | TC_64@1.1.1 | heads the first columns standard and key | passed |
+| SR_81@1.1.1 | TC_62@2.1.1 | filters a row by a part of a column, numbers among them | passed |
+| SR_30@2.1.1 | TC_63@2.1.1 | shows the clauses of both standards, each with its standard, when no filter is typed | passed |
+| SR_91@1.1.1 | TC_144@1.1.1 | shows only the rows holding the text of both filters, whatever its case | passed |
+| SR_73@1.2.1 | TC_114@1.1.1 | puts the verification method second on the requirements tab | passed |
+| SR_28@2.1.1 | TC_57@2.1.1 | shows the hazards and the system side when asked for RISK+SYS | passed |
+| SR_28@2.1.1 | TC_58@2.1.1 | leaves the hazards out of SYS+SWE | passed |
+| SR_87@1.1.1 | TC_137@1.1.1 | shows the hazard columns with RISK+SYS and not with SYS | passed |
+| SR_88@1.1.1 | TC_139@1.1.1 | draws the first row the reporter sent | passed |
+| SR_6@2.1.1 | TC_14@1.2.1 | takes the first group a cell holds: red, missing, yellow, passed, approved | passed |
+| SR_6@2.1.1 | TC_15@1.2.1 | takes the first group a cell holds: red, missing, yellow, passed, approved | passed |
+| SR_6@2.1.1 | TC_16@1.2.1 | takes the first group a cell holds: red, missing, yellow, passed, approved | passed |
+| SR_6@2.1.1 | TC_121@1.1.1 | takes the first group a cell holds: red, missing, yellow, passed, approved | passed |
+| SR_83@2.1.1 | TC_124@2.1.1 | frames the level and the columns that verify it, no other | passed |
+| SR_83@2.1.1 | TC_125@1.2.1 | frames the level and the columns that verify it, no other | passed |
+| SR_83@2.1.1 | TC_124@2.1.1 | draws the frame on the header and the cells of the column | passed |
+| SR_8@1.2.1 | TC_19@1.1.1 | draws one row per feature with the counted states of each level | passed |
+| SR_9@1.2.1 | TC_21@2.1.1 | draws the maturity of three features as three groups, one per feature | passed |
+| SR_13@1.2.1 | TC_27@1.1.1 | draws one row per test case with its result and the requirement it verifies | passed |
+| SR_13@1.2.1 | TC_28@1.1.1 | shows the missing result in the row of a test case that has none | passed |
+| SR_87@1.1.1 | TC_136@1.1.1 | shows the levels the head gives the view chosen | passed |
+| SR_88@1.1.1 | TC_138@1.1.1 | leaves out a row with content on SWE levels only when SYS is chosen | passed |
+| SR_89@1.1.1 | TC_140@1.1.1 | draws one row per function with the chain the reporter answers | passed |
+| SR_90@1.1.1 | TC_142@1.1.1 | draws the summary row above and below the rows | passed |
+| SR_90@1.1.1 | TC_143@1.1.1 | keeps the summary row the reporter answers when a column filter narrows the rows | passed |
+| SR_29@2.1.1 | TC_59@2.1.1 | shows a hazard with no measure as a missing link in its column | passed |
+| SR_29@2.1.1 | TC_60@2.1.1 | shows a measure that controls no requirement as a missing link in its column | passed |
+| SR_29@2.1.1 | TC_61@2.1.1 | shows no missing link where each measure controls a requirement | passed |
+| SR_59@1.2.1 | TC_99@1.1.1 | names the requirements on the states chart of a requirement level | passed |
+| SR_59@1.2.1 | TC_99@1.1.1 | names the test cases on the states chart of a test case level | passed |
+| SR_59@1.2.1 | TC_99@1.1.1 | names the code on the states chart of the code | passed |
+| SR_59@1.2.1 | TC_99@1.1.1 | names the libraries on the baselines chart | passed |
+| SR_59@1.2.1 | TC_99@1.1.1 | names the artifacts on the artifacts chart | passed |
+| SR_59@1.2.1 | TC_99@1.1.1 | names the artifacts on the systems chart | passed |
+| SR_59@1.2.1 | TC_99@1.1.1 | names what the components chart counts | passed |
+| SR_59@1.2.1 | TC_99@1.1.1 | names the requirements on the feature tree | passed |
+| SR_59@1.2.1 | TC_99@1.1.1 | names the clauses on the compliance chart | passed |
+| SR_56@1.2.1 | TC_95@2.1.1 | says the reporter cannot be reached for a 502 and a 504 | passed |
+| SR_44@1.2.1 | TC_82@1.1.1 | says each type on a line of its own, the trace types first | passed |
+| SR_42@2.1.1 | TC_80@2.1.1 | says nothing where the api said nothing | passed |
+| SR_22@3.1.1 | TC_46@1.3.1 | keeps a selection the new list still has | passed |
+| SR_22@3.1.1 | TC_47@2.2.1 | falls back to all, not to the first entry | passed |
+| SR_22@3.1.1 | TC_47@2.2.1 | keeps all even though it is not in the list | passed |
+| SR_22@3.1.1 | TC_46@1.3.1 | keeps EMPTY, which is not all | passed |
+| SR_22@3.1.1 | TC_47@2.2.1 | answers all for a list that is not one | passed |
+| SR_23@1.2.1 | TC_49@1.1.1 | sends a star and shows a star | passed |
+| SR_22@3.1.1 | TC_46@1.3.1 | keeps the choice the new list still has | passed |
+| SR_22@3.1.1 | TC_123@2.1.1 | takes the first when the choice is gone | passed |
+| SR_28@2.1.1 | TC_58@2.1.1 | leaves the hazards out of SYS+SWE | passed |
+| SR_28@2.1.1 | TC_57@2.1.1 | shows the hazards and the system side for RISK+SYS, not the software side | passed |
+| SR_18@3.1.1 | TC_37@3.1.1 | offers every platform, then those the reporter answers, and the launches of the one chosen | passed |
+| SR_18@3.1.1 | TC_37@3.1.1 | offers every launch alone where every platform is chosen | passed |
+| SR_18@3.1.1 | TC_38@3.1.1 | holds one of the launches of another platform chosen, or every one with every platform | passed |
+| SR_22@3.1.1 | TC_123@2.1.1 | keeps a platform the new answer has, and every one otherwise | passed |
+| SR_78@3.1.1 | TC_39@3.2.1 | offers every one, then the ones the reporter answers in its order | passed |
+| SR_63@2.1.1 | TC_103@2.1.1 | writes an error and a warning each with its time and its cause | passed |
+| SR_63@2.1.1 | TC_103@2.1.1 | write to the console through log.js alone | passed |
+| SR_47@1.2.1 | TC_85@1.1.1 | hands out a picture on every tab that draws a chart | passed |
+| SR_46@1.2.1 | TC_84@1.1.1 | hands out a csv in the table view of every tab that has one | passed |
+| SR_47@1.2.1 | TC_85@1.1.1 | hands out their picture in the chart view | passed |
+| SR_46@1.2.1 | TC_84@1.1.1 | hands out the csv of projects in the table view and its picture in the chart view | passed |
+| SR_46@1.2.1 | TC_84@1.1.1 | hands out both on testcases | passed |
+| SR_47@1.2.1 | TC_85@1.1.1 | hands out both on testcases | passed |
+| SR_24@1.2.1 | TC_51@1.1.1 | in the requirements and tests tables, every one and the view | passed |
+| SR_24@1.2.1 | TC_51@1.1.1 | in their charts, no release and no library, and no view | passed |
+| SR_24@1.2.1 | TC_51@1.1.1 | in the maturity table every one and the view, in its chart no view | passed |
+| SR_24@1.2.1 | TC_51@1.1.1 | on the components tab, the subsystem and the library | passed |
+| SR_24@1.2.1 | TC_51@1.1.1 | on the baselines tab, the organization and the two projects | passed |
+| SR_24@1.2.1 | TC_51@1.1.1 | on the artifacts tab, the organization and the two projects | passed |
+| SR_24@1.2.1 | TC_51@1.1.1 | on the brand screen, none | passed |
+| SR_3@1.2.1 | TC_8@1.1.1 | finds the column of each kind for a requirement column | passed |
+| SR_24@1.2.1 | TC_51@1.1.1 | marks the release for the table and not for the chart | passed |
+| SR_92@1.1.1 | TC_146@1.1.1 | does not load again with the same filters, and does with others | passed |
+| SR_52@2.1.1 | TC_90@2.1.1 | hints at the tabs on the brand screen, and at the magnifier when the filters changed | passed |
+| SR_46@1.2.1 | TC_84@1.1.1 | hands out a csv and a picture | passed |
+| SR_47@1.2.1 | TC_85@1.1.1 | hands out a csv and a picture | passed |
+| SR_27@1.2.1 | TC_55@1.1.1 | offers the units of the chosen component, of every one for the star | passed |
+| SR_16@2.1.1 | TC_33@2.1.1 | carries every key the route reads | passed |
+| SR_20@2.2.1 | TC_41@1.1.1 | sends function and feature | passed |
+| SR_20@2.2.1 | TC_42@1.1.1 | sends no key for a value not chosen | passed |
+| SR_16@2.1.1 | TC_33@2.1.1 | carries every key the route reads | passed |
+| SR_4@1.2.1 | TC_9@1.1.1 | are sent only when switched on | passed |
+| SR_4@1.2.1 | TC_10@1.1.1 | are sent only when switched on | passed |
+| SR_5@1.2.1 | TC_12@1.1.1 | are sent only when switched on | passed |
+| SR_5@1.2.1 | TC_13@1.1.1 | are sent only when switched on | passed |
+| SR_20@2.2.1 | TC_42@1.1.1 | sends the star through untouched | passed |
+| SR_20@2.2.1 | TC_41@1.1.1 | sends the chosen priority where the band offers one | passed |
+| SR_20@2.2.1 | TC_42@1.1.1 | sends every function and every feature as a star | passed |
+| SR_77@1.1.1 | TC_117@1.1.1 | sends function, feature, priority and safety from the two urls of the feature tab | passed |
+| SR_20@2.2.1 | TC_42@1.1.1 | sends no priority where none is chosen | passed |
+| SR_16@2.1.1 | TC_33@2.1.1 | sends neither release nor library | passed |
+| SR_25@1.2.1 | TC_52@1.1.1 | carries the launch, the platform and the stream of the band | passed |
+| SR_20@2.2.1 | TC_41@1.1.1 | carries the feature and the priority of the band | passed |
+| SR_25@1.2.1 | TC_52@1.1.1 | carries the feature and the priority of the band | passed |
+| SR_19@2.1.1 | TC_40@2.1.1 | carries the feature and the priority of the band | passed |
+| SR_20@2.2.1 | TC_42@1.1.1 | sends the star through untouched | passed |
+| SR_20@2.2.1 | TC_41@1.1.1 | is sent | passed |
+| SR_20@2.2.1 | TC_42@1.1.1 | is not sent when nothing is chosen | passed |
+| SR_16@2.1.1 | TC_33@2.1.1 | carries every key the route reads | passed |
+| SR_16@2.1.1 | TC_33@2.1.1 | sends the organization and the two projects, and no release or library | passed |
+| SR_16@2.1.1 | TC_33@2.1.1 | sends the organization and the two projects, and no release or library | passed |
+| SR_16@2.1.1 | TC_33@2.1.1 | sends the release, the subsystem, the library, and the kind | passed |
+| SR_26@1.2.1 | TC_54@1.1.1 | counts the delivery the code tab shows | passed |
+| SR_20@2.2.1 | TC_41@1.1.1 | goes with the requirements table and the chart of states | passed |
+| SR_25@1.2.1 | TC_52@1.1.1 | goes with the requirements table and the chart of states | passed |
+| SR_19@2.1.1 | TC_40@2.1.1 | goes with the requirements table and the chart of states | passed |
+| SR_33@1.2.1 | TC_66@1.1.1 | goes with every url whose route reads a head | passed |
+| SR_27@1.2.1 | TC_55@1.1.1 | travel with the table and the chart where they are handed over | passed |
+| SR_27@1.2.1 | TC_56@1.1.1 | travel with the table and the chart where they are handed over | passed |
+| SR_20@2.2.1 | TC_43@1.1.1 | carry none of the narrowings they are not narrowed by | passed |
+| SR_16@2.1.1 | TC_122@1.1.1 | goes as the star on every url that carries the subsystem | passed |
+| SR_42@2.1.1 | TC_78@1.2.1 | shows a build that stamped none as unknown, not as vunknown | passed |
 
 ## Deviations
 
@@ -418,190 +599,12 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_65@1.2.1 | TC_126@1.1.1 | draft | - | - |
 | SR_82@1.1.1 | TC_127@1.1.1 | approved | - | - |
 | SR_62@2.1.1 | TC_128@1.1.1 | obsolete | - | - |
-| SR_16@2.1.1 | TC_33@2.1.1 | approved | hands componentsUrl the chosen library, wherever it calls it | no test result |
-| SR_16@2.1.1 | TC_34@1.2.1 | approved | resets the library to empty, not to a star | no test result |
-| SR_4@1.2.1 | TC_9@1.1.1 | approved | hands requirementsUrl the switch of the levels above, wherever it lists the keys | no test result |
-| SR_56@1.2.1 | TC_95@2.1.1 | approved | asks the reporter for the priorities and offers them in its order | no test result |
-| SR_56@1.2.1 | TC_96@2.1.1 | approved | asks the reporter for the priorities and offers them in its order | no test result |
-| SR_78@3.1.1 | TC_39@3.2.1 | approved | asks the reporter for the priorities and offers them in its order | no test result |
-| SR_5@1.2.1 | TC_12@1.1.1 | approved | hands requirementsUrl the switch of the keys, the code tab too | no test result |
-| SR_33@1.2.1 | TC_66@1.1.1 | approved | hands every url that carries the process the chosen one, wherever it calls it | no test result |
-| SR_57@1.2.1 | TC_97@2.1.1 | approved | shows the reason of a refusal in place of the view | no test result |
-| SR_15@1.2.1 | TC_31@1.1.1 | approved | offers in each list exactly what the reporter answers | no test result |
-| SR_33@1.2.1 | TC_67@1.1.1 | approved | shows the model the reporter reads with when none was chosen | no test result |
-| SR_2@1.2.1 | TC_5@1.1.1 | approved | asks for the level chosen and draws the rows answered for it | no test result |
-| SR_2@1.2.1 | TC_6@1.1.1 | approved | starts at the first requirement level of the head and shows it | no test result |
-| SR_3@1.2.1 | TC_7@1.1.1 | approved | sends the key of the column whose name was chosen | no test result |
-| SR_2@1.2.1 | TC_4@2.1.1 | approved | offers the requirement and hazard levels by name, and a test level as the level it verifies with a kind | no test result |
-| SR_8@1.2.1 | TC_20@1.1.1 | approved | counts the states of the release chosen | no test result |
-| SR_11@1.2.1 | TC_24@1.1.1 | approved | charts the states of the test cases | no test result |
-| SR_11@1.2.1 | TC_25@1.1.1 | approved | charts the states of the kind chosen, each time it is loaded | no test result |
-| SR_15@1.2.1 | TC_32@1.1.1 | approved | offers the subsystems, releases and libraries answered for the project | no test result |
-| SR_23@1.2.1 | TC_48@1.1.1 | approved | shows every filter the table and the chart of the requirements are loaded with | no test result |
-| SR_25@1.2.1 | TC_53@1.1.1 | approved | loads the table and the chart with the same narrowing after it changed | no test result |
-| SR_54@1.2.1 | TC_92@1.1.1 | approved | spins the magnifier until the answer is there | no test result |
-| SR_92@1.1.1 | TC_147@1.1.1 | approved | loads nothing on a change of a filter and says how to load | no test result |
-| SR_85@2.1.1 | TC_133@1.2.1 | approved | asks for no tree without a feature and says to choose one | no test result |
-| SR_86@1.1.1 | TC_135@1.1.1 | approved | offers no kind the head has no column for | no test result |
-| SR_55@1.2.1 | TC_93@2.1.1 | approved | asks again by itself and fills the screen once the data are there | no test result |
-| SR_55@1.2.1 | TC_94@2.1.1 | approved | asks again for the view whose answer was not there yet | no test result |
 | SR_89@1.1.1 | TC_141@2.1.1 | approved | shows the reporter | no test result |
-| SR_62@3.1.1 | TC_102@3.1.1 | approved | asks every question at the host its page came from | no test result |
-| SR_94@2.1.1 | TC_149@2.1.1 | approved | names the csv of the tests tab after the tests | no test result |
-| SR_26@1.2.1 | TC_54@1.1.1 | approved | draws the rows of its table as rings, by baselines or by artifacts | no test result |
-| SR_41@2.1.1 | TC_77@2.1.1 | approved | shows every entry it was given, with its name | no test result |
-| SR_41@2.1.1 | TC_77@2.1.1 | approved | drops a row with no value | no test result |
-| SR_56@1.2.1 | TC_95@2.1.1 | approved | is red, with the glyph white against it | no test result |
-| SR_56@1.2.1 | TC_95@2.1.1 | approved | says what is wrong | no test result |
-| SR_44@1.2.1 | TC_82@1.1.1 | approved | shows each item on a line of its own, and leaves an empty list out | no test result |
-| SR_36@2.1.1 | TC_71@2.1.1 | approved | makes a row for every level the answer has | no test result |
-| SR_36@2.1.1 | TC_71@2.1.1 | approved | counts every artifact once | no test result |
-| SR_36@2.1.1 | TC_71@2.1.1 | approved | keeps the levels of one artifact | no test result |
-| SR_39@1.2.1 | TC_75@1.1.1 | approved | draws the libraries as spans in time and the releases as lines | no test result |
-| SR_17@1.2.1 | TC_35@1.1.1 | approved | shows the time of the three releases of the span chosen and not the other two | no test result |
-| SR_17@1.2.1 | TC_35@1.1.1 | approved | keeps the bar on the span chosen when the chart is drawn anew | no test result |
-| SR_32@1.2.1 | TC_65@1.1.1 | approved | stacks the open, addressed and verified clauses per release | no test result |
-| SR_17@1.2.1 | TC_35@1.1.1 | approved | shows the three releases of the span chosen and not the other two | no test result |
-| SR_40@1.2.1 | TC_76@1.1.1 | approved | draws subsystems, their components and their units as rings | no test result |
-| SR_86@1.1.1 | TC_134@1.1.1 | approved | shows the counted test case states and colours a component by its state with the rule | no test result |
-| SR_85@2.1.1 | TC_131@1.2.1 | approved | draws the requirements of a feature as a tree coloured by state | no test result |
-| SR_85@2.1.1 | TC_132@2.1.1 | approved | names the features beside a requirement that does not carry the one chosen | no test result |
-| SR_40@1.2.1 | TC_76@1.1.1 | approved | draws each rproject inside and its lprojects around it | no test result |
-| SR_26@1.2.1 | TC_54@1.1.1 | approved | counts the baselines or the artifacts of the table, an rproject with its own | no test result |
-| SR_10@2.1.1 | TC_22@2.1.1 | approved | draws a point per release with the states stacked | no test result |
-| SR_10@2.1.1 | TC_23@1.2.1 | approved | says that nothing of the level carries a state | no test result |
-| SR_12@2.1.1 | TC_26@2.1.1 | approved | shows the code states per library with its release | no test result |
-| SR_93@1.1.1 | TC_148@1.1.1 | approved | marks where the second release begins and not the first | no test result |
-| SR_94@2.1.1 | TC_150@2.1.1 | approved | names the png of the tests tab after the tests | no test result |
-| SR_17@1.2.1 | TC_35@1.1.1 | approved | shows the three baselines of the span chosen and not the other two | no test result |
-| SR_17@1.2.1 | TC_36@1.1.1 | approved | shows the one baseline of a span of one | no test result |
-| SR_84@1.1.1 | TC_129@1.1.1 | approved | shows each store with its category and a count per level | no test result |
-| SR_84@1.1.1 | TC_130@1.1.1 | approved | shows a store of one level with that level alone | no test result |
-| SR_53@1.2.1 | TC_91@1.1.1 | approved | takes the head back home when it is pressed | no test result |
-| SR_24@1.2.1 | TC_50@1.1.1 | approved | marks the filters the tab applies, and only those | no test result |
-| SR_34@2.1.1 | TC_68@2.1.1 | approved | offers the six the reporter answers, no other | no test result |
-| SR_35@2.1.1 | TC_69@2.1.1 | approved | shows each work product with its store, level, kind, revision and baseline | no test result |
-| SR_35@2.1.1 | TC_70@2.1.1 | approved | shows a work product no baseline holds, with the baseline empty | no test result |
-| SR_38@1.2.1 | TC_74@1.1.1 | approved | shows each release and library with its start and end, a library with its release | no test result |
-| SR_91@1.1.1 | TC_145@1.1.1 | approved | puts its rows in the order of the column whose header is clicked | no test result |
-| SR_91@1.1.1 | TC_145@1.1.1 | approved | keeps its rows in their order whichever header is clicked | no test result |
-| SR_31@1.2.1 | TC_64@1.1.1 | approved | heads the first columns standard and key | no test result |
-| SR_81@1.1.1 | TC_62@2.1.1 | approved | filters a row by a part of a column, numbers among them | no test result |
-| SR_30@2.1.1 | TC_63@2.1.1 | approved | shows the clauses of both standards, each with its standard, when no filter is typed | no test result |
-| SR_91@1.1.1 | TC_144@1.1.1 | approved | shows only the rows holding the text of both filters, whatever its case | no test result |
-| SR_73@1.2.1 | TC_114@1.1.1 | approved | puts the verification method second on the requirements tab | no test result |
-| SR_28@2.1.1 | TC_57@2.1.1 | approved | shows the hazards and the system side when asked for RISK+SYS | no test result |
-| SR_28@2.1.1 | TC_58@2.1.1 | approved | leaves the hazards out of SYS+SWE | no test result |
-| SR_87@1.1.1 | TC_137@1.1.1 | approved | shows the hazard columns with RISK+SYS and not with SYS | no test result |
-| SR_88@1.1.1 | TC_139@1.1.1 | approved | draws the first row the reporter sent | no test result |
-| SR_6@2.1.1 | TC_14@1.2.1 | approved | takes the first group a cell holds: red, missing, yellow, passed, approved | no test result |
-| SR_6@2.1.1 | TC_15@1.2.1 | approved | takes the first group a cell holds: red, missing, yellow, passed, approved | no test result |
-| SR_6@2.1.1 | TC_16@1.2.1 | approved | takes the first group a cell holds: red, missing, yellow, passed, approved | no test result |
-| SR_6@2.1.1 | TC_121@1.1.1 | approved | takes the first group a cell holds: red, missing, yellow, passed, approved | no test result |
-| SR_83@2.1.1 | TC_124@2.1.1 | approved | frames the level and the columns that verify it, no other | no test result |
-| SR_83@2.1.1 | TC_125@1.2.1 | approved | frames the level and the columns that verify it, no other | no test result |
-| SR_83@2.1.1 | TC_124@2.1.1 | approved | draws the frame on the header and the cells of the column | no test result |
-| SR_8@1.2.1 | TC_19@1.1.1 | approved | draws one row per feature with the counted states of each level | no test result |
-| SR_9@1.2.1 | TC_21@2.1.1 | approved | draws the maturity of three features as three groups, one per feature | no test result |
-| SR_13@1.2.1 | TC_27@1.1.1 | approved | draws one row per test case with its result and the requirement it verifies | no test result |
-| SR_13@1.2.1 | TC_28@1.1.1 | approved | shows the missing result in the row of a test case that has none | no test result |
-| SR_87@1.1.1 | TC_136@1.1.1 | approved | shows the levels the head gives the view chosen | no test result |
-| SR_88@1.1.1 | TC_138@1.1.1 | approved | leaves out a row with content on SWE levels only when SYS is chosen | no test result |
-| SR_89@1.1.1 | TC_140@1.1.1 | approved | draws one row per function with the chain the reporter answers | no test result |
-| SR_90@1.1.1 | TC_142@1.1.1 | approved | draws the summary row above and below the rows | no test result |
-| SR_90@1.1.1 | TC_143@1.1.1 | approved | keeps the summary row the reporter answers when a column filter narrows the rows | no test result |
-| SR_29@2.1.1 | TC_59@2.1.1 | approved | shows a hazard with no measure as a missing link in its column | no test result |
-| SR_29@2.1.1 | TC_60@2.1.1 | approved | shows a measure that controls no requirement as a missing link in its column | no test result |
-| SR_29@2.1.1 | TC_61@2.1.1 | approved | shows no missing link where each measure controls a requirement | no test result |
-| SR_59@1.2.1 | TC_99@1.1.1 | approved | names the requirements on the states chart of a requirement level | no test result |
-| SR_59@1.2.1 | TC_99@1.1.1 | approved | names the test cases on the states chart of a test case level | no test result |
-| SR_59@1.2.1 | TC_99@1.1.1 | approved | names the code on the states chart of the code | no test result |
-| SR_59@1.2.1 | TC_99@1.1.1 | approved | names the libraries on the baselines chart | no test result |
-| SR_59@1.2.1 | TC_99@1.1.1 | approved | names the artifacts on the artifacts chart | no test result |
-| SR_59@1.2.1 | TC_99@1.1.1 | approved | names the artifacts on the systems chart | no test result |
-| SR_59@1.2.1 | TC_99@1.1.1 | approved | names what the components chart counts | no test result |
-| SR_59@1.2.1 | TC_99@1.1.1 | approved | names the requirements on the feature tree | no test result |
-| SR_59@1.2.1 | TC_99@1.1.1 | approved | names the clauses on the compliance chart | no test result |
 | SR_56@1.2.1 | TC_96@2.1.1 | approved | says the reporter | no test result |
-| SR_56@1.2.1 | TC_95@2.1.1 | approved | says the reporter cannot be reached for a 502 and a 504 | no test result |
 | SR_57@1.2.1 | TC_97@2.1.1 | approved | is the reporter | no test result |
-| SR_44@1.2.1 | TC_82@1.1.1 | approved | says each type on a line of its own, the trace types first | no test result |
-| SR_42@2.1.1 | TC_80@2.1.1 | approved | says nothing where the api said nothing | no test result |
-| SR_22@3.1.1 | TC_46@1.3.1 | approved | keeps a selection the new list still has | no test result |
-| SR_22@3.1.1 | TC_47@2.2.1 | approved | falls back to all, not to the first entry | no test result |
-| SR_22@3.1.1 | TC_47@2.2.1 | approved | keeps all even though it is not in the list | no test result |
-| SR_22@3.1.1 | TC_46@1.3.1 | approved | keeps EMPTY, which is not all | no test result |
-| SR_22@3.1.1 | TC_47@2.2.1 | approved | answers all for a list that is not one | no test result |
-| SR_23@1.2.1 | TC_49@1.1.1 | approved | sends a star and shows a star | no test result |
-| SR_22@3.1.1 | TC_46@1.3.1 | approved | keeps the choice the new list still has | no test result |
-| SR_22@3.1.1 | TC_123@2.1.1 | approved | takes the first when the choice is gone | no test result |
-| SR_28@2.1.1 | TC_58@2.1.1 | approved | leaves the hazards out of SYS+SWE | no test result |
-| SR_28@2.1.1 | TC_57@2.1.1 | approved | shows the hazards and the system side for RISK+SYS, not the software side | no test result |
-| SR_18@3.1.1 | TC_37@3.1.1 | approved | offers every platform, then those the reporter answers, and the launches of the one chosen | no test result |
-| SR_18@3.1.1 | TC_37@3.1.1 | approved | offers every launch alone where every platform is chosen | no test result |
-| SR_18@3.1.1 | TC_38@3.1.1 | approved | holds one of the launches of another platform chosen, or every one with every platform | no test result |
-| SR_22@3.1.1 | TC_123@2.1.1 | approved | keeps a platform the new answer has, and every one otherwise | no test result |
-| SR_78@3.1.1 | TC_39@3.2.1 | approved | offers every one, then the ones the reporter answers in its order | no test result |
-| SR_63@2.1.1 | TC_103@2.1.1 | approved | writes an error and a warning each with its time and its cause | no test result |
-| SR_63@2.1.1 | TC_103@2.1.1 | approved | write to the console through log.js alone | no test result |
-| SR_47@1.2.1 | TC_85@1.1.1 | approved | hands out a picture on every tab that draws a chart | no test result |
-| SR_46@1.2.1 | TC_84@1.1.1 | approved | hands out a csv in the table view of every tab that has one | no test result |
-| SR_47@1.2.1 | TC_85@1.1.1 | approved | hands out their picture in the chart view | no test result |
-| SR_46@1.2.1 | TC_84@1.1.1 | approved | hands out the csv of projects in the table view and its picture in the chart view | no test result |
-| SR_46@1.2.1 | TC_84@1.1.1 | approved | hands out both on testcases | no test result |
-| SR_47@1.2.1 | TC_85@1.1.1 | approved | hands out both on testcases | no test result |
-| SR_24@1.2.1 | TC_51@1.1.1 | approved | in the requirements and tests tables, every one and the view | no test result |
-| SR_24@1.2.1 | TC_51@1.1.1 | approved | in their charts, no release and no library, and no view | no test result |
-| SR_24@1.2.1 | TC_51@1.1.1 | approved | in the maturity table every one and the view, in its chart no view | no test result |
-| SR_24@1.2.1 | TC_51@1.1.1 | approved | on the components tab, the subsystem and the library | no test result |
 | SR_24@1.2.1 | TC_51@1.1.1 | approved | on the organization | no test result |
-| SR_24@1.2.1 | TC_51@1.1.1 | approved | on the baselines tab, the organization and the two projects | no test result |
-| SR_24@1.2.1 | TC_51@1.1.1 | approved | on the artifacts tab, the organization and the two projects | no test result |
-| SR_24@1.2.1 | TC_51@1.1.1 | approved | on the brand screen, none | no test result |
-| SR_3@1.2.1 | TC_8@1.1.1 | approved | finds the column of each kind for a requirement column | no test result |
-| SR_24@1.2.1 | TC_51@1.1.1 | approved | marks the release for the table and not for the chart | no test result |
 | SR_92@1.1.1 | TC_146@1.1.1 | approved | loads a tab | no test result |
-| SR_92@1.1.1 | TC_146@1.1.1 | approved | does not load again with the same filters, and does with others | no test result |
-| SR_52@2.1.1 | TC_90@2.1.1 | approved | hints at the tabs on the brand screen, and at the magnifier when the filters changed | no test result |
-| SR_46@1.2.1 | TC_84@1.1.1 | approved | hands out a csv and a picture | no test result |
-| SR_47@1.2.1 | TC_85@1.1.1 | approved | hands out a csv and a picture | no test result |
-| SR_27@1.2.1 | TC_55@1.1.1 | approved | offers the units of the chosen component, of every one for the star | no test result |
-| SR_16@2.1.1 | TC_33@2.1.1 | approved | carries every key the route reads | no test result |
-| SR_20@2.2.1 | TC_41@1.1.1 | approved | sends function and feature | no test result |
-| SR_20@2.2.1 | TC_42@1.1.1 | approved | sends no key for a value not chosen | no test result |
-| SR_16@2.1.1 | TC_33@2.1.1 | approved | carries every key the route reads | no test result |
-| SR_4@1.2.1 | TC_9@1.1.1 | approved | are sent only when switched on | no test result |
-| SR_4@1.2.1 | TC_10@1.1.1 | approved | are sent only when switched on | no test result |
-| SR_5@1.2.1 | TC_12@1.1.1 | approved | are sent only when switched on | no test result |
-| SR_5@1.2.1 | TC_13@1.1.1 | approved | are sent only when switched on | no test result |
-| SR_20@2.2.1 | TC_42@1.1.1 | approved | sends the star through untouched | no test result |
-| SR_20@2.2.1 | TC_41@1.1.1 | approved | sends the chosen priority where the band offers one | no test result |
-| SR_20@2.2.1 | TC_42@1.1.1 | approved | sends every function and every feature as a star | no test result |
-| SR_77@1.1.1 | TC_117@1.1.1 | approved | sends function, feature, priority and safety from the two urls of the feature tab | no test result |
-| SR_20@2.2.1 | TC_42@1.1.1 | approved | sends no priority where none is chosen | no test result |
-| SR_16@2.1.1 | TC_33@2.1.1 | approved | sends neither release nor library | no test result |
-| SR_25@1.2.1 | TC_52@1.1.1 | approved | carries the launch, the platform and the stream of the band | no test result |
-| SR_20@2.2.1 | TC_41@1.1.1 | approved | carries the feature and the priority of the band | no test result |
-| SR_25@1.2.1 | TC_52@1.1.1 | approved | carries the feature and the priority of the band | no test result |
-| SR_19@2.1.1 | TC_40@2.1.1 | approved | carries the feature and the priority of the band | no test result |
-| SR_20@2.2.1 | TC_42@1.1.1 | approved | sends the star through untouched | no test result |
-| SR_20@2.2.1 | TC_41@1.1.1 | approved | is sent | no test result |
-| SR_20@2.2.1 | TC_42@1.1.1 | approved | is not sent when nothing is chosen | no test result |
-| SR_16@2.1.1 | TC_33@2.1.1 | approved | carries every key the route reads | no test result |
-| SR_16@2.1.1 | TC_33@2.1.1 | approved | sends the organization and the two projects, and no release or library | no test result |
-| SR_16@2.1.1 | TC_33@2.1.1 | approved | sends the organization and the two projects, and no release or library | no test result |
-| SR_16@2.1.1 | TC_33@2.1.1 | approved | sends the release, the subsystem, the library, and the kind | no test result |
-| SR_26@1.2.1 | TC_54@1.1.1 | approved | counts the delivery the code tab shows | no test result |
-| SR_20@2.2.1 | TC_41@1.1.1 | approved | goes with the requirements table and the chart of states | no test result |
-| SR_25@1.2.1 | TC_52@1.1.1 | approved | goes with the requirements table and the chart of states | no test result |
-| SR_19@2.1.1 | TC_40@2.1.1 | approved | goes with the requirements table and the chart of states | no test result |
-| SR_33@1.2.1 | TC_66@1.1.1 | approved | goes with every url whose route reads a head | no test result |
-| SR_27@1.2.1 | TC_55@1.1.1 | approved | travel with the table and the chart where they are handed over | no test result |
-| SR_27@1.2.1 | TC_56@1.1.1 | approved | travel with the table and the chart where they are handed over | no test result |
 | SR_16@2.1.1 | TC_33@2.1.1 | approved | are the roots | no test result |
-| SR_20@2.2.1 | TC_43@1.1.1 | approved | carry none of the narrowings they are not narrowed by | no test result |
-| SR_16@2.1.1 | TC_122@1.1.1 | approved | goes as the star on every url that carries the subsystem | no test result |
-| SR_42@2.1.1 | TC_78@1.2.1 | approved | shows a build that stamped none as unknown, not as vunknown | no test result |
 | SR_42@2.1.1 | TC_79@2.1.1 | approved | shows a stamped build as its counter, with the api | no test result |
 
 ## Change history
@@ -609,3 +612,4 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | Version | Date | Change | Reason | By |
 |---|---|---|---|---|
 | 1.1.1 | 2026-12-15 | P051.0 | #252 | testreport 43c5439 |
+| 2.1.1 | 2026-12-16 | P051.1 | #286 | testreport 5495d6f |

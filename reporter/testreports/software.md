@@ -5,12 +5,14 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 
 ## Test environment
 
-- Label: P051.0
-- Commit: 60f4df1
-- Date: 2026-12-15
+- Label: P051.1
+- Commit: 45ec9ad
+- Date: 2026-12-16
 - Operating system: linux/amd64
-- Runner: GitHub Actions 1000015216
+- Runner: GitHub Actions 1000015484
 - Go go1.25.0
+- Node v24.22.3
+- Vitest 5.0.3
 
 ## Original data
 
@@ -18,6 +20,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 |---|---|---|
 | root-integration.xml | `gotestsum --junitfile root-integration.xml -- -race -timeout 90m -tags integration -coverpkg=./... -coverprofile=/home/runner/work/_temp/coverage/root-integration.out ./...` | - |
 | root-unit.xml | `gotestsum --junitfile root-unit.xml -- -race -timeout 90m -coverpkg=./... -coverprofile=/home/runner/work/_temp/coverage/root-unit.out ./...` | - |
+| viewer-vitest.xml | `cd viewer && npm test -- --reporter=default --reporter=junit --outputFile.junit=viewer-vitest.xml --coverage --coverage.reporter=json --coverage.reportsDirectory=/home/runner/work/_temp/coverage/viewer` | - |
 
 ## Test specification
 
@@ -357,10 +360,112 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 
 | Requirement | Test case | Test procedure | Verdict |
 |---|---|---|---|
+| SR_97@2.1.1 | TC_177@2.1.1 | Test_TheRevisionIsTheLibraryOrTheCommit | passed |
+| SR_97@2.1.1 | TC_205@1.1.1 | Test_TheRevisionIsTheLibraryOrTheCommit | passed |
+| SR_56@3.1.1 | TC_106@2.2.1 | Test_parseOptions | passed |
+| SR_56@3.1.1 | TC_107@2.2.1 | Test_parseOptions | passed |
+| SR_67@1.2.1 | TC_128@1.1.1 | Test_applyDefaultLogLevel | passed |
+| SR_56@3.1.1 | TC_105@1.3.1 | Test_prepareData | passed |
+| SR_56@3.1.1 | TC_203@1.2.1 | Test_prepareData | passed |
+| SR_109@1.2.1 | TC_206@2.1.1 | Test_newRouter_OffersExactlyTheOperations | passed |
+| SR_109@1.2.1 | TC_207@1.1.1 | Test_EveryOperationReadsTheKeysItNames | passed |
+| SR_68@2.1.1 | TC_129@2.1.1 | Test_AReporterStartedWithItsOptionsStartsAndAnswers | passed |
+| SR_68@2.1.1 | TC_214@1.1.1 | Test_AReporterStartedWithAnOptionItDoesNotTakeRefusesToStart | passed |
+| SR_43@1.2.1 | TC_76@1.1.1 | Test_ABaselineIsCountedUnderItsOwnProject | skipped |
+| SR_43@1.2.1 | TC_75@1.1.1 | Test_ABaselineIsCountedUnderItsOwnProject | skipped |
+| SR_45@2.1.1 | TC_80@1.2.1 | Test_GetBaselines_AreInTheOrderTheyWereDeliveredIn | passed |
+| SR_52@3.1.1 | TC_97@1.3.1 | Test_GetBaselines_AreInTheOrderTheyWereDeliveredIn | passed |
+| SR_52@3.1.1 | TC_97@1.3.1 | Test_GetArtifacts_AreInTheOrderTheTraceTableReads | passed |
+| SR_45@2.1.1 | TC_220@1.1.1 | Test_GetBaselines_OfOneLProjectListItsLibrariesAndTheReleases | passed |
+| SR_45@2.1.1 | TC_221@1.1.1 | Test_GetBaselines_OfEveryLProjectListAllTheirLibraries | passed |
+| SR_116@1.1.1 | TC_218@1.1.1 | Test_ABaselineSaysWhatItIsAssignedToAndWhatItHolds | passed |
+| SR_30@3.1.1 | TC_53@1.3.1 | Test_ARequirementIsAnsweredWithWhatItsParentCarries | passed |
+| SR_30@3.1.1 | TC_54@1.3.1 | Test_ATestResultIsAnsweredWithTheFeatureOfItsRequirement | passed |
+| SR_36@1.2.1 | TC_62@1.1.1 | Test_AClauseIsVerifiedByWhatTheReleaseHolds | passed |
+| SR_35@1.2.1 | TC_58@1.1.1 | Test_AClauseNothingAddressesNamesNoRequirement | passed |
+| SR_113@1.1.1 | TC_215@1.1.1 | Test_GetComponentStatesCountsWhatTheLevelAsksFor | passed |
+| SR_50@2.1.1 | TC_91@2.1.1 | Test_CountedStates_ObsoleteIsShownNotJudged | passed |
+| SR_50@2.1.1 | TC_93@2.1.1 | Test_CountedStates_ObsoleteIsShownNotJudged | passed |
+| SR_28@2.1.1 | TC_48@2.1.1 | Test_GetConfiguration | passed |
+| SR_28@2.1.1 | TC_49@1.2.1 | Test_GetConfiguration | passed |
+| SR_108@2.1.1 | TC_196@2.1.1 | Test_GetConfiguration | passed |
+| SR_108@2.1.1 | TC_197@1.2.1 | Test_GetConfiguration | passed |
+| SR_65@1.1.2 | TC_124@1.1.1 | Test_GetRequirements_NoMatch | passed |
+| SR_1@4.1.1 | TC_4@1.4.1 | Test_GetRequirementsMeansExactlyThatLevel | passed |
+| SR_28@2.1.1 | TC_48@2.1.1 | Test_GetConfigurationKeepsTheChosenLibrary | passed |
+| SR_26@2.1.1 | TC_44@2.1.1 | Test_GetStatesWalksTheLibrariesInOrder | passed |
+| SR_26@2.1.1 | TC_45@2.1.1 | Test_GetStatesWalksTheLibrariesInOrder | passed |
+| SR_42@2.1.1 | TC_73@2.1.1 | Test_GetArtifactsAreThoseOfTheProjects | passed |
+| SR_42@2.1.1 | TC_201@1.1.1 | Test_GetArtifactsAreThoseOfTheProjects | passed |
+| SR_45@2.1.1 | TC_81@1.2.1 | Test_ALibraryOfNoReleaseIsListedWithoutOne | passed |
+| SR_46@1.2.1 | TC_83@1.1.1 | Test_ASubsystemWithNoComponentIsNamedWithNone | passed |
+| SR_20@2.1.1 | TC_29@1.2.1 | Test_KeptForLProject_AtAnyDepth | passed |
+| SR_20@2.1.1 | TC_28@2.1.1 | Test_GetConfiguration_AStarForEveryLProject | passed |
+| SR_108@2.1.1 | TC_196@2.1.1 | Test_GetConfiguration_AStarForEveryLProject | passed |
+| SR_99@2.1.1 | TC_179@1.2.1 | Test_AnObjectIsCountedByItsMappedState | passed |
+| SR_99@2.1.1 | TC_180@2.1.1 | Test_AnObjectWithNoMappedStateIsCountedInNone | passed |
+| SR_38@2.1.1 | TC_65@1.2.1 | Test_TheGeneratedSetReadsAsEachProcess | passed |
+| SR_38@2.1.1 | TC_66@1.2.1 | Test_TheGeneratedSetReadsAsEachProcess | passed |
+| SR_40@3.1.1 | TC_69@2.2.1 | Test_TheGeneratedSetReadsAsEachProcess | passed |
+| SR_40@3.1.1 | TC_70@2.2.1 | Test_TheProcessIsOneOfTheKnown | passed |
+| SR_115@1.1.1 | TC_217@1.1.1 | Test_GetProjectsAreTheOrganizationsOwn | passed |
+| SR_19@1.1.2 | TC_26@1.1.1 | Test_EveryObjectAnsweredBelongsToTheScopeAsked | passed |
+| SR_19@1.1.2 | TC_27@1.1.1 | Test_ARequestForOneProjectAnswersOnlyItsOwn | passed |
+| SR_114@1.1.1 | TC_216@1.1.1 | Test_GetSystemsCountsTheArtifacts | passed |
+| SR_24@1.2.1 | TC_39@1.1.1 | Test_TheChartCountsWhatTheTableShows | passed |
+| SR_35@1.2.1 | TC_57@1.1.1 | Test_GetComplianceAnswersEachClause | passed |
+| SR_36@1.2.1 | TC_59@1.1.1 | Test_GetComplianceAnswersEachClause | passed |
+| SR_36@1.2.1 | TC_60@1.1.1 | Test_GetComplianceAnswersEachClause | passed |
+| SR_36@1.2.1 | TC_61@1.1.1 | Test_GetComplianceAnswersEachClause | passed |
+| SR_37@1.2.1 | TC_63@1.1.1 | Test_GetComplianceStatesCountsEachRelease | passed |
+| SR_37@1.2.1 | TC_64@1.1.1 | Test_GetComplianceStatesCountsEachRelease | passed |
+| SR_46@1.2.1 | TC_82@1.1.1 | Test_GetComponentList | passed |
+| SR_69@2.1.1 | TC_132@2.1.1 | Test_GetConfiguration_CsvIsRejected | passed |
+| SR_69@2.1.1 | TC_130@1.2.1 | Test_GetProjects_AnswersJsonAndCsv | passed |
+| SR_69@2.1.1 | TC_131@2.1.1 | Test_TheCsvHoldsWhatTheJsonHolds | passed |
+| SR_61@3.1.1 | TC_204@1.2.1 | Test_ADatabaseOffersNoProcessAndAnswersWithItsHead | passed |
+| SR_56@3.1.1 | TC_105@1.3.1 | Test_EveryRouteAnswersTheSameFromTheFile | passed |
+| SR_66@1.2.1 | TC_125@1.1.1 | Test_GetHealth | passed |
+| SR_112@1.1.1 |  | Test_Import_ThroughTheRoutesAsIntoTheStorage | passed |
+| SR_112@1.1.1 | TC_213@1.1.1 | Test_Import_RefusedWithTheReason | passed |
+| SR_63@2.1.1 | TC_120@3.1.1 | Test_TheGuardRefusesAColumnTheHeadDoesNotHave | passed |
+| SR_24@1.2.1 | TC_39@1.1.1 | Test_StatesNarrowOnFeatureAndPriority | passed |
+| SR_24@1.2.1 | TC_40@1.1.1 | Test_StatesNarrowOnFeatureAndPriority | passed |
+| SR_63@2.1.1 | TC_120@3.1.1 | Test_StatesRefuseAKeyNoColumnHas | passed |
+| SR_64@1.1.2 | TC_121@2.1.1 | Test_RefuseWhileDataIsPending | passed |
+| SR_64@1.1.2 | TC_122@1.1.1 | Test_RefuseWhileDataIsPending | passed |
+| SR_66@1.2.1 | TC_126@1.1.1 | Test_RefuseWhileDataIsPending | passed |
+| SR_38@2.1.1 | TC_65@1.2.1 | Test_TheChartsAnswerAsTheProcess | passed |
+| SR_40@3.1.1 | TC_70@2.2.1 | Test_TheChartsAnswerAsTheProcess | passed |
+| SR_62@1.1.2 | TC_117@2.1.1 | Test_AMissingRequiredKeyIs422 | passed |
+| SR_62@1.1.2 | TC_118@1.1.1 | Test_AMissingRequiredKeyIs422 | passed |
+| SR_63@2.1.1 | TC_120@3.1.1 | Test_EveryRouteRefusesAnUnknownFormat | passed |
+| SR_69@2.1.1 | TC_132@2.1.1 | Test_EveryRouteRefusesAnUnknownFormat | passed |
+| SR_62@1.1.2 | TC_117@2.1.1 | Test_EveryRouteNamesTheKeyItIsMissing | passed |
+| SR_63@2.1.1 | TC_120@3.1.1 | Test_GetRequirementsRefusesALevelItCannotAnswer | passed |
+| SR_63@2.1.1 | TC_120@3.1.1 | Test_AValueItCannotAnswerIsRefusedBeforeAnyRead | passed |
+| SR_65@1.1.2 | TC_123@2.1.1 | Test_AFailedReadIsRecordedWithTheRequest | passed |
+| SR_67@1.2.1 | TC_127@2.1.1 | Test_AFailedReadIsRecordedWithTheRequest | passed |
+| SR_67@1.2.1 |  | Test_ARefusalIsRecordedWithItsReason | passed |
+| SR_63@2.1.1 | TC_120@3.1.1 | Test_RefuseAStarRelease | passed |
+| SR_111@1.1.1 | TC_198@2.1.1 | Test_RefuseAStarRelease | passed |
+| SR_90@1.2.1 | TC_163@1.1.1 | Test_EveryRouteAnswersOnLarge | passed |
+| SR_90@1.2.1 | TC_164@1.1.1 | Test_EveryRouteAnswersOnMedium | passed |
+| SR_52@3.1.1 | TC_96@1.3.1 | Test_EveryRouteAnswersTheSameFromSqlite | passed |
+| SR_58@2.1.1 | TC_110@1.2.1 | Test_EveryRouteAnswersTheSameFromSqlite | passed |
+| SR_117@1.1.1 | TC_219@1.1.1 | Test_TheSummaryRowIsTheTotalOfEachColumn | passed |
+| SR_52@3.1.1 | TC_97@1.3.1 | Test_GetRequirements_TheCodeTabIsSortedByName | passed |
+| SR_63@2.1.1 | TC_119@3.1.1 | Test_RefuseAnUnknownKey | passed |
+| SR_48@1.2.1 | TC_87@1.1.1 | Test_GetVersion | passed |
+| SR_50@2.1.1 | TC_202@1.1.1 | Test_AnEmptyStampIsAnsweredAsUnknown | passed |
+| SR_48@1.2.1 | TC_88@1.1.1 | Test_AnEmptyStampIsAnsweredAsUnknown | passed |
+| SR_49@1.2.1 | TC_89@1.1.1 | Test_GetVersion_SaysWhichDataItAnswersFrom | passed |
+| SR_49@1.2.1 | TC_90@1.1.1 | Test_GetVersion_SaysWhichDataItAnswersFrom | passed |
+| SR_112@1.1.1 |  | Test_Wire_EveryFieldAStoreKeeps | passed |
 
 ## Deviations
 
-`<empty>`
+- `Test_ABaselineIsCountedUnderItsOwnProject` (reporter/model/baselines_test.go) - skipped
 
 ## Open
 
@@ -504,112 +609,11 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_1@3.1.1 | TC_209@1.1.1 | obsolete | - | - |
 | SR_1@3.1.1 | TC_210@1.1.1 | obsolete | - | - |
 | SR_52@2.1.1 | TC_211@1.1.1 | obsolete | - | - |
-| SR_97@2.1.1 | TC_177@2.1.1 | approved | Test_TheRevisionIsTheLibraryOrTheCommit | no test result |
-| SR_97@2.1.1 | TC_205@1.1.1 | approved | Test_TheRevisionIsTheLibraryOrTheCommit | no test result |
-| SR_56@3.1.1 | TC_106@2.2.1 | approved | Test_parseOptions | no test result |
-| SR_56@3.1.1 | TC_107@2.2.1 | approved | Test_parseOptions | no test result |
-| SR_67@1.2.1 | TC_128@1.1.1 | approved | Test_applyDefaultLogLevel | no test result |
-| SR_56@3.1.1 | TC_105@1.3.1 | approved | Test_prepareData | no test result |
-| SR_56@3.1.1 | TC_203@1.2.1 | approved | Test_prepareData | no test result |
-| SR_109@1.2.1 | TC_206@2.1.1 | approved | Test_newRouter_OffersExactlyTheOperations | no test result |
-| SR_109@1.2.1 | TC_207@1.1.1 | approved | Test_EveryOperationReadsTheKeysItNames | no test result |
-| SR_68@2.1.1 | TC_129@2.1.1 | approved | Test_AReporterStartedWithItsOptionsStartsAndAnswers | no test result |
-| SR_68@2.1.1 | TC_214@1.1.1 | approved | Test_AReporterStartedWithAnOptionItDoesNotTakeRefusesToStart | no test result |
-| SR_43@1.2.1 | TC_76@1.1.1 | approved | Test_ABaselineIsCountedUnderItsOwnProject | no test result |
-| SR_43@1.2.1 | TC_75@1.1.1 | approved | Test_ABaselineIsCountedUnderItsOwnProject | no test result |
-| SR_45@2.1.1 | TC_80@1.2.1 | approved | Test_GetBaselines_AreInTheOrderTheyWereDeliveredIn | no test result |
-| SR_52@3.1.1 | TC_97@1.3.1 | approved | Test_GetBaselines_AreInTheOrderTheyWereDeliveredIn | no test result |
-| SR_52@3.1.1 | TC_97@1.3.1 | approved | Test_GetArtifacts_AreInTheOrderTheTraceTableReads | no test result |
-| SR_45@2.1.1 | TC_220@1.1.1 | approved | Test_GetBaselines_OfOneLProjectListItsLibrariesAndTheReleases | no test result |
-| SR_45@2.1.1 | TC_221@1.1.1 | approved | Test_GetBaselines_OfEveryLProjectListAllTheirLibraries | no test result |
-| SR_116@1.1.1 | TC_218@1.1.1 | approved | Test_ABaselineSaysWhatItIsAssignedToAndWhatItHolds | no test result |
-| SR_30@3.1.1 | TC_53@1.3.1 | approved | Test_ARequirementIsAnsweredWithWhatItsParentCarries | no test result |
-| SR_30@3.1.1 | TC_54@1.3.1 | approved | Test_ATestResultIsAnsweredWithTheFeatureOfItsRequirement | no test result |
-| SR_36@1.2.1 | TC_62@1.1.1 | approved | Test_AClauseIsVerifiedByWhatTheReleaseHolds | no test result |
-| SR_35@1.2.1 | TC_58@1.1.1 | approved | Test_AClauseNothingAddressesNamesNoRequirement | no test result |
-| SR_113@1.1.1 | TC_215@1.1.1 | approved | Test_GetComponentStatesCountsWhatTheLevelAsksFor | no test result |
-| SR_50@2.1.1 | TC_91@2.1.1 | approved | Test_CountedStates_ObsoleteIsShownNotJudged | no test result |
-| SR_50@2.1.1 | TC_93@2.1.1 | approved | Test_CountedStates_ObsoleteIsShownNotJudged | no test result |
-| SR_28@2.1.1 | TC_48@2.1.1 | approved | Test_GetConfiguration | no test result |
-| SR_28@2.1.1 | TC_49@1.2.1 | approved | Test_GetConfiguration | no test result |
-| SR_108@2.1.1 | TC_196@2.1.1 | approved | Test_GetConfiguration | no test result |
-| SR_108@2.1.1 | TC_197@1.2.1 | approved | Test_GetConfiguration | no test result |
-| SR_65@1.1.2 | TC_124@1.1.1 | approved | Test_GetRequirements_NoMatch | no test result |
-| SR_1@4.1.1 | TC_4@1.4.1 | approved | Test_GetRequirementsMeansExactlyThatLevel | no test result |
-| SR_28@2.1.1 | TC_48@2.1.1 | approved | Test_GetConfigurationKeepsTheChosenLibrary | no test result |
-| SR_26@2.1.1 | TC_44@2.1.1 | approved | Test_GetStatesWalksTheLibrariesInOrder | no test result |
-| SR_26@2.1.1 | TC_45@2.1.1 | approved | Test_GetStatesWalksTheLibrariesInOrder | no test result |
-| SR_42@2.1.1 | TC_73@2.1.1 | approved | Test_GetArtifactsAreThoseOfTheProjects | no test result |
-| SR_42@2.1.1 | TC_201@1.1.1 | approved | Test_GetArtifactsAreThoseOfTheProjects | no test result |
-| SR_45@2.1.1 | TC_81@1.2.1 | approved | Test_ALibraryOfNoReleaseIsListedWithoutOne | no test result |
-| SR_46@1.2.1 | TC_83@1.1.1 | approved | Test_ASubsystemWithNoComponentIsNamedWithNone | no test result |
-| SR_20@2.1.1 | TC_29@1.2.1 | approved | Test_KeptForLProject_AtAnyDepth | no test result |
-| SR_20@2.1.1 | TC_28@2.1.1 | approved | Test_GetConfiguration_AStarForEveryLProject | no test result |
-| SR_108@2.1.1 | TC_196@2.1.1 | approved | Test_GetConfiguration_AStarForEveryLProject | no test result |
-| SR_99@2.1.1 | TC_179@1.2.1 | approved | Test_AnObjectIsCountedByItsMappedState | no test result |
-| SR_99@2.1.1 | TC_180@2.1.1 | approved | Test_AnObjectWithNoMappedStateIsCountedInNone | no test result |
-| SR_38@2.1.1 | TC_65@1.2.1 | approved | Test_TheGeneratedSetReadsAsEachProcess | no test result |
-| SR_38@2.1.1 | TC_66@1.2.1 | approved | Test_TheGeneratedSetReadsAsEachProcess | no test result |
-| SR_40@3.1.1 | TC_69@2.2.1 | approved | Test_TheGeneratedSetReadsAsEachProcess | no test result |
-| SR_40@3.1.1 | TC_70@2.2.1 | approved | Test_TheProcessIsOneOfTheKnown | no test result |
-| SR_115@1.1.1 | TC_217@1.1.1 | approved | Test_GetProjectsAreTheOrganizationsOwn | no test result |
-| SR_19@1.1.2 | TC_26@1.1.1 | approved | Test_EveryObjectAnsweredBelongsToTheScopeAsked | no test result |
-| SR_19@1.1.2 | TC_27@1.1.1 | approved | Test_ARequestForOneProjectAnswersOnlyItsOwn | no test result |
-| SR_114@1.1.1 | TC_216@1.1.1 | approved | Test_GetSystemsCountsTheArtifacts | no test result |
-| SR_24@1.2.1 | TC_39@1.1.1 | approved | Test_TheChartCountsWhatTheTableShows | no test result |
-| SR_35@1.2.1 | TC_57@1.1.1 | approved | Test_GetComplianceAnswersEachClause | no test result |
-| SR_36@1.2.1 | TC_59@1.1.1 | approved | Test_GetComplianceAnswersEachClause | no test result |
-| SR_36@1.2.1 | TC_60@1.1.1 | approved | Test_GetComplianceAnswersEachClause | no test result |
-| SR_36@1.2.1 | TC_61@1.1.1 | approved | Test_GetComplianceAnswersEachClause | no test result |
-| SR_37@1.2.1 | TC_63@1.1.1 | approved | Test_GetComplianceStatesCountsEachRelease | no test result |
-| SR_37@1.2.1 | TC_64@1.1.1 | approved | Test_GetComplianceStatesCountsEachRelease | no test result |
-| SR_46@1.2.1 | TC_82@1.1.1 | approved | Test_GetComponentList | no test result |
-| SR_69@2.1.1 | TC_132@2.1.1 | approved | Test_GetConfiguration_CsvIsRejected | no test result |
-| SR_69@2.1.1 | TC_130@1.2.1 | approved | Test_GetProjects_AnswersJsonAndCsv | no test result |
-| SR_69@2.1.1 | TC_131@2.1.1 | approved | Test_TheCsvHoldsWhatTheJsonHolds | no test result |
-| SR_61@3.1.1 | TC_204@1.2.1 | approved | Test_ADatabaseOffersNoProcessAndAnswersWithItsHead | no test result |
-| SR_56@3.1.1 | TC_105@1.3.1 | approved | Test_EveryRouteAnswersTheSameFromTheFile | no test result |
-| SR_66@1.2.1 | TC_125@1.1.1 | approved | Test_GetHealth | no test result |
 | SR_112@1.1.1 | TC_212@1.1.1 | approved | Test_Import_GelAndSqliteKeepTheSame | no test result |
-| SR_112@1.1.1 |  |  | Test_Import_ThroughTheRoutesAsIntoTheStorage | no test result |
-| SR_112@1.1.1 | TC_213@1.1.1 | approved | Test_Import_RefusedWithTheReason | no test result |
-| SR_63@2.1.1 | TC_120@3.1.1 | approved | Test_TheGuardRefusesAColumnTheHeadDoesNotHave | no test result |
-| SR_24@1.2.1 | TC_39@1.1.1 | approved | Test_StatesNarrowOnFeatureAndPriority | no test result |
-| SR_24@1.2.1 | TC_40@1.1.1 | approved | Test_StatesNarrowOnFeatureAndPriority | no test result |
-| SR_63@2.1.1 | TC_120@3.1.1 | approved | Test_StatesRefuseAKeyNoColumnHas | no test result |
-| SR_64@1.1.2 | TC_121@2.1.1 | approved | Test_RefuseWhileDataIsPending | no test result |
-| SR_64@1.1.2 | TC_122@1.1.1 | approved | Test_RefuseWhileDataIsPending | no test result |
-| SR_66@1.2.1 | TC_126@1.1.1 | approved | Test_RefuseWhileDataIsPending | no test result |
-| SR_38@2.1.1 | TC_65@1.2.1 | approved | Test_TheChartsAnswerAsTheProcess | no test result |
-| SR_40@3.1.1 | TC_70@2.2.1 | approved | Test_TheChartsAnswerAsTheProcess | no test result |
-| SR_62@1.1.2 | TC_117@2.1.1 | approved | Test_AMissingRequiredKeyIs422 | no test result |
-| SR_62@1.1.2 | TC_118@1.1.1 | approved | Test_AMissingRequiredKeyIs422 | no test result |
-| SR_63@2.1.1 | TC_120@3.1.1 | approved | Test_EveryRouteRefusesAnUnknownFormat | no test result |
-| SR_69@2.1.1 | TC_132@2.1.1 | approved | Test_EveryRouteRefusesAnUnknownFormat | no test result |
-| SR_62@1.1.2 | TC_117@2.1.1 | approved | Test_EveryRouteNamesTheKeyItIsMissing | no test result |
-| SR_63@2.1.1 | TC_120@3.1.1 | approved | Test_GetRequirementsRefusesALevelItCannotAnswer | no test result |
-| SR_63@2.1.1 | TC_120@3.1.1 | approved | Test_AValueItCannotAnswerIsRefusedBeforeAnyRead | no test result |
-| SR_65@1.1.2 | TC_123@2.1.1 | approved | Test_AFailedReadIsRecordedWithTheRequest | no test result |
-| SR_67@1.2.1 | TC_127@2.1.1 | approved | Test_AFailedReadIsRecordedWithTheRequest | no test result |
-| SR_67@1.2.1 |  |  | Test_ARefusalIsRecordedWithItsReason | no test result |
-| SR_63@2.1.1 | TC_120@3.1.1 | approved | Test_RefuseAStarRelease | no test result |
-| SR_111@1.1.1 | TC_198@2.1.1 | approved | Test_RefuseAStarRelease | no test result |
-| SR_90@1.2.1 | TC_163@1.1.1 | approved | Test_EveryRouteAnswersOnLarge | no test result |
-| SR_90@1.2.1 | TC_164@1.1.1 | approved | Test_EveryRouteAnswersOnMedium | no test result |
-| SR_52@3.1.1 | TC_96@1.3.1 | approved | Test_EveryRouteAnswersTheSameFromSqlite | no test result |
-| SR_58@2.1.1 | TC_110@1.2.1 | approved | Test_EveryRouteAnswersTheSameFromSqlite | no test result |
-| SR_117@1.1.1 | TC_219@1.1.1 | approved | Test_TheSummaryRowIsTheTotalOfEachColumn | no test result |
-| SR_52@3.1.1 | TC_97@1.3.1 | approved | Test_GetRequirements_TheCodeTabIsSortedByName | no test result |
-| SR_63@2.1.1 | TC_119@3.1.1 | approved | Test_RefuseAnUnknownKey | no test result |
-| SR_48@1.2.1 | TC_87@1.1.1 | approved | Test_GetVersion | no test result |
-| SR_50@2.1.1 | TC_202@1.1.1 | approved | Test_AnEmptyStampIsAnsweredAsUnknown | no test result |
-| SR_48@1.2.1 | TC_88@1.1.1 | approved | Test_AnEmptyStampIsAnsweredAsUnknown | no test result |
-| SR_49@1.2.1 | TC_89@1.1.1 | approved | Test_GetVersion_SaysWhichDataItAnswersFrom | no test result |
-| SR_49@1.2.1 | TC_90@1.1.1 | approved | Test_GetVersion_SaysWhichDataItAnswersFrom | no test result |
-| SR_112@1.1.1 |  |  | Test_Wire_EveryFieldAStoreKeeps | no test result |
 
 ## Change history
 
 | Version | Date | Change | Reason | By |
 |---|---|---|---|---|
 | 1.1.1 | 2026-12-15 | P051.0 | #252 | testreport 43c5439 |
+| 2.1.1 | 2026-12-16 | P051.1 | #286 | testreport 5495d6f |
