@@ -1,0 +1,13 @@
+#
+# What must not travel to the docker daemon for deploy/container/Dockerfile.
+#
+#	docker reads this file in place of the .dockerignore of the context root
+#	for this Dockerfile alone. That one keeps the viewer out, which the demo
+#	builds; this one keeps only what no image needs.
+#
+**/node_modules/
+viewer/coverage/
+
+.git/
+**/.DS_Store
+**/.env
