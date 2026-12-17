@@ -6,27 +6,27 @@ level: r5
 documents: [generator/requirements/software-requirements.md]
 requirements:
 - object_key: SR_1
-  object_version: '2.1.1'
+  object_version: '2.2.1'
   component: sizes
   object_text: generate a data set in the size named, e.g. small or big, with the values the
     configuration file gives that size; for a name the file does not hold, generate tiny and say that
     the name is unknown
   source_ids:
-  - ARC_291@2.1.1
+  - ARC_332@1.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_2
-  object_version: '1.2.1'
+  object_version: '1.3.1'
   component: sizes
   object_text: generate the same data for the same size on every run, every value and every date alike
   source_ids:
-  - ARC_291@2.1.1
+  - ARC_332@1.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_3
@@ -121,68 +121,68 @@ requirements:
   verification_method:
   - test
 - object_key: SR_10
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   component: sizes
   object_text: date the data from the start the configuration file gives, e.g. 2024-01-08, a release
     spanning the days it gives, e.g. 90, and the next starting the day after; a library spans the
     days the file gives, e.g. 14, or the days of its release divided by its libraries where they
     would not fit; the libraries of a release follow each other from its first day
   source_ids:
-  - ARC_291@2.1.1
+  - ARC_332@1.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_11
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   component: sizes
   object_text: give the first rproject of an organization one lproject and every later rproject as
     many as its size gives
   source_ids:
-  - ARC_291@2.1.1
+  - ARC_332@1.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_12
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   component: sizes
   object_text: let the first lproject of the first rproject deliver in each release the libraries its
     size gives for that release, the last entry for every release past the list, and every other
     lproject as many per release as the configuration file gives, e.g. six
   source_ids:
-  - ARC_291@2.1.1
+  - ARC_332@1.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_13
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   component: sizes
   object_text: give function n as many features as the features of the size times the weight the
     configuration file gives function n, rounded, at least one, e.g. 1.5, 1.0 and 0.5 for functions 1
     to 3 and 1.0 past them
   source_ids:
-  - ARC_291@2.1.1
+  - ARC_332@1.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_14
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   component: sizes
   object_text: add the features the configuration file gives from a later release on, each to its
     function and with its launches, e.g. to function 1 one from release 3 on with launches 2 and 3
     and another from release 5 on with launch 3
   source_ids:
-  - ARC_291@2.1.1
+  - ARC_332@1.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_15
@@ -683,19 +683,19 @@ requirements:
   verification_method:
   - test
 - object_key: SR_49
-  object_version: '1.2.1'
+  object_version: '1.3.1'
   component: hand-over
   object_text: make every release a baseline of its rproject and every library a baseline of its
     lproject, the release naming its libraries
   source_ids:
-  - ARC_292@2.1.1
+  - ARC_333@1.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_50
-  object_version: '2.2.1'
+  object_version: '2.3.1'
   component: hand-over
   object_text: count the revision of a module 0.n, one on per release it is built in, and per
     library for a level per library, never going back, one revision of a module per baseline; a
@@ -706,22 +706,22 @@ requirements:
     none, e.g. seven over five releases end at 0.1, 0.3, 0.4, 0.6 and 0.7, and release 2 holds 0.2
     in its baseline and 0.3 in none; a hazard and a clause carry revision-n, n their release
   source_ids:
-  - ARC_292@2.1.1
+  - ARC_333@1.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_51
-  object_version: '1.2.1'
+  object_version: '1.3.1'
   component: hand-over
   object_text: generate no two objects of one type that share what the storage keeps apart -
     organization, project, store, module, release, library, revision, id and version
   source_ids:
-  - ARC_292@2.1.1
+  - ARC_333@1.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_52
@@ -752,17 +752,17 @@ requirements:
   verification_method:
   - test
 - object_key: SR_54
-  object_version: '1.2.1'
+  object_version: '1.3.1'
   component: hand-over
   object_text: hand over the links from above, e.g. a requirement naming its children and its test
     cases, a test case its results and the requirement it tests, and leave the links back from a
     result to its test case and from a requirement to its parents empty, for the storage to set as it
     writes
   source_ids:
-  - ARC_292@2.1.1
+  - ARC_333@1.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_55

@@ -1274,16 +1274,16 @@ requirements:
   verification_method:
   - test
 - object_key: SR_109
-  object_version: '1.2.1'
+  object_version: '1.3.1'
   component: refusals
   object_text: offer exactly the operations of the REST API (ARC_11, rest-api.json), each reading
     exactly the query keys it names there - no key read that it does not name, none named that it
     does not read
   source_ids:
-  - ARC_11@3.1.1
+  - ARC_37@3.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_110
