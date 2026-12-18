@@ -10,7 +10,7 @@ import (
 	"strings"
 )
 
-// an operation of the REST API as rest-api.json names it: its method, its path,
+// an operation of the REST API as rest-api-trace.json names it: its method, its path,
 // the query keys it names, and, where its path has a variable, the values the
 // variable takes
 type apiOperation struct {
@@ -20,7 +20,7 @@ type apiOperation struct {
 	kinds  []string
 }
 
-// operationsOf is every operation rest-api.json names, in the order of its
+// operationsOf is every operation rest-api-trace.json names, in the order of its
 // paths and methods.
 //
 //	A path with a variable - /import/{kind} - is one operation of the API and
@@ -92,10 +92,10 @@ func operationsOf(file string) ([]apiOperation, error) {
 var pathVariable = regexp.MustCompile(`\{[^}/]+\}`)
 
 // againstAPI holds the handlers of the API against the operations of
-// rest-api.json, and answers what does not agree, one line each.
+// rest-api-trace.json, and answers what does not agree, one line each.
 //
 //	Each operation is served, each handler serves one, and the query keys
-//	an operation reads are exactly those rest-api.json names for it. Where
+//	an operation reads are exactly those rest-api-trace.json names for it. Where
 //	one operation has several handlers - one per value of its path variable
 //	- their keys together are the operation's, the values they serve are
 //	those of the variable, and no handler reads a key the operation does not
@@ -136,7 +136,7 @@ func againstAPI(handlers []handler, apiHandlers map[string]bool, operations []ap
 			}
 		}
 		if found < 0 {
-			faults = append(faults, fmt.Sprintf("%s:%d: %s serves %s %s, which rest-api.json does not name",
+			faults = append(faults, fmt.Sprintf("%s:%d: %s serves %s %s, which rest-api-trace.json does not name",
 				h.file, h.line, h.name, strings.ToUpper(method), h.path))
 			continue
 		}
@@ -156,7 +156,7 @@ func againstAPI(handlers []handler, apiHandlers map[string]bool, operations []ap
 
 		op := operations[found]
 		if extra := missingFrom(h.reads, op.keys); len(extra) > 0 {
-			faults = append(faults, fmt.Sprintf("%s:%d: %s reads what rest-api.json does not name for %s %s: %s",
+			faults = append(faults, fmt.Sprintf("%s:%d: %s reads what rest-api-trace.json does not name for %s %s: %s",
 				h.file, h.line, h.name, strings.ToUpper(op.method), op.path, strings.Join(extra, ", ")))
 		}
 	}
@@ -165,20 +165,20 @@ func againstAPI(handlers []handler, apiHandlers map[string]bool, operations []ap
 		name := strings.ToUpper(op.method) + " " + op.path
 		s := serving[i]
 		if s == nil {
-			faults = append(faults, fmt.Sprintf("rest-api.json: %s, which no handler serves", name))
+			faults = append(faults, fmt.Sprintf("rest-api-trace.json: %s, which no handler serves", name))
 			continue
 		}
 		if unread := missingFrom(op.keys, sortedKeys(s.reads)); len(unread) > 0 {
-			faults = append(faults, fmt.Sprintf("rest-api.json: %s names what %s does not read: %s",
+			faults = append(faults, fmt.Sprintf("rest-api-trace.json: %s names what %s does not read: %s",
 				name, strings.Join(s.by, ", "), strings.Join(unread, ", ")))
 		}
 		if len(op.kinds) > 0 {
 			if unserved := missingFrom(op.kinds, sortedKeys(s.values)); len(unserved) > 0 {
-				faults = append(faults, fmt.Sprintf("rest-api.json: %s names values no handler serves: %s",
+				faults = append(faults, fmt.Sprintf("rest-api-trace.json: %s names values no handler serves: %s",
 					name, strings.Join(unserved, ", ")))
 			}
 			if unnamed := missingFrom(sortedKeys(s.values), op.kinds); len(unnamed) > 0 {
-				faults = append(faults, fmt.Sprintf("rest-api.json: %s does not name values a handler serves: %s",
+				faults = append(faults, fmt.Sprintf("rest-api-trace.json: %s does not name values a handler serves: %s",
 					name, strings.Join(unnamed, ", ")))
 			}
 		}

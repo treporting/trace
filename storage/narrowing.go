@@ -30,14 +30,14 @@ type Condition struct {
 }
 
 // ImportKind is a kind of object an import writes, finds and deletes, by the
-// name rest-api.json gives it, with gel's type of it and the model's.
+// name rest-api-trace.json gives it, with gel's type of it and the model's.
 type ImportKind struct {
 	Name string
 	Gel  string
 	Type reflect.Type
 }
 
-// ImportKinds are the kinds of rest-api.json's /import/{kind}.
+// ImportKinds are the kinds of rest-api-trace.json's /import/{kind}.
 //
 //	testcases and testprocedures are one type of the model, EdgedbTest, and
 //	two types of gel: the level of a test says which, see isProcedure.
@@ -67,7 +67,7 @@ func ImportKindNamed(name string) (ImportKind, bool) {
 	return ImportKind{}, false
 }
 
-// narrowingKeys are the keys of a narrowing, in the order of rest-api.json,
+// narrowingKeys are the keys of a narrowing, in the order of rest-api-trace.json,
 // each with the property it narrows.
 var narrowingKeys = []struct{ key, property string }{
 	{"organization", "organization"},

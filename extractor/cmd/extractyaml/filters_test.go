@@ -89,7 +89,15 @@ requirements:
 func writeRuns(t *testing.T, db string, runs ...run) {
 
 	t.Helper()
-	config := filtersConfig + "storage: sqlite:" + db + "\n"
+	writeRunsTo(t, "sqlite:"+db, runs...)
+}
+
+// writeRunsTo walks each run and writes it into the storage named, the way
+// main does
+func writeRunsTo(t *testing.T, storage string, runs ...run) {
+
+	t.Helper()
+	config := filtersConfig + "storage: " + storage + "\n"
 	for _, each := range runs {
 		e := &extractor{kept: map[string]*document{}, found: map[string]*storages.EdgedbRequirement{}}
 		requests := append([]process.Request{{Op: "hello", Project: each.project, System: each.system,
@@ -200,5 +208,27 @@ func Test_Filters_ARunLeavesTheOtherRelease(t *testing.T) {
 	}
 	if got := values["product P2"][0]; got != "treporting=2_selfhosted" {
 		t.Errorf("P2 carries the platforms %q, want treporting=2_selfhosted", got)
+	}
+}
+
+// The runs of TC_59 handed to a running reporter: after them the release
+// in the reporter's storage carries the same values as in a sqlite file of
+// the runs' own.
+//
+// @implements TC_62@1.1.1
+func Test_Filters_ARunningReporterWritesThem(t *testing.T) {
+
+	behind := filepath.Join(t.TempDir(), "reporter.db")
+	store, err := sqlstore.Open(sqlite.Open(behind), false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = store.Close() })
+	writeRunsTo(t, "reporter:"+reporterOn(t, store),
+		productRun("P1", "treporting = 1_demo"), toolsRun("P1", "treporting = 2_selfhosted"))
+
+	want := [2]string{"treporting=1_demo,2_selfhosted", storages.EntryEmpty + "\nB"}
+	if got := filtersOf(t, behind)["product P1"]; got != want {
+		t.Errorf("the release carries %q, want %q", got, want)
 	}
 }

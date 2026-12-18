@@ -21,7 +21,7 @@ import (
 //
 //	The same calls as gel and sqlite, storages.Import, so an extractor
 //	writes the same way into each. Each call is one request under /import,
-//	as rest-api.json names them, and what goes over it is a list
+//	as rest-api-trace.json names them, and what goes over it is a list
 //	of one kind of object - the storages here are
 //	split the same way. A write answers the list with
 //	the id each object got, and the next call names that id: the ids are the
@@ -411,8 +411,30 @@ func (r *Reporter) DeleteSystem() (int, error)    { return r.remove("/systems", 
 func (r *Reporter) DeleteProject() (int, error)   { return r.remove("/projects", "") }
 func (r *Reporter) DeleteHeader() (int, error)    { return r.remove("/head", "") }
 
+// WriteReleaseFilters has the reporter work out the filter values of the
+// baselines of a release out of its storage and write them, and answers how
+// many baselines got them.
+//
+//	The reporter works them out and not this side: it would have to read
+//	every object of the release back over the API.
+//
+// @implements SR_45@1.1.1
+func (r *Reporter) WriteReleaseFilters(organization, rproject, release string) (int, error) {
+
+	query := url.Values{"organization": {organization}, "project": {rproject}, "release": {release}}
+	answer, err := r.send(http.MethodPut, "/baselines/filters", query, nil)
+	if err != nil {
+		return 0, err
+	}
+	var written storage.ImportCount
+	if err := json.Unmarshal(answer, &written); err != nil {
+		return 0, fmt.Errorf("PUT /baselines/filters: %w", err)
+	}
+	return written.Count, nil
+}
+
 // ErrNoReleaseRemoval is the answer of a running reporter to the removal of
-// a release: rest-api.json names no operation for it.
+// a release: rest-api-trace.json names no operation for it.
 var ErrNoReleaseRemoval = fmt.Errorf("the REST API of the reporter removes no release: " +
 	"name a storage of gel or sqlite in the configuration to remove one")
 

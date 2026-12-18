@@ -445,7 +445,7 @@ func reportUnmappedLevels() {
 
 // build the rest-api
 //
-// @implements SR_109@1.2.1
+// @implements SR_109@2.1.1
 func newRouter() *fiber.App {
 
 	//	without fiber's banner: eight lines past the logger, the one output of

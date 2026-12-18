@@ -176,6 +176,36 @@ func summarizeRelease(b *EdgedbBaseline, roots []*EdgedbRequirement, hazards []*
 	}
 }
 
+// FilterWriter writes the filter values of a baseline that is there: gel's
+// Storage and sqlstore's Store.
+type FilterWriter interface {
+	WriteBaselineFilters(b *EdgedbBaseline) error
+}
+
+// WriteReleaseFilters works out the filter values of the baselines of one
+// release out of what source holds and writes each with writer. It answers
+// how many baselines it wrote, and false where source holds no such release.
+//
+//	One function for the extractor writing into its storage and for the
+//	reporter asked to by an extractor that hands to it, so the values are
+//	the same either way.
+func WriteReleaseFilters(source Source, writer FilterWriter, organization, rproject, release string) (int, bool, error) {
+
+	baselines, err := SummarizeRelease(source, organization, rproject, release)
+	if err != nil {
+		return 0, false, err
+	}
+	if len(baselines) == 0 {
+		return 0, false, nil
+	}
+	for _, b := range baselines {
+		if err := writer.WriteBaselineFilters(b); err != nil {
+			return 0, true, fmt.Errorf("the filter values of %s %s: %w", b.Project, b.Name, err)
+		}
+	}
+	return len(baselines), true, nil
+}
+
 // WriteBaselineFilters writes the filter values of a baseline that is there.
 func (s *Storage) WriteBaselineFilters(b *EdgedbBaseline) error {
 
