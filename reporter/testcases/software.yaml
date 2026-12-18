@@ -1972,22 +1972,22 @@ testcases:
   verification_method:
   - review
 - object_key: TC_206
-  object_version: '2.1.1'
-  object_text: 'negative case: a request to an operation rest-api.json does not name, e.g. GET
-    /favicon.ico: the reporter offers none'
+  object_version: '3.1.1'
+  object_text: 'negative case: a request to an operation rest-api-trace.json does not name, e.g.
+    GET /favicon.ico: the reporter offers none'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_109@1.2.1
+  - SR_109@2.1.1
   status: approved
   verification_method:
   - review
 - object_key: TC_207
-  object_version: '1.1.1'
-  object_text: 'each operation of rest-api.json: it reads exactly the query keys rest-api.json names
-    for it'
+  object_version: '2.1.1'
+  object_text: 'each operation of rest-api-trace.json: it reads exactly the query keys
+    rest-api-trace.json names for it'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_109@1.2.1
+  - SR_109@2.1.1
   status: approved
   verification_method:
   - review
@@ -2044,9 +2044,9 @@ testcases:
   verification_method:
   - review
 - object_key: TC_213
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   object_text: 'negative case: information handed over the REST API that does not match
-    rest-api.json: refused with the reason, and the storage unchanged'
+    rest-api-trace.json: refused with the reason, and the storage unchanged'
   design_technique: equivalence partitioning
   target_ids:
   - SR_112@1.1.1
