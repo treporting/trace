@@ -450,10 +450,12 @@ func (e *extractor) handle(request process.Request) (answer process.Response) {
 			e.reads, e.columnOfPrefix = map[string]map[string]bool{}, map[string]map[string]string{}
 		}
 		e.reads[request.System], e.columnOfPrefix[request.System] = map[string]bool{}, map[string]string{}
+		//	a column of one prefix or of several: an object whose key begins
+		//	with any of them stands in it
 		for _, column := range head {
 			e.reads[request.System][column.Key] = true
-			if column.Prefix != "" {
-				e.columnOfPrefix[request.System][column.Prefix] = column.Key
+			for _, prefix := range column.Prefix {
+				e.columnOfPrefix[request.System][prefix] = column.Key
 			}
 		}
 		if !slices.Contains(e.systems, request.System) {
@@ -2026,7 +2028,9 @@ func columnsOfHead(head []configuration.Column) ([]storages.EdgedbHeader, error)
 		return nil, err
 	}
 	for i, column := range head {
-		columns[i].Prefix = column.Prefix
+		//	every prefix of the column, as the configuration writes a list:
+		//	ARC,ARCR,ARCD
+		columns[i].Prefix = column.Prefix.String()
 		columns[i].VerificationMethod = column.Verified()
 		if column.Views != "" {
 			columns[i].Views = column.Views
