@@ -543,3 +543,17 @@ requirements:
   status: approved
   verification_method:
   - test
+- object_key: SR_46
+  object_version: '1.1.1'
+  component: code
+  object_text: key a function of the source code `folder/file@function`, and a method
+    `folder/file@Type.method` with the type of its receiver - in Go without `*` and without type
+    parameters - or the class it stands in, in JavaScript and TypeScript; a class without a name
+    is left out of the key
+  source_ids:
+  - ARC_65@4.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
