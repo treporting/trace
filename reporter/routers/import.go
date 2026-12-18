@@ -9,6 +9,7 @@ import (
 	"github.com/gofiber/fiber/v2"
 
 	model "github.com/treporting/trace/storage"
+	"github.com/treporting/trace/storage/sqlstore"
 )
 
 // What an extractor hands a running reporter, kept in the storage the
@@ -52,6 +53,7 @@ func RouteImport(router fiber.Router) {
 	router.Put("/api/v1/import/hazards", WriteImportHazards)
 	router.Put("/api/v1/import/code", WriteImportCode)
 	router.Put("/api/v1/import/head", WriteImportHead)
+	router.Put("/api/v1/import/baselines/filters", WriteImportBaselineFilters)
 	router.Put("/api/v1/import/links/project-project", WriteImportLinksProjectProject)
 	router.Put("/api/v1/import/links/system-project", WriteImportLinksSystemProject)
 	router.Put("/api/v1/import/links/baseline-project", WriteImportLinksBaselineProject)
@@ -247,6 +249,20 @@ func linked(c *fiber.Ctx, kind string) error {
 		}
 		return model.ImportCount{Count: len(links)}, nil
 	})
+}
+
+// filtersOf is the storage read as a source and written as the filter values
+// of a baseline: gel's Storage or sqlstore's Store, as the extractor reads
+// and writes them at the end of a run.
+func filtersOf(s model.Import) (model.Source, model.FilterWriter, bool) {
+
+	switch store := s.(type) {
+	case *sqlstore.Store:
+		return sqlstore.Source{Store: store, Name: "sqlite"}, store, true
+	case *model.Storage:
+		return model.NewBranch(store), store, true
+	}
+	return nil, nil, false
 }
 
 // counted is the answer of a delete.

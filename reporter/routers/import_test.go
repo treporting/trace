@@ -69,7 +69,7 @@ func handed(t *testing.T, to model.Import) {
 	must(to.InsertLinkArtifactSystem(*artifact, *system))
 
 	parent := &model.EdgedbRequirement{Organization: "o", Project: "p", Release: "R1", ObjectKey: "UN_1",
-		ModuleID: "un.yaml", ObjectID: 1, Version: "1.1.1", Level: "r1", Priority: "high"}
+		ModuleID: "un.yaml", ObjectID: 1, Version: "1.1.1", Level: "r1", Priority: "high", MPlatformLaunch: "pl=1_a", IsRoot: true}
 	must(to.WriteRequirement(parent))
 	child := &model.EdgedbRequirement{Organization: "o", Project: "p", Release: "R1", ObjectKey: "SYS_1",
 		ModuleID: "sys.yaml", ObjectID: 1, Version: "1.1.1", Level: "r2"}
@@ -90,7 +90,7 @@ func handed(t *testing.T, to model.Import) {
 	must(to.InsertLinkTestprocedureTestcase(*procedure, *test))
 
 	hazard := &model.EdgedbHazard{Organization: "o", Project: "p", Release: "R1", ObjectKey: "HAZ_1",
-		ModuleID: "hazards.yaml", ObjectID: 1, Version: "1.1.1", Level: "h1"}
+		ModuleID: "hazards.yaml", ObjectID: 1, Version: "1.1.1", Level: "h1", MSafety: "B"}
 	measure := &model.EdgedbHazard{Organization: "o", Project: "p", Release: "R1", ObjectKey: "MEAS_1",
 		ModuleID: "hazards.yaml", ObjectID: 2, Version: "1.1.1", Level: "h2"}
 	must(to.WriteHazardBatch([]*model.EdgedbHazard{hazard, measure}))
@@ -139,7 +139,7 @@ func kept(t *testing.T, from model.Import) []string {
 	for _, column := range head {
 		lines = append(lines, fmt.Sprintf("head %d %s %s %s", column.At, column.Key, column.Name, column.Prefix))
 	}
-	//	every kind, by the narrowing of rest-api.json
+	//	every kind, by the narrowing of rest-api-trace.json
 	none := ""
 	for _, kind := range model.ImportKinds {
 		narrowing := model.Narrowing{Organization: "o"}
@@ -244,7 +244,7 @@ func Test_Import_ThroughTheRoutesAsIntoTheStorage(t *testing.T) {
 // What the routes cannot take is refused with the reason, and a reporter
 // with no storage behind it - data in memory or a file - writes nothing.
 //
-// @implements TC_213@1.1.1
+// @implements TC_213@2.1.1
 func Test_Import_RefusedWithTheReason(t *testing.T) {
 
 	store, err := sqlstore.Open(sqlite.Open(filepath.Join(t.TempDir(), "trace.db")), false)
@@ -289,5 +289,97 @@ func Test_Import_RefusedWithTheReason(t *testing.T) {
 	err = rest.NewReporter(strings.TrimSuffix(base, "/api/v1/import")).WriteProject(&model.EdgedbProject{Name: "p"})
 	if err == nil || !strings.Contains(err.Error(), "503 "+unwritable) {
 		t.Errorf("a reporter on memory took the write: %v", err)
+	}
+}
+
+// sqliteIn is a sqlite file of the test's, open for its length.
+func sqliteIn(t *testing.T, name string) *sqlstore.Store {
+	t.Helper()
+
+	store, err := sqlstore.Open(sqlite.Open(filepath.Join(t.TempDir(), name)), false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = store.Close() })
+	return store
+}
+
+// filtersIn is the platforms, the safety classes and the streams of each
+// baseline of store, by its project and name.
+func filtersIn(t *testing.T, store *sqlstore.Store) map[string][3]string {
+	t.Helper()
+
+	baselines, err := sqlstore.Source{Store: store}.Baselines()
+	if err != nil {
+		t.Fatal(err)
+	}
+	values := map[string][3]string{}
+	for _, b := range baselines {
+		values[b.Project+" "+b.Name] = [3]string{b.Platforms, b.Safeties, b.Streams}
+	}
+	return values
+}
+
+// A release handed over the routes, then its filter values asked for: its
+// baseline carries the values of its objects, as one written directly into
+// sqlite carries them after a run.
+//
+// @implements TC_223@1.1.1
+func Test_Import_TheFilterValuesOfARelease(t *testing.T) {
+
+	behind := sqliteIn(t, "reporter.db")
+	reporter := rest.NewReporter(importOn(t, behind))
+	handed(t, reporter)
+	n, err := reporter.WriteReleaseFilters("o", "p", "R1")
+	if err != nil || n != 1 {
+		t.Fatalf("WriteReleaseFilters = %d, %v; want 1, the release", n, err)
+	}
+
+	direct := sqliteIn(t, "direct.db")
+	handed(t, direct)
+	if _, _, err := model.WriteReleaseFilters(sqlstore.Source{Store: direct}, direct, "o", "p", "R1"); err != nil {
+		t.Fatal(err)
+	}
+
+	through, written := filtersIn(t, behind)["p R1"], filtersIn(t, direct)["p R1"]
+	if through != written {
+		t.Errorf("through the route R1 carries %q, written directly %q", through, written)
+	}
+	if !strings.Contains(through[0], "pl=1_a") || !strings.Contains(through[1], "B") {
+		t.Errorf("R1 carries %q, want the platform pl=1_a and the safety class B", through)
+	}
+}
+
+// A release the storage does not hold is refused with the reason, and no
+// baseline changes; so is a request that leaves out a key.
+//
+// @implements TC_224@1.1.1
+func Test_Import_TheFilterValuesOfNoRelease(t *testing.T) {
+
+	store := sqliteIn(t, "trace.db")
+	base := importOn(t, store)
+	handed(t, rest.NewReporter(base))
+	before := filtersIn(t, store)
+
+	for _, c := range []struct {
+		query string
+		says  string
+	}{
+		{"organization=o&project=p&release=R9", "holds no release R9"},
+		{"organization=o&project=p", "parameter=release"},
+	} {
+		request, _ := http.NewRequest("PUT", base+"/api/v1/import/baselines/filters?"+c.query, nil)
+		response, err := http.DefaultClient.Do(request)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body, _ := io.ReadAll(response.Body)
+		_ = response.Body.Close()
+		if response.StatusCode != 422 || !strings.Contains(string(body), c.says) {
+			t.Errorf("%s: %d %q, want 422 and %q", c.query, response.StatusCode, body, c.says)
+		}
+	}
+	if after := filtersIn(t, store); !reflect.DeepEqual(after, before) {
+		t.Errorf("the baselines carry %q after the refusals, %q before", after, before)
 	}
 }

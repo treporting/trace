@@ -1,9 +1,9 @@
 package routers
 
-// The routes of an import, as rest-api.json names them under
+// The routes of an import, as rest-api-trace.json names them under
 // /import: per kind of object a find, a write of a list and a delete, and
 // the links per kind of link - each one call of storages.Import, see
-// import.go.
+// import.go - and the filter values of the baselines of a release.
 
 import (
 	"github.com/gofiber/fiber/v2"
@@ -1485,6 +1485,67 @@ func WriteImportLinksHazardHazard(c *fiber.Ctx) error {
 // @implements SR_112@1.1.1
 func WriteImportLinksHazardRequirement(c *fiber.Ctx) error {
 	return linked(c, "hazard-requirement")
+}
+
+// swagger:operation Put /import/baselines/filters import writeImportBaselineFilters
+// Work out the filter values of the baselines of a release and write them, as an extractor writes them to the storage at the end of a run.
+// ---
+// parameters:
+//   - name: organization
+//     in: query
+//     description: the organization
+//     required: true
+//     type: string
+//   - name: project
+//     in: query
+//     description: the rproject
+//     required: true
+//     type: string
+//   - name: release
+//     in: query
+//     description: the release
+//     required: true
+//     type: string
+//
+// responses:
+//
+//	'200':
+//	  description: how many baselines got their filter values
+//	  schema:
+//	    type: object
+//	'422':
+//	  description: a key it cannot take, or a release the storage does not hold, with the reason
+//	  schema:
+//	    type: string
+//	'503':
+//	  description: the storage cannot be written, or the reporter keeps its data in memory or in a file
+//	  schema:
+//	    type: string
+//
+//	Out of the storage the routes write into, which holds what the
+//	extractor handed before: the platforms, launches, safety classes and
+//	streams of the objects of the release.
+//
+// @implements SR_118@1.1.1
+func WriteImportBaselineFilters(c *fiber.Ctx) error {
+	if key := missingQuery(c, "organization", "project", "release"); key != "" {
+		return c.Status(422).SendString("unknown on parameter=" + key)
+	}
+	organization, project, release := c.Query("organization"), c.Query("project"), c.Query("release")
+	return withStore(c, "/import/baselines/filters", func(s model.Import) (any, error) {
+		source, writer, ok := filtersOf(s)
+		if !ok {
+			return nil, &refusal{"the storage writes no filter values of a baseline"}
+		}
+		n, found, err := model.WriteReleaseFilters(source, writer, organization, project, release)
+		if err != nil {
+			return nil, err
+		}
+		if !found {
+			return nil, &refusal{"the storage holds no release " + release + " of " + organization + " " + project}
+		}
+		return model.ImportCount{Count: n}, nil
+	})
 }
 
 // swagger:operation Delete /import/projects import deleteImportProjects

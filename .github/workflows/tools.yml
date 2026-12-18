@@ -18,7 +18,7 @@ concurrency:
 
 env:
   TOOLS_REF: 5495d6ff5460d807d2a4289e81b9ef173e73fbf9
-  PRODUCT_REF: 78170d2c2158a1160fe525feedb0dcdfa58245e7
+  PRODUCT_REF: 648d45f12d5f998afc21efe63e0185282b05f824
   ABOVE_REF: 1524446a6426c6107bf284da321cd14a3ea11795
 
 jobs:
@@ -217,7 +217,7 @@ jobs:
           echo "test=$test"
   #	the build steps of every repo, from tools; the job test only where the pull request changes
   #	more than specification, with specs-and-deploy-product at the revision the checks above read,
-  #	whose rest-api.json the tests of the reporter hold the routes against
+  #	whose rest-api-trace.json the tests of the reporter hold the routes against
   build:
     needs: changes
     uses: treporting/tools/.github/workflows/build.yml@main

@@ -10,7 +10,7 @@ package storage
 //	into, the requirements its ids name - so the finds belong here as much as
 //	the writes.
 //
-//	Complete since 2026-12-11: what rest-api.json's /import names
+//	Complete since 2026-12-11: what rest-api-trace.json's /import names
 //	is here, every kind found and deleted, also where the extractor asks for
 //	less - the reporter takes it over the REST API and hands it on.
 //
@@ -29,7 +29,7 @@ type Import interface {
 	TestDigests(organization, project, release, library string) (map[string]string, error)
 	ReadHeader(organization, project string) ([]EdgedbHeader, error)
 
-	//	every kind found by every key of rest-api.json that it has
+	//	every kind found by every key of rest-api-trace.json that it has
 	Find(kind string, narrowing Narrowing, all any) error
 
 	WriteProject(project *EdgedbProject) error

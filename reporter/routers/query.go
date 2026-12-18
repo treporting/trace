@@ -29,7 +29,7 @@ import (
 //	key marked required and not named here, or named here and not marked, fails
 //	the gate.
 //
-// @implements SR_62@1.2.1, SR_109@1.2.1
+// @implements SR_62@1.2.1, SR_109@2.1.1
 func missingQuery(c *fiber.Ctx, keys ...string) string {
 
 	for _, key := range keys {
