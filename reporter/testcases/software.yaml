@@ -2150,7 +2150,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_118@1.1.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_224
@@ -2160,6 +2160,6 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_118@1.1.1
-  status: draft
+  status: approved
   verification_method:
   - review
