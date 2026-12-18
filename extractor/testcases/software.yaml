@@ -616,3 +616,34 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_63
+  object_version: '1.1.1'
+  object_text: 'a Go file with a function and with a method Lines on two types, one with a pointer
+    receiver and one with type parameters: keyed file@function, file@Binary.Lines and
+    file@Bundle.Lines, three pieces of code'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_46@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_64
+  object_version: '1.1.1'
+  object_text: 'a JavaScript and a TypeScript file, each with a function and a class with a method:
+    keyed file@function and file@Class.method'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_46@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_65
+  object_version: '1.1.1'
+  object_text: 'negative case: a method of a class without a name, e.g. export default class:
+    keyed file@method, the class left out'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_46@1.1.1
+  status: approved
+  verification_method:
+  - review
