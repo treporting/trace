@@ -1099,6 +1099,18 @@ func GetStates(filterTrace model.FilterTrace) ([]*StatesPerLibrary, error) {
 		}
 	}
 
+	//	the projects a bar counts: the rproject and the one subsystem the band
+	//	names, or every subsystem where it names a star
+	//
+	//	A library is known by its name, and subsystems deliver libraries of
+	//	the same name - every subsystem tagged P051.0 delivered one called
+	//	P051.0. Counted over the whole rproject, the bar of one subsystem held
+	//	the libraries of all of them: 504 beside a table of 42 on 2026-12-18.
+	counted := ofRProject
+	if filterTrace.LProject != "" && filterTrace.LProject != "*" {
+		counted = map[string]bool{filterTrace.RProject: true, filterTrace.LProject: true}
+	}
+
 	//	each bar is what the table of its release and library is made of
 	//
 	//	A release bar is a level not delivered per library, so no library
@@ -1106,7 +1118,7 @@ func GetStates(filterTrace model.FilterTrace) ([]*StatesPerLibrary, error) {
 	//	WhatTheTableShows, which holds every bar against its table.
 	for _, e := range per {
 		c := &StatesPerLibrary{}
-		for state, n := range model.StatesOf(data, filterTrace, ofRProject, e.Release, e.Library) {
+		for state, n := range model.StatesOf(data, filterTrace, counted, e.Release, e.Library) {
 			for range n {
 				c.add(state)
 			}

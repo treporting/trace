@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/url"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -43,24 +44,7 @@ func Test_TheChartCountsWhatTheTableShows(t *testing.T) {
 	generator.CreateSyntheticDataWith(sizes, &model.SyntheticData)
 	t.Cleanup(func() { model.SyntheticData = model.SyntheticDataModel{} })
 
-	//	the first library of each release, for a bar that is a release: the
-	//	table needs one, and above SWE.3 it narrows nothing
-	firstLibrary := map[string]string{}
-	config, err := localmodel.GetConfiguration(model.FilterTrace{
-		Organization: testOrganization, RProject: testRProject, Release: "*",
-		LProject: testLProject, Library: "*"})
-	if err != nil {
-		t.Fatalf("GetConfiguration: %v", err)
-	}
-	for _, release := range config.Releases {
-		of, err := localmodel.GetConfiguration(model.FilterTrace{
-			Organization: testOrganization, RProject: testRProject, Release: release,
-			LProject: testLProject, Library: "*"})
-		if err != nil {
-			t.Fatalf("GetConfiguration(%s): %v", release, err)
-		}
-		firstLibrary[release] = of.Library
-	}
+	firstLibrary := firstLibraries(t)
 
 	//	the choices of the band, the same for both: everything, and a narrow
 	//	choice on the other platform, so each filter is held as well
@@ -81,53 +65,148 @@ func Test_TheChartCountsWhatTheTableShows(t *testing.T) {
 			//	test results, a row each since 2026-12-09
 			"r1tr", "r3tr", "r5tr", "r7tr"} {
 			t.Run(name+"/"+level, func(t *testing.T) {
-
-				status, body := get(t, "/api/v1/maturity/states", GetStates,
-					"format=json&level="+level+band)
-				if status != http.StatusOK {
-					t.Fatalf("states: status %d: %s", status, body)
-				}
-				var bars []localmodel.StatesPerLibrary
-				if err := json.Unmarshal([]byte(body), &bars); err != nil {
-					t.Fatalf("states: %v", err)
-				}
-				if len(bars) == 0 {
-					t.Fatal("no bar at all - the rest would pass on nothing")
-				}
-				counted := 0
-				for _, bar := range bars {
-					counted += bar.Total
-				}
-				if counted == 0 {
-					t.Fatal("every bar is empty - the rest would pass on nothing")
-				}
-				t.Logf("%d bars, %d objects", len(bars), counted)
-
-				for _, bar := range bars {
-
-					library := bar.Library
-					if library == "" {
-						library = firstLibrary[bar.Release]
-					}
-					status, body := get(t, "/api/v1/maturity/requirements", GetRequirements,
-						"format=json&level="+level+band+
-							"&release="+url.QueryEscape(bar.Release)+"&library="+url.QueryEscape(library))
-					if status != http.StatusOK {
-						t.Fatalf("table %s/%s: status %d: %s", bar.Release, library, status, body)
-					}
-					var table struct {
-						Rows []json.RawMessage `json:"rows"`
-					}
-					if err := json.Unmarshal([]byte(body), &table); err != nil {
-						t.Fatalf("table: %v", err)
-					}
-
-					if bar.Total != len(table.Rows) {
-						t.Errorf("%s %s: the bar holds %d, the table has %d rows",
-							bar.Kind, bar.Name, bar.Total, len(table.Rows))
-					}
-				}
+				holdBarsAgainstTables(t, level, band, firstLibrary)
 			})
+		}
+	}
+}
+
+// The chart of one subsystem counts what its table shows, where another
+// subsystem delivers libraries of the same names.
+//
+//	The generator names a library after its subsystem, library-1.1.1.3, so no
+//	two subsystems share one. A tag does not: every subsystem tagged P051.0
+//	delivers a library called P051.0, and the bar of one subsystem counted
+//	all of them - 504 beside a table of 42 on 2026-12-18. Here a second
+//	subsystem copies the first, libraries and their names included.
+//
+// @implements TC_222@1.1.1
+func Test_TheChartOfOneSubsystemCountsWhatItsTableShows(t *testing.T) {
+
+	sizes, _ := generator.PresetSizes("small")
+	model.SyntheticData = model.SyntheticDataModel{}
+	generator.CreateSyntheticDataWith(sizes, &model.SyntheticData)
+	t.Cleanup(func() { model.SyntheticData = model.SyntheticDataModel{} })
+
+	//	a second subsystem of the rproject, with the libraries of the first
+	//	by name, and a copy of each requirement the first delivers in one:
+	//	another module, so each copy is an object of its own
+	other := "lproject-1.1.2"
+	shared := 0
+	for _, r := range model.SyntheticData.Requirements {
+		if r.Project != testLProject || r.Library == "" {
+			continue
+		}
+		copied := *r
+		copied.Project = other
+		copied.ModuleID = other + "_" + r.ModuleID
+		model.SyntheticData.Requirements = append(model.SyntheticData.Requirements, &copied)
+		shared++
+	}
+	if shared == 0 {
+		t.Fatalf("no requirement of %s in a library - the rest would pass on nothing", testLProject)
+	}
+	for o := range model.SyntheticData.Organizations {
+		for r := range model.SyntheticData.Organizations[o].RProjects {
+			rproject := &model.SyntheticData.Organizations[o].RProjects[r]
+			if rproject.Name != testRProject {
+				continue
+			}
+			for _, lproject := range rproject.LProjects {
+				if lproject.Name == testLProject {
+					rproject.LProjects = append(rproject.LProjects, model.LProject{
+						Name: other, Libraries: slices.Clone(lproject.Libraries)})
+					break
+				}
+			}
+		}
+	}
+
+	firstLibrary := firstLibraries(t)
+	band := "&organization=" + testOrganization + "&rproject=" + testRProject +
+		"&lproject=" + testLProject + "&stream=" + testStream +
+		"&launch=" + testLaunch + "&platform=" + testPlatform + "&function=*&feature=*&priority=*"
+
+	//	the level delivered per library, where the two subsystems meet
+	for _, level := range []string{"r7"} {
+		t.Run(level, func(t *testing.T) {
+			holdBarsAgainstTables(t, level, band, firstLibrary)
+		})
+	}
+}
+
+// firstLibraries is the first library of each release, for a bar that is a
+// release: the table needs one, and above SWE.3 it narrows nothing
+func firstLibraries(t *testing.T) map[string]string {
+
+	t.Helper()
+	firstLibrary := map[string]string{}
+	config, err := localmodel.GetConfiguration(model.FilterTrace{
+		Organization: testOrganization, RProject: testRProject, Release: "*",
+		LProject: testLProject, Library: "*"})
+	if err != nil {
+		t.Fatalf("GetConfiguration: %v", err)
+	}
+	for _, release := range config.Releases {
+		of, err := localmodel.GetConfiguration(model.FilterTrace{
+			Organization: testOrganization, RProject: testRProject, Release: release,
+			LProject: testLProject, Library: "*"})
+		if err != nil {
+			t.Fatalf("GetConfiguration(%s): %v", release, err)
+		}
+		firstLibrary[release] = of.Library
+	}
+	return firstLibrary
+}
+
+// holdBarsAgainstTables asks the chart of one level under the band, and holds
+// every bar against the table of its release and library
+func holdBarsAgainstTables(t *testing.T, level, band string, firstLibrary map[string]string) {
+
+	t.Helper()
+	status, body := get(t, "/api/v1/maturity/states", GetStates,
+		"format=json&level="+level+band)
+	if status != http.StatusOK {
+		t.Fatalf("states: status %d: %s", status, body)
+	}
+	var bars []localmodel.StatesPerLibrary
+	if err := json.Unmarshal([]byte(body), &bars); err != nil {
+		t.Fatalf("states: %v", err)
+	}
+	if len(bars) == 0 {
+		t.Fatal("no bar at all - the rest would pass on nothing")
+	}
+	counted := 0
+	for _, bar := range bars {
+		counted += bar.Total
+	}
+	if counted == 0 {
+		t.Fatal("every bar is empty - the rest would pass on nothing")
+	}
+	t.Logf("%d bars, %d objects", len(bars), counted)
+
+	for _, bar := range bars {
+
+		library := bar.Library
+		if library == "" {
+			library = firstLibrary[bar.Release]
+		}
+		status, body := get(t, "/api/v1/maturity/requirements", GetRequirements,
+			"format=json&level="+level+band+
+				"&release="+url.QueryEscape(bar.Release)+"&library="+url.QueryEscape(library))
+		if status != http.StatusOK {
+			t.Fatalf("table %s/%s: status %d: %s", bar.Release, library, status, body)
+		}
+		var table struct {
+			Rows []json.RawMessage `json:"rows"`
+		}
+		if err := json.Unmarshal([]byte(body), &table); err != nil {
+			t.Fatalf("table: %v", err)
+		}
+
+		if bar.Total != len(table.Rows) {
+			t.Errorf("%s %s: the bar holds %d, the table has %d rows",
+				bar.Kind, bar.Name, bar.Total, len(table.Rows))
 		}
 	}
 }
