@@ -2132,3 +2132,13 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_222
+  object_version: '1.1.1'
+  object_text: 'a request narrowed to one subsystem, where another subsystem delivers a library of
+    the same name: its counted states count only the objects its table holds'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_24@1.3.1
+  status: draft
+  verification_method:
+  - review
