@@ -2,6 +2,7 @@ package main
 
 import (
 	"reflect"
+	"slices"
 	"testing"
 	"time"
 
@@ -343,7 +344,7 @@ func NotAnnotated() {}
 	got := withoutText(codesOf("annotation/cmd/annotationcheck/main.go", content))
 	want := []code{
 		{name: "annotation/cmd/annotationcheck/main.go", implements: []string{"SR_24", "SR_25"}},
-		{name: "annotation/cmd/annotationcheck/main.go@Find", implements: []string{"SR_35"}},
+		{name: "annotation/cmd/annotationcheck/main.go@Checker.Find", implements: []string{"SR_35"}},
 		//	a function that implements nothing is read too, since 2026-11-18;
 		//	an @verifies is a test's and names nothing it implements
 		{name: "annotation/cmd/annotationcheck/main.go@Helper"},
@@ -366,7 +367,7 @@ func NotAnnotated() {}
 	}
 
 	//	a function of JavaScript takes parameters, is exported, or is a
-	//	constant; a class is read as a type, its methods are part of it
+	//	constant; a class is read as a type, and its methods each on its own
 	script := withoutText(codesOf("src/Table.jsx", []byte(annotated(`// {at}implements SR_60@1.1.1
 import React from "react";
 
@@ -399,9 +400,128 @@ function helper(a, b) {
 		{name: "src/Table.jsx@cellOf", implements: []string{"SR_62"}},
 		{name: "src/Table.jsx@keyOf"},
 		{name: "src/Table.jsx@Loader", implements: []string{"SR_63"}},
+		{name: "src/Table.jsx@Loader.load"},
 		{name: "src/Table.jsx@helper"},
 	}) {
 		t.Errorf("codesOf of a JavaScript file = %+v", script)
+	}
+}
+
+// namesOf is the names of codes, in their order.
+func namesOf(codes []code) []string {
+	var names []string
+	for _, c := range codes {
+		names = append(names, c.name)
+	}
+	return names
+}
+
+// A function of Go is keyed by its name, a method by the type of its
+// receiver - without its pointer and its type parameters - and its name: two
+// methods of one name on two types are two pieces of code.
+//
+// @implements TC_63@1.1.1
+func Test_CodesOf_AMethodOfGoByTheTypeOfItsReceiver(t *testing.T) {
+
+	content := []byte(annotated(`package write
+
+// {at}implements SR_1@1.1.1
+func Lines(n int) int { return n }
+
+func (b *Binary) Lines() int { return 1 }
+
+// {at}implements SR_2@1.1.1
+func (b Bundle[K, V]) Lines() int { return 2 }
+`))
+	got := namesOf(codesOf("objectcode/write/section.go", content))
+	want := []string{"objectcode/write/section.go@Lines", "objectcode/write/section.go@Binary.Lines",
+		"objectcode/write/section.go@Bundle.Lines"}
+	if !slices.Equal(got, want) {
+		t.Errorf("codesOf = %q, want %q", got, want)
+	}
+}
+
+// A function of JavaScript and of TypeScript is keyed by its name, a
+// method by its class and its name.
+//
+// @implements TC_64@1.1.1
+func Test_CodesOf_AMethodOfAScriptByItsClass(t *testing.T) {
+
+	for file, content := range map[string]string{
+		"src/load.js": `export function fetchAll(urls) {
+  return urls.map((u) => fetch(u));
+}
+
+export class Loader {
+  constructor(base) {
+    this.base = { url: base };
+  }
+
+  // {at}implements SR_3@1.1.1
+  async load(path) {
+    if (path === "") {
+      return null;
+    }
+    return fetchAll([this.base.url + path]);
+  }
+
+  static of(base) {
+    return new Loader(base);
+  }
+}
+`,
+		"src/load.ts": `export function fetchAll(urls: string[]): Promise<Response>[] {
+  return urls.map((u) => fetch(u));
+}
+
+export class Loader {
+  private base: string;
+
+  constructor(base: string) {
+    this.base = base;
+  }
+
+  // {at}implements SR_3@1.1.1
+  public async load<T>(path: string): Promise<T | null> {
+    if (path === "") {
+      return null;
+    }
+    return null;
+  }
+
+  static of(base: string): Loader {
+    return new Loader(base);
+  }
+}
+`,
+	} {
+		got := namesOf(codesOf(file, []byte(annotated(content))))
+		want := []string{file + "@fetchAll", file + "@Loader.constructor", file + "@Loader.load", file + "@Loader.of"}
+		if !slices.Equal(got, want) {
+			t.Errorf("codesOf %s = %q, want %q", file, got, want)
+		}
+	}
+}
+
+// A method of a class without a name is keyed by its name alone.
+//
+// @implements TC_65@1.1.1
+func Test_CodesOf_AMethodOfAClassWithoutAName(t *testing.T) {
+
+	content := []byte(`export default class {
+  render() {
+    return "{";
+  }
+}
+
+function helper() {
+  return 1;
+}
+`)
+	got := namesOf(codesOf("src/View.jsx", content))
+	want := []string{"src/View.jsx@render", "src/View.jsx@helper"}
+	if !slices.Equal(got, want) {
+		t.Errorf("codesOf = %q, want %q", got, want)
 	}
 }
 
