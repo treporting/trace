@@ -605,3 +605,14 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_62
+  object_version: '1.1.1'
+  object_text: 'a run handing to a running reporter, its requirements with platforms and launches
+    and a hazard with a safety class: after the run the baselines of the release carry the
+    platforms, launches and safety classes of its objects'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_45@1.1.1
+  status: draft
+  verification_method:
+  - review

@@ -2142,3 +2142,24 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_223
+  object_version: '1.1.1'
+  object_text: 'a release handed over the REST API, its requirements with platforms and launches and
+    a hazard with a safety class, then PUT /import/baselines/filters for it: its baselines carry
+    the platforms, launches and safety classes of its objects, as after a run into sqlite'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_118@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_224
+  object_version: '1.1.1'
+  object_text: 'negative case: PUT /import/baselines/filters for a release the storage does not
+    hold: refused with the reason, and no baseline changed'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_118@1.1.1
+  status: draft
+  verification_method:
+  - review
