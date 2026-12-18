@@ -1380,3 +1380,17 @@ requirements:
   status: approved
   verification_method:
   - test
+- object_key: SR_118
+  object_version: '1.1.1'
+  component: import
+  object_text: work out, when an extractor asks over the REST API, the platforms, launches, safety
+    classes and streams of every baseline of a release, out of the objects the release holds in the
+    storage the reporter answers from, and write them, as an extractor writes them at the end of a
+    run
+  source_ids:
+  - ARC_324@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
