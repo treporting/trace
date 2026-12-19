@@ -669,7 +669,7 @@ type keyColumn struct {
 	//	whether it is delivered per library, so that an object of it with no
 	//	library is in no baseline - see InNoBaseline
 	PerLibrary bool
-	//	whether it is code that is built, as sc1 is and hw1 not
+	//	whether it is code that is built, as sc1 and oc1 are and hw1 not
 	Built bool
 }
 
@@ -699,7 +699,7 @@ var keyColumns = map[string]keyColumn{
 
 	//	the bottom of the V: what is built
 	"sc1":   {Views: "swe", Under: "r7", PerLibrary: true, Built: true},
-	"oc1":   {Views: "swe"},
+	"oc1":   {Views: "swe", Under: "r7", PerLibrary: true, Built: true},
 	"mech1": {Views: "swe"},
 	"hw1":   {Views: "swe"},
 

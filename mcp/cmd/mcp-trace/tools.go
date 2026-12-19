@@ -155,7 +155,7 @@ type codeInput struct {
 	Release   string `json:"release,omitempty" jsonschema:"table only: a release of the rproject; the latest if not named"`
 	LProject  string `json:"lproject,omitempty" jsonschema:"the subsystem of the rproject; the reporter chooses the first if not named"`
 	Library   string `json:"library,omitempty" jsonschema:"table only: a library of the lproject; the latest the release delivered if not named"`
-	Kind      string `json:"kind,omitempty" jsonschema:"SC the source code - the one kind that is built; SC if not named"`
+	Kind      string `json:"kind,omitempty" jsonschema:"SC the source code or OC the object code - the kinds that are built; SC if not named"`
 	Platform  string `json:"platform,omitempty" jsonschema:"the platform the results ran on; the first if not named"`
 	Launch    string `json:"launch,omitempty" jsonschema:"a launch of the platform; its first if not named"`
 	Stream    string `json:"stream,omitempty" jsonschema:"the stream; the first if not named"`
@@ -637,8 +637,8 @@ func tests(ctx context.Context, r *reporter, in testsInput) (answer, error) {
 
 // codeKinds are the kinds of code the code tab switches between, and the
 // column of each - viewer-trace's codeKinds in tabs.js. SC since
-// 2026-11-11; sc2 and the object code take their places here later.
-var codeKinds = map[string]string{"SC": "sc1"}
+// 2026-11-11, OC since 2026-12-19; sc2 and oc2 take their places here later.
+var codeKinds = map[string]string{"SC": "sc1", "OC": "oc1"}
 
 // code answers the code tab: the routes of the requirements tab, asked at
 // the column of the kind of code. The reporter makes a row of each function
@@ -663,7 +663,7 @@ func code(ctx context.Context, r *reporter, in codeInput) (answer, error) {
 	}
 	key, known := codeKinds[kind]
 	if !known {
-		return answer{}, fmt.Errorf("kind %s is not built; the kinds are SC", in.Kind)
+		return answer{}, fmt.Errorf("kind %s is not built; the kinds are SC and OC", in.Kind)
 	}
 
 	//	the column is the level, so traceAt notes no level left open: the

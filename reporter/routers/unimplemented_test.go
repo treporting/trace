@@ -3,6 +3,7 @@ package routers
 import (
 	"encoding/json"
 	"net/http"
+	"slices"
 	"testing"
 
 	model "github.com/treporting/trace/storage"
@@ -95,5 +96,98 @@ func Test_GetRequirements_TheCodeTabIsSortedByName(t *testing.T) {
 	}
 	if table.Rows[0].Mode != "0/first.c@first" {
 		t.Errorf("the first row is %q, want 0/first.c@first", table.Rows[0].Mode)
+	}
+}
+
+// The code tab at one code column has the functions of that column as its
+// rows and no others: the object code of a function is no row of the source
+// code, nor the other way round, though both stand under the same key.
+//
+// @implements TC_4@1.4.1
+func Test_GetRequirements_TheCodeTabHasTheRowsOfItsColumn(t *testing.T) {
+
+	newSyntheticData(t)
+
+	//	the generator makes no object code, so its head has no OC: put one
+	//	after SC, as the import writes it
+	var head []model.NamedColumn
+	for _, organization := range model.SyntheticData.Organizations {
+		for _, rproject := range organization.RProjects {
+			if organization.Name == testOrganization && rproject.Name == testRProject {
+				for _, column := range rproject.Header {
+					head = append(head, column)
+					if column.Key == "sc1" {
+						head = append(head, model.NamedColumn{Key: "oc1", Name: "OC"})
+					}
+				}
+			}
+		}
+	}
+	setHeaderOfRProject(t, head)
+
+	rows := func(level string) map[string]map[string]any {
+		t.Helper()
+		status, body := get(t, "/api/v1/maturity/requirements", GetRequirements, "format=json&level="+level+"&"+testFilterQuery)
+		if status != http.StatusOK {
+			t.Fatalf("%s: status %d: %s", level, status, body)
+		}
+		var table struct {
+			Rows []map[string]any `json:"rows"`
+		}
+		if err := json.Unmarshal([]byte(body), &table); err != nil {
+			t.Fatal(err)
+		}
+		byMode := map[string]map[string]any{}
+		for _, row := range table.Rows {
+			mode, _ := row["mode"].(string)
+			byMode[mode] = row
+		}
+		return byMode
+	}
+
+	source := rows("sc1")
+	var built *model.EdgedbCode
+	for _, code := range model.SyntheticData.Codes {
+		if _, shown := source[code.ObjectKey]; shown && code.Level == "sc1" {
+			built = code
+			break
+		}
+	}
+	if built == nil {
+		t.Fatal("no function of the source code shown - the rest would pass on nothing")
+	}
+
+	//	the object code of a function the tree reaches, linked as its source
+	//	code is, and of one it does not
+	object := *built
+	object.Level, object.MStatus = "oc1", model.ChangeUnchanged
+	for _, requirement := range model.SyntheticData.Requirements {
+		if slices.Contains(requirement.ImplementedBy, built) {
+			requirement.ImplementedBy = append(requirement.ImplementedBy, &object)
+		}
+	}
+	model.SyntheticData.Codes = append(model.SyntheticData.Codes, &object, &model.EdgedbCode{
+		Organization: testOrganization, Project: testLProject, Release: testRelease, Library: testLibrary,
+		ModuleID: "src/orphan.c", ObjectKey: "src/orphan.c@orphan", Level: "oc1", MStatus: model.ChangeNew,
+	})
+
+	if after := rows("sc1"); len(after) != len(source) {
+		t.Errorf("sc1: %d rows, want the %d of the source code alone", len(after), len(source))
+	} else {
+		for mode, row := range after {
+			if _, there := row["oc1"]; there {
+				t.Errorf("sc1: the row of %s has an object code cell %v", mode, row["oc1"])
+			}
+		}
+	}
+
+	objects := rows("oc1")
+	if len(objects) != 2 {
+		t.Errorf("oc1: %d rows, want the 2 of the object code", len(objects))
+	}
+	for mode, want := range map[string]string{built.ObjectKey: "unchanged=1", "src/orphan.c@orphan": "new=1"} {
+		if row, found := objects[mode]; !found || row["oc1"] != want {
+			t.Errorf("oc1: the row of %s is %v, want oc1 %s", mode, row, want)
+		}
 	}
 }

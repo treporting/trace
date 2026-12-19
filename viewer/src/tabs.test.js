@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { designColumnOf, designLevelOf, navTabs, downloadable, chartable, tabLabel, appliedFilters, bandFilters, testKindIn, testColumnOf, componentColumnOf, componentKinds, codeKinds, codeColumnOf, unitsOfComponent, viewChoices, viewsOfTab, viewOnTab, loadKeyOf, loadedAt, needsLoad, hintOf, entriesLevelOf } from "./tabs";
+import { statesUrl } from "./urls";
 
 //	what the download button has to hand out, per tab and per view
 //
@@ -367,12 +368,34 @@ describe("the code tab", () => {
 	//	what the switch greys out where the head has no column
 	it("finds SC in a head that has sc1, and nothing in one without", () => {
 		const head = [{ key: "r7", kind: "requirement" }, { key: "sc1", kind: "implementation" }];
-		expect(codeKinds.map((k) => k.kind)).toEqual(["SC"]);
+		expect(codeKinds.map((k) => k.kind)).toEqual(["SC", "OC"]);
 		expect(codeColumnOf(head, "SC")).toBe(head[1]);
 		expect(codeColumnOf([head[0]], "SC")).toBeUndefined();
 	});
 
-	//	in the order of the V, between the design and its tests
+	//	a release with object code: the chart of the code tab asks the states
+	//	route at oc1, which answers a bar per release and library - so the
+	//	url names neither, only the lproject they are of
+	//
+	// @implements TC_116@1.1.1
+	it("asks for the counted states of the object code per release and library", () => {
+		const head = [{ key: "r7", kind: "requirement" }, { key: "sc1", kind: "implementation" },
+			{ key: "oc1", kind: "implementation" }];
+		expect(codeColumnOf(head, "OC")).toBe(head[2]);
+		expect(codeColumnOf(head.slice(0, 2), "OC")).toBeUndefined();
+
+		const url = new URL(statesUrl("https://host", {
+			organization: "o", rproject: "rp", release: "P0511", lproject: "lp", library: "P0511.0",
+			level: codeColumnOf(head, "OC").key,
+		}));
+		expect(url.searchParams.get("level")).toBe("oc1");
+		expect(url.searchParams.get("lproject")).toBe("lp");
+		expect(url.searchParams.has("release")).toBe(false);
+		expect(url.searchParams.has("library")).toBe(false);
+	});
+
+	//	in the order of the V, between the design and its tests - the source
+	//	code alone, as the components route counts no OC
 	it("is counted on the components chart after R", () => {
 		expect(componentKinds.map((k) => k.kind)).toEqual(["R", "SC", "TC", "TP", "TR"]);
 	});

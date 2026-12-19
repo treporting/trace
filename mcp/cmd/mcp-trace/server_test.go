@@ -43,6 +43,7 @@ func fakeReporter(t *testing.T, asked *[]string) *httptest.Server {
 				{Name: "SWE.6 TR PiL", Key: "r5tr", Kind: "testresult", Verifies: "r5"},
 				{Name: "SWE.3", Key: "r7", Kind: "requirement"},
 				{Name: "SC", Key: "sc1", Kind: "implementation"},
+				{Name: "OC", Key: "oc1", Kind: "implementation"},
 				{Name: "SWE.4 TC", Key: "r7tc", Kind: "testcase", Verifies: "r7"}}
 			c.Platforms = []platform{{Platform: "platform-1", Launches: []string{"1_branch-1", "2_branch-1"}},
 				{Platform: "platform-2", Launches: []string{"1_branch-2"}}}
@@ -738,7 +739,15 @@ func Test_code_asksTheColumnOfTheKind(t *testing.T) {
 	if _, failed := call(t, session, "code", map[string]any{"rproject": "rproject-1.1", "view": "chart", "library": "library-1.1.1.30"}); !strings.Contains(failed, "takes no release or library") {
 		t.Errorf("error = %q", failed)
 	}
-	if _, failed := call(t, session, "code", map[string]any{"rproject": "rproject-1.1", "kind": "OC"}); !strings.Contains(failed, "kind OC is not built") {
+	//	the object code, at its own column
+	a, failed = call(t, session, "code", map[string]any{"rproject": "rproject-1.1", "kind": "oc"})
+	if failed != "" {
+		t.Fatal(failed)
+	}
+	if got = asked[len(asked)-1]; !strings.Contains(got, "level=oc1") || a.Scope["kind"] != "OC" || a.Scope["level"] != "OC" {
+		t.Errorf("asked %s, scope %v", got, a.Scope)
+	}
+	if _, failed := call(t, session, "code", map[string]any{"rproject": "rproject-1.1", "kind": "HW"}); !strings.Contains(failed, "kind HW is not built; the kinds are SC and OC") {
 		t.Errorf("error = %q", failed)
 	}
 	//	narrowed to a component and a unit, in the table and the chart
