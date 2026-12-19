@@ -447,19 +447,31 @@ func RequirementsAbove(filterTrace model.FilterTrace) (model.RequirementsAbove, 
 	return model.RequirementsAboveOf(requirements), nil
 }
 
-// GetCodeTrace is every function of the release and library, each with the
-// requirements it implements and the chain above them - the code tab.
+// GetCodeTrace is every function of the release and library at the code
+// column asked for, each with the requirements it implements and the chain
+// above them - the code tab.
 //
 //	The tree requirementsOfRelease narrows, so the code tab and the
 //	requirements tab read the same requirements: the lproject, the function
 //	and the feature are filtered the same way.
+//
+//	The column is filterTrace.Level, sc1 or oc1: a function stands at both
+//	under the same key, the source code and the object code built of it, and
+//	the tree reaches both. Taken from the tree regardless until 2026-12-19,
+//	which mixed the two in one table once the object code was imported, and
+//	dropped the object code of every function whose source code was reached.
 func GetCodeTrace(filterTrace model.FilterTrace) ([]*model.CodeInTrace, error) {
 
 	requirements, err := requirementsOfRelease(filterTrace)
 	if err != nil {
 		return nil, err
 	}
-	codes := model.CodesOfTree(requirements)
+	atColumn := func(code *model.EdgedbCode) bool {
+		return filterTrace.Header.KeyOf(code.Level) == filterTrace.Level
+	}
+	codes := slices.DeleteFunc(model.CodesOfTree(requirements), func(entry *model.CodeInTrace) bool {
+		return !atColumn(entry.Code)
+	})
 
 	//	and every function of the library no requirement of the tree reaches,
 	//	with nothing above it: what implements nothing is what the tab has to
@@ -476,7 +488,7 @@ func GetCodeTrace(filterTrace model.FilterTrace) ([]*model.CodeInTrace, error) {
 	for _, code := range data.Codes {
 		if code.Release != filterTrace.Release || !filterTrace.HoldsLibrary(code.Library) ||
 			filterTrace.LProject != "*" && code.Project != filterTrace.LProject ||
-			reached[code.ObjectKey] {
+			!atColumn(code) || reached[code.ObjectKey] {
 			continue
 		}
 		reached[code.ObjectKey] = true
