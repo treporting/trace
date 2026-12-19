@@ -17,6 +17,12 @@ module.exports = {
   entry: {
 	maturity: "./src/app-maturity.js",
   },
+  //	the source map of the bundle, dist/maturity.js.map, for the object
+  //	code report: tools finds the functions of a bundle in it by their
+  //	place in the source. Hidden, so the bundle names no map and a browser
+  //	asks for none; the image leaves it out, see the Dockerfile. None was
+  //	written until 2026-12-19, and the report of P0511.0 listed no function.
+  devtool: "hidden-source-map",
   output: {
     path: path.resolve(__dirname, "dist"), // output folder
 //    publicPath: "/",

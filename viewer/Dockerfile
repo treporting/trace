@@ -43,6 +43,9 @@ ARG VIEWER_BUILD=
 ENV VIEWER_BUILD=$VIEWER_BUILD
 RUN npm run build
 
+#	the source map is for the object code report and not for the page
+RUN rm -f dist/*.map
+
 #	the bundle is shipped packed, and only packed - see nginx.conf for
 #	gzip_static
 RUN gzip -9 dist/maturity.js
