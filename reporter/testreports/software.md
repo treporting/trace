@@ -5,13 +5,13 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 
 ## Test environment
 
-- Label: P051.1
-- Commit: 45ec9ad
-- Date: 2026-12-16
+- Label: P0511.0
+- Commit: 85a4adf
+- Date: 2026-12-19
 - Operating system: linux/amd64
-- Runner: GitHub Actions 1000015484
+- Runner: GitHub Actions 1000016927
 - Go go1.25.0
-- Node v24.22.3
+- Node v24.24.0
 - Vitest 5.0.3
 
 ## Original data
@@ -231,14 +231,14 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_56@3.1.1 | TC_203@1.2.1 | a reporter started with generated data and a file: it writes the data into the file and answers from the generated data | approved |
 | SR_61@3.1.1 | TC_204@1.2.1 | a reporter reading a database: its configuration offers no processes, and a request that names a process is answered with the head of the project, as one that names none | approved |
 | SR_97@2.1.1 | TC_205@1.1.1 | a reporter built from a commit no library holds: its revision answers that commit | approved |
-| SR_109@1.2.1 | TC_206@2.1.1 | negative case: a request to an operation rest-api.json does not name, e.g. GET /favicon.ico: the reporter offers none | approved |
-| SR_109@1.2.1 | TC_207@1.1.1 | each operation of rest-api.json: it reads exactly the query keys rest-api.json names for it | approved |
+| SR_109@2.1.1 | TC_206@3.1.1 | negative case: a request to an operation rest-api-trace.json does not name, e.g. GET /favicon.ico: the reporter offers none | approved |
+| SR_109@2.1.1 | TC_207@2.1.1 | each operation of rest-api-trace.json: it reads exactly the query keys rest-api-trace.json names for it | approved |
 | SR_3@3.1.1 | TC_208@1.1.1 | a table entered at a measure, asking for the levels above: each row names the hazard above its measure | obsolete |
 | SR_1@3.1.1 | TC_209@1.1.1 | a request for the trace from a test procedure level: one row per test procedure of that level, with the test cases it carries out, its test results and the requirement it was written for with what is linked below that | obsolete |
 | SR_1@3.1.1 | TC_210@1.1.1 | a request for the trace from a test result level: one row per test result of that level, with the test it is a result of and the requirement it was written for with what is linked below that | obsolete |
 | SR_52@2.1.1 | TC_211@1.1.1 | a project whose configuration gives the safety classes QM, A and B: the safety classes answered in that order | obsolete |
 | SR_112@1.1.1 | TC_212@1.1.1 | information handed to a reporter with gel and to one with sql with sqlite: the same information kept in both | approved |
-| SR_112@1.1.1 | TC_213@1.1.1 | negative case: information handed over the REST API that does not match rest-api.json: refused with the reason, and the storage unchanged | approved |
+| SR_112@1.1.1 | TC_213@2.1.1 | negative case: information handed over the REST API that does not match rest-api-trace.json: refused with the reason, and the storage unchanged | approved |
 | SR_68@2.1.1 | TC_214@1.1.1 | negative case: a reporter started with an option it does not take, e.g. `-port`: it does not start, and says why | approved |
 | SR_113@1.1.1 | TC_215@1.1.1 | the states per component of a baseline whose code is assigned to components and units: for each component and each unit the states of its requirements, source code, test procedures, test cases and test results, and the state of each component | approved |
 | SR_114@1.1.1 | TC_216@1.1.1 | the stores of a baseline: each store with how many artifacts of each level it holds | approved |
@@ -247,6 +247,9 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_117@1.1.1 | TC_219@1.1.1 | a trace with several rows: a summary row whose every column is the total of that column over the rows | approved |
 | SR_45@2.1.1 | TC_220@1.1.1 | a project with two subsystems, one of them chosen: the releases of the project are listed, and the libraries of that subsystem alone | approved |
 | SR_45@2.1.1 | TC_221@1.1.1 | every subsystem chosen (`*`): the libraries of all subsystems are listed | approved |
+| SR_24@1.3.1 | TC_222@1.1.1 | a request narrowed to one subsystem, where another subsystem delivers a library of the same name: its counted states count only the objects its table holds | approved |
+| SR_118@1.1.1 | TC_223@1.1.1 | a release handed over the REST API, its requirements with platforms and launches and a hazard with a safety class, then PUT /import/baselines/filters for it: its baselines carry the platforms, launches and safety classes of its objects, as after a run into sqlite | approved |
+| SR_118@1.1.1 | TC_224@1.1.1 | negative case: PUT /import/baselines/filters for a release the storage does not hold: refused with the reason, and no baseline changed | approved |
 
 ## Test implementation
 
@@ -259,8 +262,8 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_67@1.2.1 | TC_128@1.1.1 | Test_applyDefaultLogLevel | reporter/cmd/reporter-trace/server_test.go |
 | SR_56@3.1.1 | TC_105@1.3.1 | Test_prepareData | reporter/cmd/reporter-trace/server_test.go |
 | SR_56@3.1.1 | TC_203@1.2.1 | Test_prepareData | reporter/cmd/reporter-trace/server_test.go |
-| SR_109@1.2.1 | TC_206@2.1.1 | Test_newRouter_OffersExactlyTheOperations | reporter/cmd/reporter-trace/server_test.go |
-| SR_109@1.2.1 | TC_207@1.1.1 | Test_EveryOperationReadsTheKeysItNames | reporter/cmd/reporter-trace/server_test.go |
+| SR_109@2.1.1 | TC_206@3.1.1 | Test_newRouter_OffersExactlyTheOperations | reporter/cmd/reporter-trace/server_test.go |
+| SR_109@2.1.1 | TC_207@2.1.1 | Test_EveryOperationReadsTheKeysItNames | reporter/cmd/reporter-trace/server_test.go |
 | SR_68@2.1.1 | TC_129@2.1.1 | Test_AReporterStartedWithItsOptionsStartsAndAnswers | reporter/cmd/reporter-trace/start_test.go |
 | SR_68@2.1.1 | TC_214@1.1.1 | Test_AReporterStartedWithAnOptionItDoesNotTakeRefusesToStart | reporter/cmd/reporter-trace/start_test.go |
 | SR_43@1.2.1 | TC_76@1.1.1 | Test_ABaselineIsCountedUnderItsOwnProject | reporter/model/baselines_test.go |
@@ -305,6 +308,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_19@1.1.2 | TC_27@1.1.1 | Test_ARequestForOneProjectAnswersOnlyItsOwn | reporter/model/scope_test.go |
 | SR_114@1.1.1 | TC_216@1.1.1 | Test_GetSystemsCountsTheArtifacts | reporter/model/systems_test.go |
 | SR_24@1.2.1 | TC_39@1.1.1 | Test_TheChartCountsWhatTheTableShows | reporter/routers/chart_table_test.go |
+| SR_24@1.3.1 | TC_222@1.1.1 | Test_TheChartOfOneSubsystemCountsWhatItsTableShows | reporter/routers/chart_table_test.go |
 | SR_35@1.2.1 | TC_57@1.1.1 | Test_GetComplianceAnswersEachClause | reporter/routers/compliance_test.go |
 | SR_36@1.2.1 | TC_59@1.1.1 | Test_GetComplianceAnswersEachClause | reporter/routers/compliance_test.go |
 | SR_36@1.2.1 | TC_60@1.1.1 | Test_GetComplianceAnswersEachClause | reporter/routers/compliance_test.go |
@@ -320,7 +324,9 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_66@1.2.1 | TC_125@1.1.1 | Test_GetHealth | reporter/routers/health_test.go |
 | SR_112@1.1.1 | TC_212@1.1.1 | Test_Import_GelAndSqliteKeepTheSame | reporter/routers/import_gel_test.go |
 | SR_112@1.1.1 |  | Test_Import_ThroughTheRoutesAsIntoTheStorage | reporter/routers/import_test.go |
-| SR_112@1.1.1 | TC_213@1.1.1 | Test_Import_RefusedWithTheReason | reporter/routers/import_test.go |
+| SR_112@1.1.1 | TC_213@2.1.1 | Test_Import_RefusedWithTheReason | reporter/routers/import_test.go |
+| SR_118@1.1.1 | TC_223@1.1.1 | Test_Import_TheFilterValuesOfARelease | reporter/routers/import_test.go |
+| SR_118@1.1.1 | TC_224@1.1.1 | Test_Import_TheFilterValuesOfNoRelease | reporter/routers/import_test.go |
 | SR_63@2.1.1 | TC_120@3.1.1 | Test_TheGuardRefusesAColumnTheHeadDoesNotHave | reporter/routers/level_test.go |
 | SR_24@1.2.1 | TC_39@1.1.1 | Test_StatesNarrowOnFeatureAndPriority | reporter/routers/maturity_test.go |
 | SR_24@1.2.1 | TC_40@1.1.1 | Test_StatesNarrowOnFeatureAndPriority | reporter/routers/maturity_test.go |
@@ -367,8 +373,8 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_67@1.2.1 | TC_128@1.1.1 | Test_applyDefaultLogLevel | passed |
 | SR_56@3.1.1 | TC_105@1.3.1 | Test_prepareData | passed |
 | SR_56@3.1.1 | TC_203@1.2.1 | Test_prepareData | passed |
-| SR_109@1.2.1 | TC_206@2.1.1 | Test_newRouter_OffersExactlyTheOperations | passed |
-| SR_109@1.2.1 | TC_207@1.1.1 | Test_EveryOperationReadsTheKeysItNames | passed |
+| SR_109@2.1.1 | TC_206@3.1.1 | Test_newRouter_OffersExactlyTheOperations | passed |
+| SR_109@2.1.1 | TC_207@2.1.1 | Test_EveryOperationReadsTheKeysItNames | passed |
 | SR_68@2.1.1 | TC_129@2.1.1 | Test_AReporterStartedWithItsOptionsStartsAndAnswers | passed |
 | SR_68@2.1.1 | TC_214@1.1.1 | Test_AReporterStartedWithAnOptionItDoesNotTakeRefusesToStart | passed |
 | SR_43@1.2.1 | TC_76@1.1.1 | Test_ABaselineIsCountedUnderItsOwnProject | skipped |
@@ -413,6 +419,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_19@1.1.2 | TC_27@1.1.1 | Test_ARequestForOneProjectAnswersOnlyItsOwn | passed |
 | SR_114@1.1.1 | TC_216@1.1.1 | Test_GetSystemsCountsTheArtifacts | passed |
 | SR_24@1.2.1 | TC_39@1.1.1 | Test_TheChartCountsWhatTheTableShows | passed |
+| SR_24@1.3.1 | TC_222@1.1.1 | Test_TheChartOfOneSubsystemCountsWhatItsTableShows | passed |
 | SR_35@1.2.1 | TC_57@1.1.1 | Test_GetComplianceAnswersEachClause | passed |
 | SR_36@1.2.1 | TC_59@1.1.1 | Test_GetComplianceAnswersEachClause | passed |
 | SR_36@1.2.1 | TC_60@1.1.1 | Test_GetComplianceAnswersEachClause | passed |
@@ -427,7 +434,9 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_56@3.1.1 | TC_105@1.3.1 | Test_EveryRouteAnswersTheSameFromTheFile | passed |
 | SR_66@1.2.1 | TC_125@1.1.1 | Test_GetHealth | passed |
 | SR_112@1.1.1 |  | Test_Import_ThroughTheRoutesAsIntoTheStorage | passed |
-| SR_112@1.1.1 | TC_213@1.1.1 | Test_Import_RefusedWithTheReason | passed |
+| SR_112@1.1.1 | TC_213@2.1.1 | Test_Import_RefusedWithTheReason | passed |
+| SR_118@1.1.1 | TC_223@1.1.1 | Test_Import_TheFilterValuesOfARelease | passed |
+| SR_118@1.1.1 | TC_224@1.1.1 | Test_Import_TheFilterValuesOfNoRelease | passed |
 | SR_63@2.1.1 | TC_120@3.1.1 | Test_TheGuardRefusesAColumnTheHeadDoesNotHave | passed |
 | SR_24@1.2.1 | TC_39@1.1.1 | Test_StatesNarrowOnFeatureAndPriority | passed |
 | SR_24@1.2.1 | TC_40@1.1.1 | Test_StatesNarrowOnFeatureAndPriority | passed |
@@ -617,3 +626,4 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 |---|---|---|---|---|
 | 1.1.1 | 2026-12-15 | P051.0 | #252 | testreport 43c5439 |
 | 2.1.1 | 2026-12-16 | P051.1 | #286 | testreport 5495d6f |
+| 3.1.1 | 2026-12-19 | P0511.0 | #336 | testreport 0a6ca7c |
