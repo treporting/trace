@@ -9,8 +9,8 @@ import (
 )
 
 // objectReport is the object code report of a label, testreports/object-code.md
-// of its repo: the commit it was built from, and each function of each build
-// output
+// in the folder of its lproject: the commit it was built from, and each
+// function of each build output
 type objectReport struct {
 	commit    string
 	functions []objectFunction
@@ -132,7 +132,7 @@ func coverageAt(level string, function objectFunction) string {
 // carries it takes from the piece of source code, whose requirements it
 // implements.
 //
-// @implements SR_47@1.1.1, SR_48@1.1.1
+// @implements SR_47@2.1.1, SR_48@1.1.1
 func (e *extractor) objectCodeOf(report objectReport, pieces []*storages.EdgedbCode, reads map[string]bool,
 	before map[string]string) (objects []*storages.EdgedbCode, of []int) {
 

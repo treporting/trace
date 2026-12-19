@@ -86,7 +86,7 @@ func objectsOf(t *testing.T, report []byte, pieces []*storages.EdgedbCode, befor
 // its build output, the key of its function and the hash of its code there;
 // what it carries is the piece of source code's.
 //
-// @implements TC_66@1.1.1
+// @implements TC_66@1.1.2
 func Test_ObjectCodeOf_PerBuildOutputAndLevel(t *testing.T) {
 
 	report := reportOf(map[string][]string{
@@ -122,7 +122,7 @@ func Test_ObjectCodeOf_PerBuildOutputAndLevel(t *testing.T) {
 // A function not in its build output, and one whose source code the run does
 // not hand, have no object code.
 //
-// @implements TC_67@1.1.1
+// @implements TC_67@1.1.2
 func Test_ObjectCodeOf_NotInTheOutputOrNotHanded(t *testing.T) {
 
 	report := reportOf(map[string][]string{"check": {
@@ -137,7 +137,7 @@ func Test_ObjectCodeOf_NotInTheOutputOrNotHanded(t *testing.T) {
 // Against the label before: the hash it had, another one, or none - its
 // object code unchanged, changed and new.
 //
-// @implements TC_68@1.1.1
+// @implements TC_68@1.1.2
 func Test_ObjectCodeOf_TheChangeAgainstTheLabelBefore(t *testing.T) {
 
 	report := reportOf(map[string][]string{"check": {
@@ -311,7 +311,7 @@ func Test_Write_TheObjectCodeImplementsWhatItsSourceCodeDoes(t *testing.T) {
 // A baseline whose label holds no object code report: no object code, and
 // the rest as without it.
 //
-// @implements TC_69@1.1.1
+// @implements TC_69@1.1.2
 func Test_Write_NoObjectCodeWithoutTheReport(t *testing.T) {
 
 	noReport, noLevels := filepath.Join(t.TempDir(), "no-report.db"), filepath.Join(t.TempDir(), "no-levels.db")
