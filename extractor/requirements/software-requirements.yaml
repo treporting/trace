@@ -497,11 +497,11 @@ requirements:
   verification_method:
   - test
 - object_key: SR_42
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   component: hazards
   object_text: hand every hazard, threat and measure read with its links, as the file holds them
   source_ids:
-  - ARC_101@2.1.1
+  - ARC_101@3.1.1
   priority: 'medium'
   safety: ''
   status: approved
