@@ -691,3 +691,25 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_71
+  object_version: '1.1.1'
+  object_text: 'a request for the trace from the code, at the source code or at the object code, of a
+    function with both: its row carries the source code and the object code of that function, of
+    the same release and library'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_20@2.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_72
+  object_version: '1.1.1'
+  object_text: 'a request for the trace from the source code of a function with no object code in
+    its release and library: its row carries no object code, also where another library holds
+    some for it'
+  design_technique: boundary value analysis
+  target_ids:
+  - SR_20@2.1.1
+  status: draft
+  verification_method:
+  - review
