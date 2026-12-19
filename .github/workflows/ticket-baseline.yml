@@ -23,5 +23,5 @@ jobs:
       above: treporting/specs-and-deploy-process
       above-ref: T051
       tests-above: treporting/specs-and-deploy-product
-      tests-above-ref: P051
+      tests-above-ref: P0511
     secrets: inherit
