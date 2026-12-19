@@ -101,7 +101,8 @@ func Test_EveryLevelTheGuiCanOfferAnswersOneTable(t *testing.T) {
 //
 //	A testresult column was refused here until 2026-12-09; the tests tab
 //	makes a row of each result since. hw1 is an implementation nothing makes yet,
-//	where sc1 has its functions and the code tab since 2026-11-11. The rest
+//	where sc1 has its functions and the code tab since 2026-11-11, oc1 since
+//	2026-12-19. The rest
 //	are the shapes a mistake takes: a name where a key belongs - SYS.1, and the three groups the route translated
 //	until 2026-10-15 - the wrong case, and the star that means "every one" for
 //	the other filters and names no column.
@@ -138,7 +139,7 @@ func Test_TheGuardRefusesAColumnTheHeadDoesNotHave(t *testing.T) {
 		t.Fatalf("ColumnsOfHeader: %v", err)
 	}
 
-	for _, key := range []string{"r7", "sc1"} {
+	for _, key := range []string{"r7", "sc1", "oc1"} {
 		if !answersLevel(head, key) {
 			t.Errorf("%q is in HeaderASPICE and was refused", key)
 		}

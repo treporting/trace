@@ -247,13 +247,15 @@ export const testKinds = [
 
 //	the kinds of code the code tab can show, and the column of each
 //
-//	The columns that are built: SC, the source code, since 2026-11-11. sc2
-//	and the object code come later and take their place here; a kind the
-//	head has no column of is greyed out, as on the tests tab.
+//	The columns that are built: SC, the source code, since 2026-11-11, OC,
+//	the object code, since 2026-12-19. sc2 and oc2 come later and take their
+//	place here; a kind the head has no column of is greyed out, as on the
+//	tests tab.
 //
-// @implements SR_12@2.1.1
+// @implements SR_12@2.1.1, SR_76@1.1.1
 export const codeKinds = [
 	{ kind: "SC", label: "source code", key: "sc1" },
+	{ kind: "OC", label: "object code", key: "oc1" },
 ];
 
 //	the column of the head a kind of code is, undefined where it has none
@@ -292,12 +294,13 @@ export function designLevelOf(columns) {
 	return column ? column.key : "r7";
 }
 
-//	what the components chart can count: R, the code that implements it, and
-//	the three kinds of test - in the order of the V, as the Rail has them.
-//	SC since 2026-11-11.
+//	what the components chart can count: R, the source code that implements
+//	it, and the three kinds of test - in the order of the V, as the Rail has
+//	them. SC since 2026-11-11; the object code is the code tab's alone, as
+//	the components route counts SC and no OC.
 export const componentKinds = [
 	{ kind: "R", label: "requirements" },
-	...codeKinds,
+	...codeKinds.filter((k) => k.kind === "SC"),
 	...testKinds,
 ];
 

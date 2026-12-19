@@ -108,7 +108,7 @@ func keyOfLevel(level string) string {
 	return SyntheticHead().KeyOf(level)
 }
 
-// IsBuilt says whether a column is code that is built - sc1, and not hw1,
+// IsBuilt says whether a column is code that is built - sc1 and oc1, and not hw1,
 // which nothing makes yet.
 func IsBuilt(key string) bool {
 	return keyColumns[key].Built

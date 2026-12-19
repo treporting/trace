@@ -50,6 +50,7 @@ import iconTestresults from './icon-testresults.svg';
 import iconBaselines from './icon-baselines.svg';
 import iconArtifacts from './icon-artifacts.svg';
 import iconSourcecode from './icon-sourcecode.svg';
+import iconObjectcode from './icon-objectcode.svg';
 
 //	the version, in one place
 //
@@ -1083,7 +1084,7 @@ export default class App extends Component {
 	handleChangeSelectedUnit(e) {
 		this.setState({selectedUnit: e.target.value});
 	}
-	//	the column the code tab asks about, SC for now - "" where the head
+	//	the column the code tab asks about, SC or OC - "" where the head
 	//	has none, which the route refuses
 	codeColumn() {
 		return codeColumnOf(this.headColumns(), this.state.selectedCodeKind);
@@ -2222,7 +2223,7 @@ export default class App extends Component {
 	//	/maturity/states counts new, changed and unchanged for the code column
 	//	the way it counts draft, review and approved for a requirement one.
 	//
-	// @implements SR_12@2.1.1
+	// @implements SR_12@2.1.1, SR_76@1.1.1
 	async loadCodeStates() {
 
 		const response = await this.ask(statesUrl(apiBase(window.location), this.codeQuery("json")));
@@ -2774,7 +2775,7 @@ export default class App extends Component {
 	<Nav className="me-auto" style={{ marginLeft: bandGap }} onSelect={this.handleChangeSelectedCodeKind}>
 		{codeKinds.map((entry) => {
 			const there = codeColumnOf(this.headColumns(), entry.kind);
-			const icon = { SC: iconSourcecode }[entry.kind];
+			const icon = { SC: iconSourcecode, OC: iconObjectcode }[entry.kind];
 			const on = this.state.selectedCodeKind === entry.kind;
 			return (
 				<Nav.Item key={entry.kind}>

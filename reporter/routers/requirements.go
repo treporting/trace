@@ -382,7 +382,7 @@ func answersLevel(head model.Head, key string) bool {
 	kind := model.KindOfColumn(key)
 
 	if kind == model.LevelImplementation {
-		//	the code that is built, sc1 - not hw1, which nothing makes yet
+		//	the code that is built, sc1 and oc1 - not hw1, which nothing makes yet
 		return model.IsBuilt(key)
 	}
 
