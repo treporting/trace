@@ -229,19 +229,20 @@ requirements:
   verification_method:
   - test
 - object_key: SR_20
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: trace
   object_text: hand for each object the trace starts from its row - for a hazard, a measure, or a
     requirement, a test case, a test procedure or a test result of any level the objects linked
     below it on each level of the head down to the test results; for a test case, a test procedure
     or a test result the requirement it was written for and what is linked below that; for a
     function the requirements it implements and every level above them up to the top, each with its
-    tests and test results
+    tests and test results, and the same function on the other levels of code of its release and
+    library
   source_ids:
   - ARC_285@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_21
