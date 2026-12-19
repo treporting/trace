@@ -5,33 +5,33 @@ type: testcases
 level: r5tc
 testcases:
 - object_key: TC_1
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   object_text: 'a request for the trace from a requirement level: one row per requirement of that
     level, each with the objects linked below it on every level of the head down to the test
     results'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_20@1.1.1
+  - SR_20@2.1.1
   status: approved
   verification_method:
   - review
 - object_key: TC_2
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   object_text: 'a request for the trace from a hazard: one row per hazard, with its measures and the
     requirements and test results below them'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_20@1.1.1
+  - SR_20@2.1.1
   status: approved
   verification_method:
   - review
 - object_key: TC_3
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   object_text: 'a request for the trace from a test case level: one row per test case of that level,
     with its test results and the requirement it was written for with what is linked below that'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_20@1.1.1
+  - SR_20@2.1.1
   status: approved
   verification_method:
   - review
@@ -578,12 +578,12 @@ testcases:
   verification_method:
   - review
 - object_key: TC_60
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   object_text: 'a request for the trace from the code: one row per function, with the requirement it
     implements and the levels above it up to the top, each with its tests and test results'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_20@1.1.1
+  - SR_20@2.1.1
   status: approved
   verification_method:
   - review
@@ -608,24 +608,24 @@ testcases:
   verification_method:
   - review
 - object_key: TC_63
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   object_text: 'a request for the trace from a test procedure level: one row per test procedure of
     that level, with the test cases it carries out, its test results and the requirement it was
     written for with what is linked below that'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_20@1.1.1
+  - SR_20@2.1.1
   status: approved
   verification_method:
   - review
 - object_key: TC_64
-  object_version: '1.1.1'
+  object_version: '1.1.2'
   object_text: 'a request for the trace from a test result level: one row per test result of that
     level, with the test it is a result of and the requirement it was written for with what is
     linked below that'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_20@1.1.1
+  - SR_20@2.1.1
   status: approved
   verification_method:
   - review
