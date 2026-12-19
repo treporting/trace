@@ -2,6 +2,7 @@ package sqlstore
 
 import (
 	"path/filepath"
+	"reflect"
 	"slices"
 	"sort"
 	"strings"
@@ -271,5 +272,55 @@ func Test_ALinkWrittenTwiceIsKeptOnce(t *testing.T) {
 	}
 	if rows != 1 {
 		t.Errorf("project_parent_of holds %d rows, want 1", rows)
+	}
+}
+
+// a project whose store holds a head of its own: the answer names the levels
+// of that head, in its order - also where a column was put into the head
+// after it was written, so that the ids no longer follow the order
+//
+// @implements TC_33@1.1.1
+func Test_TheHeadIsAnsweredInItsOrder(t *testing.T) {
+
+	store, err := Open(sqlite.Open(filepath.Join(t.TempDir(), "trace.db")), false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = store.Close() })
+
+	written, err := storage.ColumnsOfHeader([]storage.NamedColumn{
+		{Key: "r1", Name: "SYS.1"}, {Key: "r7", Name: "SWE.3"}, {Key: "sc1", Name: "SC"},
+		{Key: "r7tc", Name: "SWE.4 TC"},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := store.WriteHeader("org-a", "project-a", written); err != nil {
+		t.Fatal(err)
+	}
+
+	//	oc1 after sc1, written last: its id is the highest, its place the fourth
+	if err := store.db.Exec("UPDATE header SET at = at + 1 WHERE at >= 3").Error; err != nil {
+		t.Fatal(err)
+	}
+	inserted, err := storage.ColumnsOfHeader([]storage.NamedColumn{{Key: "oc1", Name: "OC"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	inserted[0].Organization, inserted[0].Project, inserted[0].At = "org-a", "project-a", 3
+	if err := store.insert(tableHeader, reflect.ValueOf(&inserted[0])); err != nil {
+		t.Fatal(err)
+	}
+
+	head, err := Source{Store: store}.Header("org-a", "project-a")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var names []string
+	for _, column := range head {
+		names = append(names, column.Name)
+	}
+	if want := []string{"SYS.1", "SWE.3", "SC", "OC", "SWE.4 TC"}; !slices.Equal(names, want) {
+		t.Errorf("the head reads %q, want %q", names, want)
 	}
 }
