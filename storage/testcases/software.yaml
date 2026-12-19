@@ -680,3 +680,14 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_70
+  object_version: '1.1.1'
+  object_text: 'a library holding source code and object code: the states of the source code and
+    the states of the object code are counted apart, each only from the pieces of that release and
+    library'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_9@1.2.1
+  status: draft
+  verification_method:
+  - review
