@@ -220,7 +220,7 @@ const shapeBaseline = `organization, project, name, level, category, text,
 
 // insertCode is the statement for EdgedbCode.
 //
-//	28 properties, in the order default.gel declares them, and one
+//	29 properties, in the order default.gel declares them, and one
 //	placeholder each. insertCodeArgs returns the values in that order.
 const insertCode = `insert Code {
 	organization := <str>$0,
@@ -237,20 +237,21 @@ const insertCode = `insert Code {
 	object_text := <str>$11,
 	digest := <str>$12,
 	level := <str>$13,
-	feature := <str>$14,
-	mfeature := <str>$15,
-	function := <str>$16,
-	mfunction := <str>$17,
-	category := <str>$18,
-	component := <str>$19,
-	status := <str>$20,
-	mstatus := <str>$21,
-	priority := <str>$22,
-	mpriority := <str>$23,
-	platform_launch := <str>$24,
-	mplatform_launch := <str>$25,
-	safety := <str>$26,
-	msafety := <str>$27
+	coverage := <str>$14,
+	feature := <str>$15,
+	mfeature := <str>$16,
+	function := <str>$17,
+	mfunction := <str>$18,
+	category := <str>$19,
+	component := <str>$20,
+	status := <str>$21,
+	mstatus := <str>$22,
+	priority := <str>$23,
+	mpriority := <str>$24,
+	platform_launch := <str>$25,
+	mplatform_launch := <str>$26,
+	safety := <str>$27,
+	msafety := <str>$28
 }`
 
 // insertCodeArgs is the value of each placeholder of insertCode, in order.
@@ -270,6 +271,7 @@ func insertCodeArgs(code EdgedbCode) []interface{} {
 		code.ObjectText,
 		code.Digest,
 		code.Level,
+		code.Coverage,
 		code.Feature,
 		code.MFeature,
 		code.Function,
@@ -289,7 +291,7 @@ func insertCodeArgs(code EdgedbCode) []interface{} {
 
 // insertCodeBatch writes many Code in one round trip.
 //
-//	The same 28 properties insertCode sets, read out of a json array, with
+//	The same 29 properties insertCode sets, read out of a json array, with
 //	the row's index carried through so each new id can be put back on the
 //	object it belongs to. insertCodeBatchRow builds one element of that array.
 const insertCodeBatch = `select (
@@ -309,6 +311,7 @@ const insertCodeBatch = `select (
 			object_text := <str>row['object_text'],
 			digest := <str>row['digest'],
 			level := <str>row['level'],
+			coverage := <str>row['coverage'],
 			feature := <str>row['feature'],
 			mfeature := <str>row['mfeature'],
 			function := <str>row['function'],
@@ -349,6 +352,7 @@ func insertCodeBatchRow(at int, code EdgedbCode) map[string]interface{} {
 		"object_text":      code.ObjectText,
 		"digest":           code.Digest,
 		"level":            code.Level,
+		"coverage":         code.Coverage,
 		"feature":          code.Feature,
 		"mfeature":         code.MFeature,
 		"function":         code.Function,
@@ -369,14 +373,14 @@ func insertCodeBatchRow(at int, code EdgedbCode) map[string]interface{} {
 // shapeCode is the properties of Code to read, for
 // "select Code { " + shapeCode + " } filter ...".
 //
-//	The same 28 the insert sets, so a round trip loses nothing. Links are
+//	The same 29 the insert sets, so a round trip loses nothing. Links are
 //	not in it: each one is a shape of its own and the caller says how deep
 //	to follow it.
 const shapeCode = `organization, project, release, library, system, module_id,
 	revision, module_prefix, object_id, object_key, version, object_text,
-	digest, level, feature, mfeature, function, mfunction,
-	category, component, status, mstatus, priority, mpriority,
-	platform_launch, mplatform_launch, safety, msafety`
+	digest, level, coverage, feature, mfeature, function,
+	mfunction, category, component, status, mstatus, priority,
+	mpriority, platform_launch, mplatform_launch, safety, msafety`
 
 // insertComponent is the statement for EdgedbComponent.
 //

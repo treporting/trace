@@ -206,7 +206,7 @@ func (s *Store) CodeDigests(organization, project, release, library string) (map
 	}
 	digests := map[string]string{}
 	for _, each := range all {
-		digests[each.ObjectKey] = each.Digest
+		digests[storage.CodeIdentity(*each)] = each.Digest
 	}
 	return digests, nil
 }

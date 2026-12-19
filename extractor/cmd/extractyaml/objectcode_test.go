@@ -1,0 +1,344 @@
+package main
+
+import (
+	"fmt"
+	"path/filepath"
+	"slices"
+	"strings"
+	"testing"
+
+	"gorm.io/driver/sqlite"
+
+	process "github.com/treporting/connector/process"
+	storages "github.com/treporting/trace/storage"
+	"github.com/treporting/trace/storage/sqlstore"
+)
+
+// The object code of a baseline, out of its object code report: per function
+// of the source code the run hands, per build output that holds it, a piece
+// at oc1 and one at oc2.
+
+// reportOf is an object code report of the commit c0ffee1, with a section of
+// each build output given and its rows, and the sections that hold no
+// functions
+func reportOf(outputs map[string][]string) []byte {
+
+	var b strings.Builder
+	b.WriteString("# Object code report\n\nEach function of the source code of each build output.\n\n" +
+		"## Build\n\n- Label: T046.0\n- Commit: c0ffee1\n- Date: 2026-12-16\n")
+	names := slices.Sorted(func(yield func(string) bool) {
+		for name := range outputs {
+			if !yield(name) {
+				return
+			}
+		}
+	})
+	for _, name := range names {
+		b.WriteString("\n## " + name + "\n\n- Binary: " + name + "\n\n" +
+			"| Function | Symbol | In binary | Hash | Called by tests | Statements |\n|---|---|---|---|---|---|\n")
+		for _, row := range outputs[name] {
+			b.WriteString(row + "\n")
+		}
+	}
+	b.WriteString("\n## maturity.js\n\nNo source map: maturity.js.map is not there.\n\n" +
+		"## Change history\n\n| Version | Date | Change | Reason | By |\n|---|---|---|---|---|\n" +
+		"| 1.1.1 | 2026-12-16 | T046.0 | #1 | objectcode |\n")
+	return []byte(b.String())
+}
+
+// sourcePieces is a piece of source code of each key, as writeBaseline hands
+// them on
+func sourcePieces(keys ...string) []*storages.EdgedbCode {
+
+	var pieces []*storages.EdgedbCode
+	for _, key := range keys {
+		pieces = append(pieces, &storages.EdgedbCode{Organization: "treporting", Project: "tools",
+			Release: "T046", Library: "T046.0", System: "GITHUB/treporting/tools", ModuleID: "1a2b3c4d",
+			Revision: "r-check.go", ObjectKey: key, Level: "sc1", Component: "check", MPriority: "high"})
+	}
+	return pieces
+}
+
+// objectsOf reads the report and is the object code of the pieces, a line
+// each: level, module, key, digest, status, coverage
+func objectsOf(t *testing.T, report []byte, pieces []*storages.EdgedbCode, before map[string]string) []string {
+
+	t.Helper()
+	read, ok := objectReportOf(report)
+	if !ok {
+		t.Fatal("the report is not read as one")
+	}
+	e := &extractor{}
+	objects, of := e.objectCodeOf(read, pieces, map[string]bool{"sc1": true, "oc1": true, "oc2": true}, before)
+	var lines []string
+	for i, object := range objects {
+		if pieces[of[i]].ObjectKey != object.ObjectKey {
+			t.Errorf("%s is said to be of %s", object.ObjectKey, pieces[of[i]].ObjectKey)
+		}
+		lines = append(lines, fmt.Sprintf("%s %s %s %s %s %s", object.Level, object.ModuleID, object.ObjectKey,
+			object.Digest, object.MStatus, object.Coverage))
+	}
+	slices.Sort(lines)
+	return lines
+}
+
+// A function in two build outputs is four pieces of object code, each with
+// its build output, the key of its function and the hash of its code there;
+// what it carries is the piece of source code's.
+//
+// @implements TC_66@1.1.1
+func Test_ObjectCodeOf_PerBuildOutputAndLevel(t *testing.T) {
+
+	report := reportOf(map[string][]string{
+		"check":  {"| check/check.go@Check | main.Check | yes | 11111111 | yes | 7/15 |"},
+		"report": {"| check/check.go@Check | main.Check | yes | 22222222 | yes | 7/15 |"},
+	})
+	got := objectsOf(t, report, sourcePieces("check/check.go@Check"), map[string]string{})
+	want := []string{
+		"oc1 check check/check.go@Check 11111111 new called",
+		"oc1 report check/check.go@Check 22222222 new called",
+		"oc2 check check/check.go@Check 11111111 new 7/15",
+		"oc2 report check/check.go@Check 22222222 new 7/15",
+	}
+	if !slices.Equal(got, want) {
+		t.Errorf("the object code is\n%s\nwanted\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
+	}
+
+	read, _ := objectReportOf(report)
+	e := &extractor{}
+	objects, _ := e.objectCodeOf(read, sourcePieces("check/check.go@Check"), map[string]bool{"oc1": true}, nil)
+	if len(objects) != 2 {
+		t.Fatalf("a head of oc1 alone has %d pieces of object code, wanted one per build output", len(objects))
+	}
+	for _, object := range objects {
+		if object.Project != "tools" || object.Library != "T046.0" || object.Release != "T046" ||
+			object.Component != "check" || object.MPriority != "high" || object.Revision != "c0ffee1" ||
+			object.ObjectText != "main.Check" {
+			t.Errorf("the object code carries %+v", *object)
+		}
+	}
+}
+
+// A function not in its build output, and one whose source code the run does
+// not hand, have no object code.
+//
+// @implements TC_67@1.1.1
+func Test_ObjectCodeOf_NotInTheOutputOrNotHanded(t *testing.T) {
+
+	report := reportOf(map[string][]string{"check": {
+		"| check/check.go@Check | - | no | - | yes | 1/1 |",
+		"| check/other.go@Other | main.Other | yes | 33333333 | yes | 2/2 |",
+	}})
+	if got := objectsOf(t, report, sourcePieces("check/check.go@Check"), map[string]string{}); len(got) > 0 {
+		t.Errorf("object code of a function not in its output or not handed: %q", got)
+	}
+}
+
+// Against the label before: the hash it had, another one, or none - its
+// object code unchanged, changed and new.
+//
+// @implements TC_68@1.1.1
+func Test_ObjectCodeOf_TheChangeAgainstTheLabelBefore(t *testing.T) {
+
+	report := reportOf(map[string][]string{"check": {
+		"| check/check.go@Same | main.Same | yes | 11111111 | yes | 1/1 |",
+		"| check/check.go@Other | main.Other | yes | 22222222 | yes | 1/1 |",
+		"| check/check.go@Added | main.Added | yes | 33333333 | yes | 1/1 |",
+	}})
+	before := map[string]string{}
+	for _, was := range []struct{ key, hash string }{
+		{"check/check.go@Same", "11111111"}, {"check/check.go@Other", "99999999"},
+	} {
+		for _, level := range []string{"oc1", "oc2"} {
+			before[storages.CodeIdentity(storages.EdgedbCode{Level: level, ModuleID: "check",
+				ObjectKey: was.key})] = was.hash
+		}
+	}
+	//	the source code of the same key, which must not stand for its object code
+	before["check/check.go@Added"] = "33333333"
+
+	got := objectsOf(t, report, sourcePieces("check/check.go@Same", "check/check.go@Other", "check/check.go@Added"),
+		before)
+	want := []string{
+		"oc1 check check/check.go@Added 33333333 new called",
+		"oc1 check check/check.go@Other 22222222 changed called",
+		"oc1 check check/check.go@Same 11111111 unchanged called",
+		"oc2 check check/check.go@Added 33333333 new 1/1",
+		"oc2 check check/check.go@Other 22222222 changed 1/1",
+		"oc2 check check/check.go@Same 11111111 unchanged 1/1",
+	}
+	if !slices.Equal(got, want) {
+		t.Errorf("the object code is\n%s\nwanted\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
+	}
+}
+
+// A function the tests call, which runs 7 of its 15 statements, and one they
+// do not call, of 3: called and not called at oc1, 7/15 and 0/3 at oc2.
+//
+// @implements TC_70@1.1.1
+func Test_ObjectCodeOf_TheCoverageOfEachLevel(t *testing.T) {
+
+	report := reportOf(map[string][]string{"check": {
+		"| check/check.go@Check | main.Check | yes | 11111111 | yes | 7/15 |",
+		"| check/check.go@Helper | main.Helper | yes | 22222222 | no | 0/3 |",
+	}})
+	got := objectsOf(t, report, sourcePieces("check/check.go@Check", "check/check.go@Helper"), map[string]string{})
+	want := []string{
+		"oc1 check check/check.go@Check 11111111 new called",
+		"oc1 check check/check.go@Helper 22222222 new not called",
+		"oc2 check check/check.go@Check 11111111 new 7/15",
+		"oc2 check check/check.go@Helper 22222222 new 0/3",
+	}
+	if !slices.Equal(got, want) {
+		t.Errorf("the object code is\n%s\nwanted\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
+	}
+}
+
+// A markdown file that is no object code report is not read as one: a test
+// report, and the report's title further down.
+func Test_ObjectReportOf_OnlyTheReport(t *testing.T) {
+
+	for _, content := range []string{
+		"# Test report\n\n## Test execution\n",
+		"Some text\n\n# Object code report\n",
+	} {
+		if _, ok := objectReportOf([]byte(content)); ok {
+			t.Errorf("%q is read as an object code report", content)
+		}
+	}
+}
+
+// the configuration of the runs with object code in the head of tools: oc1,
+// the one level of it the storage holds
+func withObjectCode(file string) string {
+	return strings.Replace(sqliteOf(file), "      - {key: sc1, name: SC}\n",
+		"      - {key: sc1, name: SC}\n      - {key: oc1, name: OC}\n", 1)
+}
+
+// runsWith is the two runs, the code of tools with a function that implements
+// nothing, and the requests given after them in the run of tools
+func runsWith(more ...process.Request) []run {
+
+	withHelper := slices.Clone(runs)
+	tools := withHelper[1]
+	tools.requests = nil
+	for _, request := range runs[1].requests {
+		if request.Path == "/tag/T046.0/check/check.go" && request.Op == "content" {
+			request.Content = []byte(annotated("package check\n\n// {at}implements SR_1@1.1.1\nfunc Check() {}\n\n" +
+				"func Helper() {}\n"))
+		}
+		tools.requests = append(tools.requests, request)
+	}
+	tools.requests = append(tools.requests, more...)
+	withHelper[1] = tools
+	return withHelper
+}
+
+// codeIn is each piece of code the file holds, a line each: level, module,
+// key and coverage, and the requirements that piece implements
+func codeIn(t *testing.T, file string) []string {
+
+	t.Helper()
+	store, err := sqlstore.Open(sqlite.Open(file), false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = store.Close() })
+	var all []storages.EdgedbCode
+	if err := store.Find("code", storages.Narrowing{Organization: "treporting"}, &all); err != nil {
+		t.Fatal(err)
+	}
+	implementing := map[string][]string{}
+	roots, err := sqlstore.Source{Store: store, Name: "sqlite"}.Tree(storages.FilterTrace{
+		Organization: "treporting", RProject: "process & tools", Release: "T046"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var walk func(*storages.EdgedbRequirement)
+	walk = func(r *storages.EdgedbRequirement) {
+		for _, code := range r.ImplementedBy {
+			at := code.Level + " " + code.ObjectKey
+			if !slices.Contains(implementing[at], r.ObjectKey) {
+				implementing[at] = append(implementing[at], r.ObjectKey)
+			}
+		}
+		for _, child := range r.ParentOf {
+			walk(child)
+		}
+	}
+	for _, root := range roots {
+		walk(root)
+	}
+	var lines []string
+	for _, code := range all {
+		module := code.ModuleID
+		if code.Level == "sc1" {
+			module = "-"
+		}
+		lines = append(lines, fmt.Sprintf("%s %s %s %q implements %v", code.Level, module, code.ObjectKey,
+			code.Coverage, implementing[code.Level+" "+code.ObjectKey]))
+	}
+	slices.Sort(lines)
+	return lines
+}
+
+// The object code of a function implements the requirements its source code
+// implements, and that of a function that implements none nothing.
+//
+// @implements TC_71@1.1.1
+func Test_Write_TheObjectCodeImplementsWhatItsSourceCodeDoes(t *testing.T) {
+
+	file := filepath.Join(t.TempDir(), "trace.db")
+	report := reportOf(map[string][]string{"check": {
+		"| check/check.go@Check | main.Check | yes | 11111111 | yes | 7/15 |",
+		"| check/check.go@Helper | main.Helper | yes | 22222222 | no | 0/3 |",
+	}})
+	extractRunsInto(t, runsWith(process.Request{Op: "content", Path: "/tag/T046.0/testreports/object-code.md",
+		Content: report}), withObjectCode(file), "", "", false)
+
+	got := codeIn(t, file)
+	want := []string{
+		`oc1 check check/check.go@Check "called" implements [SR_1]`,
+		`oc1 check check/check.go@Helper "not called" implements []`,
+		`sc1 - check/check.go@Check "" implements [SR_1]`,
+		`sc1 - check/check.go@Helper "" implements []`,
+	}
+	if !slices.Equal(got, want) {
+		t.Errorf("the code is\n%s\nwanted\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
+	}
+}
+
+// A baseline whose label holds no object code report: no object code, and
+// the rest as without it.
+//
+// @implements TC_69@1.1.1
+func Test_Write_NoObjectCodeWithoutTheReport(t *testing.T) {
+
+	noReport, noLevels := filepath.Join(t.TempDir(), "no-report.db"), filepath.Join(t.TempDir(), "no-levels.db")
+	extractRunsInto(t, runsWith(), withObjectCode(noReport), "", "", false)
+	extractRunsInto(t, runsWith(), sqliteOf(noLevels), "", "", false)
+
+	got := codeIn(t, noReport)
+	want := []string{
+		`sc1 - check/check.go@Check "" implements [SR_1]`,
+		`sc1 - check/check.go@Helper "" implements []`,
+	}
+	if !slices.Equal(got, want) {
+		t.Errorf("the code is\n%s\nwanted\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
+	}
+
+	open := func(file string) []string {
+		store, err := sqlstore.Open(sqlite.Open(file), false)
+		if err != nil {
+			t.Fatal(err)
+		}
+		t.Cleanup(func() { _ = store.Close() })
+		//	all but the head, which has oc1 in one of them
+		return slices.DeleteFunc(keptIn(t, sqlstore.Source{Store: store, Name: "sqlite"}),
+			func(line string) bool { return strings.HasPrefix(line, "head ") })
+	}
+	if a, b := open(noReport), open(noLevels); !slices.Equal(a, b) {
+		t.Errorf("without a report the runs keep\n%s\nand without the levels of object code\n%s",
+			strings.Join(a, "\n"), strings.Join(b, "\n"))
+	}
+}

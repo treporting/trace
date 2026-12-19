@@ -2,6 +2,7 @@ package storage
 
 import (
 	"fmt"
+	"strings"
 
 	"github.com/geldata/gel-go/geltypes"
 )
@@ -38,7 +39,7 @@ filter .organization = <str>$0 and .project = <str>$1 and .release = <str>$2 and
 	and .object_key = <str>$3
 	and .level = <str>$4`
 
-	findCodeDigests = `select Code {project, object_key, digest}
+	findCodeDigests = `select Code {project, object_key, level, module_id, digest}
 filter .organization = <str>$0 and .project = <str>$1 and .release = <str>$2 and .library = <str>$3`
 
 	findTestDigests = `select Testprocedure {project, object_key, digest}
@@ -125,7 +126,7 @@ func (s *Storage) FindRequirements(organization string, projects []string, relea
 }
 
 // CodeDigests is the digest of each piece of code of a project in one
-// release and library, by its name
+// release and library, by its CodeIdentity
 func (s *Storage) CodeDigests(organization, project, release, library string) (map[string]string, error) {
 
 	var all []EdgedbCode
@@ -134,9 +135,22 @@ func (s *Storage) CodeDigests(organization, project, release, library string) (m
 	}
 	digests := map[string]string{}
 	for _, each := range all {
-		digests[each.ObjectKey] = each.Digest
+		digests[CodeIdentity(each)] = each.Digest
 	}
 	return digests, nil
+}
+
+// CodeIdentity is what tells a piece of code from the others of its label,
+// for its change against the label before: its key, where it is source code,
+// and its level, its build output and its key, where it is object code - one
+// function is a piece of object code per level and per build output that
+// holds it, each with the key of the function.
+func CodeIdentity(code EdgedbCode) string {
+
+	if code.Level == "" || strings.HasPrefix(code.Level, "sc") {
+		return code.ObjectKey
+	}
+	return code.Level + " " + code.ModuleID + " " + code.ObjectKey
 }
 
 // TestDigests is the digest of each test procedure of a project in one

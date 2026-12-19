@@ -368,6 +368,12 @@ module default {
 		#
 		#	sc1, oc1 - the key of the column
 		required property level: std::str;
+		#
+		#	the coverage of object code by the tests at its level, as the
+		#	object code report gives it: called or not called, or 7/15;
+		#	empty for source code, and the default fills a branch written
+		#	before it
+		required coverage: str { default := ''; };
 		required property feature: std::str;
 		required property mfeature: std::str;
 		required property function: std::str;
@@ -390,7 +396,9 @@ module default {
 			on source delete allow;
 		};
 		#
-		constraint std::exclusive on ((.organization, .project, .system, .module_id, .release, .library, .revision, .object_id, .version));
+		#	the level too: one function of a build output is a piece of
+		#	object code at oc1 and one at oc2, of the same module and key
+		constraint std::exclusive on ((.organization, .project, .system, .module_id, .release, .library, .revision, .object_id, .version, .level));
 		#
 		index on ((.organization, .project, .release, .library));
 		index on (.level);
