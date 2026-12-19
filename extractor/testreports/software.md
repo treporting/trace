@@ -5,13 +5,13 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 
 ## Test environment
 
-- Label: P051.1
-- Commit: 45ec9ad
-- Date: 2026-12-16
+- Label: P0511.0
+- Commit: 85a4adf
+- Date: 2026-12-19
 - Operating system: linux/amd64
-- Runner: GitHub Actions 1000015484
+- Runner: GitHub Actions 1000016927
 - Go go1.25.0
-- Node v24.22.3
+- Node v24.24.0
 - Vitest 5.0.3
 
 ## Original data
@@ -56,8 +56,8 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_33@2.1.1 | TC_28@1.1.1 | a library named with `trunk@1234` on the command line: the folder trunk below the url of the repository read, at revision 1234 | approved |
 | SR_35@2.1.1 | TC_29@1.1.1 | negative case: a library of a subsystem neither the configuration nor the command line names a release for: an error before any file is read | approved |
 | SR_36@2.1.1 | TC_30@1.1.1 | a library the configuration names in no release, the command line naming the release T050: the library and the release T050 named before its first file | approved |
-| SR_12@2.1.1 | TC_31@1.1.1 | a requirement whose uplink names a requirement read: the link is handed with its type and its two ends | approved |
-| SR_12@2.1.1 | TC_32@1.1.1 | negative case: a requirement whose uplink names a requirement in no file read: the link is not handed, and the count of links whose end is missing says one | approved |
+| SR_12@3.1.1 | TC_31@1.1.2 | a requirement whose uplink names a requirement read: the link is handed with its type and its two ends | approved |
+| SR_12@3.1.1 | TC_32@2.1.1 | negative case: a requirement whose uplink names a requirement in no file read: the link is not handed, and it is said with the key, the version and the status of the requirement, and the id it names as not read | approved |
 | SR_8@1.6.1 | TC_33@1.1.1 | the two ends of a link in two files of one baseline, handed in either order: the link is made once the last file of the baseline is handed over | approved |
 | SR_1@3.1.1 | TC_34@1.1.1 | the repository named on the command line and in the file: the run reads the one of the command line | approved |
 | SR_1@3.1.1 | TC_35@1.1.1 | the access to a system in its environment variables: the run reads the system with it | approved |
@@ -81,6 +81,22 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_32@1.1.1 | TC_53@1.1.1 | a running reporter named by its address: the information is handed to it over its REST | approved |
 | SR_43@1.1.1 | TC_54@1.1.1 | a release named on the command line whose data the storage holds already: its data is removed before the first library is handed, and after the run the release is held once | approved |
 | SR_43@1.1.1 | TC_55@1.1.1 | no release named on the command line: nothing is removed from the storage | approved |
+| SR_44@2.1.1 | TC_56@2.1.1 | an architecture file with a rationale and decisions: each is handed as a requirement of the level of the file, with its key, its text and its state, beside the requirements of the file | approved |
+| SR_44@2.1.1 | TC_57@2.1.1 | an architecture file with requirements and elements - a subsystem, an interface, a model -, no rationale and no decision: its requirements are handed, and nothing beside them | approved |
+| SR_12@3.1.1 | TC_58@1.1.1 | negative case: a requirement whose uplink names a requirement read with another first number of its version: the link is not handed, and it is said with the key, the version and the status of the requirement, the id it names, and the version and the status read | approved |
+| SR_45@1.1.1 | TC_59@1.1.1 | a release written by two runs, of an rproject and of an lproject, its requirements with platforms and launches and a hazard with a safety class: after the second run the release carries the platforms, launches and safety classes of its objects | approved |
+| SR_45@1.1.1 | TC_60@1.1.1 | a release whose first run wrote no platform, and whose second run writes requirements with one: after the first run the release carries none, after the second the platform of the second | approved |
+| SR_45@1.1.1 | TC_61@1.1.1 | negative case: a store holding two releases, a run writing into the second: the baselines of the first keep the values they carried | approved |
+| SR_45@1.1.1 | TC_62@1.1.1 | a run handing to a running reporter, its requirements with platforms and launches and a hazard with a safety class: after the run the baselines of the release carry the platforms, launches and safety classes of its objects | approved |
+| SR_46@1.1.1 | TC_63@1.1.1 | a Go file with a function and with a method Lines on two types, one with a pointer receiver and one with type parameters: keyed file@function, file@Binary.Lines and file@Bundle.Lines, three pieces of code | approved |
+| SR_46@1.1.1 | TC_64@1.1.1 | a JavaScript and a TypeScript file, each with a function and a class with a method: keyed file@function and file@Class.method | approved |
+| SR_46@1.1.1 | TC_65@1.1.1 | negative case: a method of a class without a name, e.g. export default class: keyed file@method, the class left out | approved |
+| SR_47@2.1.1 | TC_66@1.1.2 | a baseline whose object code report lists a function of the source code in two build outputs: four pieces of object code, at oc1 and at oc2 per build output, each with the build output as its module, the key of the function and the hash of its code there | approved |
+| SR_47@2.1.1 | TC_67@1.1.2 | negative case: a function the report lists as not in its build output, and one whose source code the run does not hand: no object code for either | approved |
+| SR_47@2.1.1 | TC_68@1.1.2 | a function whose hash equals that of the label before, one whose hash differs and one the label before does not have: its object code unchanged, changed and new | approved |
+| SR_47@2.1.1 | TC_69@1.1.2 | negative case: a baseline whose label holds no object code report: the run hands no object code, and the rest as without it | approved |
+| SR_48@1.1.1 | TC_70@1.1.1 | a function the tests call that runs 7 of its 15 statements, and one they do not call with 3: at oc1 called and not called, at oc2 7/15 and 0/3 | approved |
+| SR_49@1.1.1 | TC_71@1.1.1 | a function of the source code that implements a requirement, and one that implements none: the object code of the first implements that requirement, that of the second nothing | approved |
 
 ## Test implementation
 
@@ -104,12 +120,28 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_35@2.1.1 | TC_29@1.1.1 | Test_Extract_ALibraryWithNoReleaseNamed | extractor/cmd/extractor-trace/run_test.go |
 | SR_36@2.1.1 | TC_30@1.1.1 | Test_Extract_TheReleaseOfTheCommandLine | extractor/cmd/extractor-trace/run_test.go |
 | SR_22@1.3.1 | TC_45@1.1.1 | Test_Run_AFileNotReadIsSaidWithItsTimeAndCause | extractor/cmd/extractor-trace/run_test.go |
+| SR_45@1.1.1 | TC_59@1.1.1 | Test_Filters_TheReleaseCarriesTheValuesOfItsObjects | extractor/cmd/extractyaml/filters_test.go |
+| SR_45@1.1.1 | TC_60@1.1.1 | Test_Filters_TheSecondRunGivesThePlatform | extractor/cmd/extractyaml/filters_test.go |
+| SR_45@1.1.1 | TC_61@1.1.1 | Test_Filters_ARunLeavesTheOtherRelease | extractor/cmd/extractyaml/filters_test.go |
+| SR_45@1.1.1 | TC_62@1.1.1 | Test_Filters_ARunningReporterWritesThem | extractor/cmd/extractyaml/filters_test.go |
 | SR_42@1.1.1 |  | Test_HazardsOf_HazardsAndTheirMeasures | extractor/cmd/extractyaml/hazards_test.go |
+| SR_44@2.1.1 | TC_56@2.1.1 | Test_ArchitectureFile_HoldsItsRationaleAndDecisions | extractor/cmd/extractyaml/hazards_test.go |
+| SR_44@2.1.1 | TC_57@2.1.1 | Test_ArchitectureFile_LeavesItsElements | extractor/cmd/extractyaml/hazards_test.go |
 | SR_41@1.1.1 |  | Test_ColumnsOfHeadTakeTheViewsOfTheConfiguration | extractor/cmd/extractyaml/head_test.go |
+| SR_41@1.1.1 |  | Test_ColumnOfPrefix_EveryPrefixOfAColumn | extractor/cmd/extractyaml/head_test.go |
 | SR_28@1.2.1 | TC_6@1.2.1 | Test_CarryPlatformLaunch | extractor/cmd/extractyaml/launch_test.go |
 | SR_28@1.2.1 | TC_7@1.2.1 | Test_CarryPlatformLaunch | extractor/cmd/extractyaml/launch_test.go |
 | SR_27@2.1.1 | TC_4@1.2.1 | Test_CarryFeatureFunctionPrioritySafety | extractor/cmd/extractyaml/launch_test.go |
 | SR_24@1.3.1 | TC_48@1.1.1 | Test_CarryFeatureFunctionPrioritySafety | extractor/cmd/extractyaml/launch_test.go |
+| SR_12@3.1.1 | TC_31@1.1.2 | Test_Links_AnUplinkReadIsHanded | extractor/cmd/extractyaml/missing_test.go |
+| SR_12@3.1.1 | TC_32@2.1.1 | Test_Links_AnUplinkNotReadIsSaid | extractor/cmd/extractyaml/missing_test.go |
+| SR_12@3.1.1 | TC_58@1.1.1 | Test_Links_AnUplinkReadWithAnotherXIsSaid | extractor/cmd/extractyaml/missing_test.go |
+| SR_47@2.1.1 | TC_66@1.1.2 | Test_ObjectCodeOf_PerBuildOutputAndLevel | extractor/cmd/extractyaml/objectcode_test.go |
+| SR_47@2.1.1 | TC_67@1.1.2 | Test_ObjectCodeOf_NotInTheOutputOrNotHanded | extractor/cmd/extractyaml/objectcode_test.go |
+| SR_47@2.1.1 | TC_68@1.1.2 | Test_ObjectCodeOf_TheChangeAgainstTheLabelBefore | extractor/cmd/extractyaml/objectcode_test.go |
+| SR_48@1.1.1 | TC_70@1.1.1 | Test_ObjectCodeOf_TheCoverageOfEachLevel | extractor/cmd/extractyaml/objectcode_test.go |
+| SR_49@1.1.1 | TC_71@1.1.1 | Test_Write_TheObjectCodeImplementsWhatItsSourceCodeDoes | extractor/cmd/extractyaml/objectcode_test.go |
+| SR_47@2.1.1 | TC_69@1.1.2 | Test_Write_NoObjectCodeWithoutTheReport | extractor/cmd/extractyaml/objectcode_test.go |
 | SR_29@1.1.1 | TC_8@1.1.1 | Test_AProjectTakesTheDefaultRankings | extractor/cmd/extractyaml/rankings_test.go |
 | SR_29@1.1.1 | TC_9@1.1.1 | Test_AProjectTakesTheRankingsOfItsConfiguration | extractor/cmd/extractyaml/rankings_test.go |
 | SR_26@2.1.1 | TC_1@1.2.1 | Test_TheHighestComesDownInTheOrderOfTheConfiguration | extractor/cmd/extractyaml/rankings_test.go |
@@ -124,6 +156,9 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_32@1.1.1 | TC_53@1.1.1 | Test_Storage_ARunningReporterTheConfigurationNames | extractor/cmd/extractyaml/storage_test.go |
 | SR_30@1.2.1 | TC_25@1.1.1 | Test_Storage_AModeNotKnownIsRefused | extractor/cmd/extractyaml/storage_test.go |
 | SR_31@1.2.1 | TC_51@1.1.1 | Test_Storage_AModeNotKnownIsRefused | extractor/cmd/extractyaml/storage_test.go |
+| SR_46@1.1.1 | TC_63@1.1.1 | Test_CodesOf_AMethodOfGoByTheTypeOfItsReceiver | extractor/cmd/extractyaml/tests_test.go |
+| SR_46@1.1.1 | TC_64@1.1.1 | Test_CodesOf_AMethodOfAScriptByItsClass | extractor/cmd/extractyaml/tests_test.go |
+| SR_46@1.1.1 | TC_65@1.1.1 | Test_CodesOf_AMethodOfAClassWithoutAName | extractor/cmd/extractyaml/tests_test.go |
 
 ## Test execution
 
@@ -147,12 +182,28 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_35@2.1.1 | TC_29@1.1.1 | Test_Extract_ALibraryWithNoReleaseNamed | passed |
 | SR_36@2.1.1 | TC_30@1.1.1 | Test_Extract_TheReleaseOfTheCommandLine | passed |
 | SR_22@1.3.1 | TC_45@1.1.1 | Test_Run_AFileNotReadIsSaidWithItsTimeAndCause | passed |
+| SR_45@1.1.1 | TC_59@1.1.1 | Test_Filters_TheReleaseCarriesTheValuesOfItsObjects | passed |
+| SR_45@1.1.1 | TC_60@1.1.1 | Test_Filters_TheSecondRunGivesThePlatform | passed |
+| SR_45@1.1.1 | TC_61@1.1.1 | Test_Filters_ARunLeavesTheOtherRelease | passed |
+| SR_45@1.1.1 | TC_62@1.1.1 | Test_Filters_ARunningReporterWritesThem | passed |
 | SR_42@1.1.1 |  | Test_HazardsOf_HazardsAndTheirMeasures | passed |
+| SR_44@2.1.1 | TC_56@2.1.1 | Test_ArchitectureFile_HoldsItsRationaleAndDecisions | passed |
+| SR_44@2.1.1 | TC_57@2.1.1 | Test_ArchitectureFile_LeavesItsElements | passed |
 | SR_41@1.1.1 |  | Test_ColumnsOfHeadTakeTheViewsOfTheConfiguration | passed |
+| SR_41@1.1.1 |  | Test_ColumnOfPrefix_EveryPrefixOfAColumn | passed |
 | SR_28@1.2.1 | TC_6@1.2.1 | Test_CarryPlatformLaunch | passed |
 | SR_28@1.2.1 | TC_7@1.2.1 | Test_CarryPlatformLaunch | passed |
 | SR_27@2.1.1 | TC_4@1.2.1 | Test_CarryFeatureFunctionPrioritySafety | passed |
 | SR_24@1.3.1 | TC_48@1.1.1 | Test_CarryFeatureFunctionPrioritySafety | passed |
+| SR_12@3.1.1 | TC_31@1.1.2 | Test_Links_AnUplinkReadIsHanded | passed |
+| SR_12@3.1.1 | TC_32@2.1.1 | Test_Links_AnUplinkNotReadIsSaid | passed |
+| SR_12@3.1.1 | TC_58@1.1.1 | Test_Links_AnUplinkReadWithAnotherXIsSaid | passed |
+| SR_47@2.1.1 | TC_66@1.1.2 | Test_ObjectCodeOf_PerBuildOutputAndLevel | passed |
+| SR_47@2.1.1 | TC_67@1.1.2 | Test_ObjectCodeOf_NotInTheOutputOrNotHanded | passed |
+| SR_47@2.1.1 | TC_68@1.1.2 | Test_ObjectCodeOf_TheChangeAgainstTheLabelBefore | passed |
+| SR_48@1.1.1 | TC_70@1.1.1 | Test_ObjectCodeOf_TheCoverageOfEachLevel | passed |
+| SR_49@1.1.1 | TC_71@1.1.1 | Test_Write_TheObjectCodeImplementsWhatItsSourceCodeDoes | passed |
+| SR_47@2.1.1 | TC_69@1.1.2 | Test_Write_NoObjectCodeWithoutTheReport | passed |
 | SR_29@1.1.1 | TC_8@1.1.1 | Test_AProjectTakesTheDefaultRankings | passed |
 | SR_29@1.1.1 | TC_9@1.1.1 | Test_AProjectTakesTheRankingsOfItsConfiguration | passed |
 | SR_26@2.1.1 | TC_1@1.2.1 | Test_TheHighestComesDownInTheOrderOfTheConfiguration | passed |
@@ -166,6 +217,9 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_32@1.1.1 | TC_53@1.1.1 | Test_Storage_ARunningReporterTheConfigurationNames | passed |
 | SR_30@1.2.1 | TC_25@1.1.1 | Test_Storage_AModeNotKnownIsRefused | passed |
 | SR_31@1.2.1 | TC_51@1.1.1 | Test_Storage_AModeNotKnownIsRefused | passed |
+| SR_46@1.1.1 | TC_63@1.1.1 | Test_CodesOf_AMethodOfGoByTheTypeOfItsReceiver | passed |
+| SR_46@1.1.1 | TC_64@1.1.1 | Test_CodesOf_AMethodOfAScriptByItsClass | passed |
+| SR_46@1.1.1 | TC_65@1.1.1 | Test_CodesOf_AMethodOfAClassWithoutAName | passed |
 
 ## Deviations
 
@@ -179,8 +233,6 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 |---|---|---|---|---|
 | SR_27@2.1.1 | TC_5@1.2.1 | approved | - | - |
 | SR_34@1.1.1 | TC_27@1.1.1 | approved | - | - |
-| SR_12@2.1.1 | TC_31@1.1.1 | approved | - | - |
-| SR_12@2.1.1 | TC_32@1.1.1 | approved | - | - |
 | SR_8@1.6.1 | TC_33@1.1.1 | approved | - | - |
 | SR_1@3.1.1 | TC_34@1.1.1 | approved | - | - |
 | SR_1@3.1.1 | TC_35@1.1.1 | approved | - | - |
@@ -204,3 +256,4 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 |---|---|---|---|---|
 | 1.1.1 | 2026-12-15 | P051.0 | #252 | testreport 43c5439 |
 | 2.1.1 | 2026-12-16 | P051.1 | #286 | testreport 5495d6f |
+| 3.1.1 | 2026-12-19 | P0511.0 | #336 | testreport 0a6ca7c |

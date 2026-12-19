@@ -18,7 +18,7 @@ licence and its PURL. It is written by the tool sbom (TOOL_21) and not edited by
 
 | Baseline of | Tag |
 |---|---|
-| tools | T051.4 |
+| tools | T051.5 |
 | the repo above | T051 |
 
 ## Packages
@@ -27,7 +27,7 @@ licence and its PURL. It is written by the tool sbom (TOOL_21) and not edited by
 
 | PURL | Name | Version | Licence |
 |---|---|---|---|
-| pkg:github/treporting/trace@P051.1 | trace | P051.1 | Apache-2.0 |
+| pkg:github/treporting/trace@P0511.0 | trace | P0511.0 | Apache-2.0 |
 | pkg:golang/github.com/Azure/go-ntlmssp@v0.0.0-20221128193559-754e69321358 | github.com/Azure/go-ntlmssp | v0.0.0-20221128193559-754e69321358 | MIT |
 | pkg:golang/github.com/andybalholm/brotli@v1.1.0 | github.com/andybalholm/brotli | v1.1.0 | MIT |
 | pkg:golang/github.com/geldata/gel-go@v1.4.3 | github.com/geldata/gel-go | v1.4.3 | Apache-2.0 |
@@ -47,7 +47,7 @@ licence and its PURL. It is written by the tool sbom (TOOL_21) and not edited by
 | pkg:golang/github.com/segmentio/asm@v1.1.3 | github.com/segmentio/asm | v1.1.3 | MIT |
 | pkg:golang/github.com/segmentio/encoding@v0.5.4 | github.com/segmentio/encoding | v0.5.4 | MIT |
 | pkg:golang/github.com/sigurn/crc16@v0.0.0-20240131213347-83fcde1e29d1 | github.com/sigurn/crc16 | v0.0.0-20240131213347-83fcde1e29d1 | MIT |
-| pkg:golang/github.com/treporting/connector@v0.0.0-20261212105729-fe2f2c677669 | github.com/treporting/connector | v0.0.0-20261212105729-fe2f2c677669 | Apache-2.0 |
+| pkg:golang/github.com/treporting/connector@v0.0.0-20261218222855-c84229e88e41 | github.com/treporting/connector | v0.0.0-20261218222855-c84229e88e41 | Apache-2.0 |
 | pkg:golang/github.com/valyala/bytebufferpool@v1.0.0 | github.com/valyala/bytebufferpool | v1.0.0 | MIT |
 | pkg:golang/github.com/valyala/fasthttp@v1.51.0 | github.com/valyala/fasthttp | v1.51.0 | MIT |
 | pkg:golang/github.com/valyala/tcplisten@v1.0.0 | github.com/valyala/tcplisten | v1.0.0 | MIT |
@@ -205,3 +205,4 @@ licence and its PURL. It is written by the tool sbom (TOOL_21) and not edited by
 | 2.1.1 | 2026-12-10 | P050.0 | #173 | sbom d2d4851 |
 | 3.1.1 | 2026-12-15 | P051.0 | #252 | sbom 43c5439 |
 | 4.1.1 | 2026-12-16 | P051.1 | #286 | sbom 5495d6f |
+| 5.1.1 | 2026-12-19 | P0511.0 | #336 | sbom 0a6ca7c |

@@ -5,13 +5,13 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 
 ## Test environment
 
-- Label: P051.1
-- Commit: 45ec9ad
-- Date: 2026-12-16
+- Label: P0511.0
+- Commit: 85a4adf
+- Date: 2026-12-19
 - Operating system: linux/amd64
-- Runner: GitHub Actions 1000015484
+- Runner: GitHub Actions 1000016927
 - Go go1.25.0
-- Node v24.22.3
+- Node v24.24.0
 - Vitest 5.0.3
 
 ## Original data
@@ -216,3 +216,4 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 |---|---|---|---|---|
 | 1.1.1 | 2026-12-15 | P051.0 | #252 | testreport 43c5439 |
 | 2.1.1 | 2026-12-16 | P051.1 | #286 | testreport 5495d6f |
+| 3.1.1 | 2026-12-19 | P0511.0 | #336 | testreport 0a6ca7c |
