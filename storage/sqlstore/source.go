@@ -257,23 +257,23 @@ func (s Source) ScopedReduced(scope storage.FilterTrace, types storage.ReadTypes
 	return data, nil
 }
 
-// Header is the head the store holds for an rproject, or that of
-// HeaderASPICE where it holds none - see Branch.Header.
+// Header is the head the store holds for an rproject, in its order, or that
+// of HeaderASPICE where it holds none - see Branch.Header.
+//
+//	Read by ReadHeader, in the order of at, as Branch.Header reads it. It
+//	was read in the order of the ids until 2026-12-19: an import writes a
+//	head in its order, so the two agreed, and a column put into a stored
+//	head afterwards - oc1 after sc1 - came back last.
+//
+// @implements SR_36@1.2.1
 func (s Source) Header(organization, rproject string) ([]storage.EdgedbHeader, error) {
 
-	l, err := s.Store.load(map[*table]narrow{tableHeader: func(query *gorm.DB) *gorm.DB {
-		return query.Where("organization = ? AND project = ?", organization, rproject)
-	}})
+	stored, err := s.Store.ReadHeader(organization, rproject)
 	if err != nil {
 		return nil, s.fail(err)
 	}
-	rows := list[storage.EdgedbHeader](l, tableHeader)
-	if len(rows) == 0 {
+	if len(stored) == 0 {
 		return storage.ColumnsOfHeader(storage.HeaderASPICE)
-	}
-	stored := make([]storage.EdgedbHeader, 0, len(rows))
-	for _, row := range rows {
-		stored = append(stored, *row)
 	}
 	return storage.CompleteHead(stored)
 }
