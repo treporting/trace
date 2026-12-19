@@ -14,6 +14,7 @@
 #   -config process-and-tools.yaml -repo tools -t T051.2
 #   -config process-and-tools.yaml -repo tools -t T051.3
 #   -config process-and-tools.yaml -repo tools -t T051.4
+#   -config process-and-tools.yaml -repo tools -t T051.5
 #
 # Format: connector/configuration.
 
@@ -63,4 +64,4 @@ releases:
   T0491:
   T050:
   T051:
-    tools: [T051.0, T051.1, T051.2, T051.3, T051.4]
+    tools: [T051.0, T051.1, T051.2, T051.3, T051.4, T051.5]
