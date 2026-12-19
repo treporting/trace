@@ -27,6 +27,12 @@
 #   -config product.yaml -repo trace -lproject trace/viewer -t P051.1
 #   -config product.yaml -repo trace -lproject trace/mcp -t P051.0
 #   -config product.yaml -repo trace -lproject trace/mcp -t P051.1
+#   -config product.yaml -repo trace -lproject trace/extractor -t P0511.0
+#   -config product.yaml -repo trace -lproject trace/generator -t P0511.0
+#   -config product.yaml -repo trace -lproject trace/storage -t P0511.0
+#   -config product.yaml -repo trace -lproject trace/reporter -t P0511.0
+#   -config product.yaml -repo trace -lproject trace/viewer -t P0511.0
+#   -config product.yaml -repo trace -lproject trace/mcp -t P0511.0
 #   -config product.yaml -repo connector -lproject connector/configuration -t P051.0
 #   -config product.yaml -repo connector -lproject connector/file -t P051.0
 #   -config product.yaml -repo connector -lproject connector/github -t P051.0
@@ -57,6 +63,7 @@ rproject:
         - {key: r3, name: ARC, prefix: ARC}
         - {key: r5, name: SR, prefix: SR}
         - {key: sc1, name: SC}
+        - {key: oc1, name: OC}
         - {key: r5tc, name: SwVal, prefix: TC}
         - {key: r5tp, name: SwVal TP}
         - {key: r5tr, name: SwVal TR}
@@ -87,6 +94,7 @@ lproject:
     head:
       - {key: r5, name: SR, prefix: SR}
       - {key: sc1, name: SC}
+      - {key: oc1, name: OC}
       - {key: r5tc, name: SwVal, prefix: TC}
       - {key: r5tp, name: SwVal TP}
       - {key: r5tr, name: SwVal TR}
@@ -109,6 +117,7 @@ lproject:
     head:
       - {key: r5, name: SR, prefix: SR}
       - {key: sc1, name: SC}
+      - {key: oc1, name: OC}
       - {key: r5tc, name: SwVal, prefix: TC}
       - {key: r5tp, name: SwVal TP}
       - {key: r5tr, name: SwVal TR}
@@ -120,6 +129,7 @@ lproject:
     head:
       - {key: r5, name: SR, prefix: SR}
       - {key: sc1, name: SC}
+      - {key: oc1, name: OC}
       - {key: r5tc, name: SwVal, prefix: TC}
       - {key: r5tp, name: SwVal TP}
       - {key: r5tr, name: SwVal TR}
@@ -131,6 +141,7 @@ lproject:
     head:
       - {key: r5, name: SR, prefix: SR}
       - {key: sc1, name: SC}
+      - {key: oc1, name: OC}
       - {key: r5tc, name: SwVal, prefix: TC}
       - {key: r5tp, name: SwVal TP}
       - {key: r5tr, name: SwVal TR}
@@ -142,6 +153,7 @@ lproject:
     head:
       - {key: r5, name: SR, prefix: SR}
       - {key: sc1, name: SC}
+      - {key: oc1, name: OC}
       - {key: r5tc, name: SwVal, prefix: TC}
       - {key: r5tp, name: SwVal TP}
       - {key: r5tr, name: SwVal TR}
@@ -243,3 +255,10 @@ releases:
     connector/reporter: [P051.0]
     connector/svn: [P051.0]
     connector/viewer: [P051.0]
+  P0511:
+    trace/extractor: [P0511.0]
+    trace/generator: [P0511.0]
+    trace/storage: [P0511.0]
+    trace/reporter: [P0511.0]
+    trace/viewer: [P0511.0]
+    trace/mcp: [P0511.0]
