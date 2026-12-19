@@ -558,17 +558,18 @@ requirements:
   verification_method:
   - test
 - object_key: SR_47
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: code
-  object_text: read the object code report of a baseline, testreports/object-code.md of its repo at
-    its label, and hand for each function of the source code it hands, per build output that holds
-    it, a piece of code at oc1 and one at oc2 - its module the build output, its key that of the
-    function, the hash of its code there its digest, its status its change against the label before
+  object_text: read the object code report of a baseline, testreports/object-code.md in the folder of
+    its lproject at its label, and hand for each function of the source code it hands, per build
+    output that holds it, a piece of code at oc1 and one at oc2 - its module the build output, its key
+    that of the function, the hash of its code there its digest, its status its change against the
+    label before
   source_ids:
   - ARC_334@1.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_48
