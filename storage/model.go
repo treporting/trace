@@ -165,8 +165,8 @@ type EdgedbHazard struct {
 	Controls []*EdgedbRequirement `gel:"controls" json:"-"`
 }
 
-// EdgedbCode is what was built: a function of a source file (sc1), and later
-// object code (oc1).
+// EdgedbCode is what was built: a function of a source file (sc1), and the
+// same function in a build output, its object code (oc1, oc2).
 //
 //	Its own type since 2026-11-11, the user's call: code is not a requirement,
 //	it implements one. MStatus is no state of review but the change against
@@ -193,8 +193,13 @@ type EdgedbCode struct {
 	//	answered, it says nothing to a reader
 	Digest string `gel:"digest" json:"-"`
 
-	Category        string `gel:"category" json:"category,omitempty"`
-	Level           string `gel:"level" json:"level,omitempty"`
+	Category string `gel:"category" json:"category,omitempty"`
+	Level    string `gel:"level" json:"level,omitempty"`
+	//	how far the tests cover it at its level, as the object code report
+	//	gives it: called or not called at a level of function coverage, the
+	//	statements run of all, 7/15, at one of statement coverage. Empty for
+	//	source code, whose report gives none (attributes.md, coverage)
+	Coverage        string `gel:"coverage" json:"coverage,omitempty"`
 	Function        string `gel:"function" json:"function,omitempty"`
 	MFunction       string `gel:"mfunction" json:"mfunction,omitempty"`
 	Feature         string `gel:"feature" json:"feature,omitempty"`

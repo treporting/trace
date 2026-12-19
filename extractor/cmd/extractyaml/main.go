@@ -141,6 +141,8 @@ type label struct {
 	library string
 	date    time.Time
 	files   []*document
+	// the object code report of the label, nil where it has none
+	report *objectReport
 }
 
 // document is one file in one baseline: a requirements file, a test
@@ -551,6 +553,14 @@ func (e *extractor) extract(request process.Request) (bool, error) {
 			name, current.name, document.modulePath, len(document.procedures))
 
 	case strings.HasSuffix(request.Path, ".md"):
+		//	the object code report is no artifact: what it holds is
+		//	written beside the source code, once the label is whole
+		if report, ok := objectReportOf(request.Content); ok {
+			current.report = &report
+			fmt.Printf("%s: %s %s, an object code report of %d functions\n",
+				name, current.name, document.modulePath, len(report.functions))
+			return false, nil
+		}
 		verdicts, isReport := verdictsOf(request.Content)
 		if !isReport {
 			return false, nil
@@ -1609,6 +1619,20 @@ func (e *extractor) writeBaseline(storage storages.Import, current *label,
 			}
 		}
 		written.codes += len(pieces)
+		if current.report == nil {
+			continue
+		}
+		objects, of := e.objectCodeOf(*current.report, pieces, e.reads[document.system], before)
+		if len(objects) == 0 {
+			continue
+		}
+		if err := storage.WriteCodeBatch(objects); err != nil {
+			return written, fmt.Errorf("object code of %s in %s: %w", document.modulePath, current.name, err)
+		}
+		if err := linkObjectCode(storage, objects, of, implemented); err != nil {
+			return written, err
+		}
+		written.codes += len(objects)
 	}
 	if err := writeDesignTree(storage, e.organization, current.name, units); err != nil {
 		return written, err

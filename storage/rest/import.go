@@ -213,7 +213,7 @@ func (r *Reporter) FindRequirements(organization string, projects []string, rele
 func (r *Reporter) CodeDigests(organization, project, release, library string) (map[string]string, error) {
 
 	return digests(r, "/code", organization, project, release, library,
-		func(code storage.EdgedbCode) (string, string) { return code.ObjectKey, code.Digest })
+		func(code storage.EdgedbCode) (string, string) { return storage.CodeIdentity(code), code.Digest })
 }
 
 func (r *Reporter) TestDigests(organization, project, release, library string) (map[string]string, error) {

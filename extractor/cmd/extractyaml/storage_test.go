@@ -130,6 +130,13 @@ func TestReport(t *testing.T) {}
 func extractInto(t *testing.T, config, options, branch string, remove bool) {
 
 	t.Helper()
+	extractRunsInto(t, runs, config, options, branch, remove)
+}
+
+// extractRunsInto is extractInto of the runs given
+func extractRunsInto(t *testing.T, runs []run, config, options, branch string, remove bool) {
+
+	t.Helper()
 	for i, each := range runs {
 		e := &extractor{kept: map[string]*document{}, found: map[string]*storages.EdgedbRequirement{}}
 		requests := append([]process.Request{{Op: "hello", Project: each.project, System: each.system,
