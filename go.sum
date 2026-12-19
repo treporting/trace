@@ -69,6 +69,8 @@ github.com/stretchr/testify v1.9.0 h1:HtqpIVDClZ4nwg75+f6Lvsy/wHu+3BoSGCbBAcpTsT
 github.com/stretchr/testify v1.9.0/go.mod h1:r2ic/lqez/lEtzL7wO/rwa5dbSLXVDPFyf8C91i36aY=
 github.com/treporting/connector v0.0.0-20261212105729-fe2f2c677669 h1:ldzRvsYnwp4FOHD7UkrCM5dNXHs6ZddTyVlHsAz8NmY=
 github.com/treporting/connector v0.0.0-20261212105729-fe2f2c677669/go.mod h1:SdGpaNhBB6NBcg+W3CJx/+WkoN2tfXv3ShECzuv53xw=
+github.com/treporting/connector v0.0.0-20261218222855-c84229e88e41 h1:cwWmXcNbSBSnxR81SErhXfldopfR2iYcbTy6z65noHQ=
+github.com/treporting/connector v0.0.0-20261218222855-c84229e88e41/go.mod h1:/ib24D7JydV4IKATaATid1EsAoQhUwc2trKQMfGaSA8=
 github.com/valyala/bytebufferpool v1.0.0 h1:GqA5TC/0021Y/b9FG4Oi9Mr3q7XYx6KllzawFIhcdPw=
 github.com/valyala/bytebufferpool v1.0.0/go.mod h1:6bBcMArwyJ5K/AmCkWv1jt77kVWyCJ6HpOuEn7z0Csc=
 github.com/valyala/fasthttp v1.51.0 h1:8b30A5JlZ6C7AS81RsWjYMQmrZG6feChmgAolCl1SqA=
