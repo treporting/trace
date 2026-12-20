@@ -713,3 +713,14 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_73
+  object_version: '1.1.1'
+  object_text: 'a request for the trace from a level of requirements and from a level of tests, of
+    objects whose titles the extractor wrote, one of them longer than 100 characters: the row of
+    each object carries its title unchanged'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_55@1.1.1
+  status: draft
+  verification_method:
+  - review
