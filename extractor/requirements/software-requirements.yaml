@@ -596,3 +596,16 @@ requirements:
   status: approved
   verification_method:
   - test
+- object_key: SR_50
+  object_version: '1.1.1'
+  component: as read
+  object_text: hand every requirement, test case, test procedure and test result with its title
+    (`object_title`) - the title the file holds, or the first 100 characters of its text where it
+    holds none
+  source_ids:
+  - ARC_65@4.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
