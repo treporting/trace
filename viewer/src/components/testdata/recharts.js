@@ -74,8 +74,16 @@ export function legendOf(container) {
 //
 //	jsdom places every element at 0,0, so the page coordinates are the
 //	coordinates in the svg.
+//
+//	The mouse leaves the chart before it moves. recharts throttles its
+//	mouse moves to one in 16 ms, so a second hover within that time was
+//	held back and the tooltip of the first one was read - a test reading
+//	two bars one after the other failed or passed by how fast it ran.
+//	Leaving cancels the throttle, and the move is taken at once.
 export function hover(fireEvent, container, x, y) {
-	fireEvent.mouseMove(container.querySelector(".recharts-wrapper"), { clientX: x, clientY: y, pageX: x, pageY: y });
+	const wrapper = container.querySelector(".recharts-wrapper");
+	fireEvent.mouseLeave(wrapper);
+	fireEvent.mouseMove(wrapper, { clientX: x, clientY: y, pageX: x, pageY: y });
 	const tooltip = container.querySelector(".recharts-tooltip-wrapper");
 	return tooltip ? tooltip.textContent : "";
 }
