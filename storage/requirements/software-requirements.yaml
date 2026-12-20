@@ -661,6 +661,6 @@ requirements:
   - ARC_285@2.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
