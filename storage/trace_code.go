@@ -16,6 +16,38 @@ type CodeInTrace struct {
 	//	SWE.2 up to SYS.1, every requirement on a way down to one of them,
 	//	each once
 	Above []*EdgedbRequirement
+
+	//	the same function on the other levels of code, of its release and
+	//	library: the object code beside the source code, and the other way
+	//	round - see JoinLevelsOfCode
+	OtherLevels []*EdgedbCode
+}
+
+// JoinLevelsOfCode gives every function of the code tab the same function on
+// the other levels of code.
+//
+//	The same function is the same key in the same release and library: the
+//	object code is built of the source code and keeps its file@function. The
+//	codes given are those of the scope the tab reads; one of another library
+//	is never joined, even under the same key.
+//
+// @implements SR_20@2.1.1
+func JoinLevelsOfCode(entries []*CodeInTrace, codes []*EdgedbCode) {
+
+	type function struct{ key, release, library string }
+	byFunction := map[function][]*EdgedbCode{}
+	for _, code := range codes {
+		f := function{code.ObjectKey, code.Release, code.Library}
+		byFunction[f] = append(byFunction[f], code)
+	}
+	for _, entry := range entries {
+		f := function{entry.Code.ObjectKey, entry.Code.Release, entry.Code.Library}
+		for _, code := range byFunction[f] {
+			if code.Level != entry.Code.Level && !slices.Contains(entry.OtherLevels, code) {
+				entry.OtherLevels = append(entry.OtherLevels, code)
+			}
+		}
+	}
 }
 
 // CodesOfTree is every function under a tree, in the order the walk meets
@@ -132,14 +164,14 @@ func FileOfCode(code *EdgedbCode) string {
 
 // ProcessCode fills the table of the code tab: a row per function.
 //
-//	The row is its change against the library before, the SWE.3 it
-//	implements, and the chain above them up to SYS.1 with its hazards, every
-//	requirement with its tests and results - the trace upwards, which is what a reader of the
-//	code asks: what does this function stand for. The cells count as the
-//	requirements table counts them, so its summary and its csv come out the
-//	same way.
+//	The row is its change against the library before, the same function on
+//	the other levels of code, the SWE.3 it implements, and the chain above
+//	them up to SYS.1 with its hazards, every requirement with its tests and
+//	results - the trace upwards, which is what a reader of the code asks:
+//	what does this function stand for. The cells count as the requirements
+//	table counts them, so its summary and its csv come out the same way.
 //
-// @implements SR_20@1.1.1
+// @implements SR_20@2.1.1
 func ProcessCode(verbose bool, outputTable *EdgedbTraceTable, codes []*CodeInTrace, filterTrace FilterTrace) {
 
 	for _, entry := range codes {
@@ -173,6 +205,9 @@ func ProcessCode(verbose bool, outputTable *EdgedbTraceTable, codes []*CodeInTra
 		}
 
 		writes(filterTrace.Header.KeyOf(entry.Code.Level), entry.Code.ObjectKey, entry.Code.MStatus)
+		for _, other := range entry.OtherLevels {
+			writes(filterTrace.Header.KeyOf(other.Level), other.ObjectKey, other.MStatus)
+		}
 
 		for _, r := range append(append([]*EdgedbRequirement{}, entry.Above...), entry.Designs...) {
 			writes(filterTrace.Header.KeyOf(r.Level), r.ObjectKey, r.MStatus)

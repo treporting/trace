@@ -101,7 +101,7 @@ func traceFromTestLevel(t *testing.T, key string) map[string]EdgedbTraceRow {
 // a row per test procedure, with the test case it carries out, its result
 // and the requirement it was written for with what is linked below that
 //
-// @implements TC_63@1.1.1
+// @implements TC_63@1.1.2
 func Test_TheTraceFromATestProcedureLevel(t *testing.T) {
 
 	rows := traceFromTestLevel(t, "r5tp")
@@ -124,7 +124,7 @@ func Test_TheTraceFromATestProcedureLevel(t *testing.T) {
 // a row per test result, with the test it is a result of and the
 // requirement that test was written for with what is linked below that
 //
-// @implements TC_64@1.1.1
+// @implements TC_64@1.1.2
 func Test_TheTraceFromATestResultLevel(t *testing.T) {
 
 	rows := traceFromTestLevel(t, "r5tr")
@@ -148,7 +148,7 @@ func Test_TheTraceFromATestResultLevel(t *testing.T) {
 //	HZ-1 -> SG-1 controls SYS.1 KF-1 -> SYS.2 LH-1 <- SYS.5 TC-5 <- TR-5
 //	HZ-2 -> SG-2 controls SYS.1 KF-2
 //
-// @implements TC_2@1.1.1
+// @implements TC_2@1.1.2
 func Test_TheTraceFromAHazard(t *testing.T) {
 
 	//	a test of the system side runs on a platform, which is its stream

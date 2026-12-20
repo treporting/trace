@@ -56,7 +56,7 @@ func subjectsOf(out EdgedbTraceTable) []string {
 //	carrying three SWE.4 TC was one row naming all three in a cell. The point
 //	of this mode is that each of them is a row of its own.
 //
-// @implements TC_3@1.1.1
+// @implements TC_3@1.1.2
 func Test_ModeTestcases_OneRowPerTestcase(t *testing.T) {
 
 	filterTrace := filterForTests(t)
@@ -136,7 +136,7 @@ func statesWanted(name string) string {
 //	They hang from the same requirement and belong in the trace whichever row
 //	it is. Only the level the rows are made of is split.
 //
-// @implements TC_3@1.1.1
+// @implements TC_3@1.1.2
 func Test_ModeTestcases_TheOtherLevelsStay(t *testing.T) {
 
 	filterTrace := filterForTests(t)
@@ -162,7 +162,7 @@ func Test_ModeTestcases_TheOtherLevelsStay(t *testing.T) {
 
 // the result of a testcase follows it into its row
 //
-// @implements TC_3@1.1.1
+// @implements TC_3@1.1.2
 func Test_ModeTestcases_TheResultFollowsItsTestcase(t *testing.T) {
 
 	filterTrace := filterForTests(t)
@@ -234,7 +234,7 @@ func Test_ModeTestcases_WithoutALevelIsNoRow(t *testing.T) {
 //	three testcases of a level stay one row there, named after the
 //	requirement.
 //
-// @implements TC_1@1.1.1
+// @implements TC_1@1.1.2
 func Test_ModeRequirements_StaysOneRowPerRequirement(t *testing.T) {
 
 	var out EdgedbTraceTable
