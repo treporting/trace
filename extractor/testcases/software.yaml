@@ -715,7 +715,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_50@1.1.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_73
@@ -725,7 +725,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_50@1.1.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_74
@@ -736,6 +736,6 @@ testcases:
   design_technique: boundary value analysis
   target_ids:
   - SR_50@1.1.1
-  status: draft
+  status: approved
   verification_method:
   - review
