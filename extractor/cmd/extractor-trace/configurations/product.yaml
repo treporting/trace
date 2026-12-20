@@ -60,7 +60,7 @@ rproject:
         - {key: h2, name: HAZC/THRC}
         - {key: r1, name: UN, prefix: UN}
         - {key: r2, name: SYS, prefix: SYS}
-        - {key: r3, name: ARC, prefix: ARC}
+        - {key: r3, name: ARC, prefix: [ARC, ARCR, ARCD]}
         - {key: r5, name: SR, prefix: SR}
         - {key: sc1, name: SC}
         - {key: oc1, name: OC}
