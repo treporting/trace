@@ -11,7 +11,7 @@ import (
 //	its tests - one row however many ways lead down to it, and a requirement
 //	reached by two of them counted once.
 //
-// @implements TC_60@1.1.1
+// @implements TC_60@1.1.2
 func Test_ARowOfTheCodeTabIsAFunctionAndItsChain(t *testing.T) {
 
 	code := &EdgedbCode{ObjectKey: "SC 1", Level: "sc1", MStatus: ChangeChanged}
@@ -145,5 +145,68 @@ func Test_CodeInUnit_OwnFileOrTheDesignsModule(t *testing.T) {
 	}
 	if CodeInUnit(generated, "unit-1-1-4-3") {
 		t.Error("a generated function is in another unit")
+	}
+}
+
+// a row of the code tab carries the function on both levels of code
+//
+//	Asked at the source code or at the object code, the row of a function
+//	built into both holds both cells, each of the release and library of the
+//	row; the object code of another library under the same key stays out.
+//
+// @implements TC_71@1.1.1, TC_72@1.1.1
+func Test_ARowOfTheCodeTabCarriesBothLevelsOfCode(t *testing.T) {
+
+	of := func(key, level, library, state string) *EdgedbCode {
+		return &EdgedbCode{ObjectKey: key, Level: level, Release: "R1", Library: library,
+			MStatus: state}
+	}
+	sourceBoth, objectBoth := of("a.go@Both", "sc1", "R1.0", ChangeChanged), of("a.go@Both", "oc1", "R1.0", ChangeNew)
+	sourceAlone := of("a.go@Alone", "sc1", "R1.0", ChangeUnchanged)
+	//	the same key, built in another library
+	objectElsewhere := of("a.go@Alone", "oc1", "R1.1", ChangeNew)
+	inScope := []*EdgedbCode{sourceBoth, objectBoth, sourceAlone, objectElsewhere}
+
+	head := headerOf(t, "SWE.3,SC,OC")
+	rowsAt := func(level string) map[string]EdgedbTraceRow {
+		var entries []*CodeInTrace
+		for _, code := range inScope {
+			if code.Level == level && code.Library == "R1.0" {
+				entries = append(entries, &CodeInTrace{Code: code})
+			}
+		}
+		JoinLevelsOfCode(entries, inScope)
+
+		out := EdgedbTraceTable{Header: head}
+		ProcessCode(false, &out, entries, FilterTrace{Status: "Status", Header: head,
+			Feature: "*", Function: "*", Priority: "*"})
+		rows := map[string]EdgedbTraceRow{}
+		for _, row := range out.Rows {
+			if row.Mode != "" {
+				rows[row.Mode] = row
+			}
+		}
+		return rows
+	}
+
+	for _, level := range []string{"sc1", "oc1"} {
+		row, found := rowsAt(level)["a.go@Both"]
+		if !found {
+			t.Fatalf("at %s there is no row of a.go@Both", level)
+		}
+		for key, want := range map[string]string{"sc1": "changed=1", "oc1": "new=1"} {
+			if got := strings.TrimSpace(row.States[key]); got != want {
+				t.Errorf("at %s the %s cell of a.go@Both is %q, want %q", level, key, got, want)
+			}
+		}
+	}
+
+	row := rowsAt("sc1")["a.go@Alone"]
+	if row.Names["oc1"] != "" || row.States["oc1"] != "" {
+		t.Errorf("a.go@Alone has no object code in R1.0, its cell is %q = %q",
+			row.Names["oc1"], row.States["oc1"])
+	}
+	if got := strings.TrimSpace(row.States["sc1"]); got != "unchanged=1" {
+		t.Errorf("the sc1 cell of a.go@Alone is %q, want unchanged=1", got)
 	}
 }

@@ -101,7 +101,8 @@ func Test_GetRequirements_TheCodeTabIsSortedByName(t *testing.T) {
 
 // The code tab at one code column has the functions of that column as its
 // rows and no others: the object code of a function is no row of the source
-// code, nor the other way round, though both stand under the same key.
+// code, nor the other way round, though both stand under the same key. It
+// stands in the row of its source code as a cell, beside it.
 //
 // @implements TC_4@1.4.1
 func Test_GetRequirements_TheCodeTabHasTheRowsOfItsColumn(t *testing.T) {
@@ -175,8 +176,12 @@ func Test_GetRequirements_TheCodeTabHasTheRowsOfItsColumn(t *testing.T) {
 		t.Errorf("sc1: %d rows, want the %d of the source code alone", len(after), len(source))
 	} else {
 		for mode, row := range after {
-			if _, there := row["oc1"]; there {
-				t.Errorf("sc1: the row of %s has an object code cell %v", mode, row["oc1"])
+			want := ""
+			if mode == built.ObjectKey {
+				want = "unchanged=1"
+			}
+			if got, _ := row["oc1"].(string); got != want {
+				t.Errorf("sc1: the object code cell of %s is %q, want %q", mode, got, want)
 			}
 		}
 	}

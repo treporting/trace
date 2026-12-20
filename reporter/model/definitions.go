@@ -485,15 +485,22 @@ func GetCodeTrace(filterTrace model.FilterTrace) ([]*model.CodeInTrace, error) {
 	for _, entry := range codes {
 		reached[entry.Code.ObjectKey] = true
 	}
+	var inScope []*model.EdgedbCode
 	for _, code := range data.Codes {
 		if code.Release != filterTrace.Release || !filterTrace.HoldsLibrary(code.Library) ||
-			filterTrace.LProject != "*" && code.Project != filterTrace.LProject ||
-			!atColumn(code) || reached[code.ObjectKey] {
+			filterTrace.LProject != "*" && code.Project != filterTrace.LProject {
+			continue
+		}
+		inScope = append(inScope, code)
+		if !atColumn(code) || reached[code.ObjectKey] {
 			continue
 		}
 		reached[code.ObjectKey] = true
 		codes = append(codes, &model.CodeInTrace{Code: code})
 	}
+
+	//	and beside each the same function on the other column of code
+	model.JoinLevelsOfCode(codes, inScope)
 
 	//	by name, file@function, so a function stands beside the others of its
 	//	file whether a requirement reaches it or not - the user's call of
