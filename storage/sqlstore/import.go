@@ -158,15 +158,52 @@ func (s *Store) FindSystem(system *storage.EdgedbSystem) (bool, error) {
 	return ok, err
 }
 
+// FindBaseline sets the id and the span of a release or library written
+// before, and of a library the releases it is delivered into, and says
+// whether there is one.
+//
+// @implements SR_56@1.1.1
 func (s *Store) FindBaseline(baseline *storage.EdgedbBaseline) (bool, error) {
 
 	found, ok, err := findOne[storage.EdgedbBaseline](s, tableBaseline, "baseline "+baseline.Name,
 		s.equal("organization", baseline.Organization, "project", baseline.Project,
 			"name", baseline.Name, "category", baseline.Category))
-	if ok {
-		baseline.ID, baseline.StartAt, baseline.EndAt = found.ID, found.StartAt, found.EndAt
+	if err != nil || !ok {
+		return ok, err
 	}
-	return ok, err
+	if err := s.releasesOf([]*storage.EdgedbBaseline{found}); err != nil {
+		return false, err
+	}
+	baseline.ID, baseline.StartAt, baseline.EndAt = found.ID, found.StartAt, found.EndAt
+	baseline.ChildOf = found.ChildOf
+	return true, nil
+}
+
+// releasesOf hangs on each library the releases it is delivered into, by
+// their names, in the order they took it in: the sources of the links
+// release to library that end at it.
+//
+// @implements SR_56@1.1.1
+func (s *Store) releasesOf(baselines []*storage.EdgedbBaseline) error {
+
+	k := linkNamed(tableBaseline, "parent_of")
+	for _, baseline := range baselines {
+		row, err := rowIDOf(tableBaseline, baseline.ID)
+		if err != nil {
+			return err
+		}
+		var names []string
+		if err := s.db.Table(k.name+" AS l").Select("b."+s.quote("name")).
+			Joins("JOIN "+tableBaseline.name+" AS b ON b.id = l.source").
+			Where("l.target = ?", row).Order("l.source").Scan(&names).Error; err != nil {
+			return fmt.Errorf("%s: %w", k.name, err)
+		}
+		baseline.ChildOf = nil
+		for _, name := range names {
+			baseline.ChildOf = append(baseline.ChildOf, &storage.EdgedbBaseline{Name: name, Category: "release"})
+		}
+	}
+	return nil
 }
 
 func (s *Store) FindComponent(component *storage.EdgedbComponent) (bool, error) {
@@ -230,7 +267,10 @@ func (s *Store) TestDigests(organization, project, release, library string) (map
 }
 
 // Find reads the objects of a kind the narrowing takes into all, a pointer to
-// a slice of the kind's type, each with its id.
+// a slice of the kind's type, each with its id, and a library with the
+// releases it is delivered into.
+//
+// @implements SR_56@1.1.1
 func (s *Store) Find(kind string, narrowing storage.Narrowing, all any) error {
 
 	k, known := storage.ImportKindNamed(kind)
@@ -262,6 +302,11 @@ func (s *Store) Find(kind string, narrowing storage.Narrowing, all any) error {
 		if test, isTest := object.Addr().Interface().(*storage.EdgedbTest); isTest &&
 			(storage.KindOfKey(test.Level) == storage.LevelTestprocedure) != (kind == "testprocedures") {
 			continue
+		}
+		if baseline, isBaseline := object.Addr().Interface().(*storage.EdgedbBaseline); isBaseline {
+			if err := s.releasesOf([]*storage.EdgedbBaseline{baseline}); err != nil {
+				return err
+			}
 		}
 		found.Set(reflect.Append(found, object))
 	}

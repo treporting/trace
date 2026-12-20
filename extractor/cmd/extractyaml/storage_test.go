@@ -138,7 +138,8 @@ func extractRunsInto(t *testing.T, runs []run, config, options, branch string, r
 
 	t.Helper()
 	for i, each := range runs {
-		e := &extractor{kept: map[string]*document{}, found: map[string]*storages.EdgedbRequirement{}}
+		e := &extractor{kept: map[string]*document{}, found: map[string]*storages.EdgedbRequirement{},
+			options: options, branch: branch, clearing: remove && i == 0}
 		requests := append([]process.Request{{Op: "hello", Project: each.project, System: each.system,
 			Repository: each.repository, Configuration: []byte(config)}}, each.requests...)
 		for _, request := range requests {
@@ -149,10 +150,11 @@ func extractRunsInto(t *testing.T, runs []run, config, options, branch string, r
 		if err := e.ready(); err != nil {
 			t.Fatal(err)
 		}
-		storage, done, err := open(e.config, options, branch, false)
+		storage, err := e.storage()
 		if err != nil {
 			t.Fatal(err)
 		}
+		done := e.done
 		if remove && i == 0 {
 			if err := clear(storage); err != nil {
 				t.Fatal(err)

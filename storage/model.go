@@ -553,7 +553,11 @@ type EdgedbBaseline struct {
 	//	name on a library one, which is this link. Stream went with them -
 	//	empty on all 130 baselines of medium, and addBaseline never set it.
 	ParentOf []*EdgedbBaseline `gel:"parentOf" json:"parentOf,omitempty"`
-	ChildOf  []*EdgedbBaseline `gel:"childOf" json:"-"`
+
+	//	the releases a library is delivered into, each by its name, as a
+	//	find hands them; the REST API carries them as childOf, see
+	//	releasesOnTheWire
+	ChildOf []*EdgedbBaseline `gel:"childOf" json:"-"`
 }
 type EdgedbSystem struct {
 	Type string `edgedb:"$type" value:"default::System" json:"-"`

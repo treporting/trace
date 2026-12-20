@@ -144,6 +144,9 @@ type label struct {
 	files   []*document
 	// the object code report of the label, nil where it has none
 	report *objectReport
+	// whether the storage keeps the label already: its files are not
+	// read, and nothing of it is written
+	skipped bool
 }
 
 // document is one file in one baseline: a requirements file, a test
@@ -215,6 +218,15 @@ type extractor struct {
 	// the release of the rproject to remove before anything is written,
 	// from -delete-release; empty where none is
 	removing string
+	// whether -rm empties the storage before anything is written
+	clearing bool
+
+	// the storage, as -fo, -branch and -v name it beside the configuration,
+	// opened the first time it is asked, and what lets go of it
+	options, branch string
+	verbose         bool
+	opened          storages.Import
+	done            func()
 }
 
 func main() {
@@ -249,7 +261,7 @@ func main() {
 	//	read the whole walk first: a file names keys of files that come later,
 	//	and a revision comes after its content
 	e := &extractor{kept: map[string]*document{}, found: map[string]*storages.EdgedbRequirement{},
-		removing: release}
+		removing: release, clearing: remove, options: options, branch: branch, verbose: verbose}
 	input := bufio.NewReaderSize(os.Stdin, 1<<20)
 	for {
 		line, err := input.ReadBytes('\n')
@@ -276,15 +288,17 @@ func main() {
 	}
 
 	//	the storage the configuration names, known since the greeting, and
-	//	not touched before the walk is whole: a refused file deletes nothing
+	//	not written before the walk is whole: a refused file deletes
+	//	nothing. It was asked during the walk only whether a baseline is
+	//	kept already.
 	if err := e.ready(); err != nil {
 		fail(err)
 	}
-	storage, done, err := open(e.config, options, branch, verbose)
+	storage, err := e.storage()
 	if err != nil {
 		fail(err)
 	}
-	defer done()
+	defer e.done()
 	if remove {
 		if err := clear(storage); err != nil {
 			fail(err)
@@ -337,6 +351,64 @@ func open(config *configuration.Configuration, options, branch string, verbose b
 		return nil, nil, err
 	}
 	return storage, func() {}, nil
+}
+
+// storage is the storage the configuration names, opened the first time it
+// is asked.
+func (e *extractor) storage() (storages.Import, error) {
+
+	if e.opened == nil {
+		storage, done, err := open(e.config, e.options, e.branch, e.verbose)
+		if err != nil {
+			return nil, err
+		}
+		e.opened, e.done = storage, done
+	}
+	return e.opened, nil
+}
+
+// keptAlready says whether the storage keeps a baseline already - a release
+// of the rproject, or a library of the lproject delivered into the same
+// release - and names it then: it is not read again.
+//
+//	Nothing is kept where the run empties the storage or removes this
+//	release before it writes: what it reads is the only one there will be.
+//
+// @implements SR_51@1.1.1, SR_52@1.1.1
+func (e *extractor) keptAlready(current *label) (bool, error) {
+
+	if e.clearing || current.name == e.removing {
+		return false, nil
+	}
+	storage, err := e.storage()
+	if err != nil {
+		return false, err
+	}
+
+	if current.library == "" {
+		release := &storages.EdgedbBaseline{Name: current.name, Organization: e.organization,
+			Project: e.rproject, Category: "release"}
+		kept, err := storage.FindBaseline(release)
+		if kept {
+			fmt.Printf("%s: release %s of %s is kept already, not read again\n", name, current.name, e.rproject)
+		}
+		return kept, err
+	}
+
+	library := &storages.EdgedbBaseline{Name: current.library, Organization: e.organization,
+		Project: e.project, Category: "library"}
+	found, err := storage.FindBaseline(library)
+	if err != nil || !found {
+		return false, err
+	}
+	for _, release := range library.ChildOf {
+		if release.Name == current.name {
+			fmt.Printf("%s: library %s of %s, delivered into release %s, is kept already, not read again\n",
+				name, current.library, e.project, current.name)
+			return true, nil
+		}
+	}
+	return false, nil
 }
 
 // ready says whether the walk can be written: a greeting came, and no file
@@ -470,13 +542,25 @@ func (e *extractor) handle(request process.Request) (answer process.Response) {
 		e.projectOf[request.System] = request.Project
 		answer.Name = name
 	case "tag":
+		known := len(e.labels)
 		if request.Release != "" {
 			e.open(request.Release, request.Path, request.StoredAt)
 		} else {
 			e.open(request.Path, "", request.StoredAt)
 		}
+		if len(e.labels) > known {
+			kept, err := e.keptAlready(e.current)
+			if err != nil {
+				answer.Error = "tag " + request.Path + ": " + err.Error()
+				break
+			}
+			e.current.skipped = kept
+		}
 	case "check":
-		answer.Want = request.Action != "delete" && wanted(request.Path)
+		//	nothing of a baseline kept already, so its content is not
+		//	fetched either
+		answer.Want = request.Action != "delete" && wanted(request.Path) &&
+			(e.current == nil || !e.current.skipped)
 	case "content":
 		kept, err := e.extract(request)
 		if err != nil {
@@ -485,6 +569,10 @@ func (e *extractor) handle(request process.Request) (answer process.Response) {
 		answer.Want = kept
 	case "revision":
 		document, ok := e.kept[request.Path]
+		if !ok && e.current != nil && e.current.skipped {
+			//	a file of a baseline kept already, which was not read
+			break
+		}
 		if !ok {
 			answer.Error = "revision of a file not kept: " + request.Path
 			break
@@ -534,6 +622,9 @@ func (e *extractor) extract(request process.Request) (bool, error) {
 		return false, fmt.Errorf("a file before any baseline")
 	}
 	current := e.current
+	if current.skipped {
+		return false, nil
+	}
 	//	the label the files were walked under: the release, or the tag of a
 	//	library delivered into it
 	walkedUnder := current.name
@@ -926,6 +1017,10 @@ func (e *extractor) write(storage storages.Import) error {
 	var releases []string
 	for i, current := range e.labels {
 
+		//	kept already, and named so when its tag came
+		if current.skipped {
+			continue
+		}
 		release, library, err := e.baselinesOf(storage, i, projects)
 		if err != nil {
 			return err
