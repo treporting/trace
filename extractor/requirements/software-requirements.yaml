@@ -609,3 +609,27 @@ requirements:
   status: approved
   verification_method:
   - test
+- object_key: SR_51
+  object_version: '1.1.1'
+  component: integrity
+  object_text: read no library the storage already keeps - a library of the same lproject delivered
+    into the same release - and name each library it skips, with its lproject and its release
+  source_ids:
+  - ARC_89@2.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
+- object_key: SR_52
+  object_version: '1.1.1'
+  component: integrity
+  object_text: read no release the storage already keeps - a release of the same rproject - and name
+    each release it skips, with its rproject
+  source_ids:
+  - ARC_89@2.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
