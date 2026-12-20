@@ -21,7 +21,8 @@ filter .organization = <str>$0 and .name = <str>$1`
 	findSystem = `select System {id}
 filter .organization = <str>$0 and .name = <str>$1`
 
-	findBaseline = `select Baseline {id, start_at, end_at}
+	//	with the releases a library is delivered into, by their names
+	findBaseline = `select Baseline {id, start_at, end_at, childOf: {name, category}}
 filter .organization = <str>$0 and .project = <str>$1 and .name = <str>$2 and .category = <str>$3`
 
 	findComponent = `select Component {id}
@@ -85,7 +86,10 @@ func (s *Storage) FindSystem(system *EdgedbSystem) (bool, error) {
 }
 
 // FindBaseline sets the id and the span of a release or library written
-// before, and says whether there is one
+// before, and of a library the releases it is delivered into, and says
+// whether there is one
+//
+// @implements SR_56@1.1.1
 func (s *Storage) FindBaseline(baseline *EdgedbBaseline) (bool, error) {
 
 	var all []EdgedbBaseline
@@ -98,6 +102,7 @@ func (s *Storage) FindBaseline(baseline *EdgedbBaseline) (bool, error) {
 		return false, nil
 	case 1:
 		baseline.ID, baseline.StartAt, baseline.EndAt = all[0].ID, all[0].StartAt, all[0].EndAt
+		baseline.ChildOf = all[0].ChildOf
 		return true, nil
 	}
 	return false, fmt.Errorf("baseline %s: %d of it", baseline.Name, len(all))
@@ -179,7 +184,9 @@ var shapeOfType = map[string]string{
 
 // Find reads the objects of a kind the narrowing takes into all, a pointer
 // to a slice of the kind's type: each with its id and every property the
-// insert sets.
+// insert sets, and a library with the releases it is delivered into.
+//
+// @implements SR_56@1.1.1
 func (s *Storage) Find(kind string, narrowing Narrowing, all any) error {
 
 	k, known := ImportKindNamed(kind)
@@ -194,6 +201,10 @@ func (s *Storage) Find(kind string, narrowing Narrowing, all any) error {
 		return err
 	}
 	query := "select " + k.Gel + " { id, " + shapeOfType[k.Gel] + " }"
+	if k.Gel == "Baseline" {
+		//	and the releases a library is delivered into
+		query = "select " + k.Gel + " { id, " + shapeOfType[k.Gel] + ", childOf: {name, category} }"
+	}
 	args := map[string]interface{}{}
 	for i, condition := range conditions {
 		name := fmt.Sprintf("n%d", i)

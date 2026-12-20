@@ -187,12 +187,18 @@ func (r *Reporter) FindSystem(system *storage.EdgedbSystem) (bool, error) {
 		func(found storage.EdgedbSystem) { system.ID = found.ID })
 }
 
+// FindBaseline sets the id and the span of a release or library the reporter
+// keeps, and of a library the releases it is delivered into, as its childOf
+// carries them.
+//
+// @implements SR_56@1.1.1
 func (r *Reporter) FindBaseline(baseline *storage.EdgedbBaseline) (bool, error) {
 
 	return findOne(r, "/baselines", url.Values{"organization": {baseline.Organization}, "project": {baseline.Project},
 		"name": {baseline.Name}},
 		func(found storage.EdgedbBaseline) {
 			baseline.ID, baseline.StartAt, baseline.EndAt = found.ID, found.StartAt, found.EndAt
+			baseline.ChildOf = found.ChildOf
 		})
 }
 

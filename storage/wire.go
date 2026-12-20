@@ -51,6 +51,9 @@ func MarshalStored[T any](objects []T) ([]byte, error) {
 				fields[name] = value.Field(i).Interface()
 			}
 		}
+		if baseline, ok := value.Interface().(EdgedbBaseline); ok && len(baseline.ChildOf) > 0 {
+			fields["childOf"] = releasesOnTheWire(baseline.ChildOf)
+		}
 		all = append(all, fields)
 	}
 	return json.Marshal(all)
@@ -92,6 +95,14 @@ func UnmarshalStoredInto(data []byte, all any) error {
 			return fmt.Errorf("%s is no object of the model", value.Type())
 		}
 		known := 0
+		if raw, there := fields["childOf"]; there && value.Type() == reflect.TypeOf(EdgedbBaseline{}) {
+			releases, err := releasesOffTheWire(raw)
+			if err != nil {
+				return fmt.Errorf("EdgedbBaseline.childOf: %w", err)
+			}
+			value.FieldByName("ChildOf").Set(reflect.ValueOf(releases))
+			known++
+		}
 		for i := 0; i < value.NumField(); i++ {
 			name, stored := storedName(value.Type().Field(i))
 			raw, there := fields[name]
@@ -109,6 +120,45 @@ func UnmarshalStoredInto(data []byte, all any) error {
 	}
 	slice.Elem().Set(objects)
 	return nil
+}
+
+// releaseOnTheWire is a release a library is delivered into, as the REST
+// API carries it in the childOf of the library: by its name.
+type releaseOnTheWire struct {
+	Name string `json:"name"`
+}
+
+// releasesOnTheWire are the releases of a library found, by their names.
+//
+//	The one link a baseline carries over the REST API, and only as found:
+//	the extractor asks whether a library is kept in the release it reads it
+//	for. Written, a link goes as a pair of ids, see Link.
+//
+// @implements SR_56@1.1.1
+func releasesOnTheWire(releases []*EdgedbBaseline) []releaseOnTheWire {
+
+	names := make([]releaseOnTheWire, 0, len(releases))
+	for _, release := range releases {
+		names = append(names, releaseOnTheWire{Name: release.Name})
+	}
+	return names
+}
+
+// releasesOffTheWire are the releases of a library as the REST API carried
+// them.
+//
+// @implements SR_56@1.1.1
+func releasesOffTheWire(raw json.RawMessage) ([]*EdgedbBaseline, error) {
+
+	var names []releaseOnTheWire
+	if err := json.Unmarshal(raw, &names); err != nil {
+		return nil, err
+	}
+	releases := make([]*EdgedbBaseline, 0, len(names))
+	for _, name := range names {
+		releases = append(releases, &EdgedbBaseline{Name: name.Name, Category: "release"})
+	}
+	return releases, nil
 }
 
 // storedName is the gel name of a field, and whether a store keeps it as a
