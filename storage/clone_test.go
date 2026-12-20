@@ -99,7 +99,8 @@ func Test_CloneTree_TheModelHasNotGrown(t *testing.T) {
 		//	carries
 		//	49 since 2026-12-03: MFeature, MFunction, MSafety - strings the
 		//	value copy carries
-		{EdgedbRequirement{}, 49},
+		//	50 since 2026-12-20: ObjectTitle, a string the value copy carries
+		{EdgedbRequirement{}, 50},
 		//	29 since 2026-10-12: AssignedTo, the link default.gel declares and
 		//	nothing writes - it was the last name in schema_test.go's
 		//	knownDrift, declared in the schema and read by nothing.
@@ -109,12 +110,14 @@ func Test_CloneTree_TheModelHasNotGrown(t *testing.T) {
 		//	33 since 2026-11-16: Digest, a string the value copy carries.
 		//	36 since 2026-12-03: MFeature, MFunction, MSafety, strings.
 		//	37 since 2026-12-07: DesignTechnique, a string.
-		{EdgedbTest{}, 37},
+		//	38 since 2026-12-20: ObjectTitle, a string.
+		{EdgedbTest{}, 38},
 		//	25 since 2026-10-13: feature, function, priority and mpriority,
 		//	propagated from the testcase this result came out of. Four strings,
 		//	so the value copy carries them and cloneTree has nothing to follow.
 		//	29 since 2026-12-03: MFeature, MFunction, MSafety, strings.
-		{EdgedbTestresult{}, 29},
+		//	30 since 2026-12-20: ObjectTitle, a string.
+		{EdgedbTestresult{}, 30},
 	} {
 		typ := reflect.TypeOf(c.sample)
 		if got := typ.NumField(); got != c.fields {

@@ -19,15 +19,16 @@ type EdgedbTraceTable struct {
 	Rows   []EdgedbTraceRow `json:"rows,omitempty"`
 }
 type EdgedbTraceRow struct {
-	ID         int               `json:"id,omitempty"`
-	Mode       string            `json:"mode,omitempty"`
-	Method     string            `json:"method,omitempty"`
-	Names      map[string]string `json:"names,omitempty"`
-	States     map[string]string `json:"states,omitempty"`
-	Coverages  map[string]string `json:"coverages,omitempty"`
-	Components map[string]string `json:"components,omitempty"`
-	Units      map[string]string `json:"units,omitempty"`
-	Columns    []string          `json:"columns,omitempty"`
+	ID          int               `json:"id,omitempty"`
+	Mode        string            `json:"mode,omitempty"`
+	Method      string            `json:"method,omitempty"`
+	ObjectTitle string            `json:"object_title,omitempty"`
+	Names       map[string]string `json:"names,omitempty"`
+	States      map[string]string `json:"states,omitempty"`
+	Coverages   map[string]string `json:"coverages,omitempty"`
+	Components  map[string]string `json:"components,omitempty"`
+	Units       map[string]string `json:"units,omitempty"`
+	Columns     []string          `json:"columns,omitempty"`
 }
 
 // output model for react-table
@@ -80,21 +81,26 @@ type ReactTraceRow struct {
 	//	of a test case
 	Method string
 
+	//	the title of the row's own object, as the extractor wrote it, shown
+	//	beside its key; empty where the row is no object, such as a feature
+	ObjectTitle string
+
 	//	keyed on the column's key: "r1", "r7tc"
 	Cells map[string]string
 }
 
-// MarshalJSON writes the row flat: id, mode and one entry per cell.
+// MarshalJSON writes the row flat: id, mode, method, object_title and one entry
+// per cell.
 //
 //	The cells are the row's own keys and not an object under "cells", because
 //	that is the shape the grid reads - a column names the key it takes its
 //	value from. Empty values are left out, the way `json:",omitempty"` left
 //	them out when each cell was a field.
 //
-// @implements SR_51@1.1.1
+// @implements SR_51@1.1.1, SR_55@1.1.1
 func (row ReactTraceRow) MarshalJSON() ([]byte, error) {
 
-	flat := make(map[string]interface{}, len(row.Cells)+2)
+	flat := make(map[string]interface{}, len(row.Cells)+4)
 	if row.ID != 0 {
 		flat["id"] = row.ID
 	}
@@ -104,11 +110,14 @@ func (row ReactTraceRow) MarshalJSON() ([]byte, error) {
 	if row.Method != "" {
 		flat["method"] = row.Method
 	}
+	if row.ObjectTitle != "" {
+		flat["object_title"] = row.ObjectTitle
+	}
 	for key, value := range row.Cells {
 		if value == "" {
 			continue
 		}
-		if key == "id" || key == "mode" || key == "method" {
+		if key == "id" || key == "mode" || key == "method" || key == "object_title" {
 			return nil, errors.New("error: a header column is keyed on " + key +
 				", which is the row's own name for something else")
 		}
@@ -138,6 +147,8 @@ func (row *ReactTraceRow) UnmarshalJSON(data []byte) error {
 			row.Mode, _ = value.(string)
 		case "method":
 			row.Method, _ = value.(string)
+		case "object_title":
+			row.ObjectTitle, _ = value.(string)
 		default:
 			if text, ok := value.(string); ok {
 				row.Cells[key] = text
@@ -382,6 +393,7 @@ func WriteMaturityToObjectJson(traceTable *EdgedbTraceTable, columns []EdgedbHea
 		newRow.ID = newRowCount
 		newRow.Mode = traceTable.Rows[countRow].Mode
 		newRow.Method = traceTable.Rows[countRow].Method
+		newRow.ObjectTitle = traceTable.Rows[countRow].ObjectTitle
 
 		for i, column := range columns {
 

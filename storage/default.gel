@@ -20,6 +20,9 @@ module default {
 		#	and Project keep a plain text - theirs is a description of the thing,
 		#	not an object text, and nothing writes it anyway.
 		required property object_text: std::str;
+		# the title of the object, as the extractor wrote it: its own, or the
+		# first 100 characters of its text where its source holds none
+		required object_title: str { default := ''; };
 		#
 		required property level: std::str;
 		required property feature: std::str;
@@ -145,6 +148,9 @@ module default {
 		required object_id: int64;
 		required object_key: str;
 		required object_text: str;
+		# the title of the object, as the extractor wrote it: its own, or the
+		# first 100 characters of its text where its source holds none
+		required object_title: str { default := ''; };
 		required version: str;
 		#
 		required category: str;
@@ -235,6 +241,9 @@ module default {
 		required object_id: int64;
 		required object_key: str;
 		required object_text: str;
+		# the title of the object, as the extractor wrote it: its own, or the
+		# first 100 characters of its text where its source holds none
+		required object_title: str { default := ''; };
 		required category: str;
 		required level: str;
 		required stream: str;

@@ -61,6 +61,10 @@ type EdgedbRequirement struct {
 	Unit            string `gel:"unit" json:"unit,omitempty"`
 	ObjectText      string `gel:"object_text" json:"object_text,omitempty"`
 
+	//	the title of the object, as the extractor wrote it: its own, or the
+	//	first 100 characters of its text where its source holds none
+	ObjectTitle string `gel:"object_title" json:"object_title,omitempty"`
+
 	//	the safety the requirement is classified with, one bare value
 	//
 	//	Drawn on a root and carried down the trace the way the priority is,
@@ -317,8 +321,13 @@ type EdgedbTest struct {
 	MSafety string `gel:"msafety" json:"msafety,omitempty"`
 
 	ObjectText string `gel:"object_text" json:"object_text,omitempty"`
-	SourceIDs  string `gel:"source_ids" json:"source_ids,omitempty"`
-	TargetIDs  string `gel:"target_ids" json:"target_ids,omitempty"`
+
+	//	the title of the object, as the extractor wrote it: its own, or the
+	//	first 100 characters of its text where its source holds none
+	ObjectTitle string `gel:"object_title" json:"object_title,omitempty"`
+
+	SourceIDs string `gel:"source_ids" json:"source_ids,omitempty"`
+	TargetIDs string `gel:"target_ids" json:"target_ids,omitempty"`
 	//	the hash of a test procedure's text, see Testprocedure in
 	//	default.gel; a test case has none
 	Digest string `gel:"digest" json:"-"`
@@ -386,6 +395,10 @@ type EdgedbTestresult struct {
 	Status     string `gel:"status" json:"status,omitempty"`
 	MStatus    string `gel:"mstatus" json:"mstatus,omitempty"`
 	ObjectText string `gel:"object_text" json:"object_text,omitempty"`
+
+	//	the title of the object, as the extractor wrote it: its own, or the
+	//	first 100 characters of its text where its source holds none
+	ObjectTitle string `gel:"object_title" json:"object_title,omitempty"`
 
 	//	propagated from the testcase this result came out of
 	//

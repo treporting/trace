@@ -124,6 +124,7 @@ type Requirement struct {
 	Feature        string   `yaml:"feature"`
 	Component      string   `yaml:"component"`
 	ObjectText     string   `yaml:"object_text"`
+	ObjectTitle    string   `yaml:"object_title"`
 	SourceIDs      []string `yaml:"source_ids"`
 	Controls       []string `yaml:"controls"`
 	Priority       string   `yaml:"priority"`
@@ -662,6 +663,7 @@ func (e *extractor) requirementsOf(document *document, list []Requirement, level
 			MFeature:       r.Feature,
 			Component:      r.Component,
 			ObjectText:     r.ObjectText,
+			ObjectTitle:    titleOf(r.ObjectTitle, r.ObjectText),
 			Status:         labelled("Status", r.Status),
 			MStatus:        r.Status,
 			Priority:       labelled("Priority", r.Priority),
@@ -1409,7 +1411,9 @@ func (e *extractor) writeBaseline(storage storages.Import, current *label,
 				//	its name alone (procedures)
 				ObjectKey:  document.modulePath + "@" + p.name,
 				ObjectText: bodyOf(p.text),
-				TargetIDs:  strings.Join(append(append([]string{}, p.implements...), p.verifies...), ","),
+				//	a test procedure is code, and its file holds no title
+				ObjectTitle: titleOf("", bodyOf(p.text)),
+				TargetIDs:   strings.Join(append(append([]string{}, p.implements...), p.verifies...), ","),
 				//	the test is code, and its state is its change against
 				//	the label before, as the code's is - the user's call of
 				//	2026-11-16. Approved from 2026-11-13 until then, by the
@@ -1497,6 +1501,7 @@ func (e *extractor) writeBaseline(storage storages.Import, current *label,
 				ObjectID:     objectID(document.modulePath + "#" + tp.ObjectKey),
 				ObjectKey:    v.procedure,
 				ObjectText:   v.procedure,
+				ObjectTitle:  titleOf("", v.procedure),
 				Level:        strings.TrimSuffix(tp.Level, "tp") + "tr",
 				Status:       labelled("Status", v.verdict),
 				MStatus:      v.verdict,
