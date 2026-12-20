@@ -739,3 +739,43 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_75
+  object_version: '1.1.1'
+  object_text: 'two libraries of one lproject delivered into one release, the first kept in the storage
+    already: the first is not read and is named as skipped with its lproject and its release, the
+    second is read and named as skipped nowhere'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_51@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_76
+  object_version: '1.1.1'
+  object_text: 'a library the storage keeps of the same name, but of another lproject, or delivered into
+    another release: it is read'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_51@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_77
+  object_version: '1.1.1'
+  object_text: 'two releases of one rproject, the first kept in the storage already: the first is not
+    read and is named as skipped with its rproject, the second is read and named as skipped nowhere'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_52@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_78
+  object_version: '1.1.1'
+  object_text: 'a release the storage keeps of the same name, but of another rproject: it is read'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_52@1.1.1
+  status: draft
+  verification_method:
+  - review
