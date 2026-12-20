@@ -708,3 +708,34 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_72
+  object_version: '1.1.1'
+  object_text: 'a requirement whose file holds a title, and one whose file holds none: the first is
+    handed with that title, the second with the first 100 characters of its text'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_50@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_73
+  object_version: '1.1.1'
+  object_text: 'a test case, a test procedure and a test result whose files hold no title: each is
+    handed with the first 100 characters of its text as its title'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_50@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_74
+  object_version: '1.1.1'
+  object_text: 'requirements with no title and texts of 100 and of 101 characters, the second with
+    umlauts: the first is handed with its whole text as its title, the second with its first 100
+    characters, no character cut in two'
+  design_technique: boundary value analysis
+  target_ids:
+  - SR_50@1.1.1
+  status: approved
+  verification_method:
+  - review
