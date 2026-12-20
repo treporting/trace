@@ -28,7 +28,7 @@ import testHead from "./testdata/configuration-head.json";
 
 //	id and mode are the row's own, not columns of the head: the grid numbers
 //	its own rows and the first column is the name the row is listed by
-const ownKeys = ["id", "mode", "method"];
+const ownKeys = ["id", "mode", "method", "object_title"];
 
 const headKeys = testHead.headerColumns.map((c) => c.key);
 
@@ -143,6 +143,29 @@ describe("the maturity table", () => {
 		renderTable({ mode: "test cases", initialRows: [{ id: 1, mode: "TC_1", method: "boundary values", r5tc: "draft" }] });
 		expect(headerCells().slice(0, 2)).toEqual(["test cases", "design_technique"]);
 		expect(screen.getByText("boundary values")).toBeTruthy();
+	});
+
+	//	the first column shows the key of each object with its title, as the
+	//	reporter answers it, on the requirements tab and on the tests tab
+	// @implements TC_151@1.1.1
+	it.each([
+		["requirements", { id: 1, mode: "SR_1", object_title: "show the trace", r5: "draft" }],
+		["test cases", { id: 1, mode: "TC_1", object_title: "a request for the trace", r5: "draft" }],
+		["test procedures", { id: 1, mode: "check/check_test.go@TestCheck", object_title: "func TestCheck(t *testing.T) {}", r5: "passed" }],
+		["test results", { id: 1, mode: "TestCheck", object_title: "TestCheck", r5: "passed" }],
+	])("shows the key with its title on the %s tab", (mode, row) => {
+		const { container } = renderTable({ mode, initialRows: [row] });
+		const first = container.querySelector('[role="row"][aria-rowindex="3"] [role="gridcell"]');
+		expect(first.textContent).toBe(row.mode + " " + row.object_title);
+		expect(screen.getAllByText(row.object_title, { selector: ".object-title" })).toHaveLength(1);
+	});
+
+	// @implements TC_151@1.1.1
+	it("shows a row with no title by its name alone", () => {
+		const { container } = renderTable({ mode: "feature", initialRows: [{ id: 1, mode: "feature-1", r5: "draft" }] });
+		const first = container.querySelector('[role="row"][aria-rowindex="3"] [role="gridcell"]');
+		expect(first.textContent).toBe("feature-1");
+		expect(container.querySelector(".object-title")).toBeNull();
 	});
 
 	it("has no method column for the test procedures", () => {

@@ -242,6 +242,10 @@ type traceSubject struct {
 	//	verification_method of a requirement, the design_technique of a test
 	//	case
 	method string
+
+	//	the title of the subject's object, as the extractor wrote it; empty
+	//	for a feature
+	title string
 }
 
 // one subject per testcase of this level, each with that testcase alone
@@ -266,7 +270,7 @@ type traceSubject struct {
 //	generator, and default.gel - so the question is asked of the object the
 //	row is actually made of.
 //
-// @implements SR_20@2.1.1, SR_52@1.1.1
+// @implements SR_20@2.1.1, SR_52@1.1.1, SR_55@1.1.1
 func testcaseSubjects(level string, tested []*EdgedbTest, filterTrace FilterTrace) (subjects []*traceSubject) {
 
 	if level == "" {
@@ -304,7 +308,8 @@ func testcaseSubjects(level string, tested []*EdgedbTest, filterTrace FilterTrac
 			}
 		}
 
-		subjects = append(subjects, &traceSubject{name: tc.ObjectKey, tested: own, method: tc.DesignTechnique})
+		subjects = append(subjects, &traceSubject{name: tc.ObjectKey, tested: own, method: tc.DesignTechnique,
+			title: tc.ObjectTitle})
 	}
 
 	return subjects
@@ -349,7 +354,7 @@ func linked(a, b *EdgedbTest) bool {
 //	once and taken once. The tests are copies holding this result only, so the
 //	row names it and not the other runs of the same test.
 //
-// @implements SR_20@2.1.1
+// @implements SR_20@2.1.1, SR_55@1.1.1
 func resultSubjects(level string, tested []*EdgedbTest, filterTrace FilterTrace) (subjects []*traceSubject) {
 
 	seen := map[*EdgedbTestresult]*traceSubject{}
@@ -358,7 +363,7 @@ func resultSubjects(level string, tested []*EdgedbTest, filterTrace FilterTrace)
 		holder.ResultOf = []*EdgedbTestresult{result}
 		subject, there := seen[result]
 		if !there {
-			subject = &traceSubject{name: result.ObjectKey}
+			subject = &traceSubject{name: result.ObjectKey, title: result.ObjectTitle}
 			seen[result] = subject
 			subjects = append(subjects, subject)
 		}
@@ -417,7 +422,7 @@ func wantedResults(level string, tested []*EdgedbTest, filterTrace FilterTrace, 
 //	-- re-check --> filterTrace.Launch, filterTrace.Status, filterTrace.Coverage and filterTrace.Stream are used on all levels
 //	filterTrace.Header is used to input data based on level only for the ones defined at header
 //
-// @implements SR_7@1.2.1, SR_20@2.1.1, SR_25@1.1.1, SR_49@1.1.1, SR_51@1.1.1
+// @implements SR_7@1.2.1, SR_20@2.1.1, SR_25@1.1.1, SR_49@1.1.1, SR_51@1.1.1, SR_55@1.1.1
 func ProcessRequirements(verbose bool, outputTable *EdgedbTraceTable, requirements []*EdgedbRequirement, filterTrace FilterTrace, mode string) {
 	GetLogger().Debug(". ProcessRequirements .. mode = " + mode)
 	if verbose {
@@ -513,7 +518,7 @@ func ProcessRequirements(verbose bool, outputTable *EdgedbTraceTable, requiremen
 				method = "unknown"
 			}
 			subjects = append(subjects, &traceSubject{name: requirements[i].ObjectKey, tested: requirements[i].TestedBy,
-				method: method})
+				method: method, title: requirements[i].ObjectTitle})
 
 		} else if mode == "testcases" {
 
@@ -557,6 +562,7 @@ func ProcessRequirements(verbose bool, outputTable *EdgedbTraceTable, requiremen
 				thisFeatureRow.Units = make(map[string]string)
 				thisFeatureRow.Mode = subject.name
 				thisFeatureRow.Method = subject.method
+				thisFeatureRow.ObjectTitle = subject.title
 				outputTable.Rows = append(outputTable.Rows, thisFeatureRow)
 				thisFeatureRowCount = len(outputTable.Rows) - 1
 

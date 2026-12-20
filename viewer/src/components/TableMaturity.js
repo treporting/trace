@@ -145,6 +145,24 @@ function matchesFilters(row, filters) {
   });
 }
 
+//	SubjectFormatter is the first cell of a row: the key of its object, and
+//	beside it the title the reporter answers, as it answers it.
+//
+//	A row that is no object, such as a feature, has no title and shows its
+//	name alone.
+//
+// @implements SR_95@1.1.1
+export const SubjectFormatter = ({ row }) => {
+	if (!row.object_title) {
+		return (<>{row.mode}</>)
+	}
+	return (
+		<span title={row.object_title}>
+			{row.mode} <span className="object-title">{row.object_title}</span>
+		</span>
+	)
+}
+
 //	columnsOfHead is the grid's columns for the head the server answered.
 //
 //	One per column of the head, in its order, plus the mode column in front -
@@ -179,6 +197,7 @@ function columnsOfHead(head, mode) {
 	const columns = [{
 		key: 'mode', views: ['sys', 'swe', 'risk'], name: mode,
 		width: 300, resizable: true, sortable: false, filterable: false, frozen: true,
+		renderCell(props) { return (<SubjectFormatter row={props.row} />); },
 	}]
 
 	//	the method of the row's own object, frozen beside its name

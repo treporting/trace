@@ -16,6 +16,7 @@ type Testcase struct {
 	ObjectKey       string   `yaml:"object_key"`
 	ObjectVersion   string   `yaml:"object_version"`
 	ObjectText      string   `yaml:"object_text"`
+	ObjectTitle     string   `yaml:"object_title"`
 	TargetIDs       []string `yaml:"target_ids"`
 	Status          string   `yaml:"status"`
 	DesignTechnique string   `yaml:"design_technique"`
@@ -65,6 +66,7 @@ func (e *extractor) testcasesOf(document *document, file File, baseline string) 
 			Version:      tc.ObjectVersion,
 			Level:        file.Level,
 			ObjectText:   tc.ObjectText,
+			ObjectTitle:  titleOf(tc.ObjectTitle, tc.ObjectText),
 			Status:       labelled("Status", tc.Status),
 			MStatus:      tc.Status,
 			TargetIDs:    strings.Join(keys, ","),

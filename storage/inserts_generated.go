@@ -885,7 +885,7 @@ const shapeProject = `name, organization, category, status, mstatus, text,
 
 // insertRequirement is the statement for EdgedbRequirement.
 //
-//	42 properties, in the order default.gel declares them, and one
+//	43 properties, in the order default.gel declares them, and one
 //	placeholder each. insertRequirementArgs returns the values in that order.
 const insertRequirement = `insert Requirement {
 	organization := <str>$0,
@@ -900,36 +900,37 @@ const insertRequirement = `insert Requirement {
 	object_key := <str>$9,
 	version := <str>$10,
 	object_text := <str>$11,
-	level := <str>$12,
-	feature := <str>$13,
-	mfeature := <str>$14,
-	function := <str>$15,
-	mfunction := <str>$16,
-	category := <str>$17,
-	component := <str>$18,
-	unit := <str>$19,
-	coverage := <str>$20,
-	object_hid := <str>$21,
-	object_heading := <str>$22,
-	changes := <str>$23,
-	platform_launch := <str>$24,
-	mplatform_launch := <str>$25,
-	status := <str>$26,
-	istatus := <str>$27,
-	mstatus := <str>$28,
-	priority := <str>$29,
-	ipriority := <str>$30,
-	mpriority := <str>$31,
-	safety := <str>$32,
-	msafety := <str>$33,
-	verification_method := <str>$34,
-	source_ids := <str>$35,
-	target_ids := <str>$36,
-	test_ids := <str>$37,
-	signal_ids := <str>$38,
-	parameter_ids := <str>$39,
-	issue_ids := <str>$40,
-	is_root := <bool>$41
+	object_title := <str>$12,
+	level := <str>$13,
+	feature := <str>$14,
+	mfeature := <str>$15,
+	function := <str>$16,
+	mfunction := <str>$17,
+	category := <str>$18,
+	component := <str>$19,
+	unit := <str>$20,
+	coverage := <str>$21,
+	object_hid := <str>$22,
+	object_heading := <str>$23,
+	changes := <str>$24,
+	platform_launch := <str>$25,
+	mplatform_launch := <str>$26,
+	status := <str>$27,
+	istatus := <str>$28,
+	mstatus := <str>$29,
+	priority := <str>$30,
+	ipriority := <str>$31,
+	mpriority := <str>$32,
+	safety := <str>$33,
+	msafety := <str>$34,
+	verification_method := <str>$35,
+	source_ids := <str>$36,
+	target_ids := <str>$37,
+	test_ids := <str>$38,
+	signal_ids := <str>$39,
+	parameter_ids := <str>$40,
+	issue_ids := <str>$41,
+	is_root := <bool>$42
 }`
 
 // insertRequirementArgs is the value of each placeholder of insertRequirement, in order.
@@ -947,6 +948,7 @@ func insertRequirementArgs(requirement EdgedbRequirement) []interface{} {
 		requirement.ObjectKey,
 		requirement.Version,
 		requirement.ObjectText,
+		requirement.ObjectTitle,
 		requirement.Level,
 		requirement.Feature,
 		requirement.MFeature,
@@ -982,7 +984,7 @@ func insertRequirementArgs(requirement EdgedbRequirement) []interface{} {
 
 // insertRequirementBatch writes many Requirement in one round trip.
 //
-//	The same 42 properties insertRequirement sets, read out of a json array, with
+//	The same 43 properties insertRequirement sets, read out of a json array, with
 //	the row's index carried through so each new id can be put back on the
 //	object it belongs to. insertRequirementBatchRow builds one element of that array.
 const insertRequirementBatch = `select (
@@ -1000,6 +1002,7 @@ const insertRequirementBatch = `select (
 			object_key := <str>row['object_key'],
 			version := <str>row['version'],
 			object_text := <str>row['object_text'],
+			object_title := <str>row['object_title'],
 			level := <str>row['level'],
 			feature := <str>row['feature'],
 			mfeature := <str>row['mfeature'],
@@ -1054,6 +1057,7 @@ func insertRequirementBatchRow(at int, requirement EdgedbRequirement) map[string
 		"object_key":          requirement.ObjectKey,
 		"version":             requirement.Version,
 		"object_text":         requirement.ObjectText,
+		"object_title":        requirement.ObjectTitle,
 		"level":               requirement.Level,
 		"feature":             requirement.Feature,
 		"mfeature":            requirement.MFeature,
@@ -1090,16 +1094,17 @@ func insertRequirementBatchRow(at int, requirement EdgedbRequirement) map[string
 // shapeRequirement is the properties of Requirement to read, for
 // "select Requirement { " + shapeRequirement + " } filter ...".
 //
-//	The same 42 the insert sets, so a round trip loses nothing. Links are
+//	The same 43 the insert sets, so a round trip loses nothing. Links are
 //	not in it: each one is a shape of its own and the caller says how deep
 //	to follow it.
 const shapeRequirement = `organization, project, release, library, system, module_id,
 	revision, module_prefix, object_id, object_key, version, object_text,
-	level, feature, mfeature, function, mfunction, category,
-	component, unit, coverage, object_hid, object_heading, changes,
-	platform_launch, mplatform_launch, status, istatus, mstatus, priority,
-	ipriority, mpriority, safety, msafety, verification_method, source_ids,
-	target_ids, test_ids, signal_ids, parameter_ids, issue_ids, is_root`
+	object_title, level, feature, mfeature, function, mfunction,
+	category, component, unit, coverage, object_hid, object_heading,
+	changes, platform_launch, mplatform_launch, status, istatus, mstatus,
+	priority, ipriority, mpriority, safety, msafety, verification_method,
+	source_ids, target_ids, test_ids, signal_ids, parameter_ids, issue_ids,
+	is_root`
 
 // insertSystem is the statement for EdgedbSystem.
 //
@@ -1171,7 +1176,7 @@ const shapeSystem = `name, organization, category, status, mstatus, text`
 
 // insertTestcase is the statement for EdgedbTest.
 //
-//	30 properties, in the order default.gel declares them, and one
+//	31 properties, in the order default.gel declares them, and one
 //	placeholder each. insertTestcaseArgs returns the values in that order.
 const insertTestcase = `insert Testcase {
 	organization := <str>$0,
@@ -1184,26 +1189,27 @@ const insertTestcase = `insert Testcase {
 	object_id := <int64>$7,
 	object_key := <str>$8,
 	object_text := <str>$9,
-	version := <str>$10,
-	category := <str>$11,
-	level := <str>$12,
-	stream := <str>$13,
-	component := <str>$14,
-	unit := <str>$15,
-	feature := <str>$16,
-	mfeature := <str>$17,
-	function := <str>$18,
-	mfunction := <str>$19,
-	status := <str>$20,
-	mstatus := <str>$21,
-	priority := <str>$22,
-	mpriority := <str>$23,
-	safety := <str>$24,
-	msafety := <str>$25,
-	source_ids := <str>$26,
-	target_ids := <str>$27,
-	digest := <str>$28,
-	design_technique := <str>$29
+	object_title := <str>$10,
+	version := <str>$11,
+	category := <str>$12,
+	level := <str>$13,
+	stream := <str>$14,
+	component := <str>$15,
+	unit := <str>$16,
+	feature := <str>$17,
+	mfeature := <str>$18,
+	function := <str>$19,
+	mfunction := <str>$20,
+	status := <str>$21,
+	mstatus := <str>$22,
+	priority := <str>$23,
+	mpriority := <str>$24,
+	safety := <str>$25,
+	msafety := <str>$26,
+	source_ids := <str>$27,
+	target_ids := <str>$28,
+	digest := <str>$29,
+	design_technique := <str>$30
 }`
 
 // insertTestcaseArgs is the value of each placeholder of insertTestcase, in order.
@@ -1219,6 +1225,7 @@ func insertTestcaseArgs(testcase EdgedbTest) []interface{} {
 		testcase.ObjectID,
 		testcase.ObjectKey,
 		testcase.ObjectText,
+		testcase.ObjectTitle,
 		testcase.Version,
 		testcase.Category,
 		testcase.Level,
@@ -1244,7 +1251,7 @@ func insertTestcaseArgs(testcase EdgedbTest) []interface{} {
 
 // insertTestcaseBatch writes many Testcase in one round trip.
 //
-//	The same 30 properties insertTestcase sets, read out of a json array, with
+//	The same 31 properties insertTestcase sets, read out of a json array, with
 //	the row's index carried through so each new id can be put back on the
 //	object it belongs to. insertTestcaseBatchRow builds one element of that array.
 const insertTestcaseBatch = `select (
@@ -1260,6 +1267,7 @@ const insertTestcaseBatch = `select (
 			object_id := <int64>row['object_id'],
 			object_key := <str>row['object_key'],
 			object_text := <str>row['object_text'],
+			object_title := <str>row['object_title'],
 			version := <str>row['version'],
 			category := <str>row['category'],
 			level := <str>row['level'],
@@ -1302,6 +1310,7 @@ func insertTestcaseBatchRow(at int, testcase EdgedbTest) map[string]interface{} 
 		"object_id":        testcase.ObjectID,
 		"object_key":       testcase.ObjectKey,
 		"object_text":      testcase.ObjectText,
+		"object_title":     testcase.ObjectTitle,
 		"version":          testcase.Version,
 		"category":         testcase.Category,
 		"level":            testcase.Level,
@@ -1328,18 +1337,19 @@ func insertTestcaseBatchRow(at int, testcase EdgedbTest) map[string]interface{} 
 // shapeTestcase is the properties of Testcase to read, for
 // "select Testcase { " + shapeTestcase + " } filter ...".
 //
-//	The same 30 the insert sets, so a round trip loses nothing. Links are
+//	The same 31 the insert sets, so a round trip loses nothing. Links are
 //	not in it: each one is a shape of its own and the caller says how deep
 //	to follow it.
 const shapeTestcase = `organization, project, system, module_id, release, library,
-	revision, object_id, object_key, object_text, version, category,
-	level, stream, component, unit, feature, mfeature,
-	function, mfunction, status, mstatus, priority, mpriority,
-	safety, msafety, source_ids, target_ids, digest, design_technique`
+	revision, object_id, object_key, object_text, object_title, version,
+	category, level, stream, component, unit, feature,
+	mfeature, function, mfunction, status, mstatus, priority,
+	mpriority, safety, msafety, source_ids, target_ids, digest,
+	design_technique`
 
 // insertTestprocedure is the statement for EdgedbTest.
 //
-//	30 properties, in the order default.gel declares them, and one
+//	31 properties, in the order default.gel declares them, and one
 //	placeholder each. insertTestprocedureArgs returns the values in that order.
 const insertTestprocedure = `insert Testprocedure {
 	organization := <str>$0,
@@ -1352,26 +1362,27 @@ const insertTestprocedure = `insert Testprocedure {
 	object_id := <int64>$7,
 	object_key := <str>$8,
 	object_text := <str>$9,
-	version := <str>$10,
-	category := <str>$11,
-	level := <str>$12,
-	stream := <str>$13,
-	component := <str>$14,
-	unit := <str>$15,
-	feature := <str>$16,
-	mfeature := <str>$17,
-	function := <str>$18,
-	mfunction := <str>$19,
-	status := <str>$20,
-	mstatus := <str>$21,
-	priority := <str>$22,
-	mpriority := <str>$23,
-	safety := <str>$24,
-	msafety := <str>$25,
-	source_ids := <str>$26,
-	target_ids := <str>$27,
-	digest := <str>$28,
-	design_technique := <str>$29
+	object_title := <str>$10,
+	version := <str>$11,
+	category := <str>$12,
+	level := <str>$13,
+	stream := <str>$14,
+	component := <str>$15,
+	unit := <str>$16,
+	feature := <str>$17,
+	mfeature := <str>$18,
+	function := <str>$19,
+	mfunction := <str>$20,
+	status := <str>$21,
+	mstatus := <str>$22,
+	priority := <str>$23,
+	mpriority := <str>$24,
+	safety := <str>$25,
+	msafety := <str>$26,
+	source_ids := <str>$27,
+	target_ids := <str>$28,
+	digest := <str>$29,
+	design_technique := <str>$30
 }`
 
 // insertTestprocedureArgs is the value of each placeholder of insertTestprocedure, in order.
@@ -1387,6 +1398,7 @@ func insertTestprocedureArgs(testprocedure EdgedbTest) []interface{} {
 		testprocedure.ObjectID,
 		testprocedure.ObjectKey,
 		testprocedure.ObjectText,
+		testprocedure.ObjectTitle,
 		testprocedure.Version,
 		testprocedure.Category,
 		testprocedure.Level,
@@ -1412,7 +1424,7 @@ func insertTestprocedureArgs(testprocedure EdgedbTest) []interface{} {
 
 // insertTestprocedureBatch writes many Testprocedure in one round trip.
 //
-//	The same 30 properties insertTestprocedure sets, read out of a json array, with
+//	The same 31 properties insertTestprocedure sets, read out of a json array, with
 //	the row's index carried through so each new id can be put back on the
 //	object it belongs to. insertTestprocedureBatchRow builds one element of that array.
 const insertTestprocedureBatch = `select (
@@ -1428,6 +1440,7 @@ const insertTestprocedureBatch = `select (
 			object_id := <int64>row['object_id'],
 			object_key := <str>row['object_key'],
 			object_text := <str>row['object_text'],
+			object_title := <str>row['object_title'],
 			version := <str>row['version'],
 			category := <str>row['category'],
 			level := <str>row['level'],
@@ -1470,6 +1483,7 @@ func insertTestprocedureBatchRow(at int, testprocedure EdgedbTest) map[string]in
 		"object_id":        testprocedure.ObjectID,
 		"object_key":       testprocedure.ObjectKey,
 		"object_text":      testprocedure.ObjectText,
+		"object_title":     testprocedure.ObjectTitle,
 		"version":          testprocedure.Version,
 		"category":         testprocedure.Category,
 		"level":            testprocedure.Level,
@@ -1496,18 +1510,19 @@ func insertTestprocedureBatchRow(at int, testprocedure EdgedbTest) map[string]in
 // shapeTestprocedure is the properties of Testprocedure to read, for
 // "select Testprocedure { " + shapeTestprocedure + " } filter ...".
 //
-//	The same 30 the insert sets, so a round trip loses nothing. Links are
+//	The same 31 the insert sets, so a round trip loses nothing. Links are
 //	not in it: each one is a shape of its own and the caller says how deep
 //	to follow it.
 const shapeTestprocedure = `organization, project, system, module_id, release, library,
-	revision, object_id, object_key, object_text, version, category,
-	level, stream, component, unit, feature, mfeature,
-	function, mfunction, status, mstatus, priority, mpriority,
-	safety, msafety, source_ids, target_ids, digest, design_technique`
+	revision, object_id, object_key, object_text, object_title, version,
+	category, level, stream, component, unit, feature,
+	mfeature, function, mfunction, status, mstatus, priority,
+	mpriority, safety, msafety, source_ids, target_ids, digest,
+	design_technique`
 
 // insertTestresult is the statement for EdgedbTestresult.
 //
-//	26 properties, in the order default.gel declares them, and one
+//	27 properties, in the order default.gel declares them, and one
 //	placeholder each. insertTestresultArgs returns the values in that order.
 const insertTestresult = `insert Testresult {
 	organization := <str>$0,
@@ -1521,21 +1536,22 @@ const insertTestresult = `insert Testresult {
 	object_id := <int64>$8,
 	object_key := <str>$9,
 	object_text := <str>$10,
-	category := <str>$11,
-	level := <str>$12,
-	stream := <str>$13,
-	feature := <str>$14,
-	mfeature := <str>$15,
-	function := <str>$16,
-	mfunction := <str>$17,
-	status := <str>$18,
-	mstatus := <str>$19,
-	priority := <str>$20,
-	mpriority := <str>$21,
-	safety := <str>$22,
-	msafety := <str>$23,
-	source_ids := <str>$24,
-	target_ids := <str>$25
+	object_title := <str>$11,
+	category := <str>$12,
+	level := <str>$13,
+	stream := <str>$14,
+	feature := <str>$15,
+	mfeature := <str>$16,
+	function := <str>$17,
+	mfunction := <str>$18,
+	status := <str>$19,
+	mstatus := <str>$20,
+	priority := <str>$21,
+	mpriority := <str>$22,
+	safety := <str>$23,
+	msafety := <str>$24,
+	source_ids := <str>$25,
+	target_ids := <str>$26
 }`
 
 // insertTestresultArgs is the value of each placeholder of insertTestresult, in order.
@@ -1552,6 +1568,7 @@ func insertTestresultArgs(testresult EdgedbTestresult) []interface{} {
 		testresult.ObjectID,
 		testresult.ObjectKey,
 		testresult.ObjectText,
+		testresult.ObjectTitle,
 		testresult.Category,
 		testresult.Level,
 		testresult.Stream,
@@ -1572,7 +1589,7 @@ func insertTestresultArgs(testresult EdgedbTestresult) []interface{} {
 
 // insertTestresultBatch writes many Testresult in one round trip.
 //
-//	The same 26 properties insertTestresult sets, read out of a json array, with
+//	The same 27 properties insertTestresult sets, read out of a json array, with
 //	the row's index carried through so each new id can be put back on the
 //	object it belongs to. insertTestresultBatchRow builds one element of that array.
 const insertTestresultBatch = `select (
@@ -1589,6 +1606,7 @@ const insertTestresultBatch = `select (
 			object_id := <int64>row['object_id'],
 			object_key := <str>row['object_key'],
 			object_text := <str>row['object_text'],
+			object_title := <str>row['object_title'],
 			category := <str>row['category'],
 			level := <str>row['level'],
 			stream := <str>row['stream'],
@@ -1627,6 +1645,7 @@ func insertTestresultBatchRow(at int, testresult EdgedbTestresult) map[string]in
 		"object_id":    testresult.ObjectID,
 		"object_key":   testresult.ObjectKey,
 		"object_text":  testresult.ObjectText,
+		"object_title": testresult.ObjectTitle,
 		"category":     testresult.Category,
 		"level":        testresult.Level,
 		"stream":       testresult.Stream,
@@ -1648,11 +1667,11 @@ func insertTestresultBatchRow(at int, testresult EdgedbTestresult) map[string]in
 // shapeTestresult is the properties of Testresult to read, for
 // "select Testresult { " + shapeTestresult + " } filter ...".
 //
-//	The same 26 the insert sets, so a round trip loses nothing. Links are
+//	The same 27 the insert sets, so a round trip loses nothing. Links are
 //	not in it: each one is a shape of its own and the caller says how deep
 //	to follow it.
 const shapeTestresult = `organization, project, release, library, system, module_id,
-	revision, version, object_id, object_key, object_text, category,
-	level, stream, feature, mfeature, function, mfunction,
-	status, mstatus, priority, mpriority, safety, msafety,
-	source_ids, target_ids`
+	revision, version, object_id, object_key, object_text, object_title,
+	category, level, stream, feature, mfeature, function,
+	mfunction, status, mstatus, priority, mpriority, safety,
+	msafety, source_ids, target_ids`

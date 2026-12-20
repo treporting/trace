@@ -235,7 +235,8 @@ func Test_Requirement_TheNumberOfProperties(t *testing.T) {
 	//	39 since 2026-11-16: verification_method, as the source names it.
 	//	42 since 2026-12-03: mfeature, mfunction and msafety beside the
 	//	originals - the own value, or the parents' where there is none.
-	const expectedProperties = 42
+	//	43 since 2026-12-20: object_title, as the extractor wrote it.
+	const expectedProperties = 43
 	//	5 since 2026-11-11: implementedBy, to the code that implements it
 	const expectedLinks = 5
 
