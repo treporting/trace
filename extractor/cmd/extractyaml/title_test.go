@@ -78,8 +78,11 @@ func Test_Storage_TheTitleOfAProcedureAndAResult(t *testing.T) {
 	}
 	t.Cleanup(func() { _ = db.Close() })
 
-	for _, table := range []string{"test", "testresult"} {
-		rows, err := db.Query("SELECT object_key, level, object_text, object_title FROM " + table)
+	for table, query := range map[string]string{
+		"test":       "SELECT object_key, level, object_text, object_title FROM test",
+		"testresult": "SELECT object_key, level, object_text, object_title FROM testresult",
+	} {
+		rows, err := db.Query(query)
 		if err != nil {
 			t.Fatal(err)
 		}
