@@ -44,6 +44,7 @@ lproject:
     head:
       - {key: r5, name: SR, prefix: SR}
       - {key: sc1, name: SC}
+      - {key: oc1, name: OC}
       - {key: r5tc, name: SwVal, prefix: TC}
       - {key: r5tp, name: SwVal TP}
       - {key: r5tr, name: SwVal TR}
