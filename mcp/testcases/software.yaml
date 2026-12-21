@@ -573,7 +573,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_20@1.1.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_59
@@ -583,7 +583,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_20@1.1.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_60
@@ -593,6 +593,6 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_20@1.1.1
-  status: draft
+  status: approved
   verification_method:
   - review
