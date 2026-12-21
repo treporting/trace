@@ -235,3 +235,16 @@ requirements:
   status: approved
   verification_method:
   - test
+- object_key: SR_21
+  object_version: '1.1.1'
+  component: requests
+  object_text: ask the reporter for a requirement the assistant names by its key, with or without a
+    level, and answer it at the level the reporter names, with what is linked to it where the
+    assistant asks for it; say so where none holds it
+  source_ids:
+  - ARC_348@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test

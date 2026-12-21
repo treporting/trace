@@ -1111,3 +1111,15 @@ requirements:
   status: approved
   verification_method:
   - test
+- object_key: SR_96
+  object_version: '1.1.1'
+  component: filters
+  object_text: let the user name a key and show the requirements tab at the level that holds it in
+    the baseline, with only the row of that key; say so where none holds it
+  source_ids:
+  - ARC_347@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
