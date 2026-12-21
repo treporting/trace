@@ -5,12 +5,11 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 
 ## Test environment
 
-- Label: P0511.0
-- Commit: 85a4adf
-- Date: 2026-12-19
+- Label: P052.0
+- Commit: d2adf62
+- Date: 2026-12-21
 - Operating system: linux/amd64
-- Runner: GitHub Actions 1000016927
-- Go go1.25.0
+- Runner: GitHub Actions 1000018312
 - Node v24.24.0
 - Vitest 5.0.3
 
@@ -176,6 +175,9 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_93@1.1.1 | TC_148@1.1.1 | a chart over the libraries of two releases: a line marks where the second release begins, and none stands before the first | approved |
 | SR_94@2.1.1 | TC_149@2.1.1 | a table handed out: the file is named after the view it shows | approved |
 | SR_94@2.1.1 | TC_150@2.1.1 | a chart handed out: the file is named after the view it shows | approved |
+| SR_95@1.1.1 | TC_151@1.1.1 | the tables of the requirements and of the tests, with rows whose title the reporter answers: the first column shows the key of each object with its title | approved |
+| SR_96@1.1.1 | TC_152@1.1.1 | a key entered that the baseline holds at r3: the requirements tab shows r3 with only the row of that key | approved |
+| SR_96@1.1.1 | TC_153@1.1.1 | negative case: a key entered that the baseline holds at no level: the viewer says that the baseline holds no requirement of that key | approved |
 
 ## Test implementation
 
@@ -196,6 +198,8 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_2@1.2.1 | TC_6@1.1.1 | starts at the first requirement level of the head and shows it | viewer/src/app.test.js |
 | SR_3@1.2.1 | TC_7@1.1.1 | sends the key of the column whose name was chosen | viewer/src/app.test.js |
 | SR_2@1.2.1 | TC_4@2.1.1 | offers the requirement and hazard levels by name, and a test level as the level it verifies with a kind | viewer/src/app.test.js |
+| SR_96@1.1.1 | TC_152@1.1.1 | shows the level that holds the key, with only its row | viewer/src/app.test.js |
+| SR_96@1.1.1 | TC_153@1.1.1 | says that the baseline holds no requirement of a key it does not hold | viewer/src/app.test.js |
 | SR_8@1.2.1 | TC_20@1.1.1 | counts the states of the release chosen | viewer/src/app.test.js |
 | SR_11@1.2.1 | TC_24@1.1.1 | charts the states of the test cases | viewer/src/app.test.js |
 | SR_11@1.2.1 | TC_25@1.1.1 | charts the states of the kind chosen, each time it is loaded | viewer/src/app.test.js |
@@ -253,6 +257,8 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_30@2.1.1 | TC_63@2.1.1 | shows the clauses of both standards, each with its standard, when no filter is typed | viewer/src/components/TableCompliance.test.js |
 | SR_91@1.1.1 | TC_144@1.1.1 | shows only the rows holding the text of both filters, whatever its case | viewer/src/components/TableCompliance.test.js |
 | SR_73@1.2.1 | TC_114@1.1.1 | puts the verification method second on the requirements tab | viewer/src/components/TableMaturity.test.js |
+| SR_95@1.1.1 | TC_151@1.1.1 | shows a row with no title by its name alone | viewer/src/components/TableMaturity.test.js |
+| SR_95@1.1.1 | TC_151@1.1.1 | shows a row with no title by its name alone | viewer/src/components/TableMaturity.test.js |
 | SR_28@2.1.1 | TC_57@2.1.1 | shows the hazards and the system side when asked for RISK+SYS | viewer/src/components/TableMaturity.test.js |
 | SR_28@2.1.1 | TC_58@2.1.1 | leaves the hazards out of SYS+SWE | viewer/src/components/TableMaturity.test.js |
 | SR_87@1.1.1 | TC_137@1.1.1 | shows the hazard columns with RISK+SYS and not with SYS | viewer/src/components/TableMaturity.test.js |
@@ -325,14 +331,17 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_24@1.2.1 | TC_51@1.1.1 | marks the release for the table and not for the chart | viewer/src/tabs.test.js |
 | SR_92@1.1.1 | TC_146@1.1.1 | loads a tab | viewer/src/tabs.test.js |
 | SR_92@1.1.1 | TC_146@1.1.1 | does not load again with the same filters, and does with others | viewer/src/tabs.test.js |
+| SR_96@1.1.1 | TC_152@1.1.1 | counts the key as a filter, and not the level a key arrives at | viewer/src/tabs.test.js |
 | SR_52@2.1.1 | TC_90@2.1.1 | hints at the tabs on the brand screen, and at the magnifier when the filters changed | viewer/src/tabs.test.js |
 | SR_46@1.2.1 | TC_84@1.1.1 | hands out a csv and a picture | viewer/src/tabs.test.js |
 | SR_47@1.2.1 | TC_85@1.1.1 | hands out a csv and a picture | viewer/src/tabs.test.js |
+| SR_76@1.1.1 | TC_116@1.1.1 | asks for the counted states of the object code per release and library | viewer/src/tabs.test.js |
 | SR_27@1.2.1 | TC_55@1.1.1 | offers the units of the chosen component, of every one for the star | viewer/src/tabs.test.js |
 | SR_16@2.1.1 | TC_33@2.1.1 | carries every key the route reads | viewer/src/urls.test.js |
 | SR_20@2.2.1 | TC_41@1.1.1 | sends function and feature | viewer/src/urls.test.js |
 | SR_20@2.2.1 | TC_42@1.1.1 | sends no key for a value not chosen | viewer/src/urls.test.js |
 | SR_16@2.1.1 | TC_33@2.1.1 | carries every key the route reads | viewer/src/urls.test.js |
+| SR_96@1.1.1 | TC_152@1.1.1 | is sent where one is named, and only then | viewer/src/urls.test.js |
 | SR_4@1.2.1 | TC_9@1.1.1 | are sent only when switched on | viewer/src/urls.test.js |
 | SR_4@1.2.1 | TC_10@1.1.1 | are sent only when switched on | viewer/src/urls.test.js |
 | SR_5@1.2.1 | TC_12@1.1.1 | are sent only when switched on | viewer/src/urls.test.js |
@@ -386,6 +395,8 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_2@1.2.1 | TC_6@1.1.1 | starts at the first requirement level of the head and shows it | passed |
 | SR_3@1.2.1 | TC_7@1.1.1 | sends the key of the column whose name was chosen | passed |
 | SR_2@1.2.1 | TC_4@2.1.1 | offers the requirement and hazard levels by name, and a test level as the level it verifies with a kind | passed |
+| SR_96@1.1.1 | TC_152@1.1.1 | shows the level that holds the key, with only its row | passed |
+| SR_96@1.1.1 | TC_153@1.1.1 | says that the baseline holds no requirement of a key it does not hold | passed |
 | SR_8@1.2.1 | TC_20@1.1.1 | counts the states of the release chosen | passed |
 | SR_11@1.2.1 | TC_24@1.1.1 | charts the states of the test cases | passed |
 | SR_11@1.2.1 | TC_25@1.1.1 | charts the states of the kind chosen, each time it is loaded | passed |
@@ -442,6 +453,8 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_30@2.1.1 | TC_63@2.1.1 | shows the clauses of both standards, each with its standard, when no filter is typed | passed |
 | SR_91@1.1.1 | TC_144@1.1.1 | shows only the rows holding the text of both filters, whatever its case | passed |
 | SR_73@1.2.1 | TC_114@1.1.1 | puts the verification method second on the requirements tab | passed |
+| SR_95@1.1.1 | TC_151@1.1.1 | shows a row with no title by its name alone | passed |
+| SR_95@1.1.1 | TC_151@1.1.1 | shows a row with no title by its name alone | passed |
 | SR_28@2.1.1 | TC_57@2.1.1 | shows the hazards and the system side when asked for RISK+SYS | passed |
 | SR_28@2.1.1 | TC_58@2.1.1 | leaves the hazards out of SYS+SWE | passed |
 | SR_87@1.1.1 | TC_137@1.1.1 | shows the hazard columns with RISK+SYS and not with SYS | passed |
@@ -510,14 +523,17 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_3@1.2.1 | TC_8@1.1.1 | finds the column of each kind for a requirement column | passed |
 | SR_24@1.2.1 | TC_51@1.1.1 | marks the release for the table and not for the chart | passed |
 | SR_92@1.1.1 | TC_146@1.1.1 | does not load again with the same filters, and does with others | passed |
+| SR_96@1.1.1 | TC_152@1.1.1 | counts the key as a filter, and not the level a key arrives at | passed |
 | SR_52@2.1.1 | TC_90@2.1.1 | hints at the tabs on the brand screen, and at the magnifier when the filters changed | passed |
 | SR_46@1.2.1 | TC_84@1.1.1 | hands out a csv and a picture | passed |
 | SR_47@1.2.1 | TC_85@1.1.1 | hands out a csv and a picture | passed |
+| SR_76@1.1.1 | TC_116@1.1.1 | asks for the counted states of the object code per release and library | passed |
 | SR_27@1.2.1 | TC_55@1.1.1 | offers the units of the chosen component, of every one for the star | passed |
 | SR_16@2.1.1 | TC_33@2.1.1 | carries every key the route reads | passed |
 | SR_20@2.2.1 | TC_41@1.1.1 | sends function and feature | passed |
 | SR_20@2.2.1 | TC_42@1.1.1 | sends no key for a value not chosen | passed |
 | SR_16@2.1.1 | TC_33@2.1.1 | carries every key the route reads | passed |
+| SR_96@1.1.1 | TC_152@1.1.1 | is sent where one is named, and only then | passed |
 | SR_4@1.2.1 | TC_9@1.1.1 | are sent only when switched on | passed |
 | SR_4@1.2.1 | TC_10@1.1.1 | are sent only when switched on | passed |
 | SR_5@1.2.1 | TC_12@1.1.1 | are sent only when switched on | passed |
@@ -592,7 +608,6 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_71@1.2.1 | TC_112@1.1.1 | approved | - | - |
 | SR_72@1.2.1 | TC_113@1.1.1 | draft | - | - |
 | SR_74@1.2.1 | TC_115@1.1.1 | draft | - | - |
-| SR_76@1.1.1 | TC_116@1.1.1 | approved | - | - |
 | SR_79@1.1.1 | TC_118@1.1.1 | approved | - | - |
 | SR_79@1.1.1 | TC_119@1.1.1 | approved | - | - |
 | SR_80@1.1.1 | TC_120@1.1.1 | approved | - | - |
@@ -614,3 +629,4 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | 1.1.1 | 2026-12-15 | P051.0 | #252 | testreport 43c5439 |
 | 2.1.1 | 2026-12-16 | P051.1 | #286 | testreport 5495d6f |
 | 3.1.1 | 2026-12-19 | P0511.0 | #336 | testreport 0a6ca7c |
+| 4.1.1 | 2026-12-21 | P052.0 | #380 | testreport f7d0f1c |

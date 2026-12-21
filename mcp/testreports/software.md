@@ -5,14 +5,12 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 
 ## Test environment
 
-- Label: P0511.0
-- Commit: 85a4adf
-- Date: 2026-12-19
+- Label: P052.0
+- Commit: d2adf62
+- Date: 2026-12-21
 - Operating system: linux/amd64
-- Runner: GitHub Actions 1000016927
+- Runner: GitHub Actions 1000018312
 - Go go1.25.0
-- Node v24.24.0
-- Vitest 5.0.3
 
 ## Original data
 
@@ -83,11 +81,22 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_18@1.1.1 | TC_55@1.1.1 | a start with `-http` and an address: a call over HTTP is answered as over the standard streams, with the same instructions | approved |
 | SR_19@1.1.1 | TC_56@1.1.1 | a start with `-viewer` and a url: the instructions to the assistant name that url as where the viewer runs | approved |
 | SR_19@1.1.1 | TC_57@1.1.1 | negative case: a start without `-viewer`: the instructions to the assistant say that the server was not told where the viewer runs | approved |
+| SR_20@1.1.1 | TC_58@1.1.1 | an answer at a head whose column r5 holds one prefix, SR: its columns name r5 by its name SR and its prefixes [SR] | approved |
+| SR_20@1.1.1 | TC_59@1.1.1 | an answer at a head whose column r3 holds several prefixes, ARC, ARCR and ARCD: its columns name r3 by its name ARC and its prefixes [ARC, ARCR, ARCD], in the order of the head | approved |
+| SR_20@1.1.1 | TC_60@1.1.1 | an answer at a head whose column h1 names no prefix: its columns name h1 by its name and an empty list of prefixes | approved |
+| SR_21@1.1.1 | TC_61@1.1.1 | requirement ARC_346 without a level: answered with the one row, at the level the reporter names, r3, in its scope | approved |
+| SR_21@1.1.1 | TC_62@1.1.1 | requirement ARC_346 without a level, with above and keys asked for: the row carries the requirements above it and the keys in its cells | approved |
+| SR_21@1.1.1 | TC_63@1.1.1 | negative case: a key the baseline holds at no level: the answer says so, with the reason of the reporter | approved |
 
 ## Test implementation
 
 | Requirement | Test case | Test procedure | File |
 |---|---|---|---|
+| SR_20@1.1.1 | TC_58@1.1.1 | Test_columnsOf_onePrefix | mcp/cmd/mcp-trace/columns_test.go |
+| SR_20@1.1.1 | TC_59@1.1.1 | Test_columnsOf_severalPrefixesInTheOrderOfTheHead | mcp/cmd/mcp-trace/columns_test.go |
+| SR_20@1.1.1 | TC_60@1.1.1 | Test_columnsOf_noPrefix | mcp/cmd/mcp-trace/columns_test.go |
+| SR_20@1.1.1 | TC_58@1.1.1 | Test_maturity_columnsCarryThePrefixes | mcp/cmd/mcp-trace/columns_test.go |
+| SR_20@1.1.1 | TC_60@1.1.1 | Test_maturity_columnsCarryThePrefixes | mcp/cmd/mcp-trace/columns_test.go |
 | SR_19@1.1.1 | TC_56@1.1.1 | Test_instructions_sayWhereTheViewerIs | mcp/cmd/mcp-trace/server_test.go |
 | SR_19@1.1.1 | TC_57@1.1.1 | Test_instructions_sayWhereTheViewerIs | mcp/cmd/mcp-trace/server_test.go |
 | SR_2@1.3.1 | TC_4@1.2.1 | Test_projects_needsNoProject | mcp/cmd/mcp-trace/server_test.go |
@@ -118,7 +127,10 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_1@1.2.1 | TC_2@1.2.1 | Test_requirements_tableIsOneBaseline | mcp/cmd/mcp-trace/server_test.go |
 | SR_2@1.3.1 | TC_5@1.2.1 | Test_requirements_tableIsOneBaseline | mcp/cmd/mcp-trace/server_test.go |
 | SR_9@1.3.1 | TC_33@1.2.1 | Test_requirements_tableIsOneBaseline | mcp/cmd/mcp-trace/server_test.go |
-| SR_2@1.3.1 | TC_7@1.2.1 | Test_requirements_oneRequirement | mcp/cmd/mcp-trace/server_test.go |
+| SR_2@1.3.1 | TC_7@1.2.1 | Test_requirements_oneRequirementNotAtTheLevel | mcp/cmd/mcp-trace/server_test.go |
+| SR_21@1.1.1 | TC_61@1.1.1 | Test_requirements_keyWithoutLevel | mcp/cmd/mcp-trace/server_test.go |
+| SR_21@1.1.1 | TC_62@1.1.1 | Test_requirements_keyWithWhatIsLinked | mcp/cmd/mcp-trace/server_test.go |
+| SR_21@1.1.1 | TC_63@1.1.1 | Test_requirements_keyHeldNowhere | mcp/cmd/mcp-trace/server_test.go |
 | SR_1@1.2.1 | TC_3@2.1.1 | Test_requirements_chartIsOverTheReleases | mcp/cmd/mcp-trace/server_test.go |
 | SR_9@1.3.1 | TC_34@1.2.1 | Test_tests_askTheTestColumnOfTheLevel | mcp/cmd/mcp-trace/server_test.go |
 | SR_10@1.3.1 | TC_37@1.2.1 | Test_code_asksTheColumnOfTheKind | mcp/cmd/mcp-trace/server_test.go |
@@ -134,6 +146,11 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 
 | Requirement | Test case | Test procedure | Verdict |
 |---|---|---|---|
+| SR_20@1.1.1 | TC_58@1.1.1 | Test_columnsOf_onePrefix | passed |
+| SR_20@1.1.1 | TC_59@1.1.1 | Test_columnsOf_severalPrefixesInTheOrderOfTheHead | passed |
+| SR_20@1.1.1 | TC_60@1.1.1 | Test_columnsOf_noPrefix | passed |
+| SR_20@1.1.1 | TC_58@1.1.1 | Test_maturity_columnsCarryThePrefixes | passed |
+| SR_20@1.1.1 | TC_60@1.1.1 | Test_maturity_columnsCarryThePrefixes | passed |
 | SR_19@1.1.1 | TC_56@1.1.1 | Test_instructions_sayWhereTheViewerIs | passed |
 | SR_19@1.1.1 | TC_57@1.1.1 | Test_instructions_sayWhereTheViewerIs | passed |
 | SR_2@1.3.1 | TC_4@1.2.1 | Test_projects_needsNoProject | passed |
@@ -164,7 +181,10 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_1@1.2.1 | TC_2@1.2.1 | Test_requirements_tableIsOneBaseline | passed |
 | SR_2@1.3.1 | TC_5@1.2.1 | Test_requirements_tableIsOneBaseline | passed |
 | SR_9@1.3.1 | TC_33@1.2.1 | Test_requirements_tableIsOneBaseline | passed |
-| SR_2@1.3.1 | TC_7@1.2.1 | Test_requirements_oneRequirement | passed |
+| SR_2@1.3.1 | TC_7@1.2.1 | Test_requirements_oneRequirementNotAtTheLevel | passed |
+| SR_21@1.1.1 | TC_61@1.1.1 | Test_requirements_keyWithoutLevel | passed |
+| SR_21@1.1.1 | TC_62@1.1.1 | Test_requirements_keyWithWhatIsLinked | passed |
+| SR_21@1.1.1 | TC_63@1.1.1 | Test_requirements_keyHeldNowhere | passed |
 | SR_1@1.2.1 | TC_3@2.1.1 | Test_requirements_chartIsOverTheReleases | passed |
 | SR_9@1.3.1 | TC_34@1.2.1 | Test_tests_askTheTestColumnOfTheLevel | passed |
 | SR_10@1.3.1 | TC_37@1.2.1 | Test_code_asksTheColumnOfTheKind | passed |
@@ -217,3 +237,4 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | 1.1.1 | 2026-12-15 | P051.0 | #252 | testreport 43c5439 |
 | 2.1.1 | 2026-12-16 | P051.1 | #286 | testreport 5495d6f |
 | 3.1.1 | 2026-12-19 | P0511.0 | #336 | testreport 0a6ca7c |
+| 4.1.1 | 2026-12-21 | P052.0 | #380 | testreport f7d0f1c |

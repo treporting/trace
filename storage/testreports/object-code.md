@@ -6,14 +6,14 @@ objectcode (TOOL_35) and not edited by hand.
 
 ## Build
 
-- Label: P0511.0
-- Commit: 85a4adf
-- Date: 2026-12-19
+- Label: P052.0
+- Commit: d2adf62
+- Date: 2026-12-21
 
 ## gelinserts
 
 - Binary: gelinserts (storage/cmd/gelinserts)
-- Go go1.25.0, linux/amd64, commit 85a4adf
+- Go go1.25.0, linux/amd64, commit d2adf62
 
 | Function | Symbol | In binary | Hash | Called by tests | Statements |
 |---|---|---|---|---|---|
@@ -31,3 +31,4 @@ objectcode (TOOL_35) and not edited by hand.
 | Version | Date | Change | Reason | By |
 |---|---|---|---|---|
 | 1.1.1 | 2026-12-19 | P0511.0 | #336 | objectcode 0a6ca7c |
+| 2.1.1 | 2026-12-21 | P052.0 | #380 | objectcode f7d0f1c |

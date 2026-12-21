@@ -5,14 +5,12 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 
 ## Test environment
 
-- Label: P0511.0
-- Commit: 85a4adf
-- Date: 2026-12-19
+- Label: P052.0
+- Commit: d2adf62
+- Date: 2026-12-21
 - Operating system: linux/amd64
-- Runner: GitHub Actions 1000016927
+- Runner: GitHub Actions 1000018312
 - Go go1.25.0
-- Node v24.24.0
-- Vitest 5.0.3
 
 ## Original data
 
@@ -97,6 +95,13 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_47@2.1.1 | TC_69@1.1.2 | negative case: a baseline whose label holds no object code report: the run hands no object code, and the rest as without it | approved |
 | SR_48@1.1.1 | TC_70@1.1.1 | a function the tests call that runs 7 of its 15 statements, and one they do not call with 3: at oc1 called and not called, at oc2 7/15 and 0/3 | approved |
 | SR_49@1.1.1 | TC_71@1.1.1 | a function of the source code that implements a requirement, and one that implements none: the object code of the first implements that requirement, that of the second nothing | approved |
+| SR_50@1.1.1 | TC_72@1.1.1 | a requirement whose file holds a title, and one whose file holds none: the first is handed with that title, the second with the first 100 characters of its text | approved |
+| SR_50@1.1.1 | TC_73@1.1.1 | a test case, a test procedure and a test result whose files hold no title: each is handed with the first 100 characters of its text as its title | approved |
+| SR_50@1.1.1 | TC_74@1.1.1 | requirements with no title and texts of 100 and of 101 characters, the second with umlauts: the first is handed with its whole text as its title, the second with its first 100 characters, no character cut in two | approved |
+| SR_51@1.1.1 | TC_75@1.1.1 | two libraries of one lproject delivered into one release, the first kept in the storage already: the first is not read and is named as skipped with its lproject and its release, the second is read and named as skipped nowhere | approved |
+| SR_51@1.1.1 | TC_76@1.1.1 | a library the storage keeps of the same name, but of another lproject, or delivered into another release: it is read | approved |
+| SR_52@1.1.1 | TC_77@1.1.1 | two releases of one rproject, the first kept in the storage already: the first is not read and is named as skipped with its rproject, the second is read and named as skipped nowhere | approved |
+| SR_52@1.1.1 | TC_78@1.1.1 | a release the storage keeps of the same name, but of another rproject: it is read | approved |
 
 ## Test implementation
 
@@ -129,6 +134,11 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_44@2.1.1 | TC_57@2.1.1 | Test_ArchitectureFile_LeavesItsElements | extractor/cmd/extractyaml/hazards_test.go |
 | SR_41@1.1.1 |  | Test_ColumnsOfHeadTakeTheViewsOfTheConfiguration | extractor/cmd/extractyaml/head_test.go |
 | SR_41@1.1.1 |  | Test_ColumnOfPrefix_EveryPrefixOfAColumn | extractor/cmd/extractyaml/head_test.go |
+| SR_51@1.1.1 | TC_75@1.1.1 | Test_KeptAlready_ALibraryIsNotReadAgain | extractor/cmd/extractyaml/kept_test.go |
+| SR_51@1.1.1 | TC_75@1.1.1 | Test_KeptAlready_NoFileOfItIsWanted | extractor/cmd/extractyaml/kept_test.go |
+| SR_51@1.1.1 | TC_76@1.1.1 | Test_KeptAlready_ALibraryOfAnotherLprojectOrRelease | extractor/cmd/extractyaml/kept_test.go |
+| SR_52@1.1.1 | TC_77@1.1.1 | Test_KeptAlready_AReleaseIsNotReadAgain | extractor/cmd/extractyaml/kept_test.go |
+| SR_52@1.1.1 | TC_78@1.1.1 | Test_KeptAlready_AReleaseOfAnotherRproject | extractor/cmd/extractyaml/kept_test.go |
 | SR_28@1.2.1 | TC_6@1.2.1 | Test_CarryPlatformLaunch | extractor/cmd/extractyaml/launch_test.go |
 | SR_28@1.2.1 | TC_7@1.2.1 | Test_CarryPlatformLaunch | extractor/cmd/extractyaml/launch_test.go |
 | SR_27@2.1.1 | TC_4@1.2.1 | Test_CarryFeatureFunctionPrioritySafety | extractor/cmd/extractyaml/launch_test.go |
@@ -159,6 +169,10 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_46@1.1.1 | TC_63@1.1.1 | Test_CodesOf_AMethodOfGoByTheTypeOfItsReceiver | extractor/cmd/extractyaml/tests_test.go |
 | SR_46@1.1.1 | TC_64@1.1.1 | Test_CodesOf_AMethodOfAScriptByItsClass | extractor/cmd/extractyaml/tests_test.go |
 | SR_46@1.1.1 | TC_65@1.1.1 | Test_CodesOf_AMethodOfAClassWithoutAName | extractor/cmd/extractyaml/tests_test.go |
+| SR_50@1.1.1 | TC_72@1.1.1 | Test_RequirementsOf_TheTitleAsHeldOrFromTheText | extractor/cmd/extractyaml/title_test.go |
+| SR_50@1.1.1 | TC_73@1.1.1 | Test_TestcasesOf_TheTitleFromTheText | extractor/cmd/extractyaml/title_test.go |
+| SR_50@1.1.1 | TC_73@1.1.1 | Test_Storage_TheTitleOfAProcedureAndAResult | extractor/cmd/extractyaml/title_test.go |
+| SR_50@1.1.1 | TC_74@1.1.1 | Test_TitleOf_HundredCharactersNotBytes | extractor/cmd/extractyaml/title_test.go |
 
 ## Test execution
 
@@ -191,6 +205,11 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_44@2.1.1 | TC_57@2.1.1 | Test_ArchitectureFile_LeavesItsElements | passed |
 | SR_41@1.1.1 |  | Test_ColumnsOfHeadTakeTheViewsOfTheConfiguration | passed |
 | SR_41@1.1.1 |  | Test_ColumnOfPrefix_EveryPrefixOfAColumn | passed |
+| SR_51@1.1.1 | TC_75@1.1.1 | Test_KeptAlready_ALibraryIsNotReadAgain | passed |
+| SR_51@1.1.1 | TC_75@1.1.1 | Test_KeptAlready_NoFileOfItIsWanted | passed |
+| SR_51@1.1.1 | TC_76@1.1.1 | Test_KeptAlready_ALibraryOfAnotherLprojectOrRelease | passed |
+| SR_52@1.1.1 | TC_77@1.1.1 | Test_KeptAlready_AReleaseIsNotReadAgain | passed |
+| SR_52@1.1.1 | TC_78@1.1.1 | Test_KeptAlready_AReleaseOfAnotherRproject | passed |
 | SR_28@1.2.1 | TC_6@1.2.1 | Test_CarryPlatformLaunch | passed |
 | SR_28@1.2.1 | TC_7@1.2.1 | Test_CarryPlatformLaunch | passed |
 | SR_27@2.1.1 | TC_4@1.2.1 | Test_CarryFeatureFunctionPrioritySafety | passed |
@@ -220,6 +239,10 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_46@1.1.1 | TC_63@1.1.1 | Test_CodesOf_AMethodOfGoByTheTypeOfItsReceiver | passed |
 | SR_46@1.1.1 | TC_64@1.1.1 | Test_CodesOf_AMethodOfAScriptByItsClass | passed |
 | SR_46@1.1.1 | TC_65@1.1.1 | Test_CodesOf_AMethodOfAClassWithoutAName | passed |
+| SR_50@1.1.1 | TC_72@1.1.1 | Test_RequirementsOf_TheTitleAsHeldOrFromTheText | passed |
+| SR_50@1.1.1 | TC_73@1.1.1 | Test_TestcasesOf_TheTitleFromTheText | passed |
+| SR_50@1.1.1 | TC_73@1.1.1 | Test_Storage_TheTitleOfAProcedureAndAResult | passed |
+| SR_50@1.1.1 | TC_74@1.1.1 | Test_TitleOf_HundredCharactersNotBytes | passed |
 
 ## Deviations
 
@@ -257,3 +280,4 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | 1.1.1 | 2026-12-15 | P051.0 | #252 | testreport 43c5439 |
 | 2.1.1 | 2026-12-16 | P051.1 | #286 | testreport 5495d6f |
 | 3.1.1 | 2026-12-19 | P0511.0 | #336 | testreport 0a6ca7c |
+| 4.1.1 | 2026-12-21 | P052.0 | #380 | testreport f7d0f1c |

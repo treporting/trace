@@ -5,14 +5,12 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 
 ## Test environment
 
-- Label: P0511.0
-- Commit: 85a4adf
-- Date: 2026-12-19
+- Label: P052.0
+- Commit: d2adf62
+- Date: 2026-12-21
 - Operating system: linux/amd64
-- Runner: GitHub Actions 1000016927
+- Runner: GitHub Actions 1000018312
 - Go go1.25.0
-- Node v24.24.0
-- Vitest 5.0.3
 
 ## Original data
 
@@ -26,9 +24,9 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 
 | Requirement | Test case | Text | Status |
 |---|---|---|---|
-| SR_20@1.1.1 | TC_1@1.1.1 | a request for the trace from a requirement level: one row per requirement of that level, each with the objects linked below it on every level of the head down to the test results | approved |
-| SR_20@1.1.1 | TC_2@1.1.1 | a request for the trace from a hazard: one row per hazard, with its measures and the requirements and test results below them | approved |
-| SR_20@1.1.1 | TC_3@1.1.1 | a request for the trace from a test case level: one row per test case of that level, with its test results and the requirement it was written for with what is linked below that | approved |
+| SR_20@2.1.1 | TC_1@1.1.2 | a request for the trace from a requirement level: one row per requirement of that level, each with the objects linked below it on every level of the head down to the test results | approved |
+| SR_20@2.1.1 | TC_2@1.1.2 | a request for the trace from a hazard: one row per hazard, with its measures and the requirements and test results below them | approved |
+| SR_20@2.1.1 | TC_3@1.1.2 | a request for the trace from a test case level: one row per test case of that level, with its test results and the requirement it was written for with what is linked below that | approved |
 | SR_21@1.1.1 | TC_4@1.1.1 | a request that names a level by its key as the head of the project names it: the trace starts at that level | approved |
 | SR_21@1.1.1 | TC_5@1.1.1 | negative case: a request that names a level by its name instead of its key: the storage refuses it with the reason | obsolete |
 | SR_21@1.1.1 | TC_6@1.1.1 | negative case: a request that names a key the head of the project does not hold: the storage refuses it with the reason | obsolete |
@@ -85,16 +83,22 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_50@1.1.1 | TC_57@1.1.1 | an object handed whole: its mapped value stands beside it under the name with an m in front, e.g. mstatus | approved |
 | SR_51@1.1.1 | TC_58@1.1.1 | a requirement with the verification method test: it is answered with test | approved |
 | SR_51@1.1.1 | TC_59@1.1.1 | a requirement with no verification method: it is answered with none, as unknown | approved |
-| SR_20@1.1.1 | TC_60@1.1.1 | a request for the trace from the code: one row per function, with the requirement it implements and the levels above it up to the top, each with its tests and test results | approved |
+| SR_20@2.1.1 | TC_60@1.1.2 | a request for the trace from the code: one row per function, with the requirement it implements and the levels above it up to the top, each with its tests and test results | approved |
 | SR_22@1.1.1 | TC_61@1.1.1 | a requirement controlled by a measure: its row names the measure and its hazard where the request asks for the levels above, and neither where it does not | approved |
 | SR_22@1.1.1 | TC_62@1.1.1 | a table entered at a measure, asking for the levels above: each row names the hazard above its measure | approved |
-| SR_20@1.1.1 | TC_63@1.1.1 | a request for the trace from a test procedure level: one row per test procedure of that level, with the test cases it carries out, its test results and the requirement it was written for with what is linked below that | approved |
-| SR_20@1.1.1 | TC_64@1.1.1 | a request for the trace from a test result level: one row per test result of that level, with the test it is a result of and the requirement it was written for with what is linked below that | approved |
+| SR_20@2.1.1 | TC_63@1.1.2 | a request for the trace from a test procedure level: one row per test procedure of that level, with the test cases it carries out, its test results and the requirement it was written for with what is linked below that | approved |
+| SR_20@2.1.1 | TC_64@1.1.2 | a request for the trace from a test result level: one row per test result of that level, with the test it is a result of and the requirement it was written for with what is linked below that | approved |
 | SR_39@1.1.1 | TC_65@1.1.1 | a project whose configuration gives the safety classes QM, A and B: the safety classes answered in that order | approved |
 | SR_53@1.1.1 | TC_66@1.1.1 | negative case: a work product with the baseline and revision of one already kept in another store: it is refused | approved |
 | SR_54@1.1.1 | TC_67@1.1.1 | a request to remove one release of a project: the release, the libraries it delivers and what they hold are gone, and every other release of that project and every other project are kept | approved |
 | SR_54@1.1.1 | TC_68@1.1.1 | a library the removed release delivers that another release delivers too: the library and what it holds are kept | approved |
 | SR_54@1.1.1 | TC_69@1.1.1 | negative case: a request to remove a release the storage does not hold: nothing is removed | approved |
+| SR_9@1.2.1 | TC_70@1.1.1 | a library holding source code and object code: the states of the source code and the states of the object code are counted apart, each only from the pieces of that release and library | approved |
+| SR_20@2.1.1 | TC_71@1.1.1 | a request for the trace from the code, at the source code or at the object code, of a function with both: its row carries the source code and the object code of that function, of the same release and library | approved |
+| SR_20@2.1.1 | TC_72@1.1.1 | a request for the trace from the source code of a function with no object code in its release and library: its row carries no object code, also where another library holds some for it | approved |
+| SR_55@1.1.1 | TC_73@1.1.1 | a request for the trace from a level of requirements and from a level of tests, of objects whose titles the extractor wrote, one of them longer than 100 characters: the row of each object carries its title unchanged | approved |
+| SR_56@1.1.1 | TC_74@1.1.1 | a library delivered into two releases, and one delivered into one, each found in the storage of every mode - gel, sql with sqlite and a running reporter: each is handed with the names of the releases it is delivered into, the same in every mode | approved |
+| SR_56@1.1.1 | TC_75@1.1.1 | a release found in the storage: it is handed with no release it is delivered into | approved |
 
 ## Test implementation
 
@@ -139,6 +143,10 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_54@1.1.1 | TC_67@1.1.1 | Test_DeleteRelease_Gel | storage/release_roundtrip_test.go |
 | SR_54@1.1.1 | TC_68@1.1.1 | Test_DeleteRelease_Gel | storage/release_roundtrip_test.go |
 | SR_54@1.1.1 | TC_69@1.1.1 | Test_DeleteRelease_Gel | storage/release_roundtrip_test.go |
+| SR_56@1.1.1 | TC_74@1.1.1 | Test_FindBaseline_GelALibraryWithItsReleases | storage/releases_roundtrip_test.go |
+| SR_56@1.1.1 | TC_75@1.1.1 | Test_FindBaseline_GelALibraryWithItsReleases | storage/releases_roundtrip_test.go |
+| SR_56@1.1.1 | TC_74@1.1.1 | Test_FindBaseline_ALibraryWithItsReleases | storage/rest/releases_test.go |
+| SR_56@1.1.1 | TC_75@1.1.1 | Test_FindBaseline_AReleaseWithNone | storage/rest/releases_test.go |
 | SR_42@1.1.1 | TC_44@1.1.1 | Test_RoundTrip | storage/roundtrip_test.go |
 | SR_30@1.1.1 | TC_26@1.1.1 | Test_TheSafetyReachesEveryLevel | storage/safety_test.go |
 | SR_30@1.1.1 | TC_27@1.1.1 | Test_TheSafetyReachesEveryLevel | storage/safety_test.go |
@@ -146,6 +154,8 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_38@1.1.1 | TC_38@1.1.1 | Test_TheSameRequestGetsTheSameAnswer | storage/same_answer_ext_test.go |
 | SR_46@1.1.1 |  | Test_Source_TreeOfAnUnknownScopeIsEmpty | storage/source_test.go |
 | SR_19@1.1.1 |  | Test_ALinkWrittenTwiceIsKeptOnce | storage/sqlstore/sqlstore_test.go |
+| SR_36@1.1.1 | TC_33@1.1.1 | Test_TheHeadIsAnsweredInItsOrder | storage/sqlstore/sqlstore_test.go |
+| SR_9@1.2.1 | TC_70@1.1.1 | Test_SourceAndObjectCodeAreCountedApart | storage/states_code_test.go |
 | SR_26@1.1.1 | TC_16@1.1.1 | Test_TheStatesCountWhatTheTraceAnswers | storage/states_trace_test.go |
 | SR_26@1.1.1 | TC_17@1.1.1 | Test_TheStatesLeaveOutWhatTheNarrowingLeavesOut | storage/states_trace_test.go |
 | SR_28@1.1.1 | TC_22@1.1.1 | Test_Filter_Requirements__VernetzungAndAnlaufMatch | storage/testFilter_test.go |
@@ -153,11 +163,13 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_29@1.1.1 | TC_25@1.1.1 | Test_Filter_Requirements_AStarIsEveryPlatformAndLaunch | storage/testFilter_test.go |
 | SR_22@1.1.1 | TC_7@1.1.1 | Test_ARowEnteredAtSwe1NamesTheChainAboveIt | storage/trace_chain_test.go |
 | SR_22@1.1.1 | TC_8@1.1.1 | Test_NoChainWritesNothingAbove | storage/trace_chain_test.go |
-| SR_20@1.1.1 | TC_60@1.1.1 | Test_ARowOfTheCodeTabIsAFunctionAndItsChain | storage/trace_code_test.go |
+| SR_20@2.1.1 | TC_60@1.1.2 | Test_ARowOfTheCodeTabIsAFunctionAndItsChain | storage/trace_code_test.go |
 | SR_37@1.1.1 | TC_35@1.1.1 | Test_TheCodeTabFiltersOnTheFunction | storage/trace_code_test.go |
 | SR_37@1.1.1 | TC_36@1.1.1 | Test_TheCodeTabFiltersOnTheFunction | storage/trace_code_test.go |
 | SR_37@1.1.1 | TC_37@1.1.1 | Test_TheCodeTabFiltersOnTheFunction | storage/trace_code_test.go |
 | SR_37@1.1.1 | TC_36@1.1.1 | Test_CodeInUnit_OwnFileOrTheDesignsModule | storage/trace_code_test.go |
+| SR_20@2.1.1 | TC_71@1.1.1 | Test_ARowOfTheCodeTabCarriesBothLevelsOfCode | storage/trace_code_test.go |
+| SR_20@2.1.1 | TC_72@1.1.1 | Test_ARowOfTheCodeTabCarriesBothLevelsOfCode | storage/trace_code_test.go |
 | SR_28@1.1.1 | TC_23@1.1.1 | Test_ATestcaseOfAnotherPlatformIsFilteredAway | storage/trace_test.go |
 | SR_28@1.1.1 | TC_23@1.1.1 | Test_AResultIsOnItsTestcasesPlatform | storage/trace_test.go |
 | SR_25@1.1.1 | TC_14@1.1.1 | Test_ARequirementWithTwoFeaturesIsFoundUnderBoth | storage/trace_test.go |
@@ -166,19 +178,21 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_27@1.1.1 | TC_19@1.1.1 | Test_APrefixOfAFeatureFindsNothing | storage/trace_test.go |
 | SR_28@1.1.1 | TC_23@1.1.1 | Test_ASweTestcaseOfAnotherStreamIsFilteredAtTheRoot | storage/trace_test.go |
 | SR_24@1.1.1 | TC_11@1.1.1 | Test_SWE3MissesItsImplementationAndNeverALink | storage/trace_test.go |
-| SR_20@1.1.1 | TC_3@1.1.1 | Test_ModeTestcases_OneRowPerTestcase | storage/tracemode_test.go |
-| SR_20@1.1.1 | TC_3@1.1.1 | Test_ModeTestcases_TheOtherLevelsStay | storage/tracemode_test.go |
-| SR_20@1.1.1 | TC_3@1.1.1 | Test_ModeTestcases_TheResultFollowsItsTestcase | storage/tracemode_test.go |
-| SR_20@1.1.1 | TC_1@1.1.1 | Test_ModeRequirements_StaysOneRowPerRequirement | storage/tracemode_test.go |
+| SR_55@1.1.1 | TC_73@1.1.1 | Test_TheRowOfAnObjectCarriesItsTitle | storage/trace_title_test.go |
+| SR_55@1.1.1 | TC_73@1.1.1 | Test_TheRowOfAFeatureCarriesNoTitle | storage/trace_title_test.go |
+| SR_20@2.1.1 | TC_3@1.1.2 | Test_ModeTestcases_OneRowPerTestcase | storage/tracemode_test.go |
+| SR_20@2.1.1 | TC_3@1.1.2 | Test_ModeTestcases_TheOtherLevelsStay | storage/tracemode_test.go |
+| SR_20@2.1.1 | TC_3@1.1.2 | Test_ModeTestcases_TheResultFollowsItsTestcase | storage/tracemode_test.go |
+| SR_20@2.1.1 | TC_1@1.1.2 | Test_ModeRequirements_StaysOneRowPerRequirement | storage/tracemode_test.go |
 | SR_25@1.1.1 | TC_13@1.1.1 | Test_ModeFeature_StaysOneRowPerFeature | storage/tracemode_test.go |
 | SR_49@1.1.1 | TC_54@1.1.1 | Test_ModeFeature_StaysOneRowPerFeature | storage/tracemode_test.go |
-| SR_20@1.1.1 | TC_63@1.1.1 | Test_TheTraceFromATestProcedureLevel | storage/tracestart_test.go |
-| SR_20@1.1.1 | TC_64@1.1.1 | Test_TheTraceFromATestResultLevel | storage/tracestart_test.go |
-| SR_20@1.1.1 | TC_2@1.1.1 | Test_TheTraceFromAHazard | storage/tracestart_test.go |
+| SR_20@2.1.1 | TC_63@1.1.2 | Test_TheTraceFromATestProcedureLevel | storage/tracestart_test.go |
+| SR_20@2.1.1 | TC_64@1.1.2 | Test_TheTraceFromATestResultLevel | storage/tracestart_test.go |
+| SR_20@2.1.1 | TC_2@1.1.2 | Test_TheTraceFromAHazard | storage/tracestart_test.go |
 | SR_23@1.1.1 | TC_9@1.1.1 | Test_KeysOfSubject | storage/tracetable_keys_test.go |
 | SR_23@1.1.1 | TC_10@1.1.1 | Test_WithoutTheKeysNoCellNamesAKey | storage/tracetable_keys_test.go |
 | SR_24@1.1.1 | TC_12@1.1.1 | Test_WithTheKeysNoCellCountsPerState | storage/tracetable_keys_test.go |
-| SR_20@1.1.1 | TC_1@1.1.1 | Test_PrintRequirement_WalksTheTree | storage/tracetree_test.go |
+| SR_20@2.1.1 | TC_1@1.1.2 | Test_PrintRequirement_WalksTheTree | storage/tracetree_test.go |
 | SR_24@1.1.1 | TC_11@1.1.1 | Test_PrintRequirement_WalksTheTree | storage/tracetree_test.go |
 
 ## Test execution
@@ -219,12 +233,16 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_54@1.1.1 | TC_67@1.1.1 | Test_DeleteRelease_Sqlite | passed |
 | SR_54@1.1.1 | TC_68@1.1.1 | Test_DeleteRelease_Sqlite | passed |
 | SR_54@1.1.1 | TC_69@1.1.1 | Test_DeleteRelease_Sqlite | passed |
+| SR_56@1.1.1 | TC_74@1.1.1 | Test_FindBaseline_ALibraryWithItsReleases | passed |
+| SR_56@1.1.1 | TC_75@1.1.1 | Test_FindBaseline_AReleaseWithNone | passed |
 | SR_30@1.1.1 | TC_26@1.1.1 | Test_TheSafetyReachesEveryLevel | passed |
 | SR_30@1.1.1 | TC_27@1.1.1 | Test_TheSafetyReachesEveryLevel | passed |
 | SR_27@1.1.1 | TC_21@1.1.1 | Test_Filter_Requirements_Safety | passed |
 | SR_38@1.1.1 | TC_38@1.1.1 | Test_TheSameRequestGetsTheSameAnswer | passed |
 | SR_46@1.1.1 |  | Test_Source_TreeOfAnUnknownScopeIsEmpty | passed |
 | SR_19@1.1.1 |  | Test_ALinkWrittenTwiceIsKeptOnce | passed |
+| SR_36@1.1.1 | TC_33@1.1.1 | Test_TheHeadIsAnsweredInItsOrder | passed |
+| SR_9@1.2.1 | TC_70@1.1.1 | Test_SourceAndObjectCodeAreCountedApart | passed |
 | SR_26@1.1.1 | TC_16@1.1.1 | Test_TheStatesCountWhatTheTraceAnswers | passed |
 | SR_26@1.1.1 | TC_17@1.1.1 | Test_TheStatesLeaveOutWhatTheNarrowingLeavesOut | passed |
 | SR_28@1.1.1 | TC_22@1.1.1 | Test_Filter_Requirements__VernetzungAndAnlaufMatch | passed |
@@ -232,11 +250,13 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_29@1.1.1 | TC_25@1.1.1 | Test_Filter_Requirements_AStarIsEveryPlatformAndLaunch | passed |
 | SR_22@1.1.1 | TC_7@1.1.1 | Test_ARowEnteredAtSwe1NamesTheChainAboveIt | passed |
 | SR_22@1.1.1 | TC_8@1.1.1 | Test_NoChainWritesNothingAbove | passed |
-| SR_20@1.1.1 | TC_60@1.1.1 | Test_ARowOfTheCodeTabIsAFunctionAndItsChain | passed |
+| SR_20@2.1.1 | TC_60@1.1.2 | Test_ARowOfTheCodeTabIsAFunctionAndItsChain | passed |
 | SR_37@1.1.1 | TC_35@1.1.1 | Test_TheCodeTabFiltersOnTheFunction | passed |
 | SR_37@1.1.1 | TC_36@1.1.1 | Test_TheCodeTabFiltersOnTheFunction | passed |
 | SR_37@1.1.1 | TC_37@1.1.1 | Test_TheCodeTabFiltersOnTheFunction | passed |
 | SR_37@1.1.1 | TC_36@1.1.1 | Test_CodeInUnit_OwnFileOrTheDesignsModule | passed |
+| SR_20@2.1.1 | TC_71@1.1.1 | Test_ARowOfTheCodeTabCarriesBothLevelsOfCode | passed |
+| SR_20@2.1.1 | TC_72@1.1.1 | Test_ARowOfTheCodeTabCarriesBothLevelsOfCode | passed |
 | SR_28@1.1.1 | TC_23@1.1.1 | Test_ATestcaseOfAnotherPlatformIsFilteredAway | passed |
 | SR_28@1.1.1 | TC_23@1.1.1 | Test_AResultIsOnItsTestcasesPlatform | passed |
 | SR_25@1.1.1 | TC_14@1.1.1 | Test_ARequirementWithTwoFeaturesIsFoundUnderBoth | passed |
@@ -245,19 +265,21 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_27@1.1.1 | TC_19@1.1.1 | Test_APrefixOfAFeatureFindsNothing | passed |
 | SR_28@1.1.1 | TC_23@1.1.1 | Test_ASweTestcaseOfAnotherStreamIsFilteredAtTheRoot | passed |
 | SR_24@1.1.1 | TC_11@1.1.1 | Test_SWE3MissesItsImplementationAndNeverALink | passed |
-| SR_20@1.1.1 | TC_3@1.1.1 | Test_ModeTestcases_OneRowPerTestcase | passed |
-| SR_20@1.1.1 | TC_3@1.1.1 | Test_ModeTestcases_TheOtherLevelsStay | passed |
-| SR_20@1.1.1 | TC_3@1.1.1 | Test_ModeTestcases_TheResultFollowsItsTestcase | passed |
-| SR_20@1.1.1 | TC_1@1.1.1 | Test_ModeRequirements_StaysOneRowPerRequirement | passed |
+| SR_55@1.1.1 | TC_73@1.1.1 | Test_TheRowOfAnObjectCarriesItsTitle | passed |
+| SR_55@1.1.1 | TC_73@1.1.1 | Test_TheRowOfAFeatureCarriesNoTitle | passed |
+| SR_20@2.1.1 | TC_3@1.1.2 | Test_ModeTestcases_OneRowPerTestcase | passed |
+| SR_20@2.1.1 | TC_3@1.1.2 | Test_ModeTestcases_TheOtherLevelsStay | passed |
+| SR_20@2.1.1 | TC_3@1.1.2 | Test_ModeTestcases_TheResultFollowsItsTestcase | passed |
+| SR_20@2.1.1 | TC_1@1.1.2 | Test_ModeRequirements_StaysOneRowPerRequirement | passed |
 | SR_25@1.1.1 | TC_13@1.1.1 | Test_ModeFeature_StaysOneRowPerFeature | passed |
 | SR_49@1.1.1 | TC_54@1.1.1 | Test_ModeFeature_StaysOneRowPerFeature | passed |
-| SR_20@1.1.1 | TC_63@1.1.1 | Test_TheTraceFromATestProcedureLevel | passed |
-| SR_20@1.1.1 | TC_64@1.1.1 | Test_TheTraceFromATestResultLevel | passed |
-| SR_20@1.1.1 | TC_2@1.1.1 | Test_TheTraceFromAHazard | passed |
+| SR_20@2.1.1 | TC_63@1.1.2 | Test_TheTraceFromATestProcedureLevel | passed |
+| SR_20@2.1.1 | TC_64@1.1.2 | Test_TheTraceFromATestResultLevel | passed |
+| SR_20@2.1.1 | TC_2@1.1.2 | Test_TheTraceFromAHazard | passed |
 | SR_23@1.1.1 | TC_9@1.1.1 | Test_KeysOfSubject | passed |
 | SR_23@1.1.1 | TC_10@1.1.1 | Test_WithoutTheKeysNoCellNamesAKey | passed |
 | SR_24@1.1.1 | TC_12@1.1.1 | Test_WithTheKeysNoCellCountsPerState | passed |
-| SR_20@1.1.1 | TC_1@1.1.1 | Test_PrintRequirement_WalksTheTree | passed |
+| SR_20@2.1.1 | TC_1@1.1.2 | Test_PrintRequirement_WalksTheTree | passed |
 | SR_24@1.1.1 | TC_11@1.1.1 | Test_PrintRequirement_WalksTheTree | passed |
 
 ## Deviations
@@ -279,6 +301,8 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_54@1.1.1 | TC_67@1.1.1 | approved | Test_DeleteRelease_Gel | no test result |
 | SR_54@1.1.1 | TC_68@1.1.1 | approved | Test_DeleteRelease_Gel | no test result |
 | SR_54@1.1.1 | TC_69@1.1.1 | approved | Test_DeleteRelease_Gel | no test result |
+| SR_56@1.1.1 | TC_74@1.1.1 | approved | Test_FindBaseline_GelALibraryWithItsReleases | no test result |
+| SR_56@1.1.1 | TC_75@1.1.1 | approved | Test_FindBaseline_GelALibraryWithItsReleases | no test result |
 | SR_42@1.1.1 | TC_44@1.1.1 | approved | Test_RoundTrip | no test result |
 
 ## Change history
@@ -288,3 +312,4 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | 1.1.1 | 2026-12-15 | P051.0 | #252 | testreport 43c5439 |
 | 2.1.1 | 2026-12-16 | P051.1 | #286 | testreport 5495d6f |
 | 3.1.1 | 2026-12-19 | P0511.0 | #336 | testreport 0a6ca7c |
+| 4.1.1 | 2026-12-21 | P052.0 | #380 | testreport f7d0f1c |

@@ -89,73 +89,73 @@ documents:
   verification_method: [review]
 - name: sbom/sbom.md
   type: document
-  object_version: '5.1.1'
-  object_hash: '291840f'
+  object_version: '6.1.1'
+  object_hash: 'fffd98b'
   status: completed
   verification_method: [generated]
 - name: extractor/testreports/software.md
   type: document
-  object_version: '3.1.1'
-  object_hash: '527ce2e'
+  object_version: '4.1.1'
+  object_hash: '09bb427'
   status: completed
   verification_method: [generated]
 - name: generator/testreports/software.md
   type: document
-  object_version: '3.1.1'
-  object_hash: '0b32a44'
+  object_version: '4.1.1'
+  object_hash: '6cf86bd'
   status: completed
   verification_method: [generated]
 - name: mcp/testreports/software.md
   type: document
-  object_version: '3.1.1'
-  object_hash: '2ab545f'
+  object_version: '4.1.1'
+  object_hash: '8e00fce'
   status: completed
   verification_method: [generated]
 - name: reporter/testreports/software.md
   type: document
-  object_version: '3.1.1'
-  object_hash: '1a1f8b7'
+  object_version: '4.1.1'
+  object_hash: '77e2b49'
   status: completed
   verification_method: [generated]
 - name: storage/testreports/software.md
   type: document
-  object_version: '3.1.1'
-  object_hash: 'd914508'
+  object_version: '4.1.1'
+  object_hash: '1faca4c'
   status: completed
   verification_method: [generated]
 - name: viewer/testreports/software.md
   type: document
-  object_version: '3.1.1'
-  object_hash: 'ab66f38'
+  object_version: '4.1.1'
+  object_hash: 'd364d59'
   status: completed
   verification_method: [generated]
 - name: extractor/testreports/object-code.md
   type: document
-  object_version: '1.1.1'
-  object_hash: '11fb373'
+  object_version: '2.1.1'
+  object_hash: '51584fd'
   status: completed
   verification_method: [generated]
 - name: mcp/testreports/object-code.md
   type: document
-  object_version: '1.1.1'
-  object_hash: '6c85ed2'
+  object_version: '2.1.1'
+  object_hash: '6911135'
   status: completed
   verification_method: [generated]
 - name: reporter/testreports/object-code.md
   type: document
-  object_version: '1.1.1'
-  object_hash: '2947cbf'
+  object_version: '2.1.1'
+  object_hash: '20f5dfb'
   status: completed
   verification_method: [generated]
 - name: storage/testreports/object-code.md
   type: document
-  object_version: '1.1.1'
-  object_hash: '8606aef'
+  object_version: '2.1.1'
+  object_hash: '573b143'
   status: completed
   verification_method: [generated]
 - name: viewer/testreports/object-code.md
   type: document
-  object_version: '1.1.1'
-  object_hash: '31312e4'
+  object_version: '2.1.1'
+  object_hash: '868cf81'
   status: completed
   verification_method: [generated]
