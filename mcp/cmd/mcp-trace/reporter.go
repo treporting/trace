@@ -157,9 +157,14 @@ type configuration struct {
 
 // column is one column of the project's head: the name the user says and
 // the key every route takes.
+//
+//	Prefix is the prefixes of the keys that stand in the column, comma
+//	separated in the order of the head, "ARC,ARCR,ARCD"; empty where the head
+//	names none.
 type column struct {
 	Name     string `json:"name"`
 	Key      string `json:"key"`
+	Prefix   string `json:"prefix"`
 	Kind     string `json:"kind"`
 	Verifies string `json:"verifies"`
 }
