@@ -3,7 +3,6 @@ package main
 import (
 	"context"
 	"encoding/json"
-	"fmt"
 	"io"
 	"net/http"
 	"net/http/httptest"
@@ -145,19 +144,18 @@ func keyAnswer(w http.ResponseWriter, q url.Values) {
 		level = "r4"
 	}
 	if level != "r4" {
-		_, _ = fmt.Fprintf(w, `{"level":%q,"summary":{"mode":"0 rows"}}`, level)
+		_ = json.NewEncoder(w).Encode(map[string]any{"level": level, "summary": map[string]any{"mode": "0 rows"}})
 		return
 	}
-	cell := "draft=1"
+	row := map[string]any{"id": 1, "mode": key, "r4": "draft=1"}
 	if q.Get("keys") == "true" {
-		cell = key + " = draft"
+		row["r4"] = key + " = draft"
 	}
-	above := ""
 	if q.Get("above") == "true" {
-		above = `,"h1":"HAZ_1 = approved"`
+		row["h1"] = "HAZ_1 = approved"
 	}
-	_, _ = fmt.Fprintf(w, `{"level":"r4","rows":[{"id":1,"mode":%q,"r4":%q%s}],"summary":{"mode":"1 rows"}}`,
-		key, cell, above)
+	_ = json.NewEncoder(w).Encode(map[string]any{"level": "r4", "rows": []any{row},
+		"summary": map[string]any{"mode": "1 rows"}})
 }
 
 // connect starts the server against base and answers a client session on it.
