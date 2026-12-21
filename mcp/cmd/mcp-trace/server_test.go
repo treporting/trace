@@ -36,7 +36,7 @@ func fakeReporter(t *testing.T, asked *[]string) *httptest.Server {
 				c.Release, c.Library = "release-1.1.4", "library-1.1.1.20"
 			}
 			c.Process = "automotive"
-			c.Columns = []column{{Name: "HARA", Key: "h1", Kind: "hazard"}, {Name: "SYS.1", Key: "r4", Kind: "requirement"},
+			c.Columns = []column{{Name: "HARA", Key: "h1", Kind: "hazard"}, {Name: "SYS.1", Key: "r4", Prefix: "SYS1", Kind: "requirement"},
 				{Name: "SYS.2", Key: "r5", Kind: "requirement"}, {Name: "SYS.2 TC", Key: "r5tc", Kind: "testcase"},
 				{Name: "SWE.6 TP", Key: "r5tp", Kind: "testprocedure", Verifies: "r5"},
 				{Name: "SWE.6 TC", Key: "r5tci", Kind: "testcase", Verifies: "r5"},
@@ -545,7 +545,7 @@ func Test_maturity_choosesAsTheViewerDoes(t *testing.T) {
 	if asked[len(asked)-1] != want {
 		t.Errorf("asked %s", asked[len(asked)-1])
 	}
-	if a.Scope["level"] != "SYS.1" || a.Answered != 2 || a.Summary["mode"] != "2 rows" || a.Columns["r4"] != "SYS.1" {
+	if a.Scope["level"] != "SYS.1" || a.Answered != 2 || a.Summary["mode"] != "2 rows" || a.Columns["r4"].Name != "SYS.1" {
 		t.Errorf("answer = %+v", a)
 	}
 	if len(a.Notes) != 3 {

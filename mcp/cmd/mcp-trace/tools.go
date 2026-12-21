@@ -58,14 +58,14 @@ type scope struct {
 //	narrowing this server does itself, and omitted what the limit left out of
 //	matching - each a count of rows, none of them a figure of the data.
 type answer struct {
-	Scope    map[string]string `json:"scope"`
-	Answered int               `json:"answered"`
-	Matching int               `json:"matching"`
-	Omitted  int               `json:"omitted"`
-	Rows     []map[string]any  `json:"rows"`
-	Summary  map[string]any    `json:"summary,omitempty"`
-	Columns  map[string]string `json:"columns,omitempty"`
-	Notes    []string          `json:"notes,omitempty"`
+	Scope    map[string]string     `json:"scope"`
+	Answered int                   `json:"answered"`
+	Matching int                   `json:"matching"`
+	Omitted  int                   `json:"omitted"`
+	Rows     []map[string]any      `json:"rows"`
+	Summary  map[string]any        `json:"summary,omitempty"`
+	Columns  map[string]headColumn `json:"columns,omitempty"`
+	Notes    []string              `json:"notes,omitempty"`
 }
 
 type projectsInput struct {
@@ -253,7 +253,7 @@ func addTools(server *mcp.Server, r *reporter) {
 		Description: "The maturity tab: one row per feature with the states of its requirements and " +
 			"their tests on every level below the chosen one, and a summary row over all of them - " +
 			"in one baseline, on one platform, launch and stream. Named a feature, the rows are its " +
-			"requirements. columns names the head's column of each key in the rows.",
+			"requirements. columns names the head's column of each key in the rows, by its name and the prefixes of the keys in it.",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, in maturityInput) (*mcp.CallToolResult, answer, error) {
 		a, err := maturity(ctx, r, in)
 		return nil, a, err
@@ -265,7 +265,7 @@ func addTools(server *mcp.Server, r *reporter) {
 			"keyed in mode, with what traces to it on the levels below - and, with above, the levels " +
 			"above it up to the roots - and their tests and results, and a summary row; one baseline. view chart: the states of the level " +
 			"per release - draft, review, approved, obsolete, passed, failed, total. columns names the " +
-			"head's column of each key in the rows.",
+			"head's column of each key in the rows, by its name and the prefixes of the keys in it.",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, in requirementsInput) (*mcp.CallToolResult, answer, error) {
 		a, err := requirements(ctx, r, in)
 		return nil, a, err
@@ -278,7 +278,7 @@ func addTools(server *mcp.Server, r *reporter) {
 			"before, new, changed or unchanged, and beside it stand the SWE.3 it implements and the chain " +
 			"above them up to SYS.1 and the hazards, each with its tests and results, and a summary row; one " +
 			"baseline. view chart: per library how many functions are new, changed and unchanged. columns " +
-			"names the head's column of each key in the rows.",
+			"names the head's column of each key in the rows, by its name and the prefixes of the keys in it.",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, in codeInput) (*mcp.CallToolResult, answer, error) {
 		a, err := code(ctx, r, in)
 		return nil, a, err
@@ -290,7 +290,7 @@ func addTools(server *mcp.Server, r *reporter) {
 			"that verify a requirement level. view table: one row per test, with its states and the trace " +
 			"below it - and, with above, the levels above it - and a summary row; one baseline, test " +
 			"procedures and test cases only. view chart: their states " +
-			"per release. columns names the head's column of each key in the rows.",
+			"per release. columns names the head's column of each key in the rows, by its name and the prefixes of the keys in it.",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, in testsInput) (*mcp.CallToolResult, answer, error) {
 		a, err := tests(ctx, r, in)
 		return nil, a, err
@@ -626,7 +626,7 @@ func tests(ctx context.Context, r *reporter, in testsInput) (answer, error) {
 	a := t.answer
 	a.Scope["view"] = view
 	a.Scope["kind"] = kind
-	a.Scope["column"] = a.Columns[t.query.Get("level")]
+	a.Scope["column"] = a.Columns[t.query.Get("level")].Name
 	askAbove(t, a, in.Above)
 	askKeys(t, a, in.Keys)
 	if in.Kind == "" {
@@ -1024,10 +1024,7 @@ func traceAt(ctx context.Context, r *reporter, in maturityInput, withBaseline bo
 	}
 
 	a := newAnswer(scope)
-	a.Columns = map[string]string{}
-	for _, col := range c.Columns {
-		a.Columns[col.Key] = col.Name
-	}
+	a.Columns = columnsOf(c.Columns)
 	if withBaseline && in.Release == "" && in.Library == "" {
 		a.note("no baseline was named: the latest release %s and the latest library %s", c.Release, c.Library)
 	}
@@ -1146,6 +1143,34 @@ func resolve(ctx context.Context, r *reporter, s scope) (configuration, error) {
 // newAnswer starts an answer with its scope.
 func newAnswer(scope map[string]string) answer {
 	return answer{Scope: scope, Rows: []map[string]any{}}
+}
+
+// headColumn is a column of the head as an answer names it: by its name and
+// the prefixes of the keys that stand in it, so that an assistant can tell
+// which column holds a key - ARCR_338 under ARC.
+type headColumn struct {
+	Name     string   `json:"name"`
+	Prefixes []string `json:"prefixes"`
+}
+
+// columnsOf names the columns of the head by their key, each with its name
+// and its prefixes in the order of the head; a column whose head names no
+// prefix has an empty list, never none.
+//
+// @implements SR_20@1.1.1
+func columnsOf(columns []column) map[string]headColumn {
+
+	named := map[string]headColumn{}
+	for _, col := range columns {
+		prefixes := []string{}
+		for _, prefix := range strings.Split(col.Prefix, ",") {
+			if prefix = strings.TrimSpace(prefix); prefix != "" {
+				prefixes = append(prefixes, prefix)
+			}
+		}
+		named[col.Key] = headColumn{Name: col.Name, Prefixes: prefixes}
+	}
+	return named
 }
 
 // limit puts the first rows into the answer and counts the rest.
