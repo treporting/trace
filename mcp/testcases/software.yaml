@@ -566,3 +566,33 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_58
+  object_version: '1.1.1'
+  object_text: 'an answer at a head whose column r5 holds one prefix, SR: its columns name r5 by its
+    name SR and its prefixes [SR]'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_20@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_59
+  object_version: '1.1.1'
+  object_text: 'an answer at a head whose column r3 holds several prefixes, ARC, ARCR and ARCD: its
+    columns name r3 by its name ARC and its prefixes [ARC, ARCR, ARCD], in the order of the head'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_20@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_60
+  object_version: '1.1.1'
+  object_text: 'an answer at a head whose column h1 names no prefix: its columns name h1 by its name
+    and an empty list of prefixes'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_20@1.1.1
+  status: approved
+  verification_method:
+  - review
