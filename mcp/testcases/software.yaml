@@ -596,3 +596,33 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_61
+  object_version: '1.1.1'
+  object_text: 'requirement ARC_346 without a level: answered with the one row, at the level the
+    reporter names, r3, in its scope'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_21@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_62
+  object_version: '1.1.1'
+  object_text: 'requirement ARC_346 without a level, with above and keys asked for: the row carries
+    the requirements above it and the keys in its cells'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_21@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_63
+  object_version: '1.1.1'
+  object_text: 'negative case: a key the baseline holds at no level: the answer says so, with the
+    reason of the reporter'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_21@1.1.1
+  status: approved
+  verification_method:
+  - review

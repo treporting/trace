@@ -1467,3 +1467,23 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_152
+  object_version: '1.1.1'
+  object_text: 'a key entered that the baseline holds at r3: the requirements tab shows r3 with only
+    the row of that key'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_96@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_153
+  object_version: '1.1.1'
+  object_text: 'negative case: a key entered that the baseline holds at no level: the viewer says
+    that the baseline holds no requirement of that key'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_96@1.1.1
+  status: approved
+  verification_method:
+  - review

@@ -2163,3 +2163,41 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_225
+  object_version: '1.1.1'
+  object_text: 'key ARC_346 and no level, in a baseline that holds it at r3: one row, ARC_346, and
+    the level r3 named'
+  design_technique: decision table testing
+  target_ids:
+  - SR_119@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_226
+  object_version: '1.1.1'
+  object_text: 'key ARC_346 and level r3: only the row of ARC_346, at r3'
+  design_technique: decision table testing
+  target_ids:
+  - SR_119@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_227
+  object_version: '1.1.1'
+  object_text: 'key ARC_346 and level r5: no row, at r5'
+  design_technique: decision table testing
+  target_ids:
+  - SR_119@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_228
+  object_version: '1.1.1'
+  object_text: 'negative case: a key the baseline holds at no level, and no level: refused with the
+    reason that the baseline holds no requirement of that key'
+  design_technique: decision table testing
+  target_ids:
+  - SR_119@1.1.1
+  status: approved
+  verification_method:
+  - review
