@@ -1394,3 +1394,16 @@ requirements:
   status: approved
   verification_method:
   - test
+- object_key: SR_119
+  object_version: '1.1.1'
+  component: trace
+  object_text: answer, where the request names a key, only the row of that key, at the level asked
+    for or, where none is asked for, at the level that holds it in the baseline, and name that
+    level; say so where no level holds it
+  source_ids:
+  - ARC_346@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
