@@ -223,3 +223,15 @@ requirements:
   status: approved
   verification_method:
   - test
+- object_key: SR_20
+  object_version: '1.1.1'
+  component: answers
+  object_text: name with every answer the columns of the head, each by its key, its name and its
+    prefixes
+  source_ids:
+  - ARC_81@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
