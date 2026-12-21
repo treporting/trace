@@ -334,6 +334,16 @@ describe("loading a tab with the filters", () => {
 		expect(loadKeyOf(state)).toBe(loadKeyOf({ ...state, selectedLevelToShow: "SWE" }));
 	});
 
+	//	a key named leaves the level to the answer, so the level it arrives
+	//	at is no change of the filters
+	// @implements TC_152@1.1.1
+	it("counts the key as a filter, and not the level a key arrives at", () => {
+		const keyed = { ...state, selectedLevel: "r1", selectedKey: "SYS_4" };
+		expect(loadKeyOf(keyed)).not.toBe(loadKeyOf({ ...keyed, selectedKey: "" }));
+		expect(loadKeyOf(keyed)).toBe(loadKeyOf({ ...keyed, selectedLevel: "r3" }));
+		expect(loadKeyOf({ ...state, selectedLevel: "r1" })).not.toBe(loadKeyOf({ ...state, selectedLevel: "r3" }));
+	});
+
 	// @implements TC_90@2.1.1
 	it("hints at the tabs on the brand screen, and at the magnifier when the filters changed", () => {
 		const loaded = { [loadedAt("baselines", "chart")]: loadKeyOf(state) };

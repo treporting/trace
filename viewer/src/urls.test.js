@@ -154,6 +154,18 @@ describe("the requirements url", () => {
 	});
 });
 
+describe("the key of the requirements tab", () => {
+
+	//	the reporter answers the level that holds it where none is sent
+	// @implements TC_152@1.1.1
+	it("is sent where one is named, and only then", () => {
+		const p = paramsOf(requirementsUrl("https://host", { ...complete, level: undefined, key: "SYS_4" }));
+		expect(p.get("key")).toBe("SYS_4");
+		expect(p.has("level")).toBe(false);
+		expect(paramsOf(requirementsUrl("https://host", complete)).has("key")).toBe(false);
+	});
+});
+
 describe("the levels above", () => {
 
 	//	the reporter walks the chain only where above=true asks for it

@@ -397,11 +397,19 @@ export const loadFields = [
 	"selectedStream", "selectedPriority", "selectedSafety", "selectedFunction",
 	"selectedFeature", "selectedLevel", "selectedTestedLevel", "selectedTestKind",
 	"selectedComponentKind", "selectedCodeKind", "selectedComponent", "selectedUnit",
+	"selectedKey",
 ];
 
 //	the filters a load was made with, as one value two loads can be compared by
+//
+//	Without the level where a key is named: the answer then says the level,
+//	and the tab takes it over - so the level it arrives at is no change of
+//	the filters the load was made with.
+//
+// @implements SR_96@1.1.1
 export function loadKeyOf(state) {
-	return JSON.stringify(loadFields.map((field) => state[field] ?? ""));
+	return JSON.stringify(loadFields.map((field) =>
+		field === "selectedLevel" && state.selectedKey ? "" : state[field] ?? ""));
 }
 
 //	where in the loaded map a tab's view is kept

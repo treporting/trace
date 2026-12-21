@@ -32,9 +32,10 @@ func Test_AMissingRequiredKeyIs422(t *testing.T) {
 		//	the keys this route cannot answer without, beside format and source
 		keys []string
 	}{
+		//	the level or a key to find it by - see Test_GetRequirements_Levels
 		{"/api/v1/maturity/requirements", GetRequirements, []string{
 			"organization", "rproject", "release", "lproject", "library",
-			"level", "launch", "platform", "stream"}},
+			"launch", "platform", "stream"}},
 		{"/api/v1/maturity/features", GetMaturity, []string{
 			"organization", "rproject", "release", "lproject", "library",
 			"level", "launch", "platform", "stream"}},

@@ -141,7 +141,7 @@ func Test_GetRequirementsRefusesALevelItCannotAnswer(t *testing.T) {
 				t.Fatalf("GetRequirements(level=%q) = status %d, want %d",
 					level.level, status, http.StatusUnprocessableEntity)
 			}
-			if body != "unknown on parameter=level" {
+			if body != "unknown value on parameter=level" {
 				t.Errorf("GetRequirements(level=%q) = %q, want the level to be named",
 					level.level, body)
 			}

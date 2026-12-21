@@ -184,6 +184,75 @@ describe("the level a trace starts at", () => {
 	});
 });
 
+describe("a key named", () => {
+
+	//	what the reporter answers for a key it holds at r3: that row, and r3
+	const keyAtR3 = { ...requirementsR1, level: "r3",
+		rows: [{ ...requirementsR1.rows[0], mode: "SYS_4" }] };
+
+	//	the requirements route: the key where one is sent, else by level
+	function byKey(keys) {
+		const levels = byLevel({ r1: requirementsR1, r3: requirementsR2 });
+		return (url) => url.searchParams.has("key")
+			? keys[url.searchParams.get("key")]
+			: levels(url);
+	}
+
+	//	a key typed into the band's field, and Enter
+	async function enterKey(key) {
+		const field = document.getElementById("bandKey");
+		fireEvent.change(field, { target: { value: key } });
+		fireEvent.submit(field.closest("form"));
+		await settle();
+	}
+
+	// a key entered that the baseline holds at r3: the requirements tab shows r3 with only the row of that key
+	// @implements TC_152@1.1.1
+	it("shows the level that holds the key, with only its row", async () => {
+		const asked = reporter({ "/api/v1/maturity/requirements": byKey({ SYS_4: keyAtR3 }) });
+		const { container } = await renderApp();
+		await chooseTab("requirements");
+		await asksFor(asked, "/api/v1/maturity/requirements");
+
+		await enterKey("SYS_4");
+
+		//	the key and no level: the reporter names the level
+		const request = await asksFor(asked, "/api/v1/maturity/requirements", 2);
+		expect(request.query.get("key")).toBe("SYS_4");
+		expect(request.query.has("level")).toBe(false);
+
+		//	r3 chosen as if by hand, and the one row
+		await vi.waitFor(() => expect(drawnRowNames(container)).toEqual(["SYS_4"]));
+		expect(bandSelect("level").value).toBe("r3");
+		expect(screen.queryByText("The filters changed.")).toBeNull();
+
+		//	cleared: the table of r3 again, without the key
+		fireEvent.click(screen.getByTitle("clear the key"));
+		await settle();
+		const back = await asksFor(asked, "/api/v1/maturity/requirements", 3);
+		expect(back.query.get("level")).toBe("r3");
+		expect(back.query.has("key")).toBe(false);
+		await vi.waitFor(() => expect(drawnRowNames(container)).toEqual(requirementsR2.rows.map((row) => row.mode)));
+	});
+
+	// negative case: a key entered that the baseline holds at no level: the viewer says that the baseline holds no requirement of that key
+	// @implements TC_153@1.1.1
+	it("says that the baseline holds no requirement of a key it does not hold", async () => {
+		const asked = reporter({ "/api/v1/maturity/requirements": byKey({
+			ARC_999: status(404, "Not Found", "the baseline holds no requirement ARC_999"),
+		}) });
+		await renderApp();
+		await chooseTab("requirements");
+		await asksFor(asked, "/api/v1/maturity/requirements");
+
+		await enterKey("ARC_999");
+		await asksFor(asked, "/api/v1/maturity/requirements", 2);
+
+		const said = await screen.findByText("The reporter refused this view");
+		expect(said.parentElement.textContent).toContain("the baseline holds no requirement ARC_999");
+	});
+});
+
 describe("another release", () => {
 
 	//	the configuration and the maturity table, each answered for the release asked

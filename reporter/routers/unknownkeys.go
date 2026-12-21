@@ -43,7 +43,7 @@ var routeKeys = map[string][]string{
 		"kind", "process"},
 	"/api/v1/maturity/requirements": {"format", "organization", "rproject", "release", "lproject", "library",
 		"level", "launch", "platform", "stream", "function", "feature", "priority", "safety",
-		"component", "unit", "process", "above", "keys"},
+		"component", "unit", "process", "above", "keys", "key"},
 	"/api/v1/maturity/compliance": {"format", "organization", "rproject", "release", "lproject", "library",
 		"process"},
 	"/api/v1/maturity/compliance/states": {"format", "organization", "rproject", "lproject", "library",

@@ -113,8 +113,8 @@ type requirementsInput struct {
 	Release     string `json:"release,omitempty" jsonschema:"table only: a release of the rproject; the latest if not named"`
 	LProject    string `json:"lproject,omitempty" jsonschema:"the subsystem of the rproject; the reporter chooses the first if not named"`
 	Library     string `json:"library,omitempty" jsonschema:"table only: a library of the lproject; the latest the release delivered if not named"`
-	Level       string `json:"level,omitempty" jsonschema:"the level, by name as the head says it (SYS.1, SWE.2, HARA ...); the first requirement level if not named"`
-	Requirement string `json:"requirement,omitempty" jsonschema:"table only: one requirement of the level, by its key as the rows name it in mode (R1F1:1 ...); every requirement if not named"`
+	Level       string `json:"level,omitempty" jsonschema:"the level, by name as the head says it (SYS.1, SWE.2, HARA ...); the first requirement level if not named, or where a requirement is named the level that holds it"`
+	Requirement string `json:"requirement,omitempty" jsonschema:"table only: one requirement, by its key as the rows name it in mode (R1F1:1 ...), at the level named or, where none is named, at the level that holds it; every requirement of the level if not named"`
 	Platform    string `json:"platform,omitempty" jsonschema:"the platform the results ran on; the first if not named"`
 	Launch      string `json:"launch,omitempty" jsonschema:"a launch of the platform; its first if not named"`
 	Stream      string `json:"stream,omitempty" jsonschema:"the stream; the first if not named"`
@@ -510,10 +510,10 @@ func maturity(ctx context.Context, r *reporter, in maturityInput) (answer, error
 // /maturity/states in the chart view, the states of the level per release.
 //
 //	The chart is over the releases, so it takes no baseline; the table is
-//	one baseline's. A requirement is narrowed to by this server - the route
-//	takes none - and the answer says so.
+//	one baseline's. A requirement is asked of the reporter by its key, and
+//	without a level the reporter finds the level that holds it.
 //
-// @implements SR_1@1.2.1, SR_2@1.3.1, SR_11@1.3.1, SR_12@1.3.1
+// @implements SR_1@1.2.1, SR_2@1.3.1, SR_11@1.3.1, SR_12@1.3.1, SR_21@1.1.1
 func requirements(ctx context.Context, r *reporter, in requirementsInput) (answer, error) {
 
 	view := in.View
@@ -541,6 +541,9 @@ func requirements(ctx context.Context, r *reporter, in requirementsInput) (answe
 	a.Scope["view"] = view
 	askAbove(t, a, in.Above)
 	askKeys(t, a, in.Keys)
+	if in.Requirement != "" {
+		a = askKey(t, a, in.Requirement, in.Level == "")
+	}
 
 	if view == "chart" {
 		var rows []map[string]any
@@ -553,6 +556,7 @@ func requirements(ctx context.Context, r *reporter, in requirementsInput) (answe
 	}
 
 	var table struct {
+		Level   string           `json:"level"`
 		Rows    []map[string]any `json:"rows"`
 		Summary map[string]any   `json:"summary"`
 	}
@@ -561,23 +565,38 @@ func requirements(ctx context.Context, r *reporter, in requirementsInput) (answe
 	}
 	a.Answered = len(table.Rows)
 	a.Summary = table.Summary
-	rows := table.Rows
-	if in.Requirement != "" {
-		a.Scope["requirement"] = in.Requirement
-		rows = nil
-		for _, row := range table.Rows {
-			if row["mode"] == in.Requirement {
-				rows = append(rows, row)
-			}
-		}
-		a.note("narrowed by this server to requirement %s: the route answers every requirement of the level; "+
-			"summary is the level's", in.Requirement)
-		if len(rows) == 0 {
-			a.note("no requirement %s at level %s in this scope", in.Requirement, a.Scope["level"])
+	if in.Requirement != "" && in.Level == "" {
+		a.Scope["level"] = a.Columns[table.Level].Name
+		a.note("no level was named: %s, the level that holds requirement %s", a.Scope["level"], in.Requirement)
+	}
+	if in.Requirement != "" && len(table.Rows) == 0 {
+		a.note("no requirement %s at level %s in this scope", in.Requirement, a.Scope["level"])
+	}
+	a.limit(table.Rows, in.Limit)
+	return a, nil
+}
+
+// askKey asks the route for the one requirement of a key, and where no level
+// was named for the level that holds it rather than the first one.
+//
+// @implements SR_21@1.1.1
+func askKey(t trace, a answer, key string, anyLevel bool) answer {
+
+	t.query.Set("key", key)
+	a.Scope["requirement"] = key
+	if !anyLevel {
+		return a
+	}
+	t.query.Del("level")
+	delete(a.Scope, "level")
+	var notes []string
+	for _, n := range a.Notes {
+		if !strings.HasPrefix(n, "no level was named") {
+			notes = append(notes, n)
 		}
 	}
-	a.limit(rows, in.Limit)
-	return a, nil
+	a.Notes = notes
+	return a
 }
 
 // tests answers the tests tab: the routes of the requirements tab, asked at
