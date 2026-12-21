@@ -46,9 +46,12 @@ import (
 //     required: true
 //   - name: level
 //     in: query
-//     description: the key of a column as /configuration names it - r1 a requirement, r5tp a test procedure, r5tc a test case, r5tr a test result, h1 a hazard, h2 a measure that controls one
+//     description: the key of a column as /configuration names it - r1 a requirement, r5tp a test procedure, r5tc a test case, r5tr a test result, h1 a hazard, h2 a measure that controls one; left out where key is named, the level that holds the key in the baseline
 //     type: string
-//     required: true
+//   - name: key
+//     in: query
+//     description: the key of one requirement, e.g. ARC_346 - only its row is answered; without level at the level that holds it in the baseline
+//     type: string
 //   - name: launch
 //     in: query
 //     description: launch
@@ -107,6 +110,10 @@ import (
 //	  description: the trace table, rows and summary
 //	  schema:
 //	    "$ref": "#/definitions/ReactTraceTable"
+//	'404':
+//	  description: key named and level left out - the baseline holds no requirement of that key
+//	  schema:
+//	    type: string
 //	'422':
 //	  description: unknown parameter, or a value it cannot answer
 //	  schema:
@@ -120,7 +127,7 @@ import (
 //	  schema:
 //	    type: string
 //
-// @implements SR_1@4.1.1, SR_11@1.3.1, SR_117@1.1.1
+// @implements SR_1@4.1.1, SR_11@1.3.1, SR_117@1.1.1, SR_119@1.1.1
 func GetRequirements(c *fiber.Ctx) (err error) {
 
 	var filterTrace model.FilterTrace
@@ -134,8 +141,15 @@ func GetRequirements(c *fiber.Ctx) (err error) {
 	}
 
 	//	the keys this route cannot answer without; see missingQuery
-	if key := missingQuery(c, "organization", "rproject", "release", "lproject", "library", "level", "launch", "platform", "stream"); key != "" {
+	if key := missingQuery(c, "organization", "rproject", "release", "lproject", "library", "launch", "platform", "stream"); key != "" {
 		return c.Status(422).SendString("unknown on parameter=" + key)
+	}
+
+	//	the level, or a key to find it by - the one row of a requirement
+	//	whose level the asker does not know
+	key := c.Query("key")
+	if c.Query("level") == "" && key == "" {
+		return c.Status(422).SendString("unknown on parameter=level or key")
 	}
 
 	filterTrace.Organization = c.Query("organization")
@@ -215,6 +229,20 @@ func GetRequirements(c *fiber.Ctx) (err error) {
 	}
 	filterTrace.Header = headerColumns
 
+	//	the level that holds the key, where none was asked for
+	if filterTrace.Level == "" {
+		level, err := localmodel.LevelOfKey(filterTrace, key)
+		if err != nil {
+			if answer := readFailed(c, "GetRequirements", err); answer != nil {
+				return answer
+			}
+		}
+		if level == "" {
+			return c.Status(404).SendString("the baseline holds no requirement " + key)
+		}
+		filterTrace.Level = level
+	}
+
 	//
 	// get data from model
 	// @todo: move to model
@@ -234,8 +262,15 @@ func GetRequirements(c *fiber.Ctx) (err error) {
 	//	and SYS, SWE and SYS+SWE were translated into SYS.1 and SWE.1 here -
 	//	the viewer sends the key of its own choosing now.
 	if !answersLevel(filterTrace.Header, filterTrace.Level) {
-		return c.Status(422).SendString("unknown on parameter=level")
+		return c.Status(422).SendString("unknown value on parameter=level")
 	}
+
+	//	a key narrows the requirements a row starts at; a hazard, a test or
+	//	the code has rows of its own, not of the key
+	if key != "" && model.KindOfColumn(filterTrace.Level) != model.LevelRequirement {
+		return c.Status(422).SendString("unknown value on parameter=key: a level of requirements only")
+	}
+	level := filterTrace.Level
 
 	//	the columns, which the csv and the excel writers head with their names
 	//	and fill by their keys
@@ -272,7 +307,7 @@ func GetRequirements(c *fiber.Ctx) (err error) {
 		filterTrace.Level = ""
 		model.ProcessHazards(false, &outputTable, hazards, entry, below, above == "true", filterTrace)
 
-		return answerTable(c, format, model.WriteMaturityToObjectJson(&outputTable, headerColumns, shape), headerColumns)
+		return answerLevel(c, format, level, model.WriteMaturityToObjectJson(&outputTable, headerColumns, shape), headerColumns)
 	}
 
 	// prepare new root
@@ -294,7 +329,7 @@ func GetRequirements(c *fiber.Ctx) (err error) {
 		filterTrace.Level = ""
 		model.ProcessCode(false, &outputTable, codes, filterTrace)
 
-		return answerTable(c, format, model.WriteMaturityToObjectJson(&outputTable, headerColumns, shape), headerColumns)
+		return answerLevel(c, format, level, model.WriteMaturityToObjectJson(&outputTable, headerColumns, shape), headerColumns)
 	}
 
 	var requirementsOnSelectedLevel model.EdgedbRequirement
@@ -313,6 +348,9 @@ func GetRequirements(c *fiber.Ctx) (err error) {
 	// assign to root
 	// @todo: move to model
 	requirementsOnSelectedLevel.ParentOf = model.DistinctRequirements(requirements)
+	if key != "" {
+		requirementsOnSelectedLevel.ParentOf = ofKey(requirementsOnSelectedLevel.ParentOf, key)
+	}
 
 	model.GetLogger().Debug(".. #requirements = " + strconv.Itoa(len(requirements)))
 	model.GetLogger().Debug(".. #requirementsOnSelectedLevel.ParentOf = " + strconv.Itoa(len(requirementsOnSelectedLevel.ParentOf)))
@@ -363,7 +401,42 @@ func GetRequirements(c *fiber.Ctx) (err error) {
 
 	//
 	// return output
-	return answerTable(c, format, model.WriteMaturityToObjectJson(&outputTable, headerColumns, shape), headerColumns)
+	return answerLevel(c, format, level, model.WriteMaturityToObjectJson(&outputTable, headerColumns, shape), headerColumns)
+}
+
+// answerLevel answers the table as answerTable does, and in json with the
+// level it stands at.
+//
+// @implements SR_119@1.1.1
+func answerLevel(c *fiber.Ctx, format, level string, table model.ReactTraceTable, columns []model.EdgedbHeader) error {
+
+	if format == "csv" {
+		return answerTable(c, format, table, columns)
+	}
+	return c.JSON(levelTable{Level: level, ReactTraceTable: table})
+}
+
+// levelTable is the table of a level with the level it stands at: the one the
+// request named, or the one that holds the key it named.
+//
+// @implements SR_119@1.1.1
+type levelTable struct {
+	Level string `json:"level"`
+	model.ReactTraceTable
+}
+
+// ofKey is the requirements of this key, out of those a table starts at.
+//
+// @implements SR_119@1.1.1
+func ofKey(requirements []*model.EdgedbRequirement, key string) []*model.EdgedbRequirement {
+
+	kept := []*model.EdgedbRequirement{}
+	for _, requirement := range requirements {
+		if requirement.ObjectKey == key {
+			kept = append(kept, requirement)
+		}
+	}
+	return kept
 }
 
 // answersLevel says whether GetRequirements has rows to make for a column.

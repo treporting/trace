@@ -6,6 +6,7 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"strings"
 	"testing"
 
@@ -88,6 +89,10 @@ func fakeReporter(t *testing.T, asked *[]string) *httptest.Server {
 	})
 	mux.HandleFunc("GET /api/v1/maturity/requirements", func(w http.ResponseWriter, r *http.Request) {
 		*asked = append(*asked, r.URL.RawQuery)
+		if q := r.URL.Query(); q.Get("key") != "" {
+			keyAnswer(w, q)
+			return
+		}
 		_, _ = w.Write([]byte(`{"rows":[{"id":1,"mode":"R1F1:1","r4":"approved=1","r5":"approved=2"},
 			{"id":2,"mode":"R1F1:2","r4":"draft=1"}],"summary":{"mode":"2 rows","r4":"approved=1, draft=1"}}`))
 	})
@@ -122,6 +127,35 @@ func fakeReporter(t *testing.T, asked *[]string) *httptest.Server {
 	server := httptest.NewServer(mux)
 	t.Cleanup(server.Close)
 	return server
+}
+
+// keyAnswer is what the fake reporter answers a key with: R9 is held at no
+// level, every other key at r4, the cells with keys and the hazard above
+// where asked for.
+func keyAnswer(w http.ResponseWriter, q url.Values) {
+
+	key, level := q.Get("key"), q.Get("level")
+	if key == "R9" && level == "" {
+		w.WriteHeader(http.StatusNotFound)
+		_, _ = w.Write([]byte("the baseline holds no requirement R9"))
+		return
+	}
+	if level == "" {
+		level = "r4"
+	}
+	if level != "r4" {
+		_ = json.NewEncoder(w).Encode(map[string]any{"level": level, "summary": map[string]any{"mode": "0 rows"}})
+		return
+	}
+	row := map[string]any{"id": 1, "mode": key, "r4": "draft=1"}
+	if q.Get("keys") == "true" {
+		row["r4"] = key + " = draft"
+	}
+	if q.Get("above") == "true" {
+		row["h1"] = "HAZ_1 = approved"
+	}
+	_ = json.NewEncoder(w).Encode(map[string]any{"level": "r4", "rows": []any{row},
+		"summary": map[string]any{"mode": "1 rows"}})
 }
 
 // connect starts the server against base and answers a client session on it.
@@ -612,7 +646,26 @@ func Test_requirements_tableIsOneBaseline(t *testing.T) {
 }
 
 // @implements TC_7@1.2.1
-func Test_requirements_oneRequirement(t *testing.T) {
+func Test_requirements_oneRequirementNotAtTheLevel(t *testing.T) {
+
+	var asked []string
+	session := connect(t, fakeReporter(t, &asked).URL)
+	a, failed := call(t, session, "requirements", map[string]any{"rproject": "rproject-1.1", "requirement": "R1F1:2",
+		"level": "SYS.2"})
+	if failed != "" {
+		t.Fatal(failed)
+	}
+	got := asked[len(asked)-1]
+	if !strings.Contains(got, "key=R1F1%3A2") || !strings.Contains(got, "level=r5") {
+		t.Errorf("asked %s", got)
+	}
+	if a.Answered != 0 || len(a.Rows) != 0 || !strings.Contains(strings.Join(a.Notes, "|"), "no requirement R1F1:2 at level SYS.2") {
+		t.Errorf("answer = %+v", a)
+	}
+}
+
+// @implements TC_61@1.1.1
+func Test_requirements_keyWithoutLevel(t *testing.T) {
 
 	var asked []string
 	session := connect(t, fakeReporter(t, &asked).URL)
@@ -620,12 +673,47 @@ func Test_requirements_oneRequirement(t *testing.T) {
 	if failed != "" {
 		t.Fatal(failed)
 	}
-	if a.Answered != 2 || a.Matching != 1 || a.Rows[0]["mode"] != "R1F1:2" || a.Scope["requirement"] != "R1F1:2" {
+	got := asked[len(asked)-1]
+	if !strings.Contains(got, "key=R1F1%3A2") || strings.Contains(got, "level=") {
+		t.Errorf("asked %s", got)
+	}
+	if a.Answered != 1 || a.Rows[0]["mode"] != "R1F1:2" || a.Scope["requirement"] != "R1F1:2" || a.Scope["level"] != "SYS.1" {
 		t.Errorf("answer = %+v", a)
 	}
-	a, _ = call(t, session, "requirements", map[string]any{"rproject": "rproject-1.1", "requirement": "R9"})
-	if a.Matching != 0 || !strings.Contains(strings.Join(a.Notes, "|"), "no requirement R9") {
+	notes := strings.Join(a.Notes, "|")
+	if !strings.Contains(notes, "no level was named: SYS.1, the level that holds requirement R1F1:2") ||
+		strings.Contains(notes, "the first requirement level") {
 		t.Errorf("notes = %q", a.Notes)
+	}
+}
+
+// @implements TC_62@1.1.1
+func Test_requirements_keyWithWhatIsLinked(t *testing.T) {
+
+	var asked []string
+	session := connect(t, fakeReporter(t, &asked).URL)
+	a, failed := call(t, session, "requirements", map[string]any{"rproject": "rproject-1.1", "requirement": "R1F1:2",
+		"above": true, "keys": true})
+	if failed != "" {
+		t.Fatal(failed)
+	}
+	got := asked[len(asked)-1]
+	if !strings.Contains(got, "above=true") || !strings.Contains(got, "keys=true") {
+		t.Errorf("asked %s", got)
+	}
+	if a.Answered != 1 || a.Rows[0]["h1"] != "HAZ_1 = approved" || a.Rows[0]["r4"] != "R1F1:2 = draft" {
+		t.Errorf("rows = %+v", a.Rows)
+	}
+}
+
+// @implements TC_63@1.1.1
+func Test_requirements_keyHeldNowhere(t *testing.T) {
+
+	var asked []string
+	session := connect(t, fakeReporter(t, &asked).URL)
+	_, failed := call(t, session, "requirements", map[string]any{"rproject": "rproject-1.1", "requirement": "R9"})
+	if !strings.Contains(failed, "the baseline holds no requirement R9") {
+		t.Errorf("error = %q", failed)
 	}
 }
 

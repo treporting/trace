@@ -255,6 +255,10 @@ export default class App extends Component {
 			//	a name, until 2026-10-15 - the select shows the name and sends
 			//	the key.
 			selectedLevel: "",
+			//	the key the requirements tab shows the row of, "" for none,
+			//	and what the field holds before Enter asks for it
+			selectedKey: "",
+			keyInput: "",
 			//	how much of the trace the tables show, and how wide the
 			//	functions and features are read
 			//
@@ -466,6 +470,9 @@ export default class App extends Component {
 		this.handleChangeSelectedLibrary = this.handleChangeSelectedLibrary.bind(this);
 		this.handleChangeSelectedView = this.handleChangeSelectedView.bind(this);
 		this.handleChangeSelectedLevel = this.handleChangeSelectedLevel.bind(this);
+		this.handleChangeKeyInput = this.handleChangeKeyInput.bind(this);
+		this.handleSubmitKey = this.handleSubmitKey.bind(this);
+		this.handleClearKey = this.handleClearKey.bind(this);
 		this.handleChangeSelectedTestedLevel = this.handleChangeSelectedTestedLevel.bind(this);
 		this.handleChangeSelectedTestKind = this.handleChangeSelectedTestKind.bind(this);
 		this.handleChangeSelectedComponentKind = this.handleChangeSelectedComponentKind.bind(this);
@@ -801,10 +808,12 @@ export default class App extends Component {
 		const key = loadKeyOf(this.state);
 		const level = this.state.selectedMode === "testcases" ? this.state.selectedTestedLevel : this.state.selectedLevel;
 		try {
-			await this.loadForView(this.state.selectedMode, this.state.selectedView);
+			//	the level the answer named, where a key was asked for - see
+			//	loadRequirements
+			const answered = await this.loadForView(this.state.selectedMode, this.state.selectedView);
 			this.setState((state) => ({
 				loaded: { ...state.loaded, [at]: key },
-				loadedLevel: { ...state.loadedLevel, [at]: level },
+				loadedLevel: { ...state.loadedLevel, [at]: typeof answered === "string" && answered ? answered : level },
 			}));
 		} catch (err) {
 			//	a load that failed: written to the console, and the view not
@@ -1031,12 +1040,36 @@ export default class App extends Component {
 		
 		this.setState({selectedFeature: value});
 	}
-	/** @implements SR_2@1.2.1 */
+	//	a level chosen leaves the key: the table is of the level again
+	//
+	// @implements SR_2@1.2.1, SR_96@1.1.1
 	handleChangeSelectedLevel(e) {
 		var index = e.nativeEvent.target.selectedIndex;
 		var value = e.nativeEvent.target[index].value;
 		
-		this.setState({selectedLevel: value});
+		this.setState({selectedLevel: value, selectedKey: "", keyInput: ""});
+	}
+	handleChangeKeyInput(e) {
+		this.setState({keyInput: e.target.value});
+	}
+	//	Enter in the key field: the row of that key, at the level that holds
+	//	it - and an empty field is the table of the level again
+	//
+	// @implements SR_96@1.1.1
+	handleSubmitKey(e) {
+		e.preventDefault();
+		const key = this.state.keyInput.trim();
+		if (!key) {
+			this.handleClearKey();
+			return;
+		}
+		this.setState({selectedKey: key, keyInput: key}, () => this.handleButtonGet());
+	}
+	//	the key cleared: the table of the level the key was found at
+	//
+	// @implements SR_96@1.1.1
+	handleClearKey() {
+		this.setState({selectedKey: "", keyInput: ""}, () => this.loadIfNeeded());
 	}
 	//	the tests tab reads its own level
 	//
@@ -1984,8 +2017,17 @@ export default class App extends Component {
 		
 		this.setState({ isDownloading: false });
 	}
+	//	the rows of the chosen level, or the row of the key named
+	//
+	//	A key goes without a level: the reporter answers the level that holds
+	//	it, which the tab takes over as if it had been chosen, and returns.
+	//	Where none holds it the reporter answers 404 with its reason, which
+	//	ask shows in place of the table; the view is not marked loaded then.
+	//
+	// @implements SR_96@1.1.1
 	async loadRequirements() {
 		
+		const key = this.state.selectedKey;
 		const reqUrl = requirementsUrl(apiBase(window.location), {
 			format: "json",
 			organization: this.state.selectedOrganization,
@@ -1993,7 +2035,8 @@ export default class App extends Component {
 			release: this.state.selectedRelease,
 			lproject: this.state.selectedLProject,
 			library: this.state.selectedLibrary,
-			level: this.state.selectedLevel,
+			level: key ? undefined : this.state.selectedLevel,
+			key: key,
 			launch: this.state.selectedLaunch,
 			feature: this.state.selectedFeature,
 			platform: this.state.selectedPlatform,
@@ -2006,11 +2049,18 @@ export default class App extends Component {
 		});
 		
 		const response = await this.ask(reqUrl);
+		if (!response.ok) {
+			throw new Error(response.status + ' ' + response.statusText);
+		}
 		const json = await response.json();
 
 		if (json != null) {
 			if (json.rows === undefined) {
 					json.rows = [];
+			}
+			if (key && json.level) {
+				this.setState(() => ({ maturityRequirements: json, selectedLevel: json.level }));
+				return json.level;
 			}
 			this.setState(() => ({ maturityRequirements: json }));
 		} else {
@@ -2021,7 +2071,9 @@ export default class App extends Component {
 		}
 		
 	}
-	/** @implements SR_46@1.2.1 */
+	//	with the key, so the csv holds the row on screen
+	//
+	// @implements SR_46@1.2.1, SR_96@1.1.1
 	async downloadRequirements() {
 			
 		const reqUrl = requirementsUrl(apiBase(window.location), {
@@ -2032,6 +2084,7 @@ export default class App extends Component {
 			lproject: this.state.selectedLProject,
 			library: this.state.selectedLibrary,
 			level: this.state.selectedLevel,
+			key: this.state.selectedKey,
 			launch: this.state.selectedLaunch,
 			feature: this.state.selectedFeature,
 			platform: this.state.selectedPlatform,
@@ -2249,7 +2302,7 @@ export default class App extends Component {
 
 		this.setState({ isDownloading: false });
 	}
-	/** @implements SR_2@1.2.1, SR_3@1.2.1, SR_4@1.2.1, SR_5@1.2.1, SR_11@1.2.1, SR_15@1.2.1, SR_18@3.1.1, SR_19@2.1.1, SR_23@1.2.1, SR_24@1.2.1, SR_27@1.2.1, SR_41@2.1.1, SR_44@1.2.1, SR_52@2.1.1, SR_54@1.2.1, SR_56@1.2.1, SR_69@1.2.1, SR_77@1.1.1, SR_78@3.1.1 */
+	/** @implements SR_2@1.2.1, SR_3@1.2.1, SR_4@1.2.1, SR_5@1.2.1, SR_11@1.2.1, SR_15@1.2.1, SR_18@3.1.1, SR_19@2.1.1, SR_23@1.2.1, SR_24@1.2.1, SR_27@1.2.1, SR_41@2.1.1, SR_44@1.2.1, SR_52@2.1.1, SR_54@1.2.1, SR_56@1.2.1, SR_69@1.2.1, SR_77@1.1.1, SR_78@3.1.1, SR_96@1.1.1 */
 	render() {
 
 		const { configuration, platforms, streams, functions, features, priorities } = this.state;
@@ -2863,6 +2916,28 @@ export default class App extends Component {
 										</div>
 									</Form>
 								))}
+
+							{/*	a key, whose row the requirements table shows at the level
+								that holds it: Enter asks, the cross or an empty field and
+								Enter go back to the table of the level. The table alone -
+								the chart counts a level and has no row to show. */}
+							{(this.state.selectedMode === "requirements" && this.state.selectedView !== "chart") ?
+								<Form inline="true" onSubmit={this.handleSubmitKey}>
+									<div className="input-group me-sm-2">
+										<div className="input-group-prepend">
+											<label className="input-group-text" htmlFor="bandKey">key</label>
+										</div>
+										<input className="form-control form-control-sm" id="bandKey" type="text"
+											style={{ width: '8rem' }}
+											title="a key - Enter shows its row at the level that holds it"
+											value={this.state.keyInput} onChange={this.handleChangeKeyInput} />
+										{this.state.selectedKey ?
+											<Button size="sm" variant="light" title="clear the key"
+												onClick={this.handleClearKey}><BsXLg /></Button> :
+											null}
+									</div>
+								</Form> :
+								null}
 							
 							<div style={{ width: bandGap }} />
 

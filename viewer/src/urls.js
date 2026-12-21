@@ -224,12 +224,17 @@ export function maturityUrl(base, p) {
 //	show is a filter nobody can see - the reason priorityFilter gives. The
 //	route still reads it; unsent, it arrives empty, which is every function.
 //
-// @implements SR_20@2.2.1
+//	A key named goes as key, the requirements tab's alone: the reporter then
+//	answers the row of that key, and the level that holds it where no level
+//	is sent.
+//
+// @implements SR_20@2.2.1, SR_96@1.1.1
 export function requirementsUrl(base, p) {
 	const pairs = [
 		["format", p.format],
 		...scope(p),
 		["level", p.level],
+		["key", p.key],
 		["launch", p.launch],
 		["feature", p.feature],
 		["platform", p.platform],

@@ -396,6 +396,44 @@ func GetRequirements(filterTrace model.FilterTrace) ([]*model.EdgedbRequirement,
 	return model.OnLevel(filterTrace.Header, filterTrace.Level, requirements), nil
 }
 
+// LevelOfKey is the column, by key, that holds the requirement of this key in
+// the baseline asked for; "" where none of the head holds it.
+//
+//	Read off the same tree the table is made of, so the level found is the
+//	level the table then shows the row at. A walk with a guard: a requirement
+//	is below more than one parent, and a tree that cannot be cloned may have
+//	a cycle.
+//
+// @implements SR_119@1.1.1
+func LevelOfKey(filterTrace model.FilterTrace, key string) (string, error) {
+
+	requirements, err := requirementsOfRelease(filterTrace)
+	if err != nil {
+		return "", err
+	}
+
+	seen := map[*model.EdgedbRequirement]bool{}
+	var walk func([]*model.EdgedbRequirement) string
+	walk = func(requirements []*model.EdgedbRequirement) string {
+		for _, requirement := range requirements {
+			if seen[requirement] {
+				continue
+			}
+			seen[requirement] = true
+			if requirement.ObjectKey == key {
+				if level := filterTrace.Header.KeyOf(requirement.Level); level != "" {
+					return level
+				}
+			}
+			if level := walk(requirement.ParentOf); level != "" {
+				return level
+			}
+		}
+		return ""
+	}
+	return walk(requirements), nil
+}
+
 // GetHazardTrace is what a trace that starts at a hazard is written from: the
 // hazards of the release, and its SYS.1 the way the requirements table has
 // them - copied, narrowed to the library, the function and the feature - by

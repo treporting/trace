@@ -77,7 +77,7 @@ func Test_GetRequirements_Levels(t *testing.T) {
 			t.Fatalf("GetRequirements(level=\"\") = status %d, want %d",
 				status, http.StatusUnprocessableEntity)
 		}
-		if body != "unknown on parameter=level" {
+		if body != "unknown on parameter=level or key" {
 			t.Errorf("answered %q, want the key named", body)
 		}
 	})
