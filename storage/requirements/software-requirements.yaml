@@ -229,32 +229,32 @@ requirements:
   verification_method:
   - test
 - object_key: SR_20
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: trace
   object_text: hand for each object the trace starts from its row - for a hazard, a measure, or a
     requirement, a test case, a test procedure or a test result of any level the objects linked
     below it on each level of the head down to the test results; for a test case, a test procedure
     or a test result the requirement it was written for and what is linked below that; for a
-    function the requirements it implements and every level above them up to the top, each with its
-    tests and test results, and the same function on the other levels of code of its release and
-    library
+    function the requirements it implements - for object code those of the source code it is built
+    from - and every level above them up to the top, each with its tests and test results, and the
+    same function on the other level of code of its release and library
   source_ids:
   - ARC_285@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_21
-  object_version: '1.2.1'
+  object_version: '1.3.1'
   component: process
   object_text: take the level the trace starts at, or the level counted, by its key as the head of
     the project names it
   source_ids:
-  - ARC_46@4.1.1
+  - ARC_46@4.2.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_22
@@ -430,16 +430,16 @@ requirements:
   verification_method:
   - test
 - object_key: SR_36
-  object_version: '1.2.1'
+  object_version: '1.3.1'
   component: process
   object_text: hand the levels of a project and their names as the head the data set holds for that
     project gives them, and those of ASPICE where it holds none
   source_ids:
-  - ARC_46@4.1.1
+  - ARC_46@4.2.1
   - ARC_160@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_37
@@ -570,16 +570,16 @@ requirements:
   verification_method:
   - test
 - object_key: SR_48
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: process
   object_text: hold the longest chain of each process reference model, with a level each for source
-    code and object code coverage; ASPICE with 27 steps of the V, 29 with the two of risk, where none
+    code and object code; ASPICE with 27 steps of the V, 29 with the two of risk, where none
     is asked for
   source_ids:
   - ARC_152@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_49
