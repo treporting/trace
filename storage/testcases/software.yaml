@@ -5,44 +5,44 @@ type: testcases
 level: r5tc
 testcases:
 - object_key: TC_1
-  object_version: '1.1.2'
+  object_version: '1.2.1'
   object_text: 'a request for the trace from a requirement level: one row per requirement of that
     level, each with the objects linked below it on every level of the head down to the test
     results'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_20@2.1.1
-  status: approved
+  - SR_20@3.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_2
-  object_version: '1.1.2'
+  object_version: '1.2.1'
   object_text: 'a request for the trace from a hazard: one row per hazard, with its measures and the
     requirements and test results below them'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_20@2.1.1
-  status: approved
+  - SR_20@3.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_3
-  object_version: '1.1.2'
+  object_version: '1.2.1'
   object_text: 'a request for the trace from a test case level: one row per test case of that level,
     with its test results and the requirement it was written for with what is linked below that'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_20@2.1.1
-  status: approved
+  - SR_20@3.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_4
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a request that names a level by its key as the head of the project names it: the
     trace starts at that level'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_21@1.1.1
-  status: approved
+  - SR_21@1.3.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_5
@@ -316,22 +316,22 @@ testcases:
   verification_method:
   - review
 - object_key: TC_33
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a project whose data set holds a head of its own: the answer names the levels of
     that head'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_36@1.1.1
-  status: approved
+  - SR_36@1.3.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_34
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a project whose data set holds no head: the answer names the levels of ASPICE'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_36@1.1.1
-  status: approved
+  - SR_36@1.3.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_35
@@ -502,23 +502,23 @@ testcases:
   verification_method:
   - review
 - object_key: TC_52
-  object_version: '2.1.1'
+  object_version: '2.2.1'
   object_text: 'a request with no process reference model: the chain is the one of ASPICE with 27
     steps of the V, 29 with the two of risk'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_48@2.1.1
-  status: approved
+  - SR_48@3.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_53
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   object_text: 'a request with a process reference model: the chain is the longest of that model,
-    with a level each for source code and object code coverage'
+    with a level each for source code and object code'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_48@2.1.1
-  status: approved
+  - SR_48@3.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_54
@@ -578,13 +578,14 @@ testcases:
   verification_method:
   - review
 - object_key: TC_60
-  object_version: '1.1.2'
+  object_version: '2.1.1'
   object_text: 'a request for the trace from the code: one row per function, with the requirement it
-    implements and the levels above it up to the top, each with its tests and test results'
+    implements - for object code that of the source code it is built from - and the levels above it
+    up to the top, each with its tests and test results'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_20@2.1.1
-  status: approved
+  - SR_20@3.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_61
@@ -608,25 +609,25 @@ testcases:
   verification_method:
   - review
 - object_key: TC_63
-  object_version: '1.1.2'
+  object_version: '1.2.1'
   object_text: 'a request for the trace from a test procedure level: one row per test procedure of
     that level, with the test cases it carries out, its test results and the requirement it was
     written for with what is linked below that'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_20@2.1.1
-  status: approved
+  - SR_20@3.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_64
-  object_version: '1.1.2'
+  object_version: '1.2.1'
   object_text: 'a request for the trace from a test result level: one row per test result of that
     level, with the test it is a result of and the requirement it was written for with what is
     linked below that'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_20@2.1.1
-  status: approved
+  - SR_20@3.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_65
@@ -692,25 +693,25 @@ testcases:
   verification_method:
   - review
 - object_key: TC_71
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a request for the trace from the code, at the source code or at the object code, of a
     function with both: its row carries the source code and the object code of that function, of
     the same release and library'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_20@2.1.1
-  status: approved
+  - SR_20@3.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_72
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a request for the trace from the source code of a function with no object code in
     its release and library: its row carries no object code, also where another library holds
     some for it'
   design_technique: boundary value analysis
   target_ids:
-  - SR_20@2.1.1
-  status: approved
+  - SR_20@3.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_73
