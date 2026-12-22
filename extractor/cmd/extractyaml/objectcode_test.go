@@ -242,8 +242,7 @@ func runsWith(more ...process.Request) []run {
 	return withHelper
 }
 
-// codeIn is each piece of code the file holds, a line each: level, module,
-// key and coverage, and the requirements that piece implements
+// codeIn is codeOf the sqlite file
 func codeIn(t *testing.T, file string) []string {
 
 	t.Helper()
@@ -252,13 +251,23 @@ func codeIn(t *testing.T, file string) []string {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { _ = store.Close() })
-	var all []storages.EdgedbCode
-	if err := store.Find("code", storages.Narrowing{Organization: "treporting"}, &all); err != nil {
+	return codeOf(t, sqlstore.Source{Store: store, Name: "sqlite"})
+}
+
+// codeOf is each piece of code of the baseline T046.0 the source holds, a
+// line each: level, module, key and coverage, the requirements that piece
+// implements as the tree reaches them, and the piece it is built from
+func codeOf(t *testing.T, source storages.Source) []string {
+
+	t.Helper()
+	scope := storages.FilterTrace{Organization: "treporting", RProject: "process & tools", Release: "T046",
+		LProject: "tools", Library: "T046.0"}
+	data, err := source.ScopedReduced(scope, storages.TypeRequirement|storages.TypeCode)
+	if err != nil {
 		t.Fatal(err)
 	}
 	implementing := map[string][]string{}
-	roots, err := sqlstore.Source{Store: store, Name: "sqlite"}.Tree(storages.FilterTrace{
-		Organization: "treporting", RProject: "process & tools", Release: "T046"})
+	roots, err := source.Tree(scope)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -278,13 +287,17 @@ func codeIn(t *testing.T, file string) []string {
 		walk(root)
 	}
 	var lines []string
-	for _, code := range all {
+	for _, code := range data.Codes {
 		module := code.ModuleID
 		if code.Level == "sc1" {
 			module = "-"
 		}
-		lines = append(lines, fmt.Sprintf("%s %s %s %q implements %v", code.Level, module, code.ObjectKey,
-			code.Coverage, implementing[code.Level+" "+code.ObjectKey]))
+		var from []string
+		for _, source := range code.BuiltFrom {
+			from = append(from, source.Level+" "+source.ObjectKey)
+		}
+		lines = append(lines, fmt.Sprintf("%s %s %s %q implements %v built from %v", code.Level, module,
+			code.ObjectKey, code.Coverage, implementing[code.Level+" "+code.ObjectKey], from))
 	}
 	slices.Sort(lines)
 	return lines
@@ -345,10 +358,10 @@ func Test_Write_TheObjectCodeIsBuiltFromItsSourceCode(t *testing.T) {
 
 	got := codeIn(t, file)
 	want := []string{
-		`oc1 check check/check.go@Check "" implements [SR_1]`,
-		`oc1 check check/check.go@Helper "" implements []`,
-		`sc1 - check/check.go@Check "called; 7/15" implements [SR_1]`,
-		`sc1 - check/check.go@Helper "not called; 0/3" implements []`,
+		`oc1 check check/check.go@Check "" implements [SR_1] built from [sc1 check/check.go@Check]`,
+		`oc1 check check/check.go@Helper "" implements [] built from [sc1 check/check.go@Helper]`,
+		`sc1 - check/check.go@Check "called; 7/15" implements [SR_1] built from []`,
+		`sc1 - check/check.go@Helper "not called; 0/3" implements [] built from []`,
 	}
 	if !slices.Equal(got, want) {
 		t.Errorf("the code is\n%s\nwanted\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
@@ -378,8 +391,8 @@ func Test_Write_NoObjectCodeWithoutTheReport(t *testing.T) {
 
 	got := codeIn(t, noReport)
 	want := []string{
-		`sc1 - check/check.go@Check "" implements [SR_1]`,
-		`sc1 - check/check.go@Helper "" implements []`,
+		`sc1 - check/check.go@Check "" implements [SR_1] built from []`,
+		`sc1 - check/check.go@Helper "" implements [] built from []`,
 	}
 	if !slices.Equal(got, want) {
 		t.Errorf("the code is\n%s\nwanted\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
