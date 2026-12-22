@@ -242,7 +242,7 @@ requirements:
   - ARC_285@2.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: review
   verification_method:
   - test
 - object_key: SR_21
@@ -254,7 +254,7 @@ requirements:
   - ARC_46@4.2.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: review
   verification_method:
   - test
 - object_key: SR_22
@@ -439,7 +439,7 @@ requirements:
   - ARC_160@2.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: review
   verification_method:
   - test
 - object_key: SR_37
@@ -579,7 +579,7 @@ requirements:
   - ARC_152@2.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: review
   verification_method:
   - test
 - object_key: SR_49
