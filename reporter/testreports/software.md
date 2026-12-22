@@ -5,14 +5,12 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 
 ## Test environment
 
-- Label: P0511.0
-- Commit: 85a4adf
-- Date: 2026-12-19
+- Label: P052.0
+- Commit: d2adf62
+- Date: 2026-12-21
 - Operating system: linux/amd64
-- Runner: GitHub Actions 1000016927
+- Runner: GitHub Actions 1000018312
 - Go go1.25.0
-- Node v24.24.0
-- Vitest 5.0.3
 
 ## Original data
 
@@ -250,6 +248,10 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_24@1.3.1 | TC_222@1.1.1 | a request narrowed to one subsystem, where another subsystem delivers a library of the same name: its counted states count only the objects its table holds | approved |
 | SR_118@1.1.1 | TC_223@1.1.1 | a release handed over the REST API, its requirements with platforms and launches and a hazard with a safety class, then PUT /import/baselines/filters for it: its baselines carry the platforms, launches and safety classes of its objects, as after a run into sqlite | approved |
 | SR_118@1.1.1 | TC_224@1.1.1 | negative case: PUT /import/baselines/filters for a release the storage does not hold: refused with the reason, and no baseline changed | approved |
+| SR_119@1.1.1 | TC_225@1.1.1 | key ARC_346 and no level, in a baseline that holds it at r3: one row, ARC_346, and the level r3 named | approved |
+| SR_119@1.1.1 | TC_226@1.1.1 | key ARC_346 and level r3: only the row of ARC_346, at r3 | approved |
+| SR_119@1.1.1 | TC_227@1.1.1 | key ARC_346 and level r5: no row, at r5 | approved |
+| SR_119@1.1.1 | TC_228@1.1.1 | negative case: a key the baseline holds at no level, and no level: refused with the reason that the baseline holds no requirement of that key | approved |
 
 ## Test implementation
 
@@ -327,6 +329,10 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_112@1.1.1 | TC_213@2.1.1 | Test_Import_RefusedWithTheReason | reporter/routers/import_test.go |
 | SR_118@1.1.1 | TC_223@1.1.1 | Test_Import_TheFilterValuesOfARelease | reporter/routers/import_test.go |
 | SR_118@1.1.1 | TC_224@1.1.1 | Test_Import_TheFilterValuesOfNoRelease | reporter/routers/import_test.go |
+| SR_119@1.1.1 | TC_225@1.1.1 | Test_GetRequirements_KeyWithoutLevel | reporter/routers/key_test.go |
+| SR_119@1.1.1 | TC_226@1.1.1 | Test_GetRequirements_KeyAtItsLevel | reporter/routers/key_test.go |
+| SR_119@1.1.1 | TC_227@1.1.1 | Test_GetRequirements_KeyAtAnotherLevel | reporter/routers/key_test.go |
+| SR_119@1.1.1 | TC_228@1.1.1 | Test_GetRequirements_KeyHeldNowhere | reporter/routers/key_test.go |
 | SR_63@2.1.1 | TC_120@3.1.1 | Test_TheGuardRefusesAColumnTheHeadDoesNotHave | reporter/routers/level_test.go |
 | SR_24@1.2.1 | TC_39@1.1.1 | Test_StatesNarrowOnFeatureAndPriority | reporter/routers/maturity_test.go |
 | SR_24@1.2.1 | TC_40@1.1.1 | Test_StatesNarrowOnFeatureAndPriority | reporter/routers/maturity_test.go |
@@ -354,6 +360,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_58@2.1.1 | TC_110@1.2.1 | Test_EveryRouteAnswersTheSameFromSqlite | reporter/routers/sqlite_test.go |
 | SR_117@1.1.1 | TC_219@1.1.1 | Test_TheSummaryRowIsTheTotalOfEachColumn | reporter/routers/summary_test.go |
 | SR_52@3.1.1 | TC_97@1.3.1 | Test_GetRequirements_TheCodeTabIsSortedByName | reporter/routers/unimplemented_test.go |
+| SR_1@4.1.1 | TC_4@1.4.1 | Test_GetRequirements_TheCodeTabHasTheRowsOfItsColumn | reporter/routers/unimplemented_test.go |
 | SR_63@2.1.1 | TC_119@3.1.1 | Test_RefuseAnUnknownKey | reporter/routers/unknownkeys_test.go |
 | SR_48@1.2.1 | TC_87@1.1.1 | Test_GetVersion | reporter/routers/version_test.go |
 | SR_50@2.1.1 | TC_202@1.1.1 | Test_AnEmptyStampIsAnsweredAsUnknown | reporter/routers/version_test.go |
@@ -437,6 +444,10 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_112@1.1.1 | TC_213@2.1.1 | Test_Import_RefusedWithTheReason | passed |
 | SR_118@1.1.1 | TC_223@1.1.1 | Test_Import_TheFilterValuesOfARelease | passed |
 | SR_118@1.1.1 | TC_224@1.1.1 | Test_Import_TheFilterValuesOfNoRelease | passed |
+| SR_119@1.1.1 | TC_225@1.1.1 | Test_GetRequirements_KeyWithoutLevel | passed |
+| SR_119@1.1.1 | TC_226@1.1.1 | Test_GetRequirements_KeyAtItsLevel | passed |
+| SR_119@1.1.1 | TC_227@1.1.1 | Test_GetRequirements_KeyAtAnotherLevel | passed |
+| SR_119@1.1.1 | TC_228@1.1.1 | Test_GetRequirements_KeyHeldNowhere | passed |
 | SR_63@2.1.1 | TC_120@3.1.1 | Test_TheGuardRefusesAColumnTheHeadDoesNotHave | passed |
 | SR_24@1.2.1 | TC_39@1.1.1 | Test_StatesNarrowOnFeatureAndPriority | passed |
 | SR_24@1.2.1 | TC_40@1.1.1 | Test_StatesNarrowOnFeatureAndPriority | passed |
@@ -464,6 +475,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_58@2.1.1 | TC_110@1.2.1 | Test_EveryRouteAnswersTheSameFromSqlite | passed |
 | SR_117@1.1.1 | TC_219@1.1.1 | Test_TheSummaryRowIsTheTotalOfEachColumn | passed |
 | SR_52@3.1.1 | TC_97@1.3.1 | Test_GetRequirements_TheCodeTabIsSortedByName | passed |
+| SR_1@4.1.1 | TC_4@1.4.1 | Test_GetRequirements_TheCodeTabHasTheRowsOfItsColumn | passed |
 | SR_63@2.1.1 | TC_119@3.1.1 | Test_RefuseAnUnknownKey | passed |
 | SR_48@1.2.1 | TC_87@1.1.1 | Test_GetVersion | passed |
 | SR_50@2.1.1 | TC_202@1.1.1 | Test_AnEmptyStampIsAnsweredAsUnknown | passed |
@@ -627,3 +639,4 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | 1.1.1 | 2026-12-15 | P051.0 | #252 | testreport 43c5439 |
 | 2.1.1 | 2026-12-16 | P051.1 | #286 | testreport 5495d6f |
 | 3.1.1 | 2026-12-19 | P0511.0 | #336 | testreport 0a6ca7c |
+| 4.1.1 | 2026-12-21 | P052.0 | #380 | testreport f7d0f1c |

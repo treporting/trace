@@ -18,8 +18,8 @@ licence and its PURL. It is written by the tool sbom (TOOL_21) and not edited by
 
 | Baseline of | Tag |
 |---|---|
-| tools | T051.5 |
-| the repo above | T051 |
+| tools | T052.0 |
+| the repo above | T052 |
 
 ## Packages
 
@@ -27,7 +27,7 @@ licence and its PURL. It is written by the tool sbom (TOOL_21) and not edited by
 
 | PURL | Name | Version | Licence |
 |---|---|---|---|
-| pkg:github/treporting/trace@P0511.0 | trace | P0511.0 | Apache-2.0 |
+| pkg:github/treporting/trace@P052.0 | trace | P052.0 | Apache-2.0 |
 | pkg:golang/github.com/Azure/go-ntlmssp@v0.0.0-20221128193559-754e69321358 | github.com/Azure/go-ntlmssp | v0.0.0-20221128193559-754e69321358 | MIT |
 | pkg:golang/github.com/andybalholm/brotli@v1.1.0 | github.com/andybalholm/brotli | v1.1.0 | MIT |
 | pkg:golang/github.com/geldata/gel-go@v1.4.3 | github.com/geldata/gel-go | v1.4.3 | Apache-2.0 |
@@ -206,3 +206,4 @@ licence and its PURL. It is written by the tool sbom (TOOL_21) and not edited by
 | 3.1.1 | 2026-12-15 | P051.0 | #252 | sbom 43c5439 |
 | 4.1.1 | 2026-12-16 | P051.1 | #286 | sbom 5495d6f |
 | 5.1.1 | 2026-12-19 | P0511.0 | #336 | sbom 0a6ca7c |
+| 6.1.1 | 2026-12-21 | P052.0 | #380 | sbom f7d0f1c |
