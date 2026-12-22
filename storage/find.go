@@ -22,7 +22,7 @@ filter .organization = <str>$0 and .name = <str>$1`
 filter .organization = <str>$0 and .name = <str>$1`
 
 	//	with the releases a library is delivered into, by their names
-	findBaseline = `select Baseline {id, start_at, end_at, childOf: {name, category}}
+	findBaseline = `select Baseline {id, start_at, end_at, releases := .<parentOf[is Baseline] {name, category}}
 filter .organization = <str>$0 and .project = <str>$1 and .name = <str>$2 and .category = <str>$3`
 
 	findComponent = `select Component {id}
@@ -92,7 +92,7 @@ func (s *Storage) FindSystem(system *EdgedbSystem) (bool, error) {
 // @implements SR_56@1.1.1
 func (s *Storage) FindBaseline(baseline *EdgedbBaseline) (bool, error) {
 
-	var all []EdgedbBaseline
+	var all []baselineFound
 	if err := s.client.Query(s.ctx, findBaseline, &all,
 		baseline.Organization, baseline.Project, baseline.Name, baseline.Category); err != nil {
 		return false, fmt.Errorf("baseline %s: %w", baseline.Name, err)
@@ -102,10 +102,69 @@ func (s *Storage) FindBaseline(baseline *EdgedbBaseline) (bool, error) {
 		return false, nil
 	case 1:
 		baseline.ID, baseline.StartAt, baseline.EndAt = all[0].ID, all[0].StartAt, all[0].EndAt
-		baseline.ChildOf = all[0].ChildOf
+		baseline.ChildOf = all[0].releases()
 		return true, nil
 	}
 	return false, fmt.Errorf("baseline %s: %d of it", baseline.Name, len(all))
+}
+
+// baselineFound is a baseline as a find reads it from gel, with the releases
+// a library is delivered into
+//
+//	The releases are read backwards over their parentOf, the link every
+//	write sets; childOf is written beside it only with the back references
+//	on. And into a type of its own: the gel client decodes a link into a
+//	slice of structs only, and EdgedbBaseline.ChildOf is a slice of pointers,
+//	so a link read straight into it is refused - "expected
+//	storage.EdgedbBaseline.childOf to be a Struct got ptr".
+type baselineFound struct {
+	ID       geltypes.UUID  `gel:"id"`
+	StartAt  string         `gel:"start_at"`
+	EndAt    string         `gel:"end_at"`
+	Releases []baselineName `gel:"releases"`
+}
+
+// baselineName is a release a library is delivered into, by its name
+type baselineName struct {
+	Name     string `gel:"name"`
+	Category string `gel:"category"`
+}
+
+// releases is the releases of a baseline found, the way EdgedbBaseline.ChildOf
+// holds them
+func (b baselineFound) releases() []*EdgedbBaseline {
+
+	var releases []*EdgedbBaseline
+	for _, each := range b.Releases {
+		releases = append(releases, &EdgedbBaseline{Name: each.Name, Category: each.Category})
+	}
+	return releases
+}
+
+// findReleases reads the releases each of the baselines found is delivered
+// into, and hands them in their ChildOf
+func (s *Storage) findReleases(baselines []EdgedbBaseline) error {
+
+	if len(baselines) == 0 {
+		return nil
+	}
+	ids := make([]geltypes.UUID, len(baselines))
+	for i := range baselines {
+		ids[i] = baselines[i].ID
+	}
+	var found []baselineFound
+	if err := s.client.Query(s.ctx, `select Baseline {id, releases := .<parentOf[is Baseline] {name, category}}
+filter .id in array_unpack(<array<uuid>>$0)`, &found, ids); err != nil {
+		return fmt.Errorf("releases of the baselines: %w", err)
+	}
+	of := map[geltypes.UUID][]*EdgedbBaseline{}
+	for _, each := range found {
+		of[each.ID] = each.releases()
+	}
+	for i := range baselines {
+		baselines[i].ChildOf = of[baselines[i].ID]
+	}
+	return nil
 }
 
 // FindComponent sets the id of a component or unit written before into the
@@ -201,10 +260,6 @@ func (s *Storage) Find(kind string, narrowing Narrowing, all any) error {
 		return err
 	}
 	query := "select " + k.Gel + " { id, " + shapeOfType[k.Gel] + " }"
-	if k.Gel == "Baseline" {
-		//	and the releases a library is delivered into
-		query = "select " + k.Gel + " { id, " + shapeOfType[k.Gel] + ", childOf: {name, category} }"
-	}
 	args := map[string]interface{}{}
 	for i, condition := range conditions {
 		name := fmt.Sprintf("n%d", i)
@@ -227,6 +282,10 @@ func (s *Storage) Find(kind string, narrowing Narrowing, all any) error {
 	}
 	if err != nil {
 		return fmt.Errorf("%s: %w", kind, err)
+	}
+	if baselines, ok := all.(*[]EdgedbBaseline); ok {
+		//	and the releases a library is delivered into
+		return s.findReleases(*baselines)
 	}
 	return nil
 }
