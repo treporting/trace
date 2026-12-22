@@ -1421,6 +1421,39 @@ func WriteImportLinksRequirementCode(c *fiber.Ctx) error {
 	return linked(c, "requirement-code")
 }
 
+// swagger:operation Put /import/links/objectcode-sourcecode import writeImportLinksObjectCodeSourceCode
+// Link each piece of object code to the source code it is built from, as an extractor links them in the storage.
+// ---
+// parameters:
+//   - name: objects
+//     in: body
+//     description: the pairs, each a piece of object code as from and the source code it is built from as to, by their ids
+//     required: true
+//     schema:
+//     type: array
+//     items:
+//     type: object
+//
+// responses:
+//
+//	'200':
+//	  description: how many links were written
+//	  schema:
+//	    type: object
+//	'422':
+//	  description: a kind, a key or information it cannot take, with the reason
+//	  schema:
+//	    type: string
+//	'503':
+//	  description: the storage cannot be written, or the reporter keeps its data in memory or in a file
+//	  schema:
+//	    type: string
+//
+// @implements SR_112@1.1.1
+func WriteImportLinksObjectCodeSourceCode(c *fiber.Ctx) error {
+	return linked(c, "objectcode-sourcecode")
+}
+
 // swagger:operation Put /import/links/hazard-hazard import writeImportLinksHazardHazard
 // Link each hazard to a hazard, as an extractor links them in the storage.
 // ---

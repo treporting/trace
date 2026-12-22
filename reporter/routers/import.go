@@ -66,6 +66,7 @@ func RouteImport(router fiber.Router) {
 	router.Put("/api/v1/import/links/testprocedure-testcase", WriteImportLinksTestprocedureTestcase)
 	router.Put("/api/v1/import/links/testcase-testresult", WriteImportLinksTestcaseTestresult)
 	router.Put("/api/v1/import/links/requirement-code", WriteImportLinksRequirementCode)
+	router.Put("/api/v1/import/links/objectcode-sourcecode", WriteImportLinksObjectCodeSourceCode)
 	router.Put("/api/v1/import/links/hazard-hazard", WriteImportLinksHazardHazard)
 	router.Put("/api/v1/import/links/hazard-requirement", WriteImportLinksHazardRequirement)
 	router.Delete("/api/v1/import/projects", DeleteImportProjects)

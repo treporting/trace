@@ -48,7 +48,7 @@ type NamedColumn struct {
 //	the question is better than letting the answer sit inside the other uses
 //	of HeaderASPICE.
 //
-// @implements SR_48@2.1.1
+// @implements SR_48@3.1.1
 var DefaultHeader = HeaderASPICE
 
 // HeaderASPICE is the head of a project that follows ASPICE.
@@ -417,7 +417,7 @@ type Process struct {
 //	process has no column for is a level that process does not have: the
 //	trace walks through it, and no column shows it.
 //
-// @implements SR_33@1.1.1, SR_35@1.1.1, SR_48@2.1.1
+// @implements SR_33@1.1.1, SR_35@1.1.1, SR_48@3.1.1
 var Processes = []Process{
 	{Name: "automotive", Header: HeaderASPICE},
 	{Name: "airborne", Header: HeaderAirborne},
@@ -437,7 +437,7 @@ var Processes = []Process{
 //	and the object code, and a test procedure, a test case and a test result
 //	at each of the six test levels.
 //
-// @implements SR_48@2.1.1
+// @implements SR_48@3.1.1
 func LongestChain(process string) ([]string, error) {
 
 	header := DefaultHeader

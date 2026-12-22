@@ -215,6 +215,9 @@ var LinkKinds = map[string]func(Import, Link) error{
 	"requirement-code": func(s Import, l Link) error {
 		return s.InsertLinkRequirementCode(EdgedbRequirement{ID: l.From.ID}, EdgedbCode{ID: l.To.ID})
 	},
+	"objectcode-sourcecode": func(s Import, l Link) error {
+		return s.InsertLinkObjectCodeSourceCode(EdgedbCode{ID: l.From.ID}, EdgedbCode{ID: l.To.ID})
+	},
 	"hazard-hazard": func(s Import, l Link) error {
 		return s.InsertLinkHazardHazard(EdgedbHazard{ID: l.From.ID}, EdgedbHazard{ID: l.To.ID})
 	},

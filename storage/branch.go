@@ -449,7 +449,7 @@ func (b Branch) Hierarchy() ([]Organization, error) {
 //	branch written until 2026-10-14. Filling it is what makes a head a
 //	project's own.
 //
-// @implements SR_36@1.1.1
+// @implements SR_36@1.3.1
 func (b Branch) Header(organization, rproject string) ([]EdgedbHeader, error) {
 
 	if b.storage == nil || b.storage.client == nil {

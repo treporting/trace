@@ -14,7 +14,7 @@ import (
 //	procedure, a test case and a test result at each of the six test levels -
 //	and the two of risk.
 //
-// @implements TC_52@2.1.1
+// @implements TC_52@2.2.1
 func Test_WithoutAProcessTheChainIsASPICEs(t *testing.T) {
 
 	chain, err := LongestChain("")
@@ -42,7 +42,7 @@ func Test_WithoutAProcessTheChainIsASPICEs(t *testing.T) {
 //	Every model: its own levels - a model without SYS.3 has none in its chain -
 //	and a test procedure beside the test case at each of its test levels.
 //
-// @implements TC_53@1.2.1
+// @implements TC_53@2.1.1
 func Test_AProcessChainHasALevelForSourceAndObjectCode(t *testing.T) {
 
 	for _, process := range Processes {

@@ -56,6 +56,7 @@ type Import interface {
 	InsertLinkTestprocedureTestcase(procedure, testcase EdgedbTest) error
 	InsertLinkTestcaseTestresult(test EdgedbTest, result EdgedbTestresult) error
 	InsertLinkRequirementCode(requirement EdgedbRequirement, code EdgedbCode) error
+	InsertLinkObjectCodeSourceCode(object, source EdgedbCode) error
 	InsertLinkHazardHazard(hazard, measure EdgedbHazard) error
 	InsertLinkHazardRequirement(measure EdgedbHazard, requirement EdgedbRequirement) error
 

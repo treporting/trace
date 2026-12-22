@@ -386,6 +386,10 @@ func (r *Reporter) InsertLinkRequirementCode(requirement storage.EdgedbRequireme
 	return r.link("requirement-code", requirement.ID, code.ID)
 }
 
+func (r *Reporter) InsertLinkObjectCodeSourceCode(object, source storage.EdgedbCode) error {
+	return r.link("objectcode-sourcecode", object.ID, source.ID)
+}
+
 func (r *Reporter) InsertLinkHazardHazard(hazard, measure storage.EdgedbHazard) error {
 	return r.link("hazard-hazard", hazard.ID, measure.ID)
 }

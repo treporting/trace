@@ -236,6 +236,10 @@ var (
 	linkRequirementImplementedBy = linkStatement("Requirement", "implementedBy", "Code")
 	linkCodeImplements           = linkStatement("Code", "implements", "Requirement")
 
+	//	object code to the source code it is built from, since 2026-12-22
+	linkCodeBuiltFrom = linkStatement("Code", "builtFrom", "Code")
+	linkCodeBuiltInto = linkStatement("Code", "builtInto", "Code")
+
 	linkHazardParentOf = linkStatement("Hazard", "parentOf", "Hazard")
 	linkHazardControls = linkStatement("Hazard", "controls", "Requirement")
 
@@ -327,6 +331,17 @@ func (s *Storage) InsertLinkRequirementCode(req EdgedbRequirement, code EdgedbCo
 		return err
 	}
 	return s.back("Code.implements", linkCodeImplements, code.ID, req.ID)
+}
+
+// InsertLinkObjectCodeSourceCode writes object code to the source code it is
+// built from, and the source code back to it where back references are
+// written.
+func (s *Storage) InsertLinkObjectCodeSourceCode(object, source EdgedbCode) error {
+
+	if err := s.link("Code.builtFrom", linkCodeBuiltFrom, object.ID, source.ID); err != nil {
+		return err
+	}
+	return s.back("Code.builtInto", linkCodeBuiltInto, source.ID, object.ID)
 }
 
 // InsertLinkHazardHazard writes a hazard to one of its measures.

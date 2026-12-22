@@ -248,5 +248,6 @@ func (s *Store) ReadScopedOf(scope storage.ReadScope, types storage.ReadTypes) (
 	data.Normatives = list[storage.EdgedbNormative](l, tableNormative)
 	data.Codes = list[storage.EdgedbCode](l, tableCode)
 	storage.ThroughProcedures(data.Requirements, data.Testcases)
+	storage.ThroughSourceCode(data.Codes)
 	return data, nil
 }

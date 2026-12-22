@@ -378,10 +378,10 @@ module default {
 		#	sc1, oc1 - the key of the column
 		required property level: std::str;
 		#
-		#	the coverage of object code by the tests at its level, as the
-		#	object code report gives it: called or not called, or 7/15;
-		#	empty for source code, and the default fills a branch written
-		#	before it
+		#	the coverage by the tests at the level it was measured at, both
+		#	kinds in one text: called; 7/15. The object code report measures
+		#	on the source code, so it stands there; the default fills a
+		#	branch written before it
 		required coverage: str { default := ''; };
 		required property feature: std::str;
 		required property mfeature: std::str;
@@ -399,14 +399,27 @@ module default {
 		required property msafety: std::str;
 		#
 		#	the requirements this code implements, the back of
-		#	Requirement.implementedBy
+		#	Requirement.implementedBy - source code only: object code reaches
+		#	them through the source code it is built from
 		multi link implements: default::Requirement {
 			on target delete allow;
 			on source delete allow;
 		};
 		#
-		#	the level too: one function of a build output is a piece of
-		#	object code at oc1 and one at oc2, of the same module and key
+		#	object code to the source code it is built from, and back: one
+		#	piece of source code to one piece of object code per build output
+		#	(attributes.md 25.1.1)
+		multi link builtFrom: default::Code {
+			on target delete allow;
+			on source delete allow;
+		};
+		multi link builtInto: default::Code {
+			on target delete allow;
+			on source delete allow;
+		};
+		#
+		#	the level too: a function of a build output is a piece of object
+		#	code of the same module and key as the source code of its file
 		constraint std::exclusive on ((.organization, .project, .system, .module_id, .release, .library, .revision, .object_id, .version, .level));
 		#
 		index on ((.organization, .project, .release, .library));

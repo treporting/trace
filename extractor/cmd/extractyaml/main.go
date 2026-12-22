@@ -1708,6 +1708,13 @@ func (e *extractor) writeBaseline(storage storages.Import, current *label,
 				}
 			}
 		}
+		//	the coverage the object code report gives, on the source code it
+		//	was measured on
+		if current.report != nil {
+			for _, piece := range pieces {
+				piece.Coverage = coverageOf(*current.report, piece.ObjectKey)
+			}
+		}
 		if err := storage.WriteCodeBatch(pieces); err != nil {
 			return written, fmt.Errorf("code of %s in %s: %w", document.modulePath, current.name, err)
 		}
@@ -1729,7 +1736,7 @@ func (e *extractor) writeBaseline(storage storages.Import, current *label,
 		if err := storage.WriteCodeBatch(objects); err != nil {
 			return written, fmt.Errorf("object code of %s in %s: %w", document.modulePath, current.name, err)
 		}
-		if err := linkObjectCode(storage, objects, of, implemented); err != nil {
+		if err := linkObjectCode(storage, objects, of, pieces); err != nil {
 			return written, err
 		}
 		written.codes += len(objects)

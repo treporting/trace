@@ -28,13 +28,9 @@ type objectFunction struct {
 	statements string // the statements the tests run of all, 7/15
 }
 
-// the levels of object code, by the coverage each measures: oc1 whether the
-// tests call a function, oc2 how many of its statements they run (levels.yaml
-// of specs-and-deploy-process)
-const (
-	levelObjectFunction  = "oc1"
-	levelObjectStatement = "oc2"
-)
+// the level of object code: one for the object code, whatever kinds of
+// coverage are measured (attributes.md 25.1.1, level)
+const levelObjectCode = "oc1"
 
 // objectReportOf reads the object code report, and says whether the content
 // is one: a markdown file whose title is "Object code report"
@@ -109,33 +105,49 @@ func objectReportOf(content []byte) (objectReport, bool) {
 	return report, titled
 }
 
-// coverageAt is the coverage of a function of a build output at a level of
-// object code: called or not called at oc1, the statements run of all at oc2
+// coverageOf is the coverage the report gives for a function of the source
+// code, in one text: whether the tests call it, and the statements they run
+// of all - "called; 7/15". The report measures on the source code, so the
+// coverage is the source code's (attributes.md 25.1.1, coverage); "" where
+// the report does not list the function.
 //
-// @implements SR_48@1.1.1
-func coverageAt(level string, function objectFunction) string {
+//	The first row of the function: its tests ran on its source code, so
+//	every build output that holds it says the same.
+//
+// @implements SR_48@2.1.1
+func coverageOf(report objectReport, key string) string {
 
-	if level == levelObjectStatement {
-		return function.statements
+	for _, function := range report.functions {
+		if function.key != key {
+			continue
+		}
+		called := "not called"
+		if function.called {
+			called = "called"
+		}
+		if function.statements == "" {
+			return called
+		}
+		return called + "; " + function.statements
 	}
-	if function.called {
-		return "called"
-	}
-	return "not called"
+	return ""
 }
 
 // objectCodeOf is the object code of the pieces of source code of a file: per
-// piece, per build output the report has it in, a piece at each level of
-// object code the head reads - its module the build output, its key that of
-// the piece, the hash of its code there its digest, its status its change
-// against the label before. Project, system, library, component and what it
-// carries it takes from the piece of source code, whose requirements it
-// implements.
+// piece, per build output the report has it in, one piece at the level of
+// object code where the head reads it - its module the build output, its key
+// that of the piece, the hash of its code there its digest, its status its
+// change against the label before. Project, system, library, component and
+// what it carries it takes from the piece of source code it is built from;
+// it implements nothing itself and has no coverage of its own.
 //
-// @implements SR_47@2.1.1, SR_48@1.1.1
+// @implements SR_47@3.1.1
 func (e *extractor) objectCodeOf(report objectReport, pieces []*storages.EdgedbCode, reads map[string]bool,
 	before map[string]string) (objects []*storages.EdgedbCode, of []int) {
 
+	if !reads[levelObjectCode] {
+		return nil, nil
+	}
 	byKey := map[string][]objectFunction{}
 	for _, function := range report.functions {
 		if function.inOutput {
@@ -144,36 +156,30 @@ func (e *extractor) objectCodeOf(report objectReport, pieces []*storages.EdgedbC
 	}
 	for i, piece := range pieces {
 		for _, function := range byKey[piece.ObjectKey] {
-			for _, level := range []string{levelObjectFunction, levelObjectStatement} {
-				if !reads[level] {
-					continue
-				}
-				object := *piece
-				object.ModuleID, object.Revision, object.Level = function.output, report.commit, level
-				object.ObjectText, object.Digest = function.symbol, function.hash
-				object.Coverage = coverageAt(level, function)
-				object.Implements = nil
-				object.MStatus = changeOf(before, storages.CodeIdentity(object), object.Digest)
-				objects = append(objects, &object)
-				of = append(of, i)
-			}
+			object := *piece
+			object.ModuleID, object.Revision, object.Level = function.output, report.commit, levelObjectCode
+			object.ObjectText, object.Digest = function.symbol, function.hash
+			object.Coverage = ""
+			object.Implements, object.BuiltFrom, object.BuiltInto = nil, nil, nil
+			object.MStatus = changeOf(before, storages.CodeIdentity(object), object.Digest)
+			objects = append(objects, &object)
+			of = append(of, i)
 		}
 	}
 	return objects, of
 }
 
-// linkObjectCode links each piece of object code to the requirements its
-// piece of source code implements, of[i] the one of objects[i]
+// linkObjectCode links each piece of object code to the piece of source code
+// it is built from, of[i] the one of objects[i], and not to the requirements
+// that source code implements
 //
-// @implements SR_49@1.1.1
+// @implements SR_49@2.1.1
 func linkObjectCode(storage storages.Import, objects []*storages.EdgedbCode, of []int,
-	implemented [][]*storages.EdgedbRequirement) error {
+	pieces []*storages.EdgedbCode) error {
 
 	for i, object := range objects {
-		for _, requirement := range implemented[of[i]] {
-			if err := storage.InsertLinkRequirementCode(*requirement, *object); err != nil {
-				return err
-			}
+		if err := storage.InsertLinkObjectCodeSourceCode(*object, *pieces[of[i]]); err != nil {
+			return err
 		}
 	}
 	return nil

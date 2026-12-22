@@ -58,7 +58,7 @@ func treeForRows() *EdgedbRequirement {
 
 // the tree comes out as rows, one per requirement the header names
 //
-// @implements TC_1@1.1.2, TC_11@1.1.1
+// @implements TC_1@1.2.1, TC_11@1.1.1
 func Test_PrintRequirement_WalksTheTree(t *testing.T) {
 
 	filterTrace := filterForTests(t)

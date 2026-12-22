@@ -279,7 +279,7 @@ func Test_ALinkWrittenTwiceIsKeptOnce(t *testing.T) {
 // of that head, in its order - also where a column was put into the head
 // after it was written, so that the ids no longer follow the order
 //
-// @implements TC_33@1.1.1
+// @implements TC_33@1.2.1
 func Test_TheHeadIsAnsweredInItsOrder(t *testing.T) {
 
 	store, err := Open(sqlite.Open(filepath.Join(t.TempDir(), "trace.db")), false)

@@ -484,6 +484,14 @@ func (s *Storage) readScoped(scope ReadScope, types ReadTypes,
 	for i := range codes {
 		codeByID[codes[i].ID] = &codes[i]
 	}
+	//	object code to the source code it is built from, both ends code
+	var builtFrom map[geltypes.UUID][]geltypes.UUID
+	if types.has(TypeCode) {
+		if builtFrom, err = s.linkTable("builtFrom links",
+			"select Code { id, targets := .builtFrom { id } }"+scope.where(TypeCode)); err != nil {
+			return data, err
+		}
+	}
 	if types.has(TypeRequirement) {
 		if parentOf, err = s.linkTable("parentOf links",
 			"select Requirement { id, targets := .parentOf { id } }"+whereRequirement); err != nil {
@@ -531,6 +539,15 @@ func (s *Storage) readScoped(scope ReadScope, types ReadTypes,
 		sortTestcases(requirement.TestedBy)
 		sortCodes(requirement.ImplementedBy)
 	}
+	for _, object := range data.Codes {
+		for _, id := range builtFrom[object.ID] {
+			if found, there := codeByID[id]; there {
+				object.BuiltFrom = append(object.BuiltFrom, found)
+				found.BuiltInto = append(found.BuiltInto, object)
+			}
+		}
+	}
+	ThroughSourceCode(data.Codes)
 	for _, testcase := range data.Testcases {
 		for _, id := range resultOf[testcase.ID] {
 			if found, there := testresultByID[id]; there {

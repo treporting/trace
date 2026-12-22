@@ -656,7 +656,8 @@ func tests(ctx context.Context, r *reporter, in testsInput) (answer, error) {
 
 // codeKinds are the kinds of code the code tab switches between, and the
 // column of each - viewer-trace's codeKinds in tabs.js. SC since
-// 2026-11-11, OC since 2026-12-19; sc2 and oc2 take their places here later.
+// 2026-11-11, OC since 2026-12-19: one level per kind of code, the kinds of
+// coverage are no levels of their own (attributes.md 25.1.1).
 var codeKinds = map[string]string{"SC": "sc1", "OC": "oc1"}
 
 // code answers the code tab: the routes of the requirements tab, asked at

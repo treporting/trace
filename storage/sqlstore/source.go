@@ -265,7 +265,7 @@ func (s Source) ScopedReduced(scope storage.FilterTrace, types storage.ReadTypes
 //	head in its order, so the two agreed, and a column put into a stored
 //	head afterwards - oc1 after sc1 - came back last.
 //
-// @implements SR_36@1.2.1
+// @implements SR_36@1.3.1
 func (s Source) Header(organization, rproject string) ([]storage.EdgedbHeader, error) {
 
 	stored, err := s.Store.ReadHeader(organization, rproject)

@@ -11,7 +11,7 @@ import (
 //	its tests - one row however many ways lead down to it, and a requirement
 //	reached by two of them counted once.
 //
-// @implements TC_60@1.1.2
+// @implements TC_60@2.1.1
 func Test_ARowOfTheCodeTabIsAFunctionAndItsChain(t *testing.T) {
 
 	code := &EdgedbCode{ObjectKey: "SC 1", Level: "sc1", MStatus: ChangeChanged}
@@ -151,10 +151,11 @@ func Test_CodeInUnit_OwnFileOrTheDesignsModule(t *testing.T) {
 // a row of the code tab carries the function on both levels of code
 //
 //	Asked at the source code or at the object code, the row of a function
-//	built into both holds both cells, each of the release and library of the
-//	row; the object code of another library under the same key stays out.
+//	built into both holds both cells, the object code built from the source
+//	code; the object code of another library under the same key, built from
+//	nothing in the row, stays out.
 //
-// @implements TC_71@1.1.1, TC_72@1.1.1
+// @implements TC_71@1.2.1, TC_72@1.2.1
 func Test_ARowOfTheCodeTabCarriesBothLevelsOfCode(t *testing.T) {
 
 	of := func(key, level, library, state string) *EdgedbCode {
@@ -162,8 +163,9 @@ func Test_ARowOfTheCodeTabCarriesBothLevelsOfCode(t *testing.T) {
 			MStatus: state}
 	}
 	sourceBoth, objectBoth := of("a.go@Both", "sc1", "R1.0", ChangeChanged), of("a.go@Both", "oc1", "R1.0", ChangeNew)
+	objectBoth.BuiltFrom, sourceBoth.BuiltInto = []*EdgedbCode{sourceBoth}, []*EdgedbCode{objectBoth}
 	sourceAlone := of("a.go@Alone", "sc1", "R1.0", ChangeUnchanged)
-	//	the same key, built in another library
+	//	the same key in another library, not built from it
 	objectElsewhere := of("a.go@Alone", "oc1", "R1.1", ChangeNew)
 	inScope := []*EdgedbCode{sourceBoth, objectBoth, sourceAlone, objectElsewhere}
 
