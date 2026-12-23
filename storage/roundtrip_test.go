@@ -191,6 +191,35 @@ func writeAll(t *testing.T, gel *storage.Storage, data *storage.SyntheticDataMod
 	if err := gel.WriteTestresultBatch(testresults); err != nil {
 		t.Fatalf("WriteTestresultBatch: %v", err)
 	}
+
+	//	the links of the tests, between the objects written above
+	//
+	//	A requirement to the tests that verify it, a test procedure to the test
+	//	cases it carries out, and a test to its results: what an import with
+	//	extractyaml writes. Without them a branch holds tests and results that
+	//	nothing reaches.
+	for _, requirement := range requirements {
+		for _, test := range requirement.TestedBy {
+			if err := gel.InsertLinkRequirementTestcase(*requirement, *test); err != nil {
+				t.Fatalf("InsertLinkRequirementTestcase: %v", err)
+			}
+		}
+	}
+	for _, test := range testcases {
+		for _, implemented := range test.Implements {
+			if !seenTestcase[implemented] {
+				continue
+			}
+			if err := gel.InsertLinkTestprocedureTestcase(*test, *implemented); err != nil {
+				t.Fatalf("InsertLinkTestprocedureTestcase: %v", err)
+			}
+		}
+		for _, testresult := range test.ResultOf {
+			if err := gel.InsertLinkTestcaseTestresult(*test, *testresult); err != nil {
+				t.Fatalf("InsertLinkTestcaseTestresult: %v", err)
+			}
+		}
+	}
 	if err := gel.WriteComponentBatch(data.Components); err != nil {
 		t.Fatalf("WriteComponentBatch: %v", err)
 	}
