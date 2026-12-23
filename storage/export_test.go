@@ -19,6 +19,7 @@ var (
 	ColumnKey                   = columnKey
 	HeaderOf                    = headerOf
 	RenderedRows                = renderedRows
+	CloneTree                   = cloneTree
 )
 
 // a row as text. fmt prints a map in key order, so this is stable.
