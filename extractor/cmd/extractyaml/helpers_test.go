@@ -195,6 +195,18 @@ func reportOf(outputs map[string][]string) []byte {
 	return []byte(b.String())
 }
 
+// coverageReportFor is a coverage report of the Go functions of its rows,
+// with the row Total and the table of the change history around them
+func coverageReportFor(rows ...string) []byte {
+
+	return []byte("# Coverage report\n\nEach function of the source code of the subsystem, per language.\n\n" +
+		"## Build\n\n- Label: T046.0\n- Commit: c0ffee1\n- Date: 2026-12-16\n\n" +
+		"## Go\n\n| Function | Called by tests | Statements |\n|---|---|---|\n" + strings.Join(rows, "\n") +
+		"\n| Total | 1/2 | 7/18 |\n\n" +
+		"## Change history\n\n| Version | Date | Change | Reason | By |\n|---|---|---|---|---|\n" +
+		"| 1.1.1 | 2026-12-16 | T046.0 | #1 | objectcode |\n")
+}
+
 // the configuration of the runs with object code in the head of tools: oc1,
 // the one level of it the storage holds
 func withObjectCode(file string) string {

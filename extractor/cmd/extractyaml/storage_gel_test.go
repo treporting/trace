@@ -70,14 +70,15 @@ func Test_Storage_GelAndSqliteKeepTheSame(t *testing.T) {
 }
 
 // The object code in gel as in sqlite: built from its source code, under the
-// requirement of its source code as the read derives it, the coverage on the
-// source code. The schema of the branch is the one of default.gel, with
+// requirement of its source code as the read derives it, its coverage out of
+// the object code report, that of the source code out of the coverage
+// report. The schema of the branch is the one of default.gel, with
 // builtFrom and builtInto.
 //
 //	go test -tags integration,roundtrip . -run Test_Storage_ObjectCodeInGelAsInSqlite -v \
 //	  -gel-options <instance.json> -gel-branch extract-test
 //
-// @implements TC_71@2.1.1
+// @implements TC_71@2.1.2
 func Test_Storage_ObjectCodeInGelAsInSqlite(t *testing.T) {
 
 	if *gelOptions == "" || *gelBranch == "" {
@@ -89,10 +90,12 @@ func Test_Storage_ObjectCodeInGelAsInSqlite(t *testing.T) {
 			"| check/check.go@Check | main.Check | yes | 11111111 | yes | 7/15 |",
 			"| check/check.go@Helper | main.Helper | yes | 22222222 | no | 0/3 |",
 		}})}
+	coverage := process.Request{Op: "content", Path: "/tag/T046.0/testreports/coverage.md",
+		Content: coverageReportFor("| check/check.go@Check | yes | 7/15 |", "| check/check.go@Helper | no | 0/3 |")}
 	withHead := strings.Replace(withTests, "      - {key: sc1, name: SC}\n",
 		"      - {key: sc1, name: SC}\n      - {key: oc1, name: OC}\n", 1)
 
-	extractRunsInto(t, runsWith(report), withHead, *gelOptions, *gelBranch, true)
+	extractRunsInto(t, runsWith(report, coverage), withHead, *gelOptions, *gelBranch, true)
 	storage := storages.New(false)
 	if err := storage.InitDatabases(*gelOptions, *gelBranch); err != nil {
 		t.Fatal(err)
@@ -100,12 +103,12 @@ func Test_Storage_ObjectCodeInGelAsInSqlite(t *testing.T) {
 	inGel := codeOf(t, storages.NewBranch(storage))
 
 	file := filepath.Join(t.TempDir(), "trace.db")
-	extractRunsInto(t, runsWith(report), withObjectCode(file), "", "", false)
+	extractRunsInto(t, runsWith(report, coverage), withObjectCode(file), "", "", false)
 	inSqlite := codeIn(t, file)
 
 	want := []string{
-		`oc1 check check/check.go@Check "" implements [SR_1] built from [sc1 check/check.go@Check]`,
-		`oc1 check check/check.go@Helper "" implements [] built from [sc1 check/check.go@Helper]`,
+		`oc1 check check/check.go@Check "called; 7/15" implements [SR_1] built from [sc1 check/check.go@Check]`,
+		`oc1 check check/check.go@Helper "not called; 0/3" implements [] built from [sc1 check/check.go@Helper]`,
 		`sc1 - check/check.go@Check "called; 7/15" implements [SR_1] built from []`,
 		`sc1 - check/check.go@Helper "not called; 0/3" implements [] built from []`,
 	}
