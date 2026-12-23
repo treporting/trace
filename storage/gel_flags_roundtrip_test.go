@@ -1,4 +1,4 @@
-//go:build roundtrip
+//go:build integration && roundtrip
 
 package storage
 

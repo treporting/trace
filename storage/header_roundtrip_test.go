@@ -1,11 +1,11 @@
-//go:build roundtrip
+//go:build integration && roundtrip
 
 // Does the trace table's head come back out the way it went in?
 //
-//	Behind the roundtrip tag with the other tests that need a reachable gel
+//	Behind the tags integration and roundtrip with the other tests that need a reachable gel
 //	instance:
 //
-//	  go test -tags roundtrip ./storage/ -run Test_HeaderRoundTrip -v \
+//	  go test -tags integration,roundtrip ./storage/ -run Test_HeaderRoundTrip -v \
 //	    -gel-options "<the options file>" -gel-branch headercheck
 //
 //	It empties the Header table of that branch first. Point it at a branch of

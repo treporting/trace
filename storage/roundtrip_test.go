@@ -1,12 +1,12 @@
-//go:build roundtrip
+//go:build integration && roundtrip
 
 // Does the data come back out the way it went in?
 //
-//	Behind the roundtrip tag, so `go test` never compiles
+//	Behind the tags integration and roundtrip, so `go test` never compiles
 //	it: it needs a reachable gel instance and it writes a branch. Run it with
 //	the options file and the branch to use:
 //
-//	  go test -tags roundtrip ./storage/ -run Test_RoundTrip -v \
+//	  go test -tags integration,roundtrip ./storage/ -run Test_RoundTrip -v \
 //	    -gel-options options.json \
 //	    -gel-branch testdata
 //

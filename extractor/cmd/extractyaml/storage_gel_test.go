@@ -1,12 +1,12 @@
-//go:build roundtrip
+//go:build integration && roundtrip
 
 // The same runs into gel and into sqlite: the same information kept in both.
 //
-//	Behind the roundtrip tag, as the storage's: it needs a reachable gel
+//	Behind the tags integration and roundtrip, as the storage's: it needs a reachable gel
 //	instance and it empties the branch it is given first. Point it at a
 //	branch of its own:
 //
-//	  go test -tags roundtrip . -run Test_Storage_GelAndSqlite -v \
+//	  go test -tags integration,roundtrip . -run Test_Storage_GelAndSqlite -v \
 //	    -gel-options <instance.json> -gel-branch extract-test
 package main
 
@@ -74,7 +74,7 @@ func Test_Storage_GelAndSqliteKeepTheSame(t *testing.T) {
 // source code. The schema of the branch is the one of default.gel, with
 // builtFrom and builtInto.
 //
-//	go test -tags roundtrip . -run Test_Storage_ObjectCodeInGelAsInSqlite -v \
+//	go test -tags integration,roundtrip . -run Test_Storage_ObjectCodeInGelAsInSqlite -v \
 //	  -gel-options <instance.json> -gel-branch extract-test
 //
 // @implements TC_71@2.1.1

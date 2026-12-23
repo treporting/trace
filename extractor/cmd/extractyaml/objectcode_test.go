@@ -1,3 +1,5 @@
+//go:build unit
+
 package main
 
 import (
@@ -19,34 +21,6 @@ import (
 // of the source code the run hands, per build output that holds it, one piece
 // at oc1, built from that function; the coverage the report gives stands on
 // the source code it was measured on.
-
-// reportOf is an object code report of the commit c0ffee1, with a section of
-// each build output given and its rows, and the sections that hold no
-// functions
-func reportOf(outputs map[string][]string) []byte {
-
-	var b strings.Builder
-	b.WriteString("# Object code report\n\nEach function of the source code of each build output.\n\n" +
-		"## Build\n\n- Label: T046.0\n- Commit: c0ffee1\n- Date: 2026-12-16\n")
-	names := slices.Sorted(func(yield func(string) bool) {
-		for name := range outputs {
-			if !yield(name) {
-				return
-			}
-		}
-	})
-	for _, name := range names {
-		b.WriteString("\n## " + name + "\n\n- Binary: " + name + "\n\n" +
-			"| Function | Symbol | In binary | Hash | Called by tests | Statements |\n|---|---|---|---|---|---|\n")
-		for _, row := range outputs[name] {
-			b.WriteString(row + "\n")
-		}
-	}
-	b.WriteString("\n## maturity.js\n\nNo source map: maturity.js.map is not there.\n\n" +
-		"## Change history\n\n| Version | Date | Change | Reason | By |\n|---|---|---|---|---|\n" +
-		"| 1.1.1 | 2026-12-16 | T046.0 | #1 | objectcode |\n")
-	return []byte(b.String())
-}
 
 // sourcePieces is a piece of source code of each key, as writeBaseline hands
 // them on
@@ -214,93 +188,6 @@ func Test_ObjectReportOf_OnlyTheReport(t *testing.T) {
 			t.Errorf("%q is read as an object code report", content)
 		}
 	}
-}
-
-// the configuration of the runs with object code in the head of tools: oc1,
-// the one level of it the storage holds
-func withObjectCode(file string) string {
-	return strings.Replace(sqliteOf(file), "      - {key: sc1, name: SC}\n",
-		"      - {key: sc1, name: SC}\n      - {key: oc1, name: OC}\n", 1)
-}
-
-// runsWith is the two runs, the code of tools with a function that implements
-// nothing, and the requests given after them in the run of tools
-func runsWith(more ...process.Request) []run {
-
-	withHelper := slices.Clone(runs)
-	tools := withHelper[1]
-	tools.requests = nil
-	for _, request := range runs[1].requests {
-		if request.Path == "/tag/T046.0/check/check.go" && request.Op == "content" {
-			request.Content = []byte(annotated("package check\n\n// {at}implements SR_1@1.1.1\nfunc Check() {}\n\n" +
-				"func Helper() {}\n"))
-		}
-		tools.requests = append(tools.requests, request)
-	}
-	tools.requests = append(tools.requests, more...)
-	withHelper[1] = tools
-	return withHelper
-}
-
-// codeIn is codeOf the sqlite file
-func codeIn(t *testing.T, file string) []string {
-
-	t.Helper()
-	store, err := sqlstore.Open(sqlite.Open(file), false)
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() { _ = store.Close() })
-	return codeOf(t, sqlstore.Source{Store: store, Name: "sqlite"})
-}
-
-// codeOf is each piece of code of the baseline T046.0 the source holds, a
-// line each: level, module, key and coverage, the requirements that piece
-// implements as the tree reaches them, and the piece it is built from
-func codeOf(t *testing.T, source storages.Source) []string {
-
-	t.Helper()
-	scope := storages.FilterTrace{Organization: "treporting", RProject: "process & tools", Release: "T046",
-		LProject: "tools", Library: "T046.0"}
-	data, err := source.ScopedReduced(scope, storages.TypeRequirement|storages.TypeCode)
-	if err != nil {
-		t.Fatal(err)
-	}
-	implementing := map[string][]string{}
-	roots, err := source.Tree(scope)
-	if err != nil {
-		t.Fatal(err)
-	}
-	var walk func(*storages.EdgedbRequirement)
-	walk = func(r *storages.EdgedbRequirement) {
-		for _, code := range r.ImplementedBy {
-			at := code.Level + " " + code.ObjectKey
-			if !slices.Contains(implementing[at], r.ObjectKey) {
-				implementing[at] = append(implementing[at], r.ObjectKey)
-			}
-		}
-		for _, child := range r.ParentOf {
-			walk(child)
-		}
-	}
-	for _, root := range roots {
-		walk(root)
-	}
-	var lines []string
-	for _, code := range data.Codes {
-		module := code.ModuleID
-		if code.Level == "sc1" {
-			module = "-"
-		}
-		var from []string
-		for _, source := range code.BuiltFrom {
-			from = append(from, source.Level+" "+source.ObjectKey)
-		}
-		lines = append(lines, fmt.Sprintf("%s %s %s %q implements %v built from %v", code.Level, module,
-			code.ObjectKey, code.Coverage, implementing[code.Level+" "+code.ObjectKey], from))
-	}
-	slices.Sort(lines)
-	return lines
 }
 
 // storedLinksIn is the links of code the file holds, a line each: the level

@@ -1,12 +1,12 @@
-//go:build roundtrip
+//go:build integration && roundtrip
 
 // The same import handed to a reporter with gel and to one with sqlite.
 //
-//	Behind the roundtrip tag, as the storage's: it needs a reachable gel
+//	Behind the tags integration and roundtrip, as the storage's: it needs a reachable gel
 //	instance and it empties the branch it is given first. Point it at a
 //	branch of its own:
 //
-//	  go test -tags roundtrip ./reporter/routers -run Test_Import_Gel -v \
+//	  go test -tags integration,roundtrip ./reporter/routers -run Test_Import_Gel -v \
 //	    -gel-options <instance.json> -gel-branch import-test
 package routers
 
