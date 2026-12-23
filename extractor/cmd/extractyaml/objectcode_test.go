@@ -61,7 +61,8 @@ func objectsOf(t *testing.T, report []byte, pieces []*storages.EdgedbCode, befor
 
 // A function in two build outputs is two pieces of object code, one per build
 // output, each with its build output, the key of its function and the hash of
-// its code there; what it carries is the piece of source code's.
+// its code there; what it carries is the piece of source code's. A bundle is
+// such a build output, its column In bundle.
 //
 // @implements TC_66@2.1.2
 func Test_ObjectCodeOf_PerBuildOutputAndLevel(t *testing.T) {
@@ -75,6 +76,16 @@ func Test_ObjectCodeOf_PerBuildOutputAndLevel(t *testing.T) {
 		`oc1 check check/check.go@Check 11111111 new "called; 7/15"`,
 		`oc1 report check/check.go@Check 22222222 new "called; 7/15"`,
 	}
+	if !slices.Equal(got, want) {
+		t.Errorf("the object code is\n%s\nwanted\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
+	}
+
+	bundles := reportOf(map[string][]string{
+		"maturity.js": {"| check/check.go@Check | c | yes | 33333333 | - | - |"},
+		"tabs.js":     {"| check/check.go@Check | - | no | - | - | - |"},
+	})
+	got = objectsOf(t, bundles, sourcePieces("check/check.go@Check"), map[string]string{})
+	want = []string{`oc1 maturity.js check/check.go@Check 33333333 new ""`}
 	if !slices.Equal(got, want) {
 		t.Errorf("the object code is\n%s\nwanted\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
 	}

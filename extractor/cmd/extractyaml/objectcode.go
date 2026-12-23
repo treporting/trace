@@ -106,7 +106,9 @@ func functionRowsOf(content []byte, title string) (rows []functionRow, commit st
 
 // objectReportOf reads the object code report, and says whether the content
 // is one: a markdown file whose title is "Object code report"; each section
-// is a build output whose table lists its functions
+// is a build output whose table lists its functions. The column that says
+// whether a function is in the output is named by the kind of the output:
+// In binary for a Go program, In bundle for a JavaScript bundle.
 func objectReportOf(content []byte) (objectReport, bool) {
 
 	rows, commit, ok := functionRowsOf(content, "# Object code report")
@@ -117,7 +119,7 @@ func objectReportOf(content []byte) (objectReport, bool) {
 	for _, row := range rows {
 		report.functions = append(report.functions, objectFunction{
 			output: row.section, key: row.cells["Function"], symbol: row.cells["Symbol"],
-			inOutput: row.cells["In binary"] == "yes", hash: row.cells["Hash"],
+			inOutput: row.cells["In binary"] == "yes" || row.cells["In bundle"] == "yes", hash: row.cells["Hash"],
 			called: row.cells["Called by tests"], statements: row.cells["Statements"]})
 	}
 	return report, true
