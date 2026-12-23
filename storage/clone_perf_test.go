@@ -2,12 +2,12 @@
 
 // The cost of one request, measured and not guessed.
 //
-//	Behind the tags unit and perf, so `go test` never compiles it: these benchmarks
-//	generate the synthetic data and allocate tens of megabytes a run, which is
-//	not what a test gate is for. ci/check.sh perf runs them, report only, the
-//	way ci/check.sh cover reports coverage:
+//	Behind the tags unit and perf, so `go test -tags unit` never compiles it:
+//	these benchmarks generate the synthetic data and allocate tens of megabytes
+//	a run, which is not what a test gate is for. No run of the CI sets perf;
+//	they are run by hand, report only:
 //
-//	  ci/check.sh perf
+//	  go test -tags unit,perf -run Perf -bench . ./storage
 package storage_test
 
 import (
@@ -112,7 +112,7 @@ func Benchmark_0_CloneTree(b *testing.B) {
 	b.ReportAllocs()
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
-		if _, err := cloneTree(release.Requirements, ""); err != nil {
+		if _, err := storage.CloneTree(release.Requirements, nil); err != nil {
 			b.Fatal(err)
 		}
 	}
