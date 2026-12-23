@@ -17,7 +17,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  TOOLS_REF: f7d0f1cdfe9b3872c68a7c4142b7f468d0bcd27d
+  TOOLS_REF: c8e2941ba7a871c33e4453bf16c16f6907ab4445
   PRODUCT_REF: 3be139854c1d657b1f59e8b9b50d138cb9a8a5c4
   ABOVE_REF: bc1ad6c3e6abea9a00da1bb79271256482c1acec
 
