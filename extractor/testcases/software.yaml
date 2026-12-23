@@ -648,64 +648,64 @@ testcases:
   verification_method:
   - review
 - object_key: TC_66
-  object_version: '2.1.1'
+  object_version: '2.1.2'
   object_text: 'a baseline whose object code report lists a function of the source code in two build
     outputs: two pieces of object code, one per build output, each with the build output as its
     module, the key of the function and the hash of its code there'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_47@3.1.1
+  - SR_47@4.1.1
   status: approved
   verification_method:
   - review
 - object_key: TC_67
-  object_version: '1.2.1'
+  object_version: '1.2.2'
   object_text: 'negative case: a function the report lists as not in its build output, and one whose
     source code the run does not hand: no object code for either'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_47@3.1.1
+  - SR_47@4.1.1
   status: approved
   verification_method:
   - review
 - object_key: TC_68
-  object_version: '1.2.1'
+  object_version: '1.2.2'
   object_text: 'a function whose hash equals that of the label before, one whose hash differs and
     one the label before does not have: its object code unchanged, changed and new'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_47@3.1.1
+  - SR_47@4.1.1
   status: approved
   verification_method:
   - review
 - object_key: TC_69
-  object_version: '1.2.1'
+  object_version: '1.2.2'
   object_text: 'negative case: a baseline whose label holds no object code report: the run hands no
     object code, and the rest as without it'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_47@3.1.1
+  - SR_47@4.1.1
   status: approved
   verification_method:
   - review
 - object_key: TC_70
-  object_version: '2.1.1'
-  object_text: 'a function the tests call that runs 7 of its 15 statements, and one they do not call
-    with 3: their source code has the coverage called; 7/15 and not called; 0/3, their object code
-    none'
+  object_version: '3.1.1'
+  object_text: 'a coverage report that lists a function the tests call that runs 7 of its 15
+    statements, and one they do not call with 3: their source code has the coverage called; 7/15 and
+    not called; 0/3'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_48@2.1.1
+  - SR_48@3.1.1
   status: approved
   verification_method:
   - review
 - object_key: TC_71
-  object_version: '2.1.1'
+  object_version: '2.1.2'
   object_text: 'a function of the source code that implements a requirement, in a build output: its
     object code is built from that function of the source code and implements no requirement itself'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_49@2.1.1
+  - SR_49@2.1.2
   status: approved
   verification_method:
   - review
@@ -777,6 +777,17 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_52@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_229
+  object_version: '1.1.1'
+  object_text: 'an object code report whose row of a function holds yes and 7/15 in its columns of the
+    coverage, and one whose row holds - and -: the first piece of object code has the coverage
+    called; 7/15, the second none'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_47@4.1.1
   status: approved
   verification_method:
   - review
