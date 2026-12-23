@@ -558,40 +558,41 @@ requirements:
   verification_method:
   - test
 - object_key: SR_47
-  object_version: '3.1.1'
+  object_version: '4.1.1'
   component: code
   object_text: read the object code report of a baseline, testreports/object-code.md in the folder of
     its lproject at its label, and hand for each function of the source code it hands, per build
     output that holds it, one piece of code at the level of object code - its module the build
     output, its key that of the function, the hash of its code there its digest, its status its
-    change against the label before
+    change against the label before, its coverage that of its row in the report in the text of the
+    coverage of the source code, none where both columns of the coverage hold -
   source_ids:
-  - ARC_334@2.1.1
+  - ARC_334@3.1.1
   priority: 'medium'
   safety: ''
   status: approved
   verification_method:
   - test
 - object_key: SR_48
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: code
-  object_text: 'give a function of the source code the coverage the report gives for it, measured on
-    the source code, in one text: called or not called, and the statements the tests run of all, e.g.
-    called; 7/15'
+  object_text: 'give a function of the source code the coverage the coverage report of a baseline
+    gives for it, a testreports/coverage.md at its label, in one text: called or not called, and the
+    statements the tests run of all, e.g. called; 7/15'
   source_ids:
-  - ARC_334@2.1.1
+  - ARC_334@3.1.1
   priority: 'medium'
   safety: ''
   status: approved
   verification_method:
   - test
 - object_key: SR_49
-  object_version: '2.1.1'
+  object_version: '2.1.2'
   component: code
   object_text: link a piece of object code to the function of the source code it is built from, and
     not to the requirements that function implements
   source_ids:
-  - ARC_334@2.1.1
+  - ARC_334@3.1.1
   priority: 'medium'
   safety: ''
   status: approved
