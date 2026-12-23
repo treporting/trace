@@ -544,16 +544,6 @@ func headerOf(t *testing.T, names string) Head {
 	return columns
 }
 
-// namesOfColumns is what a head of columns calls them, in order.
-func namesOfColumns(columns []EdgedbHeader) []string {
-
-	names := make([]string, 0, len(columns))
-	for _, column := range columns {
-		names = append(names, column.Name)
-	}
-	return names
-}
-
 // Every test column verifies a requirement column, and every requirement
 // column is verified.
 //
