@@ -52,17 +52,6 @@ func freshDataWith(t *testing.T, format string, change func(*storage.SyntheticSi
 	})
 }
 
-// sizesOf is the sizes of a preset, failing the test on a name no preset has.
-func sizesOf(t *testing.T, format string) storage.SyntheticSizeSet {
-	t.Helper()
-
-	sizes, known := generator.PresetSizes(format)
-	if !known {
-		t.Fatalf("no preset is called %q", format)
-	}
-	return sizes
-}
-
 // heavyPreset is the preset of the tests that need more than one project:
 // small, or the one TRACE_TEST_PRESET names.
 //

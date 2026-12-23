@@ -46,11 +46,10 @@ type Storage struct {
 	//	See SetBackReference.
 	backReference bool
 
-	name                 string
-	cfgFileOptionsEdgedb string
-	opts                 gelcfg.Options
-	ctx                  context.Context
-	client               *gelclient.Client
+	name   string
+	opts   gelcfg.Options
+	ctx    context.Context
+	client *gelclient.Client
 }
 
 func New(verbose bool) *Storage {
