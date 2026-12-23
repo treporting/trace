@@ -4,6 +4,7 @@ package main
 
 import (
 	"fmt"
+	"maps"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -19,8 +20,8 @@ import (
 
 // The object code of a baseline, out of its object code report: per function
 // of the source code the run hands, per build output that holds it, one piece
-// at oc1, built from that function; the coverage the report gives stands on
-// the source code it was measured on.
+// at oc1, built from that function, with the coverage of its row; the
+// coverage of the source code is the one of the coverage report.
 
 // sourcePieces is a piece of source code of each key, as writeBaseline hands
 // them on
@@ -60,10 +61,9 @@ func objectsOf(t *testing.T, report []byte, pieces []*storages.EdgedbCode, befor
 
 // A function in two build outputs is two pieces of object code, one per build
 // output, each with its build output, the key of its function and the hash of
-// its code there; what it carries is the piece of source code's, and no
-// coverage of its own.
+// its code there; what it carries is the piece of source code's.
 //
-// @implements TC_66@2.1.1
+// @implements TC_66@2.1.2
 func Test_ObjectCodeOf_PerBuildOutputAndLevel(t *testing.T) {
 
 	report := reportOf(map[string][]string{
@@ -72,8 +72,8 @@ func Test_ObjectCodeOf_PerBuildOutputAndLevel(t *testing.T) {
 	})
 	got := objectsOf(t, report, sourcePieces("check/check.go@Check"), map[string]string{})
 	want := []string{
-		`oc1 check check/check.go@Check 11111111 new ""`,
-		`oc1 report check/check.go@Check 22222222 new ""`,
+		`oc1 check check/check.go@Check 11111111 new "called; 7/15"`,
+		`oc1 report check/check.go@Check 22222222 new "called; 7/15"`,
 	}
 	if !slices.Equal(got, want) {
 		t.Errorf("the object code is\n%s\nwanted\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
@@ -100,7 +100,7 @@ func Test_ObjectCodeOf_PerBuildOutputAndLevel(t *testing.T) {
 // A function not in its build output, and one whose source code the run does
 // not hand, have no object code.
 //
-// @implements TC_67@1.2.1
+// @implements TC_67@1.2.2
 func Test_ObjectCodeOf_NotInTheOutputOrNotHanded(t *testing.T) {
 
 	report := reportOf(map[string][]string{"check": {
@@ -115,7 +115,7 @@ func Test_ObjectCodeOf_NotInTheOutputOrNotHanded(t *testing.T) {
 // Against the label before: the hash it had, another one, or none - its
 // object code unchanged, changed and new.
 //
-// @implements TC_68@1.2.1
+// @implements TC_68@1.2.2
 func Test_ObjectCodeOf_TheChangeAgainstTheLabelBefore(t *testing.T) {
 
 	report := reportOf(map[string][]string{"check": {
@@ -136,39 +136,60 @@ func Test_ObjectCodeOf_TheChangeAgainstTheLabelBefore(t *testing.T) {
 	got := objectsOf(t, report, sourcePieces("check/check.go@Same", "check/check.go@Other", "check/check.go@Added"),
 		before)
 	want := []string{
-		`oc1 check check/check.go@Added 33333333 new ""`,
-		`oc1 check check/check.go@Other 22222222 changed ""`,
-		`oc1 check check/check.go@Same 11111111 unchanged ""`,
+		`oc1 check check/check.go@Added 33333333 new "called; 1/1"`,
+		`oc1 check check/check.go@Other 22222222 changed "called; 1/1"`,
+		`oc1 check check/check.go@Same 11111111 unchanged "called; 1/1"`,
 	}
 	if !slices.Equal(got, want) {
 		t.Errorf("the object code is\n%s\nwanted\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
 	}
 }
 
-// A function the tests call, which runs 7 of its 15 statements, and one they
-// do not call, of 3: their source code has called; 7/15 and not called; 0/3,
-// their object code no coverage.
+// A coverage report that lists a function the tests call, which runs 7 of
+// its 15 statements, and one they do not call, of 3: their source code has
+// called; 7/15 and not called; 0/3; the row Total is no function.
 //
-// @implements TC_70@2.1.1
-func Test_CoverageOf_OnTheSourceCode(t *testing.T) {
+// @implements TC_70@3.1.1
+func Test_CoverageReportOf_OnTheSourceCode(t *testing.T) {
+
+	read, ok := coverageReportOf(coverageReportFor(
+		"| check/check.go@Check | yes | 7/15 |", "| check/check.go@Helper | no | 0/3 |"))
+	if !ok {
+		t.Fatal("the report is not read as one")
+	}
+	want := map[string]string{"check/check.go@Check": "called; 7/15", "check/check.go@Helper": "not called; 0/3"}
+	if !maps.Equal(read, want) {
+		t.Errorf("the coverage is %q, wanted %q", read, want)
+	}
+
+	file := filepath.Join(t.TempDir(), "trace.db")
+	extractRunsInto(t, runsWith(process.Request{Op: "content", Path: "/tag/T046.0/testreports/coverage.md",
+		Content: coverageReportFor("| check/check.go@Check | yes | 7/15 |", "| check/check.go@Helper | no | 0/3 |")}),
+		sqliteOf(file), "", "", false)
+	got := codeIn(t, file)
+	wantCode := []string{
+		`sc1 - check/check.go@Check "called; 7/15" implements [SR_1] built from []`,
+		`sc1 - check/check.go@Helper "not called; 0/3" implements [] built from []`,
+	}
+	if !slices.Equal(got, wantCode) {
+		t.Errorf("the code is\n%s\nwanted\n%s", strings.Join(got, "\n"), strings.Join(wantCode, "\n"))
+	}
+}
+
+// An object code report whose row of a function holds yes and 7/15 in its
+// columns of the coverage, and one whose row holds - and -: the first piece
+// of object code has called; 7/15, the second none.
+//
+// @implements TC_229@1.1.1
+func Test_ObjectCodeOf_TheCoverageOfItsRow(t *testing.T) {
 
 	report := reportOf(map[string][]string{"check": {
 		"| check/check.go@Check | main.Check | yes | 11111111 | yes | 7/15 |",
-		"| check/check.go@Helper | main.Helper | yes | 22222222 | no | 0/3 |",
+		"| check/check.go@Helper | main.Helper | yes | 22222222 | - | - |",
 	}})
-	read, _ := objectReportOf(report)
-	for key, want := range map[string]string{
-		"check/check.go@Check":  "called; 7/15",
-		"check/check.go@Helper": "not called; 0/3",
-		"check/check.go@Absent": "",
-	} {
-		if got := coverageOf(read, key); got != want {
-			t.Errorf("the coverage of %s is %q, wanted %q", key, got, want)
-		}
-	}
 	got := objectsOf(t, report, sourcePieces("check/check.go@Check", "check/check.go@Helper"), map[string]string{})
 	want := []string{
-		`oc1 check check/check.go@Check 11111111 new ""`,
+		`oc1 check check/check.go@Check 11111111 new "called; 7/15"`,
 		`oc1 check check/check.go@Helper 22222222 new ""`,
 	}
 	if !slices.Equal(got, want) {
@@ -177,15 +198,26 @@ func Test_CoverageOf_OnTheSourceCode(t *testing.T) {
 }
 
 // A markdown file that is no object code report is not read as one: a test
-// report, and the report's title further down.
+// report, a coverage report, and the report's title further down; the same
+// for the coverage report.
 func Test_ObjectReportOf_OnlyTheReport(t *testing.T) {
 
 	for _, content := range []string{
 		"# Test report\n\n## Test execution\n",
+		string(coverageReportFor("| check/check.go@Check | yes | 7/15 |")),
 		"Some text\n\n# Object code report\n",
 	} {
 		if _, ok := objectReportOf([]byte(content)); ok {
 			t.Errorf("%q is read as an object code report", content)
+		}
+	}
+	for _, content := range []string{
+		"# Test report\n\n## Test execution\n",
+		string(reportOf(map[string][]string{"check": {"| check/check.go@Check | main.Check | yes | 1 | yes | 7/15 |"}})),
+		"Some text\n\n# Coverage report\n",
+	} {
+		if _, ok := coverageReportOf([]byte(content)); ok {
+			t.Errorf("%q is read as a coverage report", content)
 		}
 	}
 }
@@ -229,10 +261,11 @@ func storedLinksIn(t *testing.T, file string) (implements, builtFrom []string) {
 }
 
 // The object code of a function is built from its source code and implements
-// no requirement itself; it reaches the requirement through the source code,
-// and the coverage stands on the source code.
+// no requirement itself; it reaches the requirement through the source code.
+// Each has its coverage: the object code that of the object code report, the
+// source code that of the coverage report.
 //
-// @implements TC_71@2.1.1
+// @implements TC_71@2.1.2
 func Test_Write_TheObjectCodeIsBuiltFromItsSourceCode(t *testing.T) {
 
 	file := filepath.Join(t.TempDir(), "trace.db")
@@ -241,12 +274,14 @@ func Test_Write_TheObjectCodeIsBuiltFromItsSourceCode(t *testing.T) {
 		"| check/check.go@Helper | main.Helper | yes | 22222222 | no | 0/3 |",
 	}})
 	extractRunsInto(t, runsWith(process.Request{Op: "content", Path: "/tag/T046.0/testreports/object-code.md",
-		Content: report}), withObjectCode(file), "", "", false)
+		Content: report}, process.Request{Op: "content", Path: "/tag/T046.0/testreports/coverage.md",
+		Content: coverageReportFor("| check/check.go@Check | yes | 7/15 |", "| check/check.go@Helper | no | 0/3 |")}),
+		withObjectCode(file), "", "", false)
 
 	got := codeIn(t, file)
 	want := []string{
-		`oc1 check check/check.go@Check "" implements [SR_1] built from [sc1 check/check.go@Check]`,
-		`oc1 check check/check.go@Helper "" implements [] built from [sc1 check/check.go@Helper]`,
+		`oc1 check check/check.go@Check "called; 7/15" implements [SR_1] built from [sc1 check/check.go@Check]`,
+		`oc1 check check/check.go@Helper "not called; 0/3" implements [] built from [sc1 check/check.go@Helper]`,
 		`sc1 - check/check.go@Check "called; 7/15" implements [SR_1] built from []`,
 		`sc1 - check/check.go@Helper "not called; 0/3" implements [] built from []`,
 	}
@@ -269,7 +304,7 @@ func Test_Write_TheObjectCodeIsBuiltFromItsSourceCode(t *testing.T) {
 // A baseline whose label holds no object code report: no object code, and
 // the rest as without it.
 //
-// @implements TC_69@1.2.1
+// @implements TC_69@1.2.2
 func Test_Write_NoObjectCodeWithoutTheReport(t *testing.T) {
 
 	noReport, noLevels := filepath.Join(t.TempDir(), "no-report.db"), filepath.Join(t.TempDir(), "no-levels.db")

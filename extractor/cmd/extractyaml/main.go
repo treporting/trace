@@ -144,6 +144,9 @@ type label struct {
 	files   []*document
 	// the object code report of the label, nil where it has none
 	report *objectReport
+	// the coverage of the functions of the source code, by their key, out of
+	// the coverage reports of the label; nil where it has none
+	coverage map[string]string
 	// whether the storage keeps the label already: its files are not
 	// read, and nothing of it is written
 	skipped bool
@@ -645,12 +648,22 @@ func (e *extractor) extract(request process.Request) (bool, error) {
 			name, current.name, document.modulePath, len(document.procedures))
 
 	case strings.HasSuffix(request.Path, ".md"):
-		//	the object code report is no artifact: what it holds is
-		//	written beside the source code, once the label is whole
+		//	the object code report and the coverage report are no
+		//	artifacts: what they hold is written beside the source code,
+		//	once the label is whole
 		if report, ok := objectReportOf(request.Content); ok {
 			current.report = &report
 			fmt.Printf("%s: %s %s, an object code report of %d functions\n",
 				name, current.name, document.modulePath, len(report.functions))
+			return false, nil
+		}
+		if coverage, ok := coverageReportOf(request.Content); ok {
+			if current.coverage == nil {
+				current.coverage = map[string]string{}
+			}
+			maps.Copy(current.coverage, coverage)
+			fmt.Printf("%s: %s %s, a coverage report of %d functions\n",
+				name, current.name, document.modulePath, len(coverage))
 			return false, nil
 		}
 		verdicts, isReport := verdictsOf(request.Content)
@@ -1708,12 +1721,10 @@ func (e *extractor) writeBaseline(storage storages.Import, current *label,
 				}
 			}
 		}
-		//	the coverage the object code report gives, on the source code it
+		//	the coverage the coverage reports give, on the source code it
 		//	was measured on
-		if current.report != nil {
-			for _, piece := range pieces {
-				piece.Coverage = coverageOf(*current.report, piece.ObjectKey)
-			}
+		for _, piece := range pieces {
+			piece.Coverage = current.coverage[piece.ObjectKey]
 		}
 		if err := storage.WriteCodeBatch(pieces); err != nil {
 			return written, fmt.Errorf("code of %s in %s: %w", document.modulePath, current.name, err)
