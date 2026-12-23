@@ -183,8 +183,14 @@ func reportOf(outputs map[string][]string) []byte {
 		}
 	})
 	for _, name := range names {
-		b.WriteString("\n## " + name + "\n\n- Binary: " + name + "\n\n" +
-			"| Function | Symbol | In binary | Hash | Called by tests | Statements |\n|---|---|---|---|---|---|\n")
+		//	a bundle, by its name, heads its column In bundle, as objectcode
+		//	writes it
+		kind, head := "binary", "- Binary: "+name
+		if strings.HasSuffix(name, ".js") {
+			kind, head = "bundle", "- Bundle: "+name+" (viewer)"
+		}
+		b.WriteString("\n## " + name + "\n\n" + head + "\n\n" +
+			"| Function | Symbol | In " + kind + " | Hash | Called by tests | Statements |\n|---|---|---|---|---|---|\n")
 		for _, row := range outputs[name] {
 			b.WriteString(row + "\n")
 		}
