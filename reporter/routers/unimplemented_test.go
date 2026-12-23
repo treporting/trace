@@ -158,10 +158,13 @@ func Test_GetRequirements_TheCodeTabHasTheRowsOfItsColumn(t *testing.T) {
 		t.Fatal("no function of the source code shown - the rest would pass on nothing")
 	}
 
-	//	the object code of a function the tree reaches, linked as its source
-	//	code is, and of one it does not
+	//	the object code of a function the tree reaches, built from its source
+	//	code and under its requirements as the read derives it - see
+	//	ThroughSourceCode -, and of one it does not
 	object := *built
 	object.Level, object.MStatus = "oc1", model.ChangeUnchanged
+	object.Implements, object.BuiltFrom, object.BuiltInto = nil, []*model.EdgedbCode{built}, nil
+	built.BuiltInto = append(built.BuiltInto, &object)
 	for _, requirement := range model.SyntheticData.Requirements {
 		if slices.Contains(requirement.ImplementedBy, built) {
 			requirement.ImplementedBy = append(requirement.ImplementedBy, &object)

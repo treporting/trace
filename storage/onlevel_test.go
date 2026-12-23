@@ -98,7 +98,7 @@ func Test_createSubTree(t *testing.T) {
 //	one in the middle and the last, and a testcase level, which starts at the
 //	requirement its test case was written for.
 //
-// @implements TC_4@1.1.1
+// @implements TC_4@1.2.1
 func Test_OnLevel_TheTraceStartsAtTheLevelOfTheKey(t *testing.T) {
 
 	tc := &EdgedbTest{Level: "SWE.4 TC", ObjectKey: "TC-1"}

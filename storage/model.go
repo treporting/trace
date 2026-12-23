@@ -170,11 +170,12 @@ type EdgedbHazard struct {
 }
 
 // EdgedbCode is what was built: a function of a source file (sc1), and the
-// same function in a build output, its object code (oc1, oc2).
+// same function in a build output, its object code (oc1).
 //
 //	Its own type since 2026-11-11, the user's call: code is not a requirement,
-//	it implements one. MStatus is no state of review but the change against
-//	the library before - new, changed, unchanged. See default.gel.
+//	source code implements one and object code is built from source code.
+//	MStatus is no state of review but the change against the library before -
+//	new, changed, unchanged. See default.gel.
 //
 // swagger:model
 type EdgedbCode struct {
@@ -199,10 +200,11 @@ type EdgedbCode struct {
 
 	Category string `gel:"category" json:"category,omitempty"`
 	Level    string `gel:"level" json:"level,omitempty"`
-	//	how far the tests cover it at its level, as the object code report
-	//	gives it: called or not called at a level of function coverage, the
-	//	statements run of all, 7/15, at one of statement coverage. Empty for
-	//	source code, whose report gives none (attributes.md, coverage)
+	//	how far the tests cover it, at the level it was measured at: whether
+	//	they call it and the statements they run of all, in one text,
+	//	"called; 7/15". The object code report measures on the source code, so
+	//	its coverage stands on the source code and the object code has none
+	//	(attributes.md 25.1.1, coverage)
 	Coverage        string `gel:"coverage" json:"coverage,omitempty"`
 	Function        string `gel:"function" json:"function,omitempty"`
 	MFunction       string `gel:"mfunction" json:"mfunction,omitempty"`
@@ -220,9 +222,21 @@ type EdgedbCode struct {
 
 	//	the requirements it implements
 	//
+	//	Stored for source code only. Object code gets those of the source code
+	//	it is built from when it is read, see ThroughSourceCode.
+	//
 	//	json:"-": a requirement carries its code, and the code carrying the
 	//	requirement back would make the answer a cycle.
 	Implements []*EdgedbRequirement `gel:"implements" json:"-"`
+
+	//	object code: the source code it is built from, one piece; source code:
+	//	the object code built from it, one piece per build output that holds
+	//	it (attributes.md 25.1.1, builtFrom)
+	//
+	//	json:"-": each end carries the other, which would make the answer a
+	//	cycle.
+	BuiltFrom []*EdgedbCode `gel:"builtFrom" json:"-"`
+	BuiltInto []*EdgedbCode `gel:"builtInto" json:"-"`
 }
 
 // EdgedbNormative is a clause of a normative document (n1).

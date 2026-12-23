@@ -74,6 +74,7 @@ var routeKeys = map[string][]string{
 	"/api/v1/import/links/testprocedure-testcase":  {},
 	"/api/v1/import/links/testcase-testresult":     {},
 	"/api/v1/import/links/requirement-code":        {},
+	"/api/v1/import/links/objectcode-sourcecode":   {},
 	"/api/v1/import/links/hazard-hazard":           {},
 	"/api/v1/import/links/hazard-requirement":      {},
 }

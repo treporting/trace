@@ -14,9 +14,12 @@ import (
 	"flag"
 	"path/filepath"
 	"slices"
+	"strings"
 	"testing"
 
 	"gorm.io/driver/sqlite"
+
+	process "github.com/treporting/connector/process"
 
 	storages "github.com/treporting/trace/storage"
 	"github.com/treporting/trace/storage/sqlstore"
@@ -64,4 +67,52 @@ func Test_Storage_GelAndSqliteKeepTheSame(t *testing.T) {
 		}
 	}
 	t.Logf("%d lines, the same in both", len(inGel))
+}
+
+// The object code in gel as in sqlite: built from its source code, under the
+// requirement of its source code as the read derives it, the coverage on the
+// source code. The schema of the branch is the one of default.gel, with
+// builtFrom and builtInto.
+//
+//	go test -tags roundtrip . -run Test_Storage_ObjectCodeInGelAsInSqlite -v \
+//	  -gel-options <instance.json> -gel-branch extract-test
+//
+// @implements TC_71@2.1.1
+func Test_Storage_ObjectCodeInGelAsInSqlite(t *testing.T) {
+
+	if *gelOptions == "" || *gelBranch == "" {
+		t.Skip("-gel-options and -gel-branch are both needed")
+	}
+
+	report := process.Request{Op: "content", Path: "/tag/T046.0/testreports/object-code.md",
+		Content: reportOf(map[string][]string{"check": {
+			"| check/check.go@Check | main.Check | yes | 11111111 | yes | 7/15 |",
+			"| check/check.go@Helper | main.Helper | yes | 22222222 | no | 0/3 |",
+		}})}
+	withHead := strings.Replace(withTests, "      - {key: sc1, name: SC}\n",
+		"      - {key: sc1, name: SC}\n      - {key: oc1, name: OC}\n", 1)
+
+	extractRunsInto(t, runsWith(report), withHead, *gelOptions, *gelBranch, true)
+	storage := storages.New(false)
+	if err := storage.InitDatabases(*gelOptions, *gelBranch); err != nil {
+		t.Fatal(err)
+	}
+	inGel := codeOf(t, storages.NewBranch(storage))
+
+	file := filepath.Join(t.TempDir(), "trace.db")
+	extractRunsInto(t, runsWith(report), withObjectCode(file), "", "", false)
+	inSqlite := codeIn(t, file)
+
+	want := []string{
+		`oc1 check check/check.go@Check "" implements [SR_1] built from [sc1 check/check.go@Check]`,
+		`oc1 check check/check.go@Helper "" implements [] built from [sc1 check/check.go@Helper]`,
+		`sc1 - check/check.go@Check "called; 7/15" implements [SR_1] built from []`,
+		`sc1 - check/check.go@Helper "not called; 0/3" implements [] built from []`,
+	}
+	if !slices.Equal(inGel, want) {
+		t.Errorf("gel holds\n%s\nwanted\n%s", strings.Join(inGel, "\n"), strings.Join(want, "\n"))
+	}
+	if !slices.Equal(inGel, inSqlite) {
+		t.Errorf("gel holds\n%s\nsqlite\n%s", strings.Join(inGel, "\n"), strings.Join(inSqlite, "\n"))
+	}
 }

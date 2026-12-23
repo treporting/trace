@@ -248,9 +248,9 @@ export const testKinds = [
 //	the kinds of code the code tab can show, and the column of each
 //
 //	The columns that are built: SC, the source code, since 2026-11-11, OC,
-//	the object code, since 2026-12-19. sc2 and oc2 come later and take their
-//	place here; a kind the head has no column of is greyed out, as on the
-//	tests tab.
+//	the object code, since 2026-12-19 - one level per kind of code, the kinds
+//	of coverage are no levels of their own (attributes.md 25.1.1); a kind the
+//	head has no column of is greyed out, as on the tests tab.
 //
 // @implements SR_12@2.1.1, SR_76@1.1.1
 export const codeKinds = [

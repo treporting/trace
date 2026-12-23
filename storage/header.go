@@ -175,7 +175,7 @@ func (head Head) KeyOf(level string) string {
 
 // Has says whether this head has the column with this key.
 //
-// @implements SR_21@1.1.1
+// @implements SR_21@1.3.1
 func (head Head) Has(key string) bool {
 
 	for _, column := range head {

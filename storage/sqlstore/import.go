@@ -464,6 +464,13 @@ func (s *Store) InsertLinkRequirementCode(requirement storage.EdgedbRequirement,
 	return s.link(linkNamed(tableCode, "implements"), code.ID, requirement.ID)
 }
 
+func (s *Store) InsertLinkObjectCodeSourceCode(object, source storage.EdgedbCode) error {
+	if err := s.link(linkNamed(tableCode, "built_from"), object.ID, source.ID); err != nil {
+		return err
+	}
+	return s.link(linkNamed(tableCode, "built_into"), source.ID, object.ID)
+}
+
 func (s *Store) InsertLinkHazardHazard(hazard, measure storage.EdgedbHazard) error {
 	return s.link(linkNamed(tableHazard, "parent_of"), hazard.ID, measure.ID)
 }

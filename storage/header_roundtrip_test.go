@@ -176,7 +176,7 @@ func Test_HeaderIsReadPerProject(t *testing.T) {
 //	the Header table existed holds no row, which is every branch written until
 //	2026-10-14.
 //
-// @implements TC_33@1.1.1, TC_34@1.1.1
+// @implements TC_33@1.2.1, TC_34@1.2.1
 func Test_BranchAnswersTheHeadPerProject(t *testing.T) {
 
 	if *gelOptions == "" || *gelBranch == "" {

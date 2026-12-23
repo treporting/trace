@@ -46,7 +46,7 @@ var unlinked = []struct {
 	{"Testprocedure", ofRelease + notKept, []string{"testFor", "resultOf", "assignedTo", "implements"}},
 	{"Testresult", ofRelease + notKept, []string{"resultFor"}},
 	{"Hazard", ofRelease + notKept, []string{"parentOf", "controls"}},
-	{"Code", ofRelease + notKept, []string{"implements"}},
+	{"Code", ofRelease + notKept, []string{"implements", "builtFrom", "builtInto"}},
 	{"Normative", ofRelease + notKept, []string{"addressedBy"}},
 	{"Component", ofRelease, []string{"assignedFrom", "parentOf", "childOf"}},
 }
