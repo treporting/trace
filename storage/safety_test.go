@@ -22,7 +22,7 @@ import "testing"
 func Test_TheSafetyReachesEveryLevel(t *testing.T) {
 
 	classes := []string{"QM", "A", "B", "C", "D"}
-	freshData(t, "small")
+	readOnlyData(t, "small")
 
 	//	every parent of every requirement, by pointer, and every measure
 	//	controlling one
@@ -89,7 +89,7 @@ func Test_TheSafetyReachesEveryLevel(t *testing.T) {
 // is its own type and no requirement's parent.
 func Test_TheHazardsControlSys1ThatStayRoots(t *testing.T) {
 
-	freshData(t, "small")
+	readOnlyData(t, "small")
 
 	release := storage.SyntheticData.Organizations[0].RProjects[0].Releases[0]
 	if len(release.Hazards) == 0 {

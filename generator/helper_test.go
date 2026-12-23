@@ -189,8 +189,16 @@ func nameOf(level string) string {
 func readOnlyData(t *testing.T, format string) {
 	t.Helper()
 
-	shared := sharedDataOf(t, format)
-	entry, _ := sharedData.Load(format)
+	readOnlyDataWith(t, format, format, nil)
+}
+
+// readOnlyDataWith is readOnlyData of a preset with change applied to its
+// sizes, shared under name.
+func readOnlyDataWith(t *testing.T, name, format string, change func(*storage.SyntheticSizeSet)) {
+	t.Helper()
+
+	shared := sharedDataWith(t, name, format, change)
+	entry, _ := sharedData.Load(name)
 	preset := entry.(*sharedPreset)
 	preset.printOnce.Do(func() {
 		preset.fingerprint = fingerprintOf(shared)
