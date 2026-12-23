@@ -1,3 +1,5 @@
+//go:build unit
+
 package generator
 
 // What the test of the levels the generator builds expects of them: the

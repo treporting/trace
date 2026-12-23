@@ -1,8 +1,8 @@
-//go:build perf
+//go:build unit && perf
 
 // The cost of one request, measured and not guessed.
 //
-//	Behind the perf tag, so `go test` never compiles it: these benchmarks
+//	Behind the tags unit and perf, so `go test` never compiles it: these benchmarks
 //	generate the synthetic data and allocate tens of megabytes a run, which is
 //	not what a test gate is for. ci/check.sh perf runs them, report only, the
 //	way ci/check.sh cover reports coverage:

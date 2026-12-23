@@ -1,3 +1,5 @@
+//go:build unit
+
 package model
 
 // Does the check that a project's data and its head agree see what it is for?

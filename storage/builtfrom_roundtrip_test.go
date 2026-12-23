@@ -1,4 +1,4 @@
-//go:build roundtrip
+//go:build integration && roundtrip
 
 package storage
 
@@ -11,7 +11,7 @@ import (
 // and builtInto, and under the requirement of its source code as the read
 // derives it.
 //
-//	go test -tags roundtrip ./storage/ -run Test_BuiltFrom_Gel -v \
+//	go test -tags integration,roundtrip ./storage/ -run Test_BuiltFrom_Gel -v \
 //	  -gel-options <instance.json> -gel-branch <branch>
 //
 // It empties the requirements and the code of the branch first.

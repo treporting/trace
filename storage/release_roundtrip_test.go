@@ -1,4 +1,4 @@
-//go:build roundtrip
+//go:build integration && roundtrip
 
 package storage_test
 
@@ -10,7 +10,7 @@ import (
 
 // The removal of one release in gel, on a branch it empties first:
 //
-//	go test -tags roundtrip ./storage/ -run Test_DeleteRelease_Gel \
+//	go test -tags integration,roundtrip ./storage/ -run Test_DeleteRelease_Gel \
 //	    -gel-options "<the options file>" -gel-branch <branch>
 //
 // @implements TC_67@1.1.1, TC_68@1.1.1, TC_69@1.1.1

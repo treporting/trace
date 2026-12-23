@@ -1,3 +1,5 @@
+//go:build unit
+
 package model
 
 // Does /configuration answer the head of the project it says it chose?

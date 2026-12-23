@@ -1,3 +1,5 @@
+//go:build unit
+
 package main
 
 import (
@@ -616,7 +618,7 @@ func Test_maturity_refusesWhatTheProjectDoesNotHave(t *testing.T) {
 		`{"release":"R999"}`:                              "its releases are release-1.1.4, release-1.1.5",
 		`{"platform":"platform-9"}`:                       "its platforms are platform-1, platform-2",
 		`{"platform":"platform-2","launch":"1_branch-1"}`: "its launches are 1_branch-2",
-		`{"stream":"stream-9"}`:                                "its streams are stream-1, stream-2",
+		`{"stream":"stream-9"}`:                           "its streams are stream-1, stream-2",
 	} {
 		var m map[string]any
 		_ = json.Unmarshal([]byte(args), &m)

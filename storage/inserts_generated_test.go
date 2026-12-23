@@ -1,3 +1,5 @@
+//go:build unit
+
 package storage
 
 // A generated statement is only worth anything if it matches the schema it was

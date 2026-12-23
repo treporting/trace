@@ -1,4 +1,4 @@
-//go:build roundtrip
+//go:build integration && roundtrip
 
 package storage
 
@@ -15,7 +15,7 @@ import (
 //	It empties the baselines of the branch it is given first. Point it at a
 //	branch of its own:
 //
-//	  go test -tags roundtrip ./storage -run Test_FindBaseline_Gel -v \
+//	  go test -tags integration,roundtrip ./storage -run Test_FindBaseline_Gel -v \
 //	    -gel-options <instance.json> -gel-branch releases-test
 //
 // @implements TC_74@1.1.1, TC_75@1.1.1
