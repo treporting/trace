@@ -677,12 +677,37 @@ requirements:
   verification_method:
   - test
 - object_key: SR_57
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   component: trace
   object_text: hand in the row of each function the trace starts from its coverage, as the extractor
     wrote it
   source_ids:
-  - ARC_285@2.1.1
+  - ARC_349@2.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
+- object_key: SR_58
+  object_version: '1.1.1'
+  component: objects
+  object_text: keep with each function whether the tests call it, its statements and those they run,
+    as the extractor hands them, the same in every mode
+  source_ids:
+  - ARC_349@2.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
+- object_key: SR_59
+  object_version: '1.1.1'
+  component: states
+  object_text: count per release and library, on a level of code, the functions whose coverage is
+    measured, those the tests call, the statements of those functions and those the tests run; none
+    where no function has its coverage measured
+  source_ids:
+  - ARC_349@2.1.1
   priority: 'medium'
   safety: ''
   status: approved
