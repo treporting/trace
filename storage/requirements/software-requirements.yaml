@@ -512,36 +512,36 @@ requirements:
   verification_method:
   - test
 - object_key: SR_43
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   component: modes
   object_text: hand the data set of the data file named
   source_ids:
-  - ARC_25@4.1.1
+  - ARC_25@4.2.1
   priority: 'medium'
   safety: ''
   status: approved
   verification_method:
   - test
 - object_key: SR_44
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   component: modes
   object_text: hand a data set generated in memory, of the size and by the configuration named, the
     same data set for the same size
   source_ids:
-  - ARC_26@3.1.1
+  - ARC_26@3.2.1
   priority: 'medium'
   safety: ''
   status: approved
   verification_method:
   - test
 - object_key: SR_45
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   component: modes
   object_text: hand every answer in the same form whichever mode it reads from
   source_ids:
   - ARC_23@4.1.1
-  - ARC_25@4.1.1
-  - ARC_26@3.1.1
+  - ARC_25@4.2.1
+  - ARC_26@3.2.1
   priority: 'medium'
   safety: ''
   status: approved

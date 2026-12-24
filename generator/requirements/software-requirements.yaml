@@ -6,24 +6,24 @@ level: r5
 documents: [generator/requirements/software-requirements.md]
 requirements:
 - object_key: SR_1
-  object_version: '2.2.1'
+  object_version: '2.3.1'
   component: sizes
   object_text: generate a data set in the size named, e.g. small or big, with the values the
     configuration file gives that size; for a name the file does not hold, generate tiny and say that
     the name is unknown
   source_ids:
-  - ARC_332@1.1.1
+  - ARC_332@1.2.1
   priority: 'medium'
   safety: ''
   status: approved
   verification_method:
   - test
 - object_key: SR_2
-  object_version: '1.3.1'
+  object_version: '1.4.1'
   component: sizes
   object_text: generate the same data for the same size on every run, every value and every date alike
   source_ids:
-  - ARC_332@1.1.1
+  - ARC_332@1.2.1
   priority: 'medium'
   safety: ''
   status: approved
@@ -121,65 +121,65 @@ requirements:
   verification_method:
   - test
 - object_key: SR_10
-  object_version: '1.2.1'
+  object_version: '1.3.1'
   component: sizes
   object_text: date the data from the start the configuration file gives, e.g. 2024-01-08, a release
     spanning the days it gives, e.g. 90, and the next starting the day after; a library spans the
     days the file gives, e.g. 14, or the days of its release divided by its libraries where they
     would not fit; the libraries of a release follow each other from its first day
   source_ids:
-  - ARC_332@1.1.1
+  - ARC_332@1.2.1
   priority: 'medium'
   safety: ''
   status: approved
   verification_method:
   - test
 - object_key: SR_11
-  object_version: '1.2.1'
+  object_version: '1.3.1'
   component: sizes
   object_text: give the first rproject of an organization one lproject and every later rproject as
     many as its size gives
   source_ids:
-  - ARC_332@1.1.1
+  - ARC_332@1.2.1
   priority: 'medium'
   safety: ''
   status: approved
   verification_method:
   - test
 - object_key: SR_12
-  object_version: '1.2.1'
+  object_version: '1.3.1'
   component: sizes
   object_text: let the first lproject of the first rproject deliver in each release the libraries its
     size gives for that release, the last entry for every release past the list, and every other
     lproject as many per release as the configuration file gives, e.g. six
   source_ids:
-  - ARC_332@1.1.1
+  - ARC_332@1.2.1
   priority: 'medium'
   safety: ''
   status: approved
   verification_method:
   - test
 - object_key: SR_13
-  object_version: '1.2.1'
+  object_version: '1.3.1'
   component: sizes
   object_text: give function n as many features as the features of the size times the weight the
     configuration file gives function n, rounded, at least one, e.g. 1.5, 1.0 and 0.5 for functions 1
     to 3 and 1.0 past them
   source_ids:
-  - ARC_332@1.1.1
+  - ARC_332@1.2.1
   priority: 'medium'
   safety: ''
   status: approved
   verification_method:
   - test
 - object_key: SR_14
-  object_version: '1.2.1'
+  object_version: '1.3.1'
   component: sizes
   object_text: add the features the configuration file gives from a later release on, each to its
     function and with its launches, e.g. to function 1 one from release 3 on with launches 2 and 3
     and another from release 5 on with launch 3
   source_ids:
-  - ARC_332@1.1.1
+  - ARC_332@1.2.1
   priority: 'medium'
   safety: ''
   status: approved

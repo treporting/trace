@@ -271,7 +271,7 @@ requirements:
   - ARC_91@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: obsolete
   verification_method:
   - test
 - object_key: SR_24

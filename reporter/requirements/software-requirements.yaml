@@ -1052,23 +1052,23 @@ requirements:
   verification_method:
   - test
 - object_key: SR_90
-  object_version: '1.3.1'
+  object_version: '2.1.1'
   component: server
-  object_text: answer every request from a data set of size large
+  object_text: answer every request from a data set of each size, e.g. small, medium, large
   source_ids:
-  - ARC_195@2.1.1
+  - ARC_195@3.1.1
   priority: 'medium'
   safety: ''
   status: approved
   verification_method:
   - test
 - object_key: SR_91
-  object_version: '1.3.1'
+  object_version: '2.1.1'
   component: server
-  object_text: answer each request of a view on a data set of size large within the share of the time
-    given that falls to the reporter
+  object_text: answer each request of a view on a data set of each size, e.g. small, medium, large,
+    within the share of the time given for its size that falls to the reporter
   source_ids:
-  - ARC_34@3.1.1
+  - ARC_34@3.2.1
   priority: 'medium'
   safety: ''
   status: approved
@@ -1086,12 +1086,12 @@ requirements:
   verification_method:
   - test
 - object_key: SR_93
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   component: server
   object_text: answer from a data file or from data in memory within the memory and the processor time
-    given
+    given for the size of its data set
   source_ids:
-  - ARC_197@1.1.1
+  - ARC_197@2.1.1
   priority: 'medium'
   safety: ''
   status: approved

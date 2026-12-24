@@ -704,12 +704,12 @@ requirements:
   verification_method:
   - test
 - object_key: SR_61
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   component: performance
-  object_text: show a view of a data set of size large within the share of the time given that falls to
-    the viewer
+  object_text: show a view of a data set of each size, e.g. small, medium, large, within the share of
+    the time given for its size that falls to the viewer
   source_ids:
-  - ARC_254@1.1.1
+  - ARC_254@2.1.1
   priority: 'medium'
   safety: ''
   status: approved
