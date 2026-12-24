@@ -272,7 +272,7 @@ func applyLogLevel(thisOptions options) {
 //	One of three, see parseOptions: a branch of a gel instance, or generated
 //	data optionally written to file, or that file read back.
 //
-// @implements SR_56@3.1.1, SR_90@1.3.1
+// @implements SR_56@3.1.1, SR_90@2.1.1
 func prepareData(thisOptions options) error {
 
 	if thisOptions.edgedbOptions != "" {
