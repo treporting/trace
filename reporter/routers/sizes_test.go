@@ -1,12 +1,12 @@
 //go:build unit && perf
 
-// The answers of every route on a data set of size large.
+// The answers of every route on a data set of each size.
 //
 //	Behind the tags unit and perf, so `go test -tags unit` never compiles it:
 //	a test of a performance requirement runs neither in a pull request nor in
 //	a baseline. No run of the CI sets perf; it is run by hand:
 //
-//	  go test -tags unit,perf -run Test_EveryRouteAnswersOnLarge ./reporter/routers
+//	  go test -tags unit,perf -run Test_EveryRouteAnswersOnEachSize ./reporter/routers
 package routers
 
 import (
@@ -38,9 +38,14 @@ func everyRouteOn(t *testing.T, format string) {
 	}
 }
 
-// a data set of size large: the reporter answers every request
+// a data set of each size, e.g. small, medium, large: the reporter answers
+// every request
 //
-// @implements TC_163@1.1.1
-func Test_EveryRouteAnswersOnLarge(t *testing.T) {
-	everyRouteOn(t, "large")
+// @implements TC_163@2.1.1
+func Test_EveryRouteAnswersOnEachSize(t *testing.T) {
+	for _, format := range []string{"small", "medium", "large"} {
+		t.Run(format, func(t *testing.T) {
+			everyRouteOn(t, format)
+		})
+	}
 }
