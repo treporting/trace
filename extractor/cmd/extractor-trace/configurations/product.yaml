@@ -55,6 +55,23 @@
 #   -config product.yaml -repo connector -lproject connector/reporter -t P052.0
 #   -config product.yaml -repo connector -lproject connector/svn -t P052.0
 #   -config product.yaml -repo connector -lproject connector/viewer -t P052.0
+#   -config product.yaml -repo trace -lproject trace/extractor -t P0521.0
+#   -config product.yaml -repo trace -lproject trace/generator -t P0521.0
+#   -config product.yaml -repo trace -lproject trace/storage -t P0521.0
+#   -config product.yaml -repo trace -lproject trace/reporter -t P0521.0
+#   -config product.yaml -repo trace -lproject trace/viewer -t P0521.0
+#   -config product.yaml -repo trace -lproject trace/mcp -t P0521.0
+#   -config product.yaml -repo connector -lproject connector/bitbucket -t P0521.0
+#   -config product.yaml -repo connector -lproject connector/configuration -t P0521.0
+#   -config product.yaml -repo connector -lproject connector/confluence -t P0521.0
+#   -config product.yaml -repo connector -lproject connector/file -t P0521.0
+#   -config product.yaml -repo connector -lproject connector/github -t P0521.0
+#   -config product.yaml -repo connector -lproject connector/jfrog -t P0521.0
+#   -config product.yaml -repo connector -lproject connector/jira -t P0521.0
+#   -config product.yaml -repo connector -lproject connector/process -t P0521.0
+#   -config product.yaml -repo connector -lproject connector/reporter -t P0521.0
+#   -config product.yaml -repo connector -lproject connector/svn -t P0521.0
+#   -config product.yaml -repo connector -lproject connector/viewer -t P0521.0
 #
 # Format: connector/configuration.
 
@@ -174,11 +191,27 @@ lproject:
 # the subsystems in the repo connector, each in a folder of it (ARC_6,
 # ARC_294, ARC_295, ARC_326, ARC_327): connector/system of the ARC is one
 # connector per system, each named after its system.
+  - name: connector/bitbucket
+    repository: connector
+    system: GITHUB
+    url: https://api.github.com/repos/treporting/connector
+    path: bitbucket
+    head:
+      - {key: r5, name: SR, prefix: SR}
+      - {key: sc1, name: SC}
   - name: connector/configuration
     repository: connector
     system: GITHUB
     url: https://api.github.com/repos/treporting/connector
     path: configuration
+    head:
+      - {key: r5, name: SR, prefix: SR}
+      - {key: sc1, name: SC}
+  - name: connector/confluence
+    repository: connector
+    system: GITHUB
+    url: https://api.github.com/repos/treporting/connector
+    path: confluence
     head:
       - {key: r5, name: SR, prefix: SR}
       - {key: sc1, name: SC}
@@ -203,6 +236,14 @@ lproject:
     system: GITHUB
     url: https://api.github.com/repos/treporting/connector
     path: jfrog
+    head:
+      - {key: r5, name: SR, prefix: SR}
+      - {key: sc1, name: SC}
+  - name: connector/jira
+    repository: connector
+    system: GITHUB
+    url: https://api.github.com/repos/treporting/connector
+    path: jira
     head:
       - {key: r5, name: SR, prefix: SR}
       - {key: sc1, name: SC}
@@ -291,3 +332,21 @@ releases:
     connector/reporter: [P052.0]
     connector/svn: [P052.0]
     connector/viewer: [P052.0]
+  P0521:
+    trace/extractor: [P0521.0]
+    trace/generator: [P0521.0]
+    trace/storage: [P0521.0]
+    trace/reporter: [P0521.0]
+    trace/viewer: [P0521.0]
+    trace/mcp: [P0521.0]
+    connector/bitbucket: [P0521.0]
+    connector/configuration: [P0521.0]
+    connector/confluence: [P0521.0]
+    connector/file: [P0521.0]
+    connector/github: [P0521.0]
+    connector/jfrog: [P0521.0]
+    connector/jira: [P0521.0]
+    connector/process: [P0521.0]
+    connector/reporter: [P0521.0]
+    connector/svn: [P0521.0]
+    connector/viewer: [P0521.0]
