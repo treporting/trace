@@ -1,5 +1,12 @@
-//go:build unit
+//go:build unit && perf
 
+// The answers of every route on a data set of size large.
+//
+//	Behind the tags unit and perf, so `go test -tags unit` never compiles it:
+//	a test of a performance requirement runs neither in a pull request nor in
+//	a baseline. No run of the CI sets perf; it is run by hand:
+//
+//	  go test -tags unit,perf -run Test_EveryRouteAnswersOnLarge ./reporter/routers
 package routers
 
 import (
