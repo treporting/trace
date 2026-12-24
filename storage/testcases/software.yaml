@@ -779,3 +779,54 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_79
+  object_version: '1.1.1'
+  object_text: 'a data set of each size, e.g. small, medium, large, written into an empty sqlite
+    file: the file hands back every object and every link of it, the same as the data set in memory'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_60@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_80
+  object_version: '1.1.1'
+  object_text: 'a data set written into a sqlite file that holds a data set already: the write is
+    refused, and the file hands back the first data set unchanged'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_60@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_81
+  object_version: '1.1.1'
+  object_text: 'a data set of each size, e.g. small, medium, large, written into an empty branch of
+    gel: the branch hands back every object and every link of it, the same as the data set in memory'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_61@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_82
+  object_version: '1.1.1'
+  object_text: 'a data set written into a branch of gel that holds a data set already: the write is
+    refused, and the branch hands back the first data set unchanged'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_61@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_83
+  object_version: '1.1.1'
+  object_text: 'a data set of each size, e.g. small, medium, large, handed to a running reporter-trace
+    over the REST API: its storage hands back every object and every link of it, the same as the data
+    set in memory'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_62@1.1.1
+  status: approved
+  verification_method:
+  - review
