@@ -5,11 +5,11 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 
 ## Test environment
 
-- Label: P052.0
-- Commit: d2adf62
-- Date: 2026-12-21
+- Label: P0521.0
+- Commit: 3e24608
+- Date: 2026-12-24
 - Operating system: linux/amd64
-- Runner: GitHub Actions 1000018312
+- Runner: GitHub Actions 1000019831
 - Go go1.25.0
 
 ## Original data
@@ -17,7 +17,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | File | Made by | Stored At |
 |---|---|---|
 | root-integration.xml | `gotestsum --junitfile root-integration.xml -- -race -timeout 90m -tags integration -coverpkg=./... -coverprofile=/home/runner/work/_temp/coverage/root-integration.out ./...` | - |
-| root-unit.xml | `gotestsum --junitfile root-unit.xml -- -race -timeout 90m -coverpkg=./... -coverprofile=/home/runner/work/_temp/coverage/root-unit.out ./...` | - |
+| root-unit.xml | `gotestsum --junitfile root-unit.xml -- -race -timeout 90m -tags unit -coverpkg=./... -coverprofile=/home/runner/work/_temp/coverage/root-unit.out ./...` | - |
 | viewer-vitest.xml | `cd viewer && npm test -- --reporter=default --reporter=junit --outputFile.junit=viewer-vitest.xml --coverage --coverage.reporter=json --coverage.reportsDirectory=/home/runner/work/_temp/coverage/viewer` | - |
 
 ## Test specification
@@ -69,7 +69,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_13@1.3.1 | TC_43@1.1.1 | a file read as a work product: it is handed with its baseline, its revision, its level, its kind and its store | approved |
 | SR_21@1.3.1 | TC_44@1.1.1 | the same files read twice: both runs hand the same objects, values and links, in whatever order | approved |
 | SR_22@1.3.1 | TC_45@1.1.1 | a file that cannot be read: an error with the time it happened and its cause | approved |
-| SR_23@1.3.1 | TC_46@1.1.1 | a data set of size large: extracted within the time given to its import | approved |
+| SR_23@1.3.1 | TC_46@1.1.1 | a data set of size large: extracted within the time given to its import | obsolete |
 | SR_24@1.3.1 | TC_47@1.1.1 | a value the mapping of the configuration maps: its mapped value is handed beside it | approved |
 | SR_24@1.3.1 | TC_48@1.1.1 | an empty value whose parent has one: its mapped value is the parent's | approved |
 | SR_25@1.3.1 | TC_49@1.1.1 | a status the mapping of the configuration maps to an intermediate form: the form is handed beside the status | approved |
@@ -89,12 +89,12 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_46@1.1.1 | TC_63@1.1.1 | a Go file with a function and with a method Lines on two types, one with a pointer receiver and one with type parameters: keyed file@function, file@Binary.Lines and file@Bundle.Lines, three pieces of code | approved |
 | SR_46@1.1.1 | TC_64@1.1.1 | a JavaScript and a TypeScript file, each with a function and a class with a method: keyed file@function and file@Class.method | approved |
 | SR_46@1.1.1 | TC_65@1.1.1 | negative case: a method of a class without a name, e.g. export default class: keyed file@method, the class left out | approved |
-| SR_47@2.1.1 | TC_66@1.1.2 | a baseline whose object code report lists a function of the source code in two build outputs: four pieces of object code, at oc1 and at oc2 per build output, each with the build output as its module, the key of the function and the hash of its code there | approved |
-| SR_47@2.1.1 | TC_67@1.1.2 | negative case: a function the report lists as not in its build output, and one whose source code the run does not hand: no object code for either | approved |
-| SR_47@2.1.1 | TC_68@1.1.2 | a function whose hash equals that of the label before, one whose hash differs and one the label before does not have: its object code unchanged, changed and new | approved |
-| SR_47@2.1.1 | TC_69@1.1.2 | negative case: a baseline whose label holds no object code report: the run hands no object code, and the rest as without it | approved |
-| SR_48@1.1.1 | TC_70@1.1.1 | a function the tests call that runs 7 of its 15 statements, and one they do not call with 3: at oc1 called and not called, at oc2 7/15 and 0/3 | approved |
-| SR_49@1.1.1 | TC_71@1.1.1 | a function of the source code that implements a requirement, and one that implements none: the object code of the first implements that requirement, that of the second nothing | approved |
+| SR_47@4.1.1 | TC_66@2.1.2 | a baseline whose object code report lists a function of the source code in two build outputs: two pieces of object code, one per build output, each with the build output as its module, the key of the function and the hash of its code there | approved |
+| SR_47@4.1.1 | TC_67@1.2.2 | negative case: a function the report lists as not in its build output, and one whose source code the run does not hand: no object code for either | approved |
+| SR_47@4.1.1 | TC_68@1.2.2 | a function whose hash equals that of the label before, one whose hash differs and one the label before does not have: its object code unchanged, changed and new | approved |
+| SR_47@4.1.1 | TC_69@1.2.2 | negative case: a baseline whose label holds no object code report: the run hands no object code, and the rest as without it | approved |
+| SR_48@3.1.1 | TC_70@3.1.1 | a coverage report that lists a function the tests call that runs 7 of its 15 statements, and one they do not call with 3: their source code has the coverage called; 7/15 and not called; 0/3 | approved |
+| SR_49@2.1.2 | TC_71@2.1.2 | a function of the source code that implements a requirement, in a build output: its object code is built from that function of the source code and implements no requirement itself | approved |
 | SR_50@1.1.1 | TC_72@1.1.1 | a requirement whose file holds a title, and one whose file holds none: the first is handed with that title, the second with the first 100 characters of its text | approved |
 | SR_50@1.1.1 | TC_73@1.1.1 | a test case, a test procedure and a test result whose files hold no title: each is handed with the first 100 characters of its text as its title | approved |
 | SR_50@1.1.1 | TC_74@1.1.1 | requirements with no title and texts of 100 and of 101 characters, the second with umlauts: the first is handed with its whole text as its title, the second with its first 100 characters, no character cut in two | approved |
@@ -102,6 +102,8 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_51@1.1.1 | TC_76@1.1.1 | a library the storage keeps of the same name, but of another lproject, or delivered into another release: it is read | approved |
 | SR_52@1.1.1 | TC_77@1.1.1 | two releases of one rproject, the first kept in the storage already: the first is not read and is named as skipped with its rproject, the second is read and named as skipped nowhere | approved |
 | SR_52@1.1.1 | TC_78@1.1.1 | a release the storage keeps of the same name, but of another rproject: it is read | approved |
+| SR_47@4.1.1 | TC_229@1.1.1 | an object code report whose row of a function holds yes and 7/15 in its columns of the coverage, and one whose row holds - and -: the first piece of object code has the coverage called; 7/15, the second none | approved |
+| SR_53@1.1.1 | TC_230@1.1.1 | a coverage report that lists a function the tests call that runs 7 of its 15 statements, one they do not call with 3, and a function it does not list: the first has called, 15 statements and 7 run beside the text of its coverage, the second not called, 3 and 0, the third none | approved |
 
 ## Test implementation
 
@@ -146,12 +148,14 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_12@3.1.1 | TC_31@1.1.2 | Test_Links_AnUplinkReadIsHanded | extractor/cmd/extractyaml/missing_test.go |
 | SR_12@3.1.1 | TC_32@2.1.1 | Test_Links_AnUplinkNotReadIsSaid | extractor/cmd/extractyaml/missing_test.go |
 | SR_12@3.1.1 | TC_58@1.1.1 | Test_Links_AnUplinkReadWithAnotherXIsSaid | extractor/cmd/extractyaml/missing_test.go |
-| SR_47@2.1.1 | TC_66@1.1.2 | Test_ObjectCodeOf_PerBuildOutputAndLevel | extractor/cmd/extractyaml/objectcode_test.go |
-| SR_47@2.1.1 | TC_67@1.1.2 | Test_ObjectCodeOf_NotInTheOutputOrNotHanded | extractor/cmd/extractyaml/objectcode_test.go |
-| SR_47@2.1.1 | TC_68@1.1.2 | Test_ObjectCodeOf_TheChangeAgainstTheLabelBefore | extractor/cmd/extractyaml/objectcode_test.go |
-| SR_48@1.1.1 | TC_70@1.1.1 | Test_ObjectCodeOf_TheCoverageOfEachLevel | extractor/cmd/extractyaml/objectcode_test.go |
-| SR_49@1.1.1 | TC_71@1.1.1 | Test_Write_TheObjectCodeImplementsWhatItsSourceCodeDoes | extractor/cmd/extractyaml/objectcode_test.go |
-| SR_47@2.1.1 | TC_69@1.1.2 | Test_Write_NoObjectCodeWithoutTheReport | extractor/cmd/extractyaml/objectcode_test.go |
+| SR_47@4.1.1 | TC_66@2.1.2 | Test_ObjectCodeOf_PerBuildOutputAndLevel | extractor/cmd/extractyaml/objectcode_test.go |
+| SR_47@4.1.1 | TC_67@1.2.2 | Test_ObjectCodeOf_NotInTheOutputOrNotHanded | extractor/cmd/extractyaml/objectcode_test.go |
+| SR_47@4.1.1 | TC_68@1.2.2 | Test_ObjectCodeOf_TheChangeAgainstTheLabelBefore | extractor/cmd/extractyaml/objectcode_test.go |
+| SR_48@3.1.1 | TC_70@3.1.1 | Test_CoverageReportOf_OnTheSourceCode | extractor/cmd/extractyaml/objectcode_test.go |
+| SR_47@4.1.1 | TC_229@1.1.1 | Test_ObjectCodeOf_TheCoverageOfItsRow | extractor/cmd/extractyaml/objectcode_test.go |
+| SR_53@1.1.1 | TC_230@1.1.1 | Test_CoverageReportOf_TheCoverageAsNumbers | extractor/cmd/extractyaml/objectcode_test.go |
+| SR_49@2.1.2 | TC_71@2.1.2 | Test_Write_TheObjectCodeIsBuiltFromItsSourceCode | extractor/cmd/extractyaml/objectcode_test.go |
+| SR_47@4.1.1 | TC_69@1.2.2 | Test_Write_NoObjectCodeWithoutTheReport | extractor/cmd/extractyaml/objectcode_test.go |
 | SR_29@1.1.1 | TC_8@1.1.1 | Test_AProjectTakesTheDefaultRankings | extractor/cmd/extractyaml/rankings_test.go |
 | SR_29@1.1.1 | TC_9@1.1.1 | Test_AProjectTakesTheRankingsOfItsConfiguration | extractor/cmd/extractyaml/rankings_test.go |
 | SR_26@2.1.1 | TC_1@1.2.1 | Test_TheHighestComesDownInTheOrderOfTheConfiguration | extractor/cmd/extractyaml/rankings_test.go |
@@ -161,6 +165,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_43@1.1.1 | TC_54@1.1.1 | Test_Release_ImportedAgainIsHeldOnce | extractor/cmd/extractyaml/release_test.go |
 | SR_43@1.1.1 | TC_55@1.1.1 | Test_Release_NoneNamedRemovesNothing | extractor/cmd/extractyaml/release_test.go |
 | SR_30@1.1.1 | TC_11@1.1.1 | Test_Storage_GelAndSqliteKeepTheSame | extractor/cmd/extractyaml/storage_gel_test.go |
+| SR_49@2.1.2 | TC_71@2.1.2 | Test_Storage_ObjectCodeInGelAsInSqlite | extractor/cmd/extractyaml/storage_gel_test.go |
 | SR_31@1.2.1 | TC_50@1.1.1 | Test_Storage_TheSqliteFileTheConfigurationNames | extractor/cmd/extractyaml/storage_test.go |
 | SR_32@1.1.1 | TC_52@1.1.1 | Test_Storage_TheSqliteFileTheConfigurationNames | extractor/cmd/extractyaml/storage_test.go |
 | SR_32@1.1.1 | TC_53@1.1.1 | Test_Storage_ARunningReporterTheConfigurationNames | extractor/cmd/extractyaml/storage_test.go |
@@ -217,12 +222,14 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_12@3.1.1 | TC_31@1.1.2 | Test_Links_AnUplinkReadIsHanded | passed |
 | SR_12@3.1.1 | TC_32@2.1.1 | Test_Links_AnUplinkNotReadIsSaid | passed |
 | SR_12@3.1.1 | TC_58@1.1.1 | Test_Links_AnUplinkReadWithAnotherXIsSaid | passed |
-| SR_47@2.1.1 | TC_66@1.1.2 | Test_ObjectCodeOf_PerBuildOutputAndLevel | passed |
-| SR_47@2.1.1 | TC_67@1.1.2 | Test_ObjectCodeOf_NotInTheOutputOrNotHanded | passed |
-| SR_47@2.1.1 | TC_68@1.1.2 | Test_ObjectCodeOf_TheChangeAgainstTheLabelBefore | passed |
-| SR_48@1.1.1 | TC_70@1.1.1 | Test_ObjectCodeOf_TheCoverageOfEachLevel | passed |
-| SR_49@1.1.1 | TC_71@1.1.1 | Test_Write_TheObjectCodeImplementsWhatItsSourceCodeDoes | passed |
-| SR_47@2.1.1 | TC_69@1.1.2 | Test_Write_NoObjectCodeWithoutTheReport | passed |
+| SR_47@4.1.1 | TC_66@2.1.2 | Test_ObjectCodeOf_PerBuildOutputAndLevel | passed |
+| SR_47@4.1.1 | TC_67@1.2.2 | Test_ObjectCodeOf_NotInTheOutputOrNotHanded | passed |
+| SR_47@4.1.1 | TC_68@1.2.2 | Test_ObjectCodeOf_TheChangeAgainstTheLabelBefore | passed |
+| SR_48@3.1.1 | TC_70@3.1.1 | Test_CoverageReportOf_OnTheSourceCode | passed |
+| SR_47@4.1.1 | TC_229@1.1.1 | Test_ObjectCodeOf_TheCoverageOfItsRow | passed |
+| SR_53@1.1.1 | TC_230@1.1.1 | Test_CoverageReportOf_TheCoverageAsNumbers | passed |
+| SR_49@2.1.2 | TC_71@2.1.2 | Test_Write_TheObjectCodeIsBuiltFromItsSourceCode | passed |
+| SR_47@4.1.1 | TC_69@1.2.2 | Test_Write_NoObjectCodeWithoutTheReport | passed |
 | SR_29@1.1.1 | TC_8@1.1.1 | Test_AProjectTakesTheDefaultRankings | passed |
 | SR_29@1.1.1 | TC_9@1.1.1 | Test_AProjectTakesTheRankingsOfItsConfiguration | passed |
 | SR_26@2.1.1 | TC_1@1.2.1 | Test_TheHighestComesDownInTheOrderOfTheConfiguration | passed |
@@ -268,10 +275,11 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_7@1.5.1 | TC_42@1.1.1 | approved | - | - |
 | SR_13@1.3.1 | TC_43@1.1.1 | approved | - | - |
 | SR_21@1.3.1 | TC_44@1.1.1 | approved | - | - |
-| SR_23@1.3.1 | TC_46@1.1.1 | approved | - | - |
+| SR_23@1.3.1 | TC_46@1.1.1 | obsolete | - | - |
 | SR_24@1.3.1 | TC_47@1.1.1 | approved | - | - |
 | SR_25@1.3.1 | TC_49@1.1.1 | approved | - | - |
 | SR_30@1.1.1 | TC_11@1.1.1 | approved | Test_Storage_GelAndSqliteKeepTheSame | no test result |
+| SR_49@2.1.2 | TC_71@2.1.2 | approved | Test_Storage_ObjectCodeInGelAsInSqlite | no test result |
 
 ## Change history
 
@@ -281,3 +289,4 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | 2.1.1 | 2026-12-16 | P051.1 | #286 | testreport 5495d6f |
 | 3.1.1 | 2026-12-19 | P0511.0 | #336 | testreport 0a6ca7c |
 | 4.1.1 | 2026-12-21 | P052.0 | #380 | testreport f7d0f1c |
+| 5.1.1 | 2026-12-24 | P0521.0 | #445 | testreport c0f21d6 |

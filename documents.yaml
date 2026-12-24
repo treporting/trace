@@ -89,73 +89,109 @@ documents:
   verification_method: [review]
 - name: sbom/sbom.md
   type: document
-  object_version: '6.1.1'
-  object_hash: 'fffd98b'
+  object_version: '7.1.1'
+  object_hash: '831074b'
   status: completed
   verification_method: [generated]
 - name: extractor/testreports/software.md
   type: document
-  object_version: '4.1.1'
-  object_hash: '09bb427'
+  object_version: '5.1.1'
+  object_hash: '11d7f51'
   status: completed
   verification_method: [generated]
 - name: generator/testreports/software.md
   type: document
-  object_version: '4.1.1'
-  object_hash: '6cf86bd'
+  object_version: '5.1.1'
+  object_hash: '239a22b'
   status: completed
   verification_method: [generated]
 - name: mcp/testreports/software.md
   type: document
-  object_version: '4.1.1'
-  object_hash: '8e00fce'
+  object_version: '5.1.1'
+  object_hash: '1b30f35'
   status: completed
   verification_method: [generated]
 - name: reporter/testreports/software.md
   type: document
-  object_version: '4.1.1'
-  object_hash: '77e2b49'
+  object_version: '5.1.1'
+  object_hash: 'c15c108'
   status: completed
   verification_method: [generated]
 - name: storage/testreports/software.md
   type: document
-  object_version: '4.1.1'
-  object_hash: '1faca4c'
+  object_version: '5.1.1'
+  object_hash: '0e306f9'
   status: completed
   verification_method: [generated]
 - name: viewer/testreports/software.md
   type: document
-  object_version: '4.1.1'
-  object_hash: 'd364d59'
+  object_version: '5.1.1'
+  object_hash: '83a28b0'
   status: completed
   verification_method: [generated]
 - name: extractor/testreports/object-code.md
   type: document
-  object_version: '2.1.1'
-  object_hash: '51584fd'
+  object_version: '3.1.1'
+  object_hash: '11c39f1'
   status: completed
   verification_method: [generated]
 - name: mcp/testreports/object-code.md
   type: document
-  object_version: '2.1.1'
-  object_hash: '6911135'
+  object_version: '3.1.1'
+  object_hash: '430e2d5'
   status: completed
   verification_method: [generated]
 - name: reporter/testreports/object-code.md
   type: document
-  object_version: '2.1.1'
-  object_hash: '20f5dfb'
+  object_version: '3.1.1'
+  object_hash: '13fb342'
   status: completed
   verification_method: [generated]
 - name: storage/testreports/object-code.md
   type: document
-  object_version: '2.1.1'
-  object_hash: '573b143'
+  object_version: '3.1.1'
+  object_hash: 'f03a34b'
   status: completed
   verification_method: [generated]
 - name: viewer/testreports/object-code.md
   type: document
-  object_version: '2.1.1'
-  object_hash: '868cf81'
+  object_version: '3.1.1'
+  object_hash: '5e48249'
+  status: completed
+  verification_method: [generated]
+- name: extractor/testreports/coverage.md
+  type: document
+  object_version: '1.1.1'
+  object_hash: '73ceffb'
+  status: completed
+  verification_method: [generated]
+- name: generator/testreports/coverage.md
+  type: document
+  object_version: '1.1.1'
+  object_hash: 'fe79a59'
+  status: completed
+  verification_method: [generated]
+- name: mcp/testreports/coverage.md
+  type: document
+  object_version: '1.1.1'
+  object_hash: '1896809'
+  status: completed
+  verification_method: [generated]
+- name: reporter/testreports/coverage.md
+  type: document
+  object_version: '1.1.1'
+  object_hash: '4195525'
+  status: completed
+  verification_method: [generated]
+- name: storage/testreports/coverage.md
+  type: document
+  object_version: '1.1.1'
+  object_hash: 'e710c2c'
+  status: completed
+  verification_method: [generated]
+- name: viewer/testreports/coverage.md
+  type: document
+  object_version: '1.1.1'
+  object_hash: '80407cc'
   status: completed
   verification_method: [generated]
