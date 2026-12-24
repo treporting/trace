@@ -67,6 +67,8 @@ func Test_TheChartCountsWhatTheTableShows(t *testing.T) {
 			//	test results, a row each since 2026-12-09
 			"r1tr", "r3tr", "r5tr", "r7tr"} {
 			t.Run(name+"/"+level, func(t *testing.T) {
+				//	the subtests only read the data installed above
+				t.Parallel()
 				holdBarsAgainstTables(t, level, band, firstLibrary)
 			})
 		}
