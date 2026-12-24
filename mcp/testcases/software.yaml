@@ -173,13 +173,14 @@ testcases:
   verification_method:
   - review
 - object_key: TC_18
-  object_version: '1.1.1'
-  object_text: 'a call that leaves the baseline, the subsystem, the level, the platform, the launch
-    or the stream open: the answer names the value chosen for each, and that it was chosen'
+  object_version: '2.1.1'
+  object_text: 'a call that leaves the baseline, the subsystem or the level open: the answer names
+    the value chosen for each, and that it was chosen; one that leaves the platform, the launch or
+    the stream open: the answer names each as every one, `*`'
   design_technique: equivalence partitioning
   target_ids:
   - SR_5@1.2.1
-  status: approved
+  status: draft
   verification_method:
   - review
 - object_key: TC_19
@@ -624,5 +625,15 @@ testcases:
   target_ids:
   - SR_21@1.1.1
   status: approved
+  verification_method:
+  - review
+- object_key: TC_64
+  object_version: '1.1.1'
+  object_text: 'a call that names no platform, launch or stream: every request carries each as `*`,
+    as viewer-trace shows them with nothing chosen'
+  design_technique: decision table testing
+  target_ids:
+  - SR_8@1.3.1
+  status: draft
   verification_method:
   - review
