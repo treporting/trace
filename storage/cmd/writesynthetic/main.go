@@ -1,0 +1,133 @@
+// Command writesynthetic writes a data set generated in the size named into a
+// store, for a reporter-trace to answer from it.
+//
+// usage: writesynthetic -format <size> [-configuration <file>] -sqlite <file>
+//
+//	-format         the size, a preset of the configuration, e.g. tiny, small,
+//	                medium, large
+//	-configuration  the configuration of the generator, instead of the one
+//	                built in
+//	-sqlite         the sqlite file to write, created where it does not exist
+//
+// The store has to be empty: a file that holds data already is refused and
+// left as it was. The reporter reads the file with -sqlite, e.g.
+//
+//	go run ./storage/cmd/writesynthetic -format small -sqlite small.db
+//	go run ./reporter/cmd/reporter-trace -sqlite small.db
+package main
+
+import (
+	"errors"
+	"flag"
+	"fmt"
+	"io"
+	"os"
+	"time"
+
+	"gorm.io/driver/sqlite"
+
+	"github.com/treporting/trace/generator"
+	"github.com/treporting/trace/storage"
+	"github.com/treporting/trace/storage/sqlstore"
+)
+
+func main() {
+	if err := run(os.Args[1:], os.Stdout); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+}
+
+// options are the command line of one run
+type options struct {
+	format        string
+	configuration string
+	sqliteFile    string
+}
+
+// parse reads the command line; a size the configuration has no preset of is
+// refused before anything is generated
+func parse(args []string, out io.Writer) (options, error) {
+
+	var o options
+	flags := flag.NewFlagSet("writesynthetic", flag.ContinueOnError)
+	flags.SetOutput(out)
+	flags.StringVar(&o.format, "format", "", "the size, a preset of the configuration, e.g. tiny, small, medium, large")
+	flags.StringVar(&o.configuration, "configuration", "", "the configuration of the generator, instead of the one built in")
+	flags.StringVar(&o.sqliteFile, "sqlite", "", "the sqlite file to write, created where it does not exist")
+	if err := flags.Parse(args); err != nil {
+		return o, err
+	}
+	if flags.NArg() > 0 {
+		return o, fmt.Errorf("no argument is taken beside the options: %v", flags.Args())
+	}
+	if o.format == "" {
+		return o, errors.New("-format names no size, e.g. -format small")
+	}
+	if o.sqliteFile == "" {
+		return o, errors.New("-sqlite names no file to write")
+	}
+	return o, nil
+}
+
+// run generates the data set of one size and writes it
+func run(args []string, out io.Writer) error {
+
+	o, err := parse(args, out)
+	if err != nil {
+		return err
+	}
+	data, err := generated(o.format, o.configuration)
+	if err != nil {
+		return err
+	}
+	return writeSqlite(o.sqliteFile, data, out)
+}
+
+// generated is the data set of the size named, by the configuration named or
+// the one built in
+func generated(format, configuration string) (storage.SyntheticDataModel, error) {
+
+	var data storage.SyntheticDataModel
+	if configuration != "" {
+		if err := generator.UseConfigurationFile(configuration); err != nil {
+			return data, err
+		}
+	}
+	sizes, known := generator.PresetSizes(format)
+	if !known {
+		return data, fmt.Errorf("-format %q: the configuration has no preset of this size", format)
+	}
+	generator.CreateSyntheticDataWith(sizes, &data)
+	return data, nil
+}
+
+// writeSqlite writes the data set whole into the sqlite file, which has to
+// hold no data yet
+//
+//	Store.Write refuses a store that holds rows already, so a file written
+//	before keeps what it holds.
+//
+// @implements SR_60@1.1.1
+func writeSqlite(path string, data storage.SyntheticDataModel, out io.Writer) error {
+
+	start := time.Now()
+	store, err := sqlstore.Open(sqlite.Open(path), false)
+	if err != nil {
+		return fmt.Errorf("cannot open %s: %w", path, err)
+	}
+	defer func() { _ = store.Close() }()
+
+	written, err := store.Write(data)
+	if err != nil {
+		return fmt.Errorf("cannot write %s: %w", path, err)
+	}
+	rows := 0
+	for _, n := range written {
+		rows += n
+	}
+	_, err = fmt.Fprintf(out, "%s: %d rows, %d requirements, %d tests, %d test results, in %v\n",
+		path, rows, written["requirement"], written["test"], written["testresult"],
+		time.Since(start).Round(time.Millisecond))
+	return err
+}
