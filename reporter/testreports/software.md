@@ -5,11 +5,11 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 
 ## Test environment
 
-- Label: P052.0
-- Commit: d2adf62
-- Date: 2026-12-21
+- Label: P0521.0
+- Commit: 3e24608
+- Date: 2026-12-24
 - Operating system: linux/amd64
-- Runner: GitHub Actions 1000018312
+- Runner: GitHub Actions 1000019831
 - Go go1.25.0
 
 ## Original data
@@ -17,7 +17,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | File | Made by | Stored At |
 |---|---|---|
 | root-integration.xml | `gotestsum --junitfile root-integration.xml -- -race -timeout 90m -tags integration -coverpkg=./... -coverprofile=/home/runner/work/_temp/coverage/root-integration.out ./...` | - |
-| root-unit.xml | `gotestsum --junitfile root-unit.xml -- -race -timeout 90m -coverpkg=./... -coverprofile=/home/runner/work/_temp/coverage/root-unit.out ./...` | - |
+| root-unit.xml | `gotestsum --junitfile root-unit.xml -- -race -timeout 90m -tags unit -coverpkg=./... -coverprofile=/home/runner/work/_temp/coverage/root-unit.out ./...` | - |
 | viewer-vitest.xml | `cd viewer && npm test -- --reporter=default --reporter=junit --outputFile.junit=viewer-vitest.xml --coverage --coverage.reporter=json --coverage.reportsDirectory=/home/runner/work/_temp/coverage/viewer` | - |
 
 ## Test specification
@@ -186,13 +186,13 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_88@1.2.1 | TC_160@1.1.1 | a report with a maturity: it names the chain it used and the steps it left out | approved |
 | SR_89@2.1.1 | TC_161@1.2.1 | data of two features: the answer has one group per feature | obsolete |
 | SR_89@2.1.1 | TC_162@2.1.1 | an object of two features: it is in the group named after both, in neither of the two alone | obsolete |
-| SR_90@1.2.1 | TC_163@1.1.1 | a data set of size large: the reporter answers every request | approved |
-| SR_90@1.2.1 | TC_164@1.1.1 | a data set of size medium: the reporter answers every request | approved |
-| SR_91@1.2.1 | TC_165@1.1.1 | each request of a view on a data set of size large: it is answered within the share of the time given that falls to the reporter | approved |
-| SR_91@1.2.1 | TC_166@1.1.1 | the slowest request of a view on a data set of size large: it is answered within that share | approved |
+| SR_90@2.1.1 | TC_163@2.1.1 | a data set of each size, e.g. small, medium, large: the reporter answers every request | approved |
+| SR_90@1.2.1 | TC_164@1.1.1 | a data set of size medium: the reporter answers every request | obsolete |
+| SR_91@2.1.1 | TC_165@2.1.1 | each request of a view on a data set of each size, e.g. small, medium, large: it is answered within the share of the time given for its size that falls to the reporter | approved |
+| SR_91@2.1.1 | TC_166@2.1.1 | the slowest request of a view on a data set of each size, e.g. small, medium, large: it is answered within that share | approved |
 | SR_92@1.2.1 | TC_167@1.1.1 | a reporter started: it answers from its data within the time given | approved |
-| SR_93@1.2.1 | TC_168@1.1.1 | a reporter answering from a data file of size large: it stays within the memory and the processor time given | approved |
-| SR_93@1.2.1 | TC_169@1.1.1 | a reporter answering from data in memory of size large: it stays within the memory and the processor time given | approved |
+| SR_93@2.1.1 | TC_168@2.1.1 | a reporter answering from a data file of each size, e.g. small, medium, large: it stays within the memory and the processor time given for that size | approved |
+| SR_93@2.1.1 | TC_169@2.1.1 | a reporter answering from data in memory of each size, e.g. small, medium, large: it stays within the memory and the processor time given for that size | approved |
 | SR_94@1.2.1 | TC_170@1.1.1 | the number of users given, each sending a request at once: each request is answered within the share of the time given that falls to the reporter | approved |
 | SR_94@1.2.1 | TC_171@1.1.1 | one user alone: the request is answered within the same share | approved |
 | SR_95@1.2.1 | TC_172@1.1.1 | a request to a licensed feature on an installation with its licence: the reporter answers it | approved |
@@ -252,6 +252,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_119@1.1.1 | TC_226@1.1.1 | key ARC_346 and level r3: only the row of ARC_346, at r3 | approved |
 | SR_119@1.1.1 | TC_227@1.1.1 | key ARC_346 and level r5: no row, at r5 | approved |
 | SR_119@1.1.1 | TC_228@1.1.1 | negative case: a key the baseline holds at no level, and no level: refused with the reason that the baseline holds no requirement of that key | approved |
+| SR_120@1.1.1 | TC_229@1.1.1 | a request for the states of the source code over two libraries, one with its coverage measured and one without: the first is answered with measured, called, statements and run as the storage counts them, the second without them | approved |
 
 ## Test implementation
 
@@ -294,6 +295,8 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_26@2.1.1 | TC_45@2.1.1 | Test_GetStatesWalksTheLibrariesInOrder | reporter/model/definitions_test.go |
 | SR_42@2.1.1 | TC_73@2.1.1 | Test_GetArtifactsAreThoseOfTheProjects | reporter/model/definitions_test.go |
 | SR_42@2.1.1 | TC_201@1.1.1 | Test_GetArtifactsAreThoseOfTheProjects | reporter/model/definitions_test.go |
+| SR_120@1.1.1 | TC_229@1.1.1 | Test_GetStatesAnswersTheCoverageWhereItIsMeasured | reporter/model/definitions_test.go |
+| SR_26@2.1.1 | TC_44@2.1.1 | Test_GetStatesTakesTheSpanOfTheLProjectsOwnLibrary | reporter/model/definitions_test.go |
 | SR_45@2.1.1 | TC_81@1.2.1 | Test_ALibraryOfNoReleaseIsListedWithoutOne | reporter/model/lists_test.go |
 | SR_46@1.2.1 | TC_83@1.1.1 | Test_ASubsystemWithNoComponentIsNamedWithNone | reporter/model/lists_test.go |
 | SR_20@2.1.1 | TC_29@1.2.1 | Test_KeptForLProject_AtAnyDepth | reporter/model/lproject_test.go |
@@ -354,8 +357,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_67@1.2.1 |  | Test_ARefusalIsRecordedWithItsReason | reporter/routers/refused_test.go |
 | SR_63@2.1.1 | TC_120@3.1.1 | Test_RefuseAStarRelease | reporter/routers/release_test.go |
 | SR_111@1.1.1 | TC_198@2.1.1 | Test_RefuseAStarRelease | reporter/routers/release_test.go |
-| SR_90@1.2.1 | TC_163@1.1.1 | Test_EveryRouteAnswersOnLarge | reporter/routers/sizes_test.go |
-| SR_90@1.2.1 | TC_164@1.1.1 | Test_EveryRouteAnswersOnMedium | reporter/routers/sizes_test.go |
+| SR_90@2.1.1 | TC_163@2.1.1 | Test_EveryRouteAnswersOnEachSize | reporter/routers/sizes_test.go |
 | SR_52@3.1.1 | TC_96@1.3.1 | Test_EveryRouteAnswersTheSameFromSqlite | reporter/routers/sqlite_test.go |
 | SR_58@2.1.1 | TC_110@1.2.1 | Test_EveryRouteAnswersTheSameFromSqlite | reporter/routers/sqlite_test.go |
 | SR_117@1.1.1 | TC_219@1.1.1 | Test_TheSummaryRowIsTheTotalOfEachColumn | reporter/routers/summary_test.go |
@@ -410,6 +412,8 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_26@2.1.1 | TC_45@2.1.1 | Test_GetStatesWalksTheLibrariesInOrder | passed |
 | SR_42@2.1.1 | TC_73@2.1.1 | Test_GetArtifactsAreThoseOfTheProjects | passed |
 | SR_42@2.1.1 | TC_201@1.1.1 | Test_GetArtifactsAreThoseOfTheProjects | passed |
+| SR_120@1.1.1 | TC_229@1.1.1 | Test_GetStatesAnswersTheCoverageWhereItIsMeasured | passed |
+| SR_26@2.1.1 | TC_44@2.1.1 | Test_GetStatesTakesTheSpanOfTheLProjectsOwnLibrary | passed |
 | SR_45@2.1.1 | TC_81@1.2.1 | Test_ALibraryOfNoReleaseIsListedWithoutOne | passed |
 | SR_46@1.2.1 | TC_83@1.1.1 | Test_ASubsystemWithNoComponentIsNamedWithNone | passed |
 | SR_20@2.1.1 | TC_29@1.2.1 | Test_KeptForLProject_AtAnyDepth | passed |
@@ -469,8 +473,6 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_67@1.2.1 |  | Test_ARefusalIsRecordedWithItsReason | passed |
 | SR_63@2.1.1 | TC_120@3.1.1 | Test_RefuseAStarRelease | passed |
 | SR_111@1.1.1 | TC_198@2.1.1 | Test_RefuseAStarRelease | passed |
-| SR_90@1.2.1 | TC_163@1.1.1 | Test_EveryRouteAnswersOnLarge | passed |
-| SR_90@1.2.1 | TC_164@1.1.1 | Test_EveryRouteAnswersOnMedium | passed |
 | SR_52@3.1.1 | TC_96@1.3.1 | Test_EveryRouteAnswersTheSameFromSqlite | passed |
 | SR_58@2.1.1 | TC_110@1.2.1 | Test_EveryRouteAnswersTheSameFromSqlite | passed |
 | SR_117@1.1.1 | TC_219@1.1.1 | Test_TheSummaryRowIsTheTotalOfEachColumn | passed |
@@ -596,11 +598,12 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_88@1.2.1 | TC_160@1.1.1 | approved | - | - |
 | SR_89@2.1.1 | TC_161@1.2.1 | obsolete | - | - |
 | SR_89@2.1.1 | TC_162@2.1.1 | obsolete | - | - |
-| SR_91@1.2.1 | TC_165@1.1.1 | approved | - | - |
-| SR_91@1.2.1 | TC_166@1.1.1 | approved | - | - |
+| SR_90@1.2.1 | TC_164@1.1.1 | obsolete | - | - |
+| SR_91@2.1.1 | TC_165@2.1.1 | approved | - | - |
+| SR_91@2.1.1 | TC_166@2.1.1 | approved | - | - |
 | SR_92@1.2.1 | TC_167@1.1.1 | approved | - | - |
-| SR_93@1.2.1 | TC_168@1.1.1 | approved | - | - |
-| SR_93@1.2.1 | TC_169@1.1.1 | approved | - | - |
+| SR_93@2.1.1 | TC_168@2.1.1 | approved | - | - |
+| SR_93@2.1.1 | TC_169@2.1.1 | approved | - | - |
 | SR_94@1.2.1 | TC_170@1.1.1 | approved | - | - |
 | SR_94@1.2.1 | TC_171@1.1.1 | approved | - | - |
 | SR_95@1.2.1 | TC_172@1.1.1 | approved | - | - |
@@ -631,6 +634,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_1@3.1.1 | TC_210@1.1.1 | obsolete | - | - |
 | SR_52@2.1.1 | TC_211@1.1.1 | obsolete | - | - |
 | SR_112@1.1.1 | TC_212@1.1.1 | approved | Test_Import_GelAndSqliteKeepTheSame | no test result |
+| SR_90@2.1.1 | TC_163@2.1.1 | approved | Test_EveryRouteAnswersOnEachSize | no test result |
 
 ## Change history
 
@@ -640,3 +644,4 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | 2.1.1 | 2026-12-16 | P051.1 | #286 | testreport 5495d6f |
 | 3.1.1 | 2026-12-19 | P0511.0 | #336 | testreport 0a6ca7c |
 | 4.1.1 | 2026-12-21 | P052.0 | #380 | testreport f7d0f1c |
+| 5.1.1 | 2026-12-24 | P0521.0 | #445 | testreport c0f21d6 |

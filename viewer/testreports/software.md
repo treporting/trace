@@ -5,11 +5,11 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 
 ## Test environment
 
-- Label: P052.0
-- Commit: d2adf62
-- Date: 2026-12-21
+- Label: P0521.0
+- Commit: 3e24608
+- Date: 2026-12-24
 - Operating system: linux/amd64
-- Runner: GitHub Actions 1000018312
+- Runner: GitHub Actions 1000019831
 - Node v24.24.0
 - Vitest 5.0.3
 
@@ -18,7 +18,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | File | Made by | Stored At |
 |---|---|---|
 | root-integration.xml | `gotestsum --junitfile root-integration.xml -- -race -timeout 90m -tags integration -coverpkg=./... -coverprofile=/home/runner/work/_temp/coverage/root-integration.out ./...` | - |
-| root-unit.xml | `gotestsum --junitfile root-unit.xml -- -race -timeout 90m -coverpkg=./... -coverprofile=/home/runner/work/_temp/coverage/root-unit.out ./...` | - |
+| root-unit.xml | `gotestsum --junitfile root-unit.xml -- -race -timeout 90m -tags unit -coverpkg=./... -coverprofile=/home/runner/work/_temp/coverage/root-unit.out ./...` | - |
 | viewer-vitest.xml | `cd viewer && npm test -- --reporter=default --reporter=junit --outputFile.junit=viewer-vitest.xml --coverage --coverage.reporter=json --coverage.reportsDirectory=/home/runner/work/_temp/coverage/viewer` | - |
 
 ## Test specification
@@ -125,7 +125,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_58@1.2.1 | TC_98@1.1.1 | the link of a view with a narrowing, opened by another user: the same view with the same narrowing | approved |
 | SR_59@1.2.1 | TC_99@1.1.1 | every chart: its title names the objects it counts | approved |
 | SR_60@1.2.1 | TC_100@1.1.1 | a part of a chart opened: the table of the objects it counts, with the filters set to them | approved |
-| SR_61@1.2.1 | TC_101@1.1.1 | a view of a data set of size large: shown within the share of the time given that falls to the viewer | approved |
+| SR_61@2.1.1 | TC_101@2.1.1 | a view of a data set of each size, e.g. small, medium, large: shown within the share of the time given for its size that falls to the viewer | approved |
 | SR_62@3.1.1 | TC_102@3.1.1 | a web server in front of the viewer configured with the reporter's address: the viewer asks the reporter through it, at the host its page came from | approved |
 | SR_63@2.1.1 | TC_103@2.1.1 | an error and a warning: each written to the console of the browser with its time and its cause | approved |
 | SR_64@2.1.1 | TC_104@3.1.1 | negative case: a user and a password configured, a user not authenticated: no view shown | approved |
@@ -178,6 +178,8 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_95@1.1.1 | TC_151@1.1.1 | the tables of the requirements and of the tests, with rows whose title the reporter answers: the first column shows the key of each object with its title | approved |
 | SR_96@1.1.1 | TC_152@1.1.1 | a key entered that the baseline holds at r3: the requirements tab shows r3 with only the row of that key | approved |
 | SR_96@1.1.1 | TC_153@1.1.1 | negative case: a key entered that the baseline holds at no level: the viewer says that the baseline holds no requirement of that key | approved |
+| SR_97@1.2.1 | TC_154@1.2.1 | the table of the code, with rows whose coverage the reporter answers and one without: the second column shows the coverage of each function, and is empty for the one without | approved |
+| SR_98@1.1.1 | TC_155@1.1.1 | the chart of the code tab over three libraries, two answered with the counts of their coverage and one without: it draws the function coverage, called of measured, and the statement coverage, run of statements, as two lines in percent on an axis to the right, with no point for the library without | approved |
 
 ## Test implementation
 
@@ -238,6 +240,8 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_10@2.1.1 | TC_22@2.1.1 | draws a point per release with the states stacked | viewer/src/components/ChartStates.test.js |
 | SR_10@2.1.1 | TC_23@1.2.1 | says that nothing of the level carries a state | viewer/src/components/ChartStates.test.js |
 | SR_12@2.1.1 | TC_26@2.1.1 | shows the code states per library with its release | viewer/src/components/ChartStates.test.js |
+| SR_98@1.1.1 | TC_155@1.1.1 | draws the coverage as two lines in percent on the right | viewer/src/components/ChartStates.test.js |
+| SR_98@1.1.1 | TC_155@1.1.1 | draws no coverage where none is measured | viewer/src/components/ChartStates.test.js |
 | SR_93@1.1.1 | TC_148@1.1.1 | marks where the second release begins and not the first | viewer/src/components/ChartStates.test.js |
 | SR_94@2.1.1 | TC_150@2.1.1 | names the png of the tests tab after the tests | viewer/src/components/ChartStates.test.js |
 | SR_17@1.2.1 | TC_35@1.1.1 | shows the three baselines of the span chosen and not the other two | viewer/src/components/ChartStates.test.js |
@@ -259,6 +263,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_73@1.2.1 | TC_114@1.1.1 | puts the verification method second on the requirements tab | viewer/src/components/TableMaturity.test.js |
 | SR_95@1.1.1 | TC_151@1.1.1 | shows a row with no title by its name alone | viewer/src/components/TableMaturity.test.js |
 | SR_95@1.1.1 | TC_151@1.1.1 | shows a row with no title by its name alone | viewer/src/components/TableMaturity.test.js |
+| SR_97@1.2.1 | TC_154@1.2.1 | has no coverage column on the requirements tab | viewer/src/components/TableMaturity.test.js |
 | SR_28@2.1.1 | TC_57@2.1.1 | shows the hazards and the system side when asked for RISK+SYS | viewer/src/components/TableMaturity.test.js |
 | SR_28@2.1.1 | TC_58@2.1.1 | leaves the hazards out of SYS+SWE | viewer/src/components/TableMaturity.test.js |
 | SR_87@1.1.1 | TC_137@1.1.1 | shows the hazard columns with RISK+SYS and not with SYS | viewer/src/components/TableMaturity.test.js |
@@ -434,6 +439,8 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_10@2.1.1 | TC_22@2.1.1 | draws a point per release with the states stacked | passed |
 | SR_10@2.1.1 | TC_23@1.2.1 | says that nothing of the level carries a state | passed |
 | SR_12@2.1.1 | TC_26@2.1.1 | shows the code states per library with its release | passed |
+| SR_98@1.1.1 | TC_155@1.1.1 | draws the coverage as two lines in percent on the right | passed |
+| SR_98@1.1.1 | TC_155@1.1.1 | draws no coverage where none is measured | passed |
 | SR_93@1.1.1 | TC_148@1.1.1 | marks where the second release begins and not the first | passed |
 | SR_94@2.1.1 | TC_150@2.1.1 | names the png of the tests tab after the tests | passed |
 | SR_17@1.2.1 | TC_35@1.1.1 | shows the three baselines of the span chosen and not the other two | passed |
@@ -455,6 +462,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_73@1.2.1 | TC_114@1.1.1 | puts the verification method second on the requirements tab | passed |
 | SR_95@1.1.1 | TC_151@1.1.1 | shows a row with no title by its name alone | passed |
 | SR_95@1.1.1 | TC_151@1.1.1 | shows a row with no title by its name alone | passed |
+| SR_97@1.2.1 | TC_154@1.2.1 | has no coverage column on the requirements tab | passed |
 | SR_28@2.1.1 | TC_57@2.1.1 | shows the hazards and the system side when asked for RISK+SYS | passed |
 | SR_28@2.1.1 | TC_58@2.1.1 | leaves the hazards out of SYS+SWE | passed |
 | SR_87@1.1.1 | TC_137@1.1.1 | shows the hazard columns with RISK+SYS and not with SYS | passed |
@@ -596,7 +604,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_51@1.2.1 | TC_89@1.1.1 | approved | - | - |
 | SR_58@1.2.1 | TC_98@1.1.1 | approved | - | - |
 | SR_60@1.2.1 | TC_100@1.1.1 | approved | - | - |
-| SR_61@1.2.1 | TC_101@1.1.1 | approved | - | - |
+| SR_61@2.1.1 | TC_101@2.1.1 | approved | - | - |
 | SR_64@2.1.1 | TC_104@3.1.1 | approved | - | - |
 | SR_82@1.1.1 | TC_105@1.2.1 | approved | - | - |
 | SR_65@1.2.1 | TC_106@1.1.1 | draft | - | - |
@@ -630,3 +638,4 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | 2.1.1 | 2026-12-16 | P051.1 | #286 | testreport 5495d6f |
 | 3.1.1 | 2026-12-19 | P0511.0 | #336 | testreport 0a6ca7c |
 | 4.1.1 | 2026-12-21 | P052.0 | #380 | testreport f7d0f1c |
+| 5.1.1 | 2026-12-24 | P0521.0 | #445 | testreport c0f21d6 |
