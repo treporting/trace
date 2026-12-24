@@ -38,18 +38,6 @@ const (
 	KindTestresult
 )
 
-func (k Kind) String() string {
-	switch k {
-	case KindRequirement:
-		return "requirement"
-	case KindTestcase:
-		return "testcase"
-	case KindTestresult:
-		return "testresult"
-	}
-	return "unknown"
-}
-
 // Module is one module of a level, with its share of that level's items.
 //
 //	A list and not a count, because the real data is not even: over the

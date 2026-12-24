@@ -203,6 +203,11 @@ type levelBuilder struct {
 	firstResult string
 }
 
+// newLevelBuilder is one builder for one release.
+//
+//	One and not one per call, because the remainder of a fractional PerItem has
+//	to carry across every tree of the release. With a builder per call, SWE.2 at
+//	one per four of SWE.1 never reaches one and comes out empty.
 func newLevelBuilder(data *generated, objectID *int64) *levelBuilder {
 	return &levelBuilder{
 		data:              data,
@@ -2229,15 +2234,6 @@ func (b *levelBuilder) RememberHeld(rproject string) {
 	//	A release holds every object of the one before, so its own set
 	//	is the whole of what the next one inherits.
 	b.data.held[rproject] = b.holds
-}
-
-// NewLevelBuilder is one builder for one release.
-//
-//	One and not one per call, because the remainder of a fractional PerItem has
-//	to carry across every tree of the release. With a builder per call, SWE.2 at
-//	one per four of SWE.1 never reaches one and comes out empty.
-func NewLevelBuilder(data *storage.SyntheticDataModel, objectID *int64) *levelBuilder {
-	return newLevelBuilder(&generated{SyntheticDataModel: data}, objectID)
 }
 
 // BuildFromLevels adds roots trees to a release, from the table.

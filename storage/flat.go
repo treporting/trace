@@ -176,58 +176,6 @@ func Flatten(requirements []*EdgedbRequirement) (FlatGraph, []string) {
 	return f.graph(), f.warnings()
 }
 
-// FlatFromRows builds the graph from rows that are already flat.
-//
-//	This is the counterpart to Flatten for the query
-//
-//		select Requirement { <scalars>, parentOf: {<IdentityFields>}, ... }
-//
-//	where the link fields carry nothing but the identity of the node they point
-//	at - every one of IdentityFields, or the key does not come out right. Only
-//	their key is read; they are not taken for nodes of their own, which is the
-//	difference to Flatten - there the nested entries are full copies and do
-//	carry content.
-func FlatFromRows(
-	requirements []*EdgedbRequirement,
-	testcases []*EdgedbTest,
-	testresults []*EdgedbTestresult,
-) FlatGraph {
-
-	var g FlatGraph
-
-	for _, r := range requirements {
-		entry := FlatRequirement{Requirement: scalarsOfRequirement(*r)}
-		for i := range r.ParentOf {
-			entry.ParentKeys = addKey(entry.ParentKeys, KeyOfRequirement(*r.ParentOf[i]))
-		}
-		for i := range r.ChildOf {
-			entry.ChildKeys = addKey(entry.ChildKeys, KeyOfRequirement(*r.ChildOf[i]))
-		}
-		for i := range r.TestedBy {
-			entry.TestcaseKeys = addKey(entry.TestcaseKeys, KeyOfTestcase(*r.TestedBy[i]))
-		}
-		g.Requirements = append(g.Requirements, entry)
-	}
-
-	for _, t := range testcases {
-		entry := FlatTestcase{Testcase: scalarsOfTestcase(*t)}
-		for i := range t.ResultOf {
-			entry.TestresultKeys = addKey(entry.TestresultKeys, KeyOfTestresult(*t.ResultOf[i]))
-		}
-		for i := range t.TestFor {
-			entry.RequirementKeys = addKey(entry.RequirementKeys, KeyOfRequirement(*t.TestFor[i]))
-		}
-		g.Testcases = append(g.Testcases, entry)
-	}
-
-	for _, t := range testresults {
-		t.ResultFor = nil
-		g.Testresults = append(g.Testresults, FlatTestresult{Testresult: *t})
-	}
-
-	return g
-}
-
 type flattener struct {
 	requirements map[string]*FlatRequirement
 	testcases    map[string]*FlatTestcase
