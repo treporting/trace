@@ -339,7 +339,7 @@ func Test_baselines_requiresTheProject(t *testing.T) {
 	}
 }
 
-// @implements TC_6@1.2.1, TC_18@1.1.1
+// @implements TC_6@1.2.1, TC_18@2.1.1
 func Test_artifacts_answersTheLatestBaselineByDefault(t *testing.T) {
 
 	var asked []string
@@ -404,7 +404,7 @@ func Test_artifacts_sendTheProcess(t *testing.T) {
 	}
 }
 
-// @implements TC_18@1.1.1
+// @implements TC_18@2.1.1
 func Test_artifacts_namesTheSubsystemTheReporterChose(t *testing.T) {
 
 	var asked []string
@@ -567,7 +567,7 @@ func Test_http_refusesAPublicHostOnTheLoopback(t *testing.T) {
 	}
 }
 
-// @implements TC_5@1.2.1, TC_18@1.1.1, TC_20@1.2.1, TC_30@1.2.1, TC_32@1.2.1, TC_35@1.2.1
+// @implements TC_5@1.2.1, TC_18@2.1.1, TC_20@1.2.1, TC_30@1.2.1, TC_32@1.2.1, TC_35@1.2.1, TC_64@1.1.1
 func Test_maturity_choosesAsTheViewerDoes(t *testing.T) {
 
 	var asked []string
@@ -576,16 +576,48 @@ func Test_maturity_choosesAsTheViewerDoes(t *testing.T) {
 	if failed != "" {
 		t.Fatal(failed)
 	}
-	want := "format=json&launch=1_branch-1&level=r4&library=library-1.1.1.30&lproject=lproject-1.1.1&organization=organization-1" +
-		"&platform=platform-1&release=release-1.1.5&rproject=rproject-1.1&stream=stream-1"
+	want := "format=json&launch=%2A&level=r4&library=library-1.1.1.30&lproject=lproject-1.1.1&organization=organization-1" +
+		"&platform=%2A&release=release-1.1.5&rproject=rproject-1.1&stream=%2A"
 	if asked[len(asked)-1] != want {
 		t.Errorf("asked %s", asked[len(asked)-1])
 	}
 	if a.Scope["level"] != "SYS.1" || a.Answered != 2 || a.Summary["mode"] != "2 rows" || a.Columns["r4"].Name != "SYS.1" {
 		t.Errorf("answer = %+v", a)
 	}
+	if a.Scope["platform"] != "*" || a.Scope["launch"] != "*" || a.Scope["stream"] != "*" {
+		t.Errorf("scope = %v, want platform, launch and stream as *", a.Scope)
+	}
 	if len(a.Notes) != 3 {
 		t.Errorf("notes = %q", a.Notes)
+	}
+	if notes := strings.Join(a.Notes, "\n"); !strings.Contains(notes, "platform *, launch * and stream * - every one, *, where none was named") {
+		t.Errorf("the notes do not name platform, launch and stream as every one:\n%s", notes)
+	}
+}
+
+// A launch named and no platform: it is looked up in every platform, and the
+// platform stays every one; a launch named as every one is sent as *.
+//
+// @implements TC_32@1.2.1, TC_64@1.1.1
+func Test_maturity_aLaunchOfEveryPlatform(t *testing.T) {
+
+	var asked []string
+	session := connect(t, fakeReporter(t, &asked).URL)
+	for _, c := range []struct{ launch, want string }{
+		{"1_branch-2", "launch=1_branch-2&"},
+		{"*", "launch=%2A&"},
+	} {
+		if _, failed := call(t, session, "maturity", map[string]any{"rproject": "rproject-1.1", "launch": c.launch}); failed != "" {
+			t.Fatalf("launch %s: %s", c.launch, failed)
+		}
+		got := asked[len(asked)-1]
+		if !strings.Contains(got, c.want) || !strings.Contains(got, "platform=%2A&") {
+			t.Errorf("launch %s: asked %s, want %s and platform=%%2A", c.launch, got, c.want)
+		}
+	}
+	if _, failed := call(t, session, "maturity", map[string]any{"rproject": "rproject-1.1", "launch": "9_none"}); !strings.Contains(failed,
+		"launch 9_none is no launch of platform *; its launches are 1_branch-1, 2_branch-1, 1_branch-2") {
+		t.Errorf("error = %q", failed)
 	}
 }
 
@@ -600,7 +632,7 @@ func Test_maturity_namedLevelPlatformAndFilters(t *testing.T) {
 		t.Fatal(failed)
 	}
 	got := asked[len(asked)-1]
-	for _, part := range []string{"level=r5", "platform=platform-2", "launch=1_branch-2", "stream=stream-2",
+	for _, part := range []string{"level=r5", "platform=platform-2", "launch=%2A", "stream=stream-2",
 		"priority=high", "release=release-1.1.4", "library=library-1.1.1.20"} {
 		if !strings.Contains(got, part) {
 			t.Errorf("asked %s, without %s", got, part)

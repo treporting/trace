@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"net/url"
+	"slices"
 	"strings"
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
@@ -96,9 +97,9 @@ type maturityInput struct {
 	LProject string `json:"lproject,omitempty" jsonschema:"the subsystem of the rproject; the reporter chooses the first if not named"`
 	Library  string `json:"library,omitempty" jsonschema:"a library of the lproject; the latest the release delivered if not named"`
 	Level    string `json:"level,omitempty" jsonschema:"the level the rows count from, by name as the head says it (SYS.1, SWE.2 ...); the first requirement level if not named"`
-	Platform string `json:"platform,omitempty" jsonschema:"the platform the results ran on; the first if not named"`
-	Launch   string `json:"launch,omitempty" jsonschema:"a launch of the platform; its first if not named"`
-	Stream   string `json:"stream,omitempty" jsonschema:"the stream; the first if not named"`
+	Platform string `json:"platform,omitempty" jsonschema:"the platform the results ran on; every one, *, if not named"`
+	Launch   string `json:"launch,omitempty" jsonschema:"a launch of the platform; every one, *, if not named"`
+	Stream   string `json:"stream,omitempty" jsonschema:"the stream; every one, *, if not named"`
 	Function string `json:"function,omitempty" jsonschema:"only the requirements of this function; every function if not named"`
 	Feature  string `json:"feature,omitempty" jsonschema:"only the requirements of this feature, which are then the rows; every feature if not named"`
 	Priority string `json:"priority,omitempty" jsonschema:"high, medium or low; every priority if not named"`
@@ -115,9 +116,9 @@ type requirementsInput struct {
 	Library     string `json:"library,omitempty" jsonschema:"table only: a library of the lproject; the latest the release delivered if not named"`
 	Level       string `json:"level,omitempty" jsonschema:"the level, by name as the head says it (SYS.1, SWE.2, HARA ...); the first requirement level if not named, or where a requirement is named the level that holds it"`
 	Requirement string `json:"requirement,omitempty" jsonschema:"table only: one requirement, by its key as the rows name it in mode (R1F1:1 ...), at the level named or, where none is named, at the level that holds it; every requirement of the level if not named"`
-	Platform    string `json:"platform,omitempty" jsonschema:"the platform the results ran on; the first if not named"`
-	Launch      string `json:"launch,omitempty" jsonschema:"a launch of the platform; its first if not named"`
-	Stream      string `json:"stream,omitempty" jsonschema:"the stream; the first if not named"`
+	Platform    string `json:"platform,omitempty" jsonschema:"the platform the results ran on; every one, *, if not named"`
+	Launch      string `json:"launch,omitempty" jsonschema:"a launch of the platform; every one, *, if not named"`
+	Stream      string `json:"stream,omitempty" jsonschema:"the stream; every one, *, if not named"`
 	Function    string `json:"function,omitempty" jsonschema:"only the requirements of this function; every function if not named"`
 	Feature     string `json:"feature,omitempty" jsonschema:"only the requirements of this feature; every feature if not named"`
 	Priority    string `json:"priority,omitempty" jsonschema:"high, medium or low; every priority if not named"`
@@ -136,9 +137,9 @@ type testsInput struct {
 	Library  string `json:"library,omitempty" jsonschema:"table only: a library of the lproject; the latest the release delivered if not named"`
 	Level    string `json:"level,omitempty" jsonschema:"the requirement level the tests verify (SWE.1 ...), or the test level by its own name (SWE.6 ...); the first requirement level that has tests if not named"`
 	Kind     string `json:"kind,omitempty" jsonschema:"TP test procedures, TC test cases or TR test results - TR in the chart only; TC if not named"`
-	Platform string `json:"platform,omitempty" jsonschema:"the platform the results ran on; the first if not named"`
-	Launch   string `json:"launch,omitempty" jsonschema:"a launch of the platform; its first if not named"`
-	Stream   string `json:"stream,omitempty" jsonschema:"the stream; the first if not named"`
+	Platform string `json:"platform,omitempty" jsonschema:"the platform the results ran on; every one, *, if not named"`
+	Launch   string `json:"launch,omitempty" jsonschema:"a launch of the platform; every one, *, if not named"`
+	Stream   string `json:"stream,omitempty" jsonschema:"the stream; every one, *, if not named"`
 	Function string `json:"function,omitempty" jsonschema:"only the tests of requirements of this function; every function if not named"`
 	Feature  string `json:"feature,omitempty" jsonschema:"only the tests of requirements of this feature; every feature if not named"`
 	Priority string `json:"priority,omitempty" jsonschema:"high, medium or low; every priority if not named"`
@@ -156,9 +157,9 @@ type codeInput struct {
 	LProject  string `json:"lproject,omitempty" jsonschema:"the subsystem of the rproject; the reporter chooses the first if not named"`
 	Library   string `json:"library,omitempty" jsonschema:"table only: a library of the lproject; the latest the release delivered if not named"`
 	Kind      string `json:"kind,omitempty" jsonschema:"SC the source code or OC the object code - the kinds that are built; SC if not named"`
-	Platform  string `json:"platform,omitempty" jsonschema:"the platform the results ran on; the first if not named"`
-	Launch    string `json:"launch,omitempty" jsonschema:"a launch of the platform; its first if not named"`
-	Stream    string `json:"stream,omitempty" jsonschema:"the stream; the first if not named"`
+	Platform  string `json:"platform,omitempty" jsonschema:"the platform the results ran on; every one, *, if not named"`
+	Launch    string `json:"launch,omitempty" jsonschema:"a launch of the platform; every one, *, if not named"`
+	Stream    string `json:"stream,omitempty" jsonschema:"the stream; every one, *, if not named"`
 	Function  string `json:"function,omitempty" jsonschema:"only the code of this function (function-1 ...), the one the requirements it implements carry; every function if not named"`
 	Component string `json:"component,omitempty" jsonschema:"only the code of this component of the detailed design (component-1-1-1 ...); every component if not named"`
 	Unit      string `json:"unit,omitempty" jsonschema:"only the code that implements the design of this unit (unit-1-1-1-1.c ...); every unit if not named"`
@@ -252,7 +253,7 @@ func addTools(server *mcp.Server, r *reporter) {
 		Name: "maturity",
 		Description: "The maturity tab: one row per feature with the states of its requirements and " +
 			"their tests on every level below the chosen one, and a summary row over all of them - " +
-			"in one baseline, on one platform, launch and stream. Named a feature, the rows are its " +
+			"in one baseline, on the platform, launch and stream named, every one where none is. Named a feature, the rows are its " +
 			"requirements. columns names the head's column of each key in the rows, by its name and the prefixes of the keys in it.",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, in maturityInput) (*mcp.CallToolResult, answer, error) {
 		a, err := maturity(ctx, r, in)
@@ -1056,7 +1057,7 @@ func traceAt(ctx context.Context, r *reporter, in maturityInput, withBaseline bo
 		a.note("no level was named: %s, %s", levelName, first)
 	}
 	if in.Platform == "" || in.Launch == "" || in.Stream == "" {
-		a.note("the results are read from platform %s, launch %s and stream %s - the first of each where none was named",
+		a.note("the results are read from platform %s, launch %s and stream %s - every one, *, where none was named",
 			p, launch, stream)
 	}
 	return trace{query: query, answer: a}, nil
@@ -1091,46 +1092,56 @@ func levelOf(columns []column, name string) (column, error) {
 }
 
 // runOf picks the platform, launch and stream results are read from: the
-// named one, or the first, as viewer-trace does. A launch belongs to one
-// platform and is looked up in that platform's list.
+// named one, or every one, *, where none is named - as viewer-trace shows them
+// with nothing chosen. A launch belongs to one platform and is looked up in
+// that platform's list, or in every platform's where the platform is every one.
+//
+// @implements SR_8@1.3.1
 func runOf(c configuration, platformName, launch, stream string) (string, string, string, error) {
 
 	var names []string
-	var chosen *platform
-	for i := range c.Platforms {
-		names = append(names, c.Platforms[i].Platform)
-		if chosen == nil && (platformName == "" || c.Platforms[i].Platform == platformName) {
-			chosen = &c.Platforms[i]
+	var chosen []platform
+	for _, p := range c.Platforms {
+		names = append(names, p.Platform)
+		if every(platformName) || p.Platform == platformName {
+			chosen = append(chosen, p)
 		}
 	}
-	if chosen == nil {
+	if len(chosen) == 0 {
 		return "", "", "", fmt.Errorf("platform %s is not one of %s; its platforms are %s",
 			platformName, c.RProject, strings.Join(names, ", "))
 	}
-	launch, ok := pick(chosen.Launches, launch)
-	if !ok {
-		return "", "", "", fmt.Errorf("launch %s is no launch of platform %s; its launches are %s",
-			launch, chosen.Platform, strings.Join(chosen.Launches, ", "))
+	if every(platformName) {
+		platformName = all
 	}
-	stream, ok = pick(c.Streams, stream)
-	if !ok {
+
+	if every(launch) {
+		launch = all
+	} else {
+		var launches []string
+		for _, p := range chosen {
+			launches = append(launches, p.Launches...)
+		}
+		if !slices.Contains(launches, launch) {
+			return "", "", "", fmt.Errorf("launch %s is no launch of platform %s; its launches are %s",
+				launch, platformName, strings.Join(launches, ", "))
+		}
+	}
+
+	if every(stream) {
+		stream = all
+	} else if !slices.Contains(c.Streams, stream) {
 		return "", "", "", fmt.Errorf("stream %s is not one of %s; its streams are %s",
 			stream, c.RProject, strings.Join(c.Streams, ", "))
 	}
-	return chosen.Platform, launch, stream, nil
+	return platformName, launch, stream, nil
 }
 
-// pick answers the named value if the list holds it, or the first where
-// none is named.
-func pick(values []string, named string) (string, bool) {
+// all is every value of a narrowing, as the reporter takes it
+const all = "*"
 
-	for _, v := range values {
-		if named == "" || v == named {
-			return v, true
-		}
-	}
-	return named, false
-}
+// every says whether a value left open or named as every one stands for all
+func every(named string) bool { return named == "" || named == all }
 
 // resolve asks the reporter which scope a call stands for, and refuses a
 // value the reporter does not know.
