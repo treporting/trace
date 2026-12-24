@@ -93,10 +93,12 @@ sizes:
     repeat_runs: false
 
   large:
-    organizations: 1
-    rprojects: 1
+    #	three organizations of two rprojects each, so nine lprojects: larger
+    #	than medium in every count, for the performance tests
+    organizations: 3
+    rprojects: 2
     functions: 4
-    features: 20
+    features: 30
     releases: 3
     lprojects: 2
     libraries_per_release: [2, 4, 6, 8, 10]
