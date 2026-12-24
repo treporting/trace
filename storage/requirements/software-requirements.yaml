@@ -676,3 +676,15 @@ requirements:
   status: approved
   verification_method:
   - test
+- object_key: SR_57
+  object_version: '1.1.1'
+  component: trace
+  object_text: hand in the row of each function the trace starts from its coverage, as the extractor
+    wrote it
+  source_ids:
+  - ARC_285@2.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
