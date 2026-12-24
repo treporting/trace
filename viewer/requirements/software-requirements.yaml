@@ -1132,7 +1132,7 @@ requirements:
   - ARC_351@1.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
 - object_key: SR_98
@@ -1145,6 +1145,6 @@ requirements:
   - ARC_351@1.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: approved
   verification_method:
   - test
