@@ -746,13 +746,36 @@ testcases:
   verification_method:
   - review
 - object_key: TC_76
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a request for the trace from the level of source code, of functions whose coverage
     the extractor wrote and of one without: the row of each function carries its coverage unchanged,
     the row of the one without carries none'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_57@1.1.1
+  - SR_57@1.2.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_77
+  object_version: '1.1.1'
+  object_text: 'a function the tests call with 7 of its 15 statements run, and one without coverage,
+    each found in the storage of every mode - gel, sql with sqlite and a running reporter: the first
+    is handed with called, 15 and 7, the second with none, the same in every mode'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_58@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_78
+  object_version: '1.1.1'
+  object_text: 'a library whose source code holds a function called with 12 of 15 statements run, one
+    not called with 0 of 4, and one without coverage, and a library none of whose functions has its
+    coverage measured: the first counts measured 2, called 1, statements 19 and run 12, the second
+    none'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_59@1.1.1
   status: approved
   verification_method:
   - review

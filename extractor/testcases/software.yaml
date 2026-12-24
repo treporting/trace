@@ -791,3 +791,15 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_230
+  object_version: '1.1.1'
+  object_text: 'a coverage report that lists a function the tests call that runs 7 of its 15
+    statements, one they do not call with 3, and a function it does not list: the first has called,
+    15 statements and 7 run beside the text of its coverage, the second not called, 3 and 0, the
+    third none'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_53@1.1.1
+  status: approved
+  verification_method:
+  - review
