@@ -274,14 +274,6 @@ func columnOfKey(key string) (EdgedbHeader, bool) {
 		VerificationMethod: true}, true
 }
 
-// KeyKnown says whether a column has this key - what a writer of a head
-// asks before naming one, as ColumnsOfHeader refuses a head with any other.
-func KeyKnown(key string) bool {
-
-	_, known := keyColumns[key]
-	return known
-}
-
 // StandsIn says whether the column with this key stands in a view - sys or
 // swe, the side of the V - as this head says it.
 //
