@@ -170,7 +170,7 @@ describe("the maturity table", () => {
 
 	//	the code tab shows the coverage of each function in the second column,
 	//	as the reporter answers it, and an empty cell where it answers none
-	// @implements TC_154@1.1.1
+	// @implements TC_154@1.2.1
 	it.each([
 		["the coverage the reporter answers", { id: 1, mode: "check.go@Check", coverage: "called; 12/15", r5: "draft" }, "called; 12/15"],
 		["an empty cell where it answers none", { id: 1, mode: "check.go@Other", r5: "draft" }, ""],

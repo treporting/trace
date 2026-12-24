@@ -146,7 +146,7 @@ type label struct {
 	report *objectReport
 	// the coverage of the functions of the source code, by their key, out of
 	// the coverage reports of the label; nil where it has none
-	coverage map[string]string
+	coverage map[string]coverage
 	// whether the storage keeps the label already: its files are not
 	// read, and nothing of it is written
 	skipped bool
@@ -657,13 +657,13 @@ func (e *extractor) extract(request process.Request) (bool, error) {
 				name, current.name, document.modulePath, len(report.functions))
 			return false, nil
 		}
-		if coverage, ok := coverageReportOf(request.Content); ok {
+		if measured, ok := coverageReportOf(request.Content); ok {
 			if current.coverage == nil {
-				current.coverage = map[string]string{}
+				current.coverage = map[string]coverage{}
 			}
-			maps.Copy(current.coverage, coverage)
+			maps.Copy(current.coverage, measured)
 			fmt.Printf("%s: %s %s, a coverage report of %d functions\n",
-				name, current.name, document.modulePath, len(coverage))
+				name, current.name, document.modulePath, len(measured))
 			return false, nil
 		}
 		verdicts, isReport := verdictsOf(request.Content)
@@ -1724,7 +1724,7 @@ func (e *extractor) writeBaseline(storage storages.Import, current *label,
 		//	the coverage the coverage reports give, on the source code it
 		//	was measured on
 		for _, piece := range pieces {
-			piece.Coverage = current.coverage[piece.ObjectKey]
+			current.coverage[piece.ObjectKey].on(piece)
 		}
 		if err := storage.WriteCodeBatch(pieces); err != nil {
 			return written, fmt.Errorf("code of %s in %s: %w", document.modulePath, current.name, err)

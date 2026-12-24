@@ -978,6 +978,15 @@ type StatesPerLibrary struct {
 	Obsolete int `json:"obsolete"`
 
 	Total int `json:"total"`
+
+	//	the coverage of the code of the bar, counted: the functions whose
+	//	coverage is measured, those the tests call, the statements of those
+	//	functions and those the tests run. Left out, all four, where none is
+	//	measured, so that a bar without a measurement never reads as 0 %.
+	Measured   *int `json:"measured,omitempty"`
+	Called     *int `json:"called,omitempty"`
+	Statements *int `json:"statements,omitempty"`
+	Run        *int `json:"run,omitempty"`
 }
 
 // get the states of a level over the libraries it was delivered in
@@ -990,7 +999,7 @@ type StatesPerLibrary struct {
 //	of the picture is the whole way through, which is what the viewers for
 //	requirements and tests show over time.
 //
-// @implements SR_18@2.1.1, SR_24@1.3.1, SR_26@2.1.1
+// @implements SR_18@2.1.1, SR_24@1.3.1, SR_26@2.1.1, SR_120@1.1.1
 func GetStates(filterTrace model.FilterTrace) ([]*StatesPerLibrary, error) {
 
 	//	the types the table of this level is made of, flat and once
@@ -1179,6 +1188,10 @@ func GetStates(filterTrace model.FilterTrace) ([]*StatesPerLibrary, error) {
 			for range n {
 				c.add(state)
 			}
+		}
+		if coverage := model.CoverageOf(data, filterTrace, counted, e.Release, e.Library); coverage.Measured > 0 {
+			c.Measured, c.Called = &coverage.Measured, &coverage.Called
+			c.Statements, c.Run = &coverage.Statements, &coverage.Run
 		}
 		c.Name, c.Kind, c.Library = e.Name, e.Kind, e.Library
 		c.Release, c.StartAt, c.EndAt = e.Release, e.StartAt, e.EndAt

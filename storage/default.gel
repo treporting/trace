@@ -383,6 +383,13 @@ module default {
 		#	on the source code, so it stands there; the default fills a
 		#	branch written before it
 		required coverage: str { default := ''; };
+		#
+		#	the same as numbers, for counting a library: whether the tests
+		#	call it, its statements and those they run; false and 0 where
+		#	coverage is empty, and on a branch written before them
+		required called: bool { default := false; };
+		required statements: int64 { default := 0; };
+		required run: int64 { default := 0; };
 		required property feature: std::str;
 		required property mfeature: std::str;
 		required property function: std::str;

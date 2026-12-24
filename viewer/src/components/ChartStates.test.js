@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, fireEvent } from "@testing-library/react";
 import ChartStates from "./ChartStates";
-import { stackOf, ticksOf, legendOf, hover, narrowBrush, closeBrush } from "./testdata/recharts";
+import { stackOf, ticksOf, legendOf, hover, narrowBrush, closeBrush, pointsOf } from "./testdata/recharts";
 
 vi.mock("recharts", async (importOriginal) => {
 	const { sizedRecharts } = await import("./testdata/recharts");
@@ -111,6 +111,67 @@ describe("ChartStates over libraries", () => {
 		expect(tooltip).toContain("new: 1");
 		expect(tooltip).toContain("changed: 3");
 		expect(tooltip).toContain("unchanged: 4");
+	});
+
+	// the chart of the code tab over three libraries, two answered with the counts of their coverage and one without: it draws the function coverage, called of measured, and the statement coverage, run of statements, as two lines in percent on an axis to the right, with no point for the library without
+	// @implements TC_155@1.1.1
+	it("draws the coverage as two lines in percent on the right", () => {
+		const rows = [
+			{ name: "library-1.1", kind: "library", release: "release-1", new: 4, total: 4,
+				measured: 4, called: 2, statements: 40, run: 10 },
+			{ name: "library-1.2", kind: "library", release: "release-1", new: 1, unchanged: 3, total: 4 },
+			{ name: "library-1.3", kind: "library", release: "release-1", unchanged: 4, total: 4,
+				measured: 4, called: 4, statements: 40, run: 30 },
+		];
+		const { container } = render(<ChartStates rows={rows} tab="code" column={{ name: "SWE.4", kind: "implementation" }} />);
+
+		expect(legendOf(container)).toEqual(["new", "unchanged", "function coverage", "statement coverage"]);
+
+		//	the axis to the right, in percent from 0 to 100
+		const axes = [...container.querySelectorAll(".yAxis")];
+		expect(axes.length).toBe(2);
+		const right = axes.find((axis) => axis.querySelector(".recharts-cartesian-axis-tick-value[text-anchor='start']"));
+		expect(right, "an axis to the right").toBeTruthy();
+		const percents = [...right.querySelectorAll(".recharts-cartesian-axis-tick-value")].map((t) => t.textContent);
+		expect(percents[0]).toBe("0%");
+		expect(percents[percents.length - 1]).toBe("100%");
+		const tickY = Object.fromEntries([...right.querySelectorAll(".recharts-cartesian-axis-tick-value")]
+			.map((t) => [t.textContent, Number(t.getAttribute("y"))]));
+		const yOf = (percent) => tickY["0%"] + (tickY["100%"] - tickY["0%"]) * percent / 100;
+
+		//	a point per library with counts, none for the one without
+		const ticks = ticksOf(container, "xAxis");
+		const lineOf = (name) => pointsOf(container.querySelector(`path.recharts-line-curve[name="${name}"]`)
+			.getAttribute("d"));
+		const functions = lineOf("function coverage");
+		const statementsRun = lineOf("statement coverage");
+		expect(functions.map((p) => p.x)).toEqual([ticks[0].x, ticks[2].x]);
+		expect(statementsRun.map((p) => p.x)).toEqual([ticks[0].x, ticks[2].x]);
+
+		//	called of measured and run of statements, on the axis to the right
+		expect(functions[0].y).toBeCloseTo(yOf(50), 6);
+		expect(functions[1].y).toBeCloseTo(yOf(100), 6);
+		expect(statementsRun[0].y).toBeCloseTo(yOf(25), 6);
+		expect(statementsRun[1].y).toBeCloseTo(yOf(75), 6);
+
+		//	the tooltip of a library with counts names both in percent
+		const tooltip = hover(fireEvent, container, ticks[0].x, 100);
+		expect(tooltip).toContain("function coverage: 50.0 %");
+		expect(tooltip).toContain("statement coverage: 25.0 %");
+	});
+
+	// a chart over libraries none of which is answered with counts of its coverage: no line and no axis to the right
+	// @implements TC_155@1.1.1
+	it("draws no coverage where none is measured", () => {
+		const rows = [
+			{ name: "library-1.1", kind: "library", release: "release-1", new: 2, total: 2 },
+			{ name: "library-1.2", kind: "library", release: "release-1", unchanged: 2, total: 2 },
+		];
+		const { container } = render(<ChartStates rows={rows} tab="code" column={{ name: "SWE.4", kind: "implementation" }} />);
+
+		expect(legendOf(container)).toEqual(["new", "unchanged"]);
+		expect(container.querySelectorAll(".recharts-line").length).toBe(0);
+		expect(container.querySelectorAll(".yAxis").length).toBe(1);
 	});
 
 	// a chart over the libraries of two releases: a line marks where the second release begins, and none stands before the first

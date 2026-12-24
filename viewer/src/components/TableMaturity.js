@@ -189,7 +189,7 @@ export function methodOf(mode) {
 	}
 }
 
-/** @implements SR_73@1.2.1, SR_75@1.1.1, SR_97@1.1.1 */
+/** @implements SR_73@1.2.1, SR_75@1.1.1, SR_97@1.2.1 */
 function columnsOfHead(head, mode) {
 
 	//	every view, risk among them since 2026-10-18 - the row's name stood

@@ -137,11 +137,7 @@ func StatesOf(data SyntheticDataModel, filterTrace FilterTrace, projects map[str
 	//	the functions of the code tab, with the filters they carry themselves
 	if kind == LevelImplementation {
 		counted := map[string]int{}
-		for _, code := range data.Codes {
-			if filterTrace.Header.KeyOf(code.Level) != level || !in.code(code) ||
-				!OpensCode(code, first) {
-				continue
-			}
+		for _, code := range codesCounted(data, filterTrace, in) {
 			counted[code.MStatus]++
 		}
 		return counted
@@ -214,6 +210,61 @@ func StatesOf(data SyntheticDataModel, filterTrace FilterTrace, projects map[str
 		}
 	}
 
+	return counted
+}
+
+// codesCounted are the functions of a level of code a bar of the code tab is
+// made of: those of its release and library the table opens a row for, with
+// the filters they carry themselves.
+func codesCounted(data SyntheticDataModel, filterTrace FilterTrace, in inRelease) []*EdgedbCode {
+
+	first := filterTrace
+	first.Level = ""
+	var codes []*EdgedbCode
+	for _, code := range data.Codes {
+		if filterTrace.Header.KeyOf(code.Level) == filterTrace.Level && in.code(code) &&
+			OpensCode(code, first) {
+			codes = append(codes, code)
+		}
+	}
+	return codes
+}
+
+// CodeCoverage is the coverage of the code of one bar, counted: the functions
+// whose coverage is measured, those the tests call, the statements of those
+// functions and those the tests run.
+type CodeCoverage struct {
+	Measured   int
+	Called     int
+	Statements int
+	Run        int
+}
+
+// CoverageOf counts the coverage of the functions the bar of a level of code
+// in one release and library is made of - the same functions StatesOf counts
+// the changes of. A function is measured where its coverage is not empty; one
+// that is not counts nowhere, so a library none of whose functions is measured
+// counts none at all.
+//
+// @implements SR_59@1.1.1
+func CoverageOf(data SyntheticDataModel, filterTrace FilterTrace, projects map[string]bool, release, library string) CodeCoverage {
+
+	var counted CodeCoverage
+	if KindOfColumn(filterTrace.Level) != LevelImplementation {
+		return counted
+	}
+	in := inRelease{projects: projects, release: release, library: library}
+	for _, code := range codesCounted(data, filterTrace, in) {
+		if code.Coverage == "" {
+			continue
+		}
+		counted.Measured++
+		if code.Called {
+			counted.Called++
+		}
+		counted.Statements += int(code.Statements)
+		counted.Run += int(code.Run)
+	}
 	return counted
 }
 
