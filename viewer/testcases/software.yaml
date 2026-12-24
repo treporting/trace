@@ -1488,12 +1488,24 @@ testcases:
   verification_method:
   - review
 - object_key: TC_154
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'the table of the code, with rows whose coverage the reporter answers and one without:
     the second column shows the coverage of each function, and is empty for the one without'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_97@1.1.1
-  status: approved
+  - SR_97@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_155
+  object_version: '1.1.1'
+  object_text: 'the chart of the code tab over three libraries, two answered with the counts of their
+    coverage and one without: it draws the function coverage, called of measured, and the statement
+    coverage, run of statements, as two lines in percent on an axis to the right, with no point for
+    the library without'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_98@1.1.1
+  status: draft
   verification_method:
   - review

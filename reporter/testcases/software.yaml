@@ -2201,3 +2201,14 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_229
+  object_version: '1.1.1'
+  object_text: 'a request for the states of the source code over two libraries, one with its coverage
+    measured and one without: the first is answered with measured, called, statements and run as the
+    storage counts them, the second without them'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_120@1.1.1
+  status: draft
+  verification_method:
+  - review
