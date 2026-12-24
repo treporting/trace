@@ -1123,3 +1123,15 @@ requirements:
   status: approved
   verification_method:
   - test
+- object_key: SR_97
+  object_version: '1.1.1'
+  component: tables
+  object_text: show in the second column of the table of the code the coverage of each function, as
+    the reporter answers it
+  source_ids:
+  - ARC_225@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
