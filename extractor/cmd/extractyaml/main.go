@@ -291,29 +291,45 @@ func main() {
 		}
 	}
 
-	//	the storage the configuration names, known since the greeting, and
-	//	not written before the walk is whole: a refused file deletes
-	//	nothing. It was asked during the walk only whether a baseline is
-	//	kept already.
-	if err := e.ready(); err != nil {
+	if err := e.finish(remove); err != nil {
 		fail(err)
+	}
+}
+
+// finish is what follows the walk: the release -delete-release names
+// removed, and then the walk written into the storage the configuration
+// names, emptied first where -delete asks for it.
+//
+//	The removal first, as it was asked for, and on its own: a file the walk
+//	refused writes nothing, and still the release is gone. Until 2026-12-24
+//	a refused file removed nothing either, so a release whose old tag held
+//	one file the extractor of the day refuses could not be imported again -
+//	its libraries stayed kept already. The storage was asked during the walk
+//	only whether a baseline is kept already.
+//
+// @implements SR_43@1.1.1
+func (e *extractor) finish(remove bool) error {
+
+	if e.config == nil {
+		return e.ready()
 	}
 	storage, err := e.storage()
 	if err != nil {
-		fail(err)
+		return err
 	}
 	defer e.done()
+	if err := e.removeRelease(storage); err != nil {
+		return err
+	}
+	if err := e.ready(); err != nil {
+		return err
+	}
 	if remove {
 		if err := clear(storage); err != nil {
-			fail(err)
+			return err
 		}
 	}
-	if err := e.removeRelease(storage); err != nil {
-		fail(err)
-	}
-	if err := e.write(storage); err != nil {
-		fail(err)
-	}
+	return e.write(storage)
 }
 
 // open is the storage of the mode the configuration names, and what lets go
