@@ -745,3 +745,14 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_76
+  object_version: '1.1.1'
+  object_text: 'a request for the trace from the level of source code, of functions whose coverage
+    the extractor wrote and of one without: the row of each function carries its coverage unchanged,
+    the row of the one without carries none'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_57@1.1.1
+  status: approved
+  verification_method:
+  - review
