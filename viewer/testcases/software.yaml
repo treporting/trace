@@ -970,13 +970,13 @@ testcases:
   verification_method:
   - review
 - object_key: TC_101
-  object_version: '1.1.1'
-  object_text: 'a view of a data set of size large: shown within the share of the time given that
-    falls to the viewer'
+  object_version: '2.1.1'
+  object_text: 'a view of a data set of each size, e.g. small, medium, large: shown within the share
+    of the time given for its size that falls to the viewer'
   design_technique: boundary value analysis
   target_ids:
-  - SR_61@1.2.1
-  status: approved
+  - SR_61@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_102

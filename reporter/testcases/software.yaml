@@ -1562,12 +1562,13 @@ testcases:
   verification_method:
   - review
 - object_key: TC_163
-  object_version: '1.1.1'
-  object_text: 'a data set of size large: the reporter answers every request'
+  object_version: '2.1.1'
+  object_text: 'a data set of each size, e.g. small, medium, large: the reporter answers every
+    request'
   design_technique: boundary value analysis
   target_ids:
-  - SR_90@1.2.1
-  status: approved
+  - SR_90@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_164
@@ -1580,23 +1581,23 @@ testcases:
   verification_method:
   - review
 - object_key: TC_165
-  object_version: '1.1.1'
-  object_text: 'each request of a view on a data set of size large: it is answered within the share
-    of the time given that falls to the reporter'
+  object_version: '2.1.1'
+  object_text: 'each request of a view on a data set of each size, e.g. small, medium, large: it is
+    answered within the share of the time given for its size that falls to the reporter'
   design_technique: boundary value analysis
   target_ids:
-  - SR_91@1.2.1
-  status: approved
+  - SR_91@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_166
-  object_version: '1.1.1'
-  object_text: 'the slowest request of a view on a data set of size large: it is answered within
-    that share'
+  object_version: '2.1.1'
+  object_text: 'the slowest request of a view on a data set of each size, e.g. small, medium, large:
+    it is answered within that share'
   design_technique: boundary value analysis
   target_ids:
-  - SR_91@1.2.1
-  status: approved
+  - SR_91@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_167
@@ -1609,23 +1610,23 @@ testcases:
   verification_method:
   - review
 - object_key: TC_168
-  object_version: '1.1.1'
-  object_text: 'a reporter answering from a data file of size large: it stays within the memory and
-    the processor time given'
+  object_version: '2.1.1'
+  object_text: 'a reporter answering from a data file of each size, e.g. small, medium, large: it
+    stays within the memory and the processor time given for that size'
   design_technique: boundary value analysis
   target_ids:
-  - SR_93@1.2.1
-  status: approved
+  - SR_93@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_169
-  object_version: '1.1.1'
-  object_text: 'a reporter answering from data in memory of size large: it stays within the memory
-    and the processor time given'
+  object_version: '2.1.1'
+  object_text: 'a reporter answering from data in memory of each size, e.g. small, medium, large: it
+    stays within the memory and the processor time given for that size'
   design_technique: boundary value analysis
   target_ids:
-  - SR_93@1.2.1
-  status: approved
+  - SR_93@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_170
