@@ -18,7 +18,7 @@ import (
 // sets testFor and flat.go reads it.
 func Test_EveryTestcaseNamesItsRequirement(t *testing.T) {
 
-	freshData(t, "small")
+	readOnlyData(t, "small")
 
 	perLevel := map[string]int{}
 	without := 0

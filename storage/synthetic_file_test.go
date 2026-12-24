@@ -20,7 +20,7 @@ import (
 // Requirements, IsRoot - point at the objects of the lists the routes read.
 func Test_TheFileReadsBackTheSet(t *testing.T) {
 
-	freshData(t, "small")
+	readOnlyData(t, "small")
 
 	dir := t.TempDir()
 	first := filepath.Join(dir, "first.json")

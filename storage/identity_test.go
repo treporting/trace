@@ -90,7 +90,7 @@ func keyOf(t *testing.T, object any, properties []string) string {
 //	of one requirement and the count is worth reading.
 func Test_TheGeneratedDataFitsTheExclusiveConstraints(t *testing.T) {
 
-	freshData(t, "small")
+	readOnlyData(t, "small")
 
 	//	exactly what the generator's run sends
 	//

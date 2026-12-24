@@ -23,7 +23,7 @@ import (
 //	the platforms share it. That is the one place the emptiness belongs.
 func Test_EveryTestcaseAndResultCarriesAStream(t *testing.T) {
 
-	freshData(t, "small")
+	readOnlyData(t, "small")
 
 	testcases, results := 0, 0
 	var without []string
@@ -77,7 +77,7 @@ func Test_EveryTestcaseAndResultCarriesAStream(t *testing.T) {
 //	design of a unit is written once and the platforms share it.
 func Test_TheDesignArtifactCarriesNoStream(t *testing.T) {
 
-	freshData(t, "small")
+	readOnlyData(t, "small")
 
 	perLevel := map[string]int{}
 	withStream := map[string]int{}
@@ -198,7 +198,7 @@ func Test_ATestcaseOfThePlatformReachesTheTable(t *testing.T) {
 // @implements TC_23@1.1.1
 func Test_AResultIsOnItsTestcasesPlatform(t *testing.T) {
 
-	freshData(t, "small")
+	readOnlyData(t, "small")
 
 	checked, wrong := 0, 0
 

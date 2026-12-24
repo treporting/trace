@@ -599,12 +599,14 @@ func Test_ATestGoesWhereItsRequirementWent(t *testing.T) {
 
 // data with the repeat runs switched on
 //
-// RepeatRuns is off in every preset, so a test about two runs of a testcase
-// turns it on for its own run.
-func freshDataRepeating(t *testing.T, format string) {
+//	RepeatRuns is off in every preset, so a test about two runs of a testcase
+//	turns it on. Six tests only read such data, so they share one copy, held
+//	like the rest of readOnlyData: each generated it for itself until
+//	2026-12-23, 10 to 13 s apiece without -race.
+func readOnlyRepeating(t *testing.T, format string) {
 	t.Helper()
 
-	freshDataWith(t, format, func(s *storage.SyntheticSizeSet) { s.RepeatRuns = true })
+	readOnlyDataWith(t, format+", repeating", format, func(s *storage.SyntheticSizeSet) { s.RepeatRuns = true })
 }
 
 // how many results the table allows per testcase of this level
@@ -648,7 +650,7 @@ func Test_TheDataFollowsTheRevisionShape(t *testing.T) {
 		t.Run(map[bool]string{false: "one run", true: "repeating"}[repeated], func(t *testing.T) {
 
 			if repeated {
-				freshDataRepeating(t, "small")
+				readOnlyRepeating(t, "small")
 			} else {
 				readOnlyData(t, "small")
 			}
@@ -779,7 +781,7 @@ func Test_RepeatRunsDecidesTheNumberOfRuns(t *testing.T) {
 	})
 
 	t.Run("on", func(t *testing.T) {
-		freshDataRepeating(t, "small")
+		readOnlyRepeating(t, "small")
 		more := 0
 		for n, howOften := range countThem(t) {
 			if n > 1 {
@@ -843,7 +845,7 @@ func Test_RepeatRunsDecidesTheNumberOfRuns(t *testing.T) {
 // @implements TC_28@1.1.1, TC_95@1.1.1
 func Test_AnArtifactHoldsOneResultPerRevision(t *testing.T) {
 
-	freshDataRepeating(t, "small")
+	readOnlyRepeating(t, "small")
 
 	violated := 0
 	pairs := 0
@@ -885,7 +887,7 @@ func Test_AnArtifactHoldsOneResultPerRevision(t *testing.T) {
 // @implements TC_96@1.1.1
 func Test_OnlyTheLastRunIsInABaseline(t *testing.T) {
 
-	freshDataRepeating(t, "small")
+	readOnlyRepeating(t, "small")
 
 	earlierWithLibrary, lastWithoutLibrary := 0, 0
 	checked := 0
@@ -978,7 +980,7 @@ func Test_TheDeliveredRunsCarryTheFailureShare(t *testing.T) {
 		t.Run(map[bool]string{false: "one run", true: "repeating"}[repeated], func(t *testing.T) {
 
 			if repeated {
-				freshDataRepeating(t, "small")
+				readOnlyRepeating(t, "small")
 			} else {
 				readOnlyData(t, "small")
 			}
@@ -1096,7 +1098,7 @@ func Test_TheDeliveredRunsCarryTheFailureShare(t *testing.T) {
 // @implements TC_100@1.1.1
 func Test_TheTwoRunsAreNotCopies(t *testing.T) {
 
-	freshDataRepeating(t, "small")
+	readOnlyRepeating(t, "small")
 
 	pairs := map[string]int{}
 	walkFromRoots(func(r *storage.EdgedbRequirement) {

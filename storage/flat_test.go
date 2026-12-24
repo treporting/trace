@@ -2,10 +2,7 @@
 
 package storage_test
 
-import (
-	"github.com/treporting/trace/generator"
-	"github.com/treporting/trace/storage"
-)
+import "github.com/treporting/trace/storage"
 
 // Does the flat form carry everything the report needs?
 //
@@ -28,13 +25,12 @@ import (
 func syntheticRequirements(t *testing.T, format string) []*storage.EdgedbRequirement {
 	t.Helper()
 
-	var sd storage.SyntheticDataModel
-	generator.CreateSyntheticData(format, &sd)
+	readOnlyData(t, format)
 
-	if len(sd.Requirements) == 0 {
+	if len(storage.SyntheticData.Requirements) == 0 {
 		t.Fatalf("the %q preset produced no requirements", format)
 	}
-	return sd.Requirements
+	return storage.SyntheticData.Requirements
 }
 
 // one entry per distinct name, and nothing invented
