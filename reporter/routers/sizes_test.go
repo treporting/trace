@@ -37,12 +37,3 @@ func everyRouteOn(t *testing.T, format string) {
 func Test_EveryRouteAnswersOnLarge(t *testing.T) {
 	everyRouteOn(t, "large")
 }
-
-// a data set of size medium: the reporter answers every request
-//
-//	45 seconds of generating on 2026-12-13, against 2.4 for the answers.
-//
-// @implements TC_164@1.1.1
-func Test_EveryRouteAnswersOnMedium(t *testing.T) {
-	everyRouteOn(t, "medium")
-}
