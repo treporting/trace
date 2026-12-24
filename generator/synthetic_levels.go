@@ -430,18 +430,46 @@ func fillIn(template string, ctx buildContext, component, unit string) string {
 		}
 	}
 
-	return strings.NewReplacer(
-		"{rp}", strconv.Itoa(max(1, ctx.rprojectNumber)),
-		"{lp}", strconv.Itoa(max(1, ctx.lproject)),
-		"{p}", strconv.Itoa(max(1, ctx.stream)),
-		"{s}", strconv.Itoa(max(1, ctx.stream)),
-		"{f}", strconv.Itoa(max(1, numberIn(ctx.function))),
-		"{component}", component,
-		"{unit}", name,
-		"{unit_ext}", language.Unit,
-		"{test_ext}", language.Test,
-		"{source_ext}", language.Source,
-	).Replace(template)
+	value := func(key string) (string, bool) {
+		switch key {
+		case "{rp}":
+			return strconv.Itoa(max(1, ctx.rprojectNumber)), true
+		case "{lp}":
+			return strconv.Itoa(max(1, ctx.lproject)), true
+		case "{p}", "{s}":
+			return strconv.Itoa(max(1, ctx.stream)), true
+		case "{f}":
+			return strconv.Itoa(max(1, numberIn(ctx.function))), true
+		case "{component}":
+			return component, true
+		case "{unit}":
+			return name, true
+		case "{unit_ext}":
+			return language.Unit, true
+		case "{test_ext}":
+			return language.Test, true
+		case "{source_ext}":
+			return language.Source, true
+		}
+		return "", false
+	}
+	//	a placeholder that is none of these, e.g. {standard}, stays as it is
+	var out strings.Builder
+	out.Grow(len(template) + 16)
+	for i := 0; i < len(template); {
+		if template[i] == '{' {
+			if end := strings.IndexByte(template[i:], '}'); end > 0 {
+				if v, known := value(template[i : i+end+1]); known {
+					out.WriteString(v)
+					i += end + 1
+					continue
+				}
+			}
+		}
+		out.WriteByte(template[i])
+		i++
+	}
+	return out.String()
 }
 
 // the streams a level is run on: all of them, or the one everything else has
