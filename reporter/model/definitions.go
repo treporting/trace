@@ -989,6 +989,12 @@ type StatesPerLibrary struct {
 	Run        *int `json:"run,omitempty"`
 }
 
+// counts says whether a bar counts what a project holds: every project where
+// no rproject narrows the bars, else the ones counted holds
+func counts(counted map[string]bool, project string) bool {
+	return counted == nil || counted[project]
+}
+
 // get the states of a level over the libraries it was delivered in
 //
 //	One entry per library, in the order the libraries were made, so a chart
@@ -1137,34 +1143,6 @@ func GetStates(filterTrace model.FilterTrace) ([]*StatesPerLibrary, error) {
 		take(code.Library, code.Release, code.Project, code.Level)
 	}
 
-	//	the span of each, off the baselines - a library baseline also says
-	//	which release took it
-	//	the span of each entry, and for a library the release it went into
-	//
-	//	The release is read from the other end: a release baseline names the
-	//	libraries delivered into it. It was a property on the library baseline
-	//	until 2026-10-12.
-	releaseOf := map[string]string{}
-	for _, b := range baselines {
-		if b.Category != "release" {
-			continue
-		}
-		for _, delivered := range b.ParentOf {
-			releaseOf[delivered.Name] = b.Name
-		}
-	}
-
-	for _, b := range baselines {
-		e := per[b.Name]
-		if e == nil {
-			continue
-		}
-		e.StartAt, e.EndAt = b.StartAt, b.EndAt
-		if b.Category == "library" {
-			e.Release = releaseOf[b.Name]
-		}
-	}
-
 	//	the projects a bar counts: the rproject and the one subsystem the band
 	//	names, or every subsystem where it names a star
 	//
@@ -1175,6 +1153,41 @@ func GetStates(filterTrace model.FilterTrace) ([]*StatesPerLibrary, error) {
 	counted := ofRProject
 	if filterTrace.LProject != "" && filterTrace.LProject != "*" {
 		counted = map[string]bool{filterTrace.RProject: true, filterTrace.LProject: true}
+	}
+
+	//	the span of each, off the baselines - a library baseline also says
+	//	which release took it
+	//	the span of each entry, and for a library the release it went into
+	//
+	//	The release is read from the other end: a release baseline names the
+	//	libraries delivered into it. It was a property on the library baseline
+	//	until 2026-10-12.
+	//
+	//	Only the baselines of the projects the bars count, and a library by
+	//	its project and its name: every subsystem of product delivers a
+	//	library called P052.0, and by its name alone the bar of trace/reporter
+	//	took the span of whichever came last - one of connector that began
+	//	four days earlier, so the chart put P052.0 second of four on
+	//	2026-12-24.
+	releaseOf := map[[2]string]string{}
+	for _, b := range baselines {
+		if b.Category != "release" || !counts(counted, b.Project) {
+			continue
+		}
+		for _, delivered := range b.ParentOf {
+			releaseOf[[2]string{delivered.Project, delivered.Name}] = b.Name
+		}
+	}
+
+	for _, b := range baselines {
+		e := per[b.Name]
+		if e == nil || !counts(counted, b.Project) {
+			continue
+		}
+		e.StartAt, e.EndAt = b.StartAt, b.EndAt
+		if b.Category == "library" {
+			e.Release = releaseOf[[2]string{b.Project, b.Name}]
+		}
 	}
 
 	//	each bar is what the table of its release and library is made of

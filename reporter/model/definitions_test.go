@@ -1000,3 +1000,89 @@ func Test_GetStatesAnswersTheCoverageWhereItIsMeasured(t *testing.T) {
 		}
 	}
 }
+
+// withTwinLibraries is tiny with a second lproject in rproject-1.1 that
+// delivers a library of the same name as each of lproject-1.1.1, the way
+// every subsystem of product delivers a P052.0: each twin with a span of its
+// own, long before, and delivered into a release of its own
+type withTwinLibraries struct{ withSecondLProject }
+
+func (withTwinLibraries) Baselines() ([]*model.EdgedbBaseline, error) {
+
+	baselines, err := model.Memory{}.Baselines()
+	if err != nil {
+		return nil, err
+	}
+	twinRelease := &model.EdgedbBaseline{Organization: "organization-1", Project: "rproject-1.1",
+		Name: "release-of-the-twins", Category: "release", StartAt: "2000-01-01", EndAt: "2000-12-31"}
+	var twins []*model.EdgedbBaseline
+	for _, b := range baselines {
+		if b.Category == "library" && b.Project == "lproject-1.1.1" {
+			twins = append(twins, &model.EdgedbBaseline{Organization: b.Organization, Project: "lproject-1.1.2",
+				Name: b.Name, Category: "library", StartAt: "2000-01-01", EndAt: "2000-01-02"})
+		}
+	}
+	twinRelease.ParentOf = twins
+	return append(append(baselines, twins...), twinRelease), nil
+}
+
+// A level delivered per library in an rproject whose second lproject
+// delivers libraries of the same names, each with a span and a release of
+// its own: the chart of the first lproject answers each library with its own
+// start, end and release, in the order they started.
+//
+//	No test found it before 2026-12-24: the generated libraries carry their
+//	lproject in their name, library-1.1.1.1, so two lprojects never deliver
+//	one of the same name - which every subsystem of product does.
+//
+// @implements TC_44@2.1.1
+func Test_GetStatesTakesTheSpanOfTheLProjectsOwnLibrary(t *testing.T) {
+
+	readOnlyData(t, "tiny")
+	was := model.Data
+	model.Data = withTwinLibraries{}
+	t.Cleanup(func() { model.Data = was })
+
+	own, err := model.Memory{}.Baselines()
+	if err != nil {
+		t.Fatal(err)
+	}
+	span, releaseOf := map[string][2]string{}, map[string]string{}
+	for _, b := range own {
+		if b.Category == "library" && b.Project == "lproject-1.1.1" {
+			span[b.Name] = [2]string{b.StartAt, b.EndAt}
+		}
+		if b.Category == "release" && b.Project == "rproject-1.1" {
+			for _, delivered := range b.ParentOf {
+				if delivered.Project == "lproject-1.1.1" {
+					releaseOf[delivered.Name] = b.Name
+				}
+			}
+		}
+	}
+
+	states, err := GetStates(model.FilterTrace{Organization: "organization-1", RProject: "rproject-1.1",
+		LProject: "lproject-1.1.1", Level: "r7", Header: model.SyntheticHead()})
+	if err != nil {
+		t.Fatalf("GetStates() error = %v", err)
+	}
+	if len(states) < 2 {
+		t.Fatalf("%d libraries hold SWE.3, too few to show an order", len(states))
+	}
+	for i, e := range states {
+		want, known := span[e.Library]
+		if !known {
+			t.Fatalf("entry %d is %q, no library of lproject-1.1.1", i, e.Library)
+		}
+		if got := [2]string{e.StartAt, e.EndAt}; got != want {
+			t.Errorf("%s spans %v, its own baseline %v", e.Library, got, want)
+		}
+		if e.Release != releaseOf[e.Library] {
+			t.Errorf("%s is delivered into %q, want %q", e.Library, e.Release, releaseOf[e.Library])
+		}
+		if i > 0 && states[i-1].StartAt > e.StartAt {
+			t.Errorf("%s starts %s after %s starts %s - out of order", states[i-1].Library, states[i-1].StartAt,
+				e.Library, e.StartAt)
+		}
+	}
+}
