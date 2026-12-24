@@ -32,16 +32,26 @@ type CodeInTrace struct {
 //	name nothing checked. The codes given are those of the scope the tab
 //	reads; a piece outside them is never joined.
 //
+//	A piece the link names is found among them by what tells it apart - its
+//	project, release, library and CodeIdentity - and not by its pointer: a
+//	function a requirement reaches comes from the read of the tree, and the
+//	pieces its links name are other objects than those of the scope, though
+//	the same pieces.
+//
 // @implements SR_20@3.1.1
 func JoinLevelsOfCode(entries []*CodeInTrace, codes []*EdgedbCode) {
 
-	inScope := make(map[*EdgedbCode]bool, len(codes))
+	identity := func(code *EdgedbCode) string {
+		return strings.Join([]string{code.Project, code.Release, code.Library, CodeIdentity(*code)}, "\x00")
+	}
+	inScope := make(map[string]*EdgedbCode, len(codes))
 	for _, code := range codes {
-		inScope[code] = true
+		inScope[identity(code)] = code
 	}
 	for _, entry := range entries {
-		for _, code := range append(append([]*EdgedbCode{}, entry.Code.BuiltFrom...), entry.Code.BuiltInto...) {
-			if inScope[code] && !slices.Contains(entry.OtherLevels, code) {
+		for _, linked := range append(append([]*EdgedbCode{}, entry.Code.BuiltFrom...), entry.Code.BuiltInto...) {
+			code, found := inScope[identity(linked)]
+			if found && !slices.Contains(entry.OtherLevels, code) {
 				entry.OtherLevels = append(entry.OtherLevels, code)
 			}
 		}

@@ -155,7 +155,9 @@ func Test_CodeInUnit_OwnFileOrTheDesignsModule(t *testing.T) {
 //	Asked at the source code or at the object code, the row of a function
 //	built into both holds both cells, the object code built from the source
 //	code; the object code of another library under the same key, built from
-//	nothing in the row, stays out.
+//	nothing in the row, stays out. A function a requirement reaches comes
+//	from another read than the codes of the scope, its links naming other
+//	objects of the same pieces: it is joined all the same.
 //
 // @implements TC_71@1.2.1, TC_72@1.2.1
 func Test_ARowOfTheCodeTabCarriesBothLevelsOfCode(t *testing.T) {
@@ -202,6 +204,21 @@ func Test_ARowOfTheCodeTabCarriesBothLevelsOfCode(t *testing.T) {
 			if got := strings.TrimSpace(row.States[key]); got != want {
 				t.Errorf("at %s the %s cell of a.go@Both is %q, want %q", level, key, got, want)
 			}
+		}
+	}
+
+	//	the same function out of another read, as the tree hands it
+	readSource, readObject := *sourceBoth, *objectBoth
+	readSource.BuiltInto, readObject.BuiltFrom = []*EdgedbCode{&readObject}, []*EdgedbCode{&readSource}
+	for _, entry := range []*CodeInTrace{{Code: &readSource}, {Code: &readObject}} {
+		JoinLevelsOfCode([]*CodeInTrace{entry}, inScope)
+		want := objectBoth
+		if entry.Code.Level == "oc1" {
+			want = sourceBoth
+		}
+		if len(entry.OtherLevels) != 1 || entry.OtherLevels[0] != want {
+			t.Errorf("a.go@Both at %s out of another read is joined to %v, want the %s of the scope",
+				entry.Code.Level, entry.OtherLevels, want.Level)
 		}
 	}
 
