@@ -168,6 +168,25 @@ describe("the maturity table", () => {
 		expect(container.querySelector(".object-title")).toBeNull();
 	});
 
+	//	the code tab shows the coverage of each function in the second column,
+	//	as the reporter answers it, and an empty cell where it answers none
+	// @implements TC_154@1.1.1
+	it.each([
+		["the coverage the reporter answers", { id: 1, mode: "check.go@Check", coverage: "called; 12/15", r5: "draft" }, "called; 12/15"],
+		["an empty cell where it answers none", { id: 1, mode: "check.go@Other", r5: "draft" }, ""],
+	])("puts the coverage second on the code tab: %s", (_, row, want) => {
+		const { container } = renderTable({ mode: "functions", initialRows: [row] });
+		expect(headerCells().slice(0, 2)).toEqual(["functions", "coverage"]);
+		const cells = container.querySelectorAll('[role="row"][aria-rowindex="3"] [role="gridcell"]');
+		expect(cells[0].textContent).toBe(row.mode);
+		expect(cells[1].textContent).toBe(want);
+	});
+
+	it("has no coverage column on the requirements tab", () => {
+		renderTable({ mode: "requirements" });
+		expect(headerCells()).not.toContain("coverage");
+	});
+
 	it("has no method column for the test procedures", () => {
 		renderTable({ mode: "test procedures" });
 		expect(headerCells()).not.toContain("design_technique");

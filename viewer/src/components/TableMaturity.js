@@ -189,7 +189,7 @@ export function methodOf(mode) {
 	}
 }
 
-/** @implements SR_73@1.2.1, SR_75@1.1.1 */
+/** @implements SR_73@1.2.1, SR_75@1.1.1, SR_97@1.1.1 */
 function columnsOfHead(head, mode) {
 
 	//	every view, risk among them since 2026-10-18 - the row's name stood
@@ -209,6 +209,17 @@ function columnsOfHead(head, mode) {
 	if (method) {
 		columns.push({
 			key: 'method', views: ['sys', 'swe', 'risk'], name: method,
+			width: 150, resizable: true, sortable: false, filterable: false, frozen: true,
+		})
+	}
+
+	//	the coverage of the row's own function, frozen beside its name
+	//
+	//	The code tab only: as the reporter answers it, and empty where none
+	//	is measured on the function.
+	if (mode === 'functions') {
+		columns.push({
+			key: 'coverage', views: ['sys', 'swe', 'risk'], name: 'coverage',
 			width: 150, resizable: true, sortable: false, filterable: false, frozen: true,
 		})
 	}
@@ -277,7 +288,7 @@ export default function TableMaturity ({ initialRows, summary, head, mode, showL
 	//	mode column is the row's own name and is always filled, so it does not
 	//	count towards a row having something to show.
 	// @implements SR_88@1.1.1
-	const columnsWithValue = columns.filter(obj => obj.key !== "mode" && obj.key !== "method")
+	const columnsWithValue = columns.filter(obj => obj.key !== "mode" && obj.key !== "method" && obj.key !== "coverage")
 	const rows = (Array.isArray(initialRows) ? initialRows : [])
 		.filter(row =>
 			columnsWithValue.some(obj => {

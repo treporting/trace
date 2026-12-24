@@ -179,7 +179,7 @@ func FileOfCode(code *EdgedbCode) string {
 //	what does this function stand for. The cells count as the requirements
 //	table counts them, so its summary and its csv come out the same way.
 //
-// @implements SR_20@3.1.1
+// @implements SR_20@3.1.1, SR_57@1.1.1
 func ProcessCode(verbose bool, outputTable *EdgedbTraceTable, codes []*CodeInTrace, filterTrace FilterTrace) {
 
 	for _, entry := range codes {
@@ -190,6 +190,9 @@ func ProcessCode(verbose bool, outputTable *EdgedbTraceTable, codes []*CodeInTra
 
 		outputTable.Rows = append(outputTable.Rows, newTraceRow(entry.Code.ObjectKey))
 		at := len(outputTable.Rows) - 1
+
+		//	its coverage, as the extractor wrote it, beside its key
+		outputTable.Rows[at].Coverage = entry.Code.Coverage
 
 		//	and below it the row of its keys, each with its state, as the
 		//	requirements table has one per requirement: the user's call of
