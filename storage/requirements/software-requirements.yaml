@@ -713,3 +713,39 @@ requirements:
   status: approved
   verification_method:
   - test
+- object_key: SR_60
+  object_version: '1.1.1'
+  component: import
+  object_text: write a data set generated in the size named, e.g. small, medium, large, whole into
+    an empty sqlite file, and refuse a file that holds data already
+  source_ids:
+  - ARC_293@2.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
+- object_key: SR_61
+  object_version: '1.1.1'
+  component: import
+  object_text: write a data set generated in the size named, e.g. small, medium, large, whole into
+    an empty branch of gel, and refuse a branch that holds data already
+  source_ids:
+  - ARC_293@2.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
+- object_key: SR_62
+  object_version: '1.1.1'
+  component: import
+  object_text: hand a data set generated in the size named, e.g. small, medium, large, whole to a
+    running reporter-trace over the REST API, the way an extractor hands what it read
+  source_ids:
+  - ARC_293@2.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
