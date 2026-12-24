@@ -1,6 +1,6 @@
 import { useCallback, useEffect } from 'react';
 import {
-  ResponsiveContainer, AreaChart, Area, XAxis, YAxis,
+  ResponsiveContainer, ComposedChart, Area, Line, XAxis, YAxis,
   CartesianGrid, Tooltip, Legend, Brush, ReferenceLine,
 } from 'recharts';
 import { useGenerateImage } from 'recharts-to-png';
@@ -39,6 +39,31 @@ const bands = [
   { key: 'obsolete', name: 'obsolete', color: '#adb5bd' },
 ];
 
+//	the coverage of the code, in percent of what was measured
+//
+//	The function coverage is the share of the measured functions the tests
+//	call, the statement coverage the share of their statements the tests run.
+//	A library the reporter answers no counts for gets null, and a line draws
+//	no point there rather than one at 0, which would read as measured and
+//	not covered.
+const coverageLines = [
+  { key: 'functionCoverage', name: 'function coverage', color: '#0d6efd' },
+  { key: 'statementCoverage', name: 'statement coverage', color: '#6f42c1' },
+];
+
+function percentOf(part, whole) {
+  return typeof part === 'number' && typeof whole === 'number' && whole > 0
+    ? (100 * part) / whole : null;
+}
+
+function withCoverage(row) {
+  return {
+    ...row,
+    functionCoverage: percentOf(row.called, row.measured),
+    statementCoverage: percentOf(row.run, row.statements),
+  };
+}
+
 function EmptyChart({ text }) {
   return (
     <div style={{ padding: '2rem', textAlign: 'center', color: '#6c757d' }}>
@@ -57,15 +82,17 @@ function CustomTooltip({ active, payload }) {
       <div><b>{row.name}</b></div>
       <div>{row.startAt} .. {row.endAt}</div>
       <div style={{ color: '#6c757d' }}>{row.kind === 'library' ? row.release : row.kind}</div>
-      {payload.map((p) => (
-        <div key={p.dataKey} style={{ color: p.color }}>{p.name}: {p.value}</div>
+      {payload.filter((p) => p.value !== null && p.value !== undefined).map((p) => (
+        <div key={p.dataKey} style={{ color: p.color }}>
+          {p.name}: {p.unit === '%' ? `${p.value.toFixed(1)} %` : p.value}
+        </div>
       ))}
       <div style={{ color: '#6c757d' }}>together: {row.total}</div>
     </div>
   );
 }
 
-/** @implements SR_10@2.1.1, SR_12@2.1.1, SR_17@1.2.1, SR_47@1.2.1, SR_59@1.2.1 */
+/** @implements SR_10@2.1.1, SR_12@2.1.1, SR_17@1.2.1, SR_47@1.2.1, SR_59@1.2.1, SR_98@1.1.1 */
 export default function ChartStates({ rows, column, onSaver, tab = 'requirements',
   chosenFeature = '*', chosenPriority = '*', chosenSafety = '*' }) {
 
@@ -112,7 +139,7 @@ export default function ChartStates({ rows, column, onSaver, tab = 'requirements
     }
   }, [onSaver, save]);
 
-  const data = Array.isArray(rows) ? rows : [];
+  const data = (Array.isArray(rows) ? rows : []).map(withCoverage);
   if (data.length === 0) {
     return <EmptyChart text="no data to show - press the magnifier" />;
   }
@@ -122,6 +149,9 @@ export default function ChartStates({ rows, column, onSaver, tab = 'requirements
   if (shown.length === 0) {
     return <EmptyChart text={`nothing of level ${level} carries a state`} />;
   }
+
+  //	the two lines of the coverage, where any library has some measured
+  const covered = data.some((row) => row.functionCoverage !== null || row.statementCoverage !== null);
 
   //	where a release begins
   //
@@ -186,7 +216,7 @@ export default function ChartStates({ rows, column, onSaver, tab = 'requirements
         priority=<b>'{reads(chosenPriority)}'</b> and safety=<b>'{reads(chosenSafety)}'</b>
       </ChartTitle>
       <ResponsiveContainer width="100%" height={660}>
-        <AreaChart data={data} margin={{ top: 30, right: 40, bottom: 80, left: 20 }}>
+        <ComposedChart data={data} margin={{ top: 30, right: 40, bottom: 80, left: 20 }}>
 
           <CartesianGrid strokeDasharray="3 3" />
           {/*	the full name, upright, and as many of them as fit
@@ -207,6 +237,10 @@ export default function ChartStates({ rows, column, onSaver, tab = 'requirements
             label={{ value: data[0].kind, position: 'insideBottomRight', offset: -5 }}
           />
           <YAxis label={{ value: 'count', angle: -90, position: 'insideLeft' }} />
+          {covered && (
+            <YAxis yAxisId="percent" orientation="right" domain={[0, 100]} unit="%"
+              label={{ value: 'coverage', angle: 90, position: 'insideRight' }} />
+          )}
           <Tooltip content={<CustomTooltip />} />
           <Legend />
           {/*	the zoom bar below the axis label, not on top of it
@@ -226,7 +260,12 @@ export default function ChartStates({ rows, column, onSaver, tab = 'requirements
               stroke={b.color} fill={b.color} />
           ))}
 
-        </AreaChart>
+          {covered && coverageLines.map((l) => (
+            <Line key={l.key} yAxisId="percent" dataKey={l.key} name={l.name} unit="%"
+              stroke={l.color} strokeWidth={2} dot={{ r: 3 }} connectNulls={false} />
+          ))}
+
+        </ComposedChart>
       </ResponsiveContainer>
     </div>
   );

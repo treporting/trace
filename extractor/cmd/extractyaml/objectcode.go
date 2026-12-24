@@ -3,6 +3,7 @@ package main
 import (
 	"bufio"
 	"bytes"
+	"fmt"
 	"slices"
 	"strings"
 
@@ -131,19 +132,55 @@ func objectReportOf(content []byte) (objectReport, bool) {
 // a language is no function.
 //
 // @implements SR_48@3.1.1
-func coverageReportOf(content []byte) (map[string]string, bool) {
+func coverageReportOf(content []byte) (map[string]coverage, bool) {
 
 	rows, _, ok := functionRowsOf(content, "# Coverage report")
 	if !ok {
 		return nil, false
 	}
-	coverage := map[string]string{}
+	byKey := map[string]coverage{}
 	for _, row := range rows {
 		if key := row.cells["Function"]; key != "Total" {
-			coverage[key] = coverageText(row.cells["Called by tests"], row.cells["Statements"])
+			byKey[key] = coverageOf(row.cells["Called by tests"], row.cells["Statements"])
 		}
 	}
-	return coverage, true
+	return byKey, true
+}
+
+// coverage is the coverage of a function in a report: in one text, and the
+// same as numbers - whether the tests call it, its statements and those they
+// run; none where nothing measured it.
+type coverage struct {
+	text       string
+	called     bool
+	statements int64
+	run        int64
+}
+
+// coverageOf is the coverage of a row of a report: its text, and beside it the
+// numbers of the same cells, the statements "7/15" as 7 run of 15; zero where
+// nothing measured it or the cell holds no such numbers.
+//
+// @implements SR_53@1.1.1
+func coverageOf(called, statements string) coverage {
+
+	c := coverage{text: coverageText(called, statements)}
+	if c.text == "" {
+		return c
+	}
+	c.called = called == "yes"
+	var run, all int64
+	if _, err := fmt.Sscanf(statements, "%d/%d", &run, &all); err == nil {
+		c.run, c.statements = run, all
+	}
+	return c
+}
+
+// on gives a piece of code the coverage, as text and as numbers.
+//
+// @implements SR_53@1.1.1
+func (c coverage) on(code *storages.EdgedbCode) {
+	code.Coverage, code.Called, code.Statements, code.Run = c.text, c.called, c.statements, c.run
 }
 
 // coverageText is the coverage of a row in one text: whether the tests call
@@ -191,7 +228,7 @@ func (e *extractor) objectCodeOf(report objectReport, pieces []*storages.EdgedbC
 			object := *piece
 			object.ModuleID, object.Revision, object.Level = function.output, report.commit, levelObjectCode
 			object.ObjectText, object.Digest = function.symbol, function.hash
-			object.Coverage = coverageText(function.called, function.statements)
+			coverageOf(function.called, function.statements).on(&object)
 			object.Implements, object.BuiltFrom, object.BuiltInto = nil, nil, nil
 			object.MStatus = changeOf(before, storages.CodeIdentity(object), object.Digest)
 			objects = append(objects, &object)

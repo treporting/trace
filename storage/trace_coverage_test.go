@@ -11,7 +11,7 @@ import (
 // extractor wrote it, and the row of a function without one carries none -
 // in the trace and in the row handed to the viewer, under coverage.
 //
-// @implements TC_76@1.1.1
+// @implements TC_76@1.2.1
 func Test_TheRowOfAFunctionCarriesItsCoverage(t *testing.T) {
 
 	want := map[string]string{

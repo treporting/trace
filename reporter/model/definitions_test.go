@@ -3,6 +3,7 @@
 package model
 
 import (
+	"encoding/json"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -920,5 +921,82 @@ func Test_StatesPerLibrary_CountsObsolete(t *testing.T) {
 	}
 	if e.Approved != 2 || e.Obsolete != 1 || e.Total != 3 {
 		t.Errorf("approved=%d obsolete=%d total=%d, want 2, 1, 3", e.Approved, e.Obsolete, e.Total)
+	}
+}
+
+// A request for the states of the source code over two libraries, one with
+// its coverage measured and one without: the first is answered with
+// measured, called, statements and run as the storage counts them, the
+// second without them.
+//
+// @implements TC_229@1.1.1
+func Test_GetStatesAnswersTheCoverageWhereItIsMeasured(t *testing.T) {
+
+	freshData(t, "tiny")
+	filterTrace := model.FilterTrace{
+		Organization: "organization-1",
+		RProject:     "rproject-1.1",
+		LProject:     "lproject-1.1.1",
+		Level:        "sc1",
+		Header:       model.SyntheticHead(),
+	}
+
+	//	the coverage measured in the first library of source code, every
+	//	other function called with 3 of 4 statements run
+	var libraries []string
+	for _, code := range model.SyntheticData.Codes {
+		if code.Level == "sc1" && code.Project == filterTrace.LProject && !slices.Contains(libraries, code.Library) {
+			libraries = append(libraries, code.Library)
+		}
+	}
+	slices.Sort(libraries)
+	if len(libraries) < 2 {
+		t.Fatalf("the source code is in %d libraries, want two at least", len(libraries))
+	}
+	measured, without := libraries[0], libraries[1]
+	for i, code := range model.SyntheticData.Codes {
+		if code.Level == "sc1" && code.Library == measured {
+			code.Coverage, code.Called, code.Statements, code.Run = "not called; 0/4", false, 4, 0
+			if i%2 == 0 {
+				code.Coverage, code.Called, code.Run = "called; 3/4", true, 3
+			}
+		}
+	}
+
+	states, err := GetStates(filterTrace)
+	if err != nil {
+		t.Fatalf("GetStates() error = %v", err)
+	}
+	byLibrary := map[string]*StatesPerLibrary{}
+	for _, e := range states {
+		byLibrary[e.Library] = e
+	}
+	first, second := byLibrary[measured], byLibrary[without]
+	if first == nil || second == nil {
+		t.Fatalf("%s or %s is not answered: %d entries", measured, without, len(states))
+	}
+
+	release := first.Release
+	counted := map[string]bool{filterTrace.RProject: true, filterTrace.LProject: true}
+	want := model.CoverageOf(model.SyntheticData, filterTrace, counted, release, measured)
+	if want.Measured == 0 {
+		t.Fatalf("the storage counts no measured function in %s", measured)
+	}
+	if first.Measured == nil || first.Called == nil || first.Statements == nil || first.Run == nil {
+		t.Fatalf("%s is answered without its coverage: %+v", measured, first)
+	}
+	if got := (model.CodeCoverage{Measured: *first.Measured, Called: *first.Called,
+		Statements: *first.Statements, Run: *first.Run}); got != want {
+		t.Errorf("%s is answered with %+v, the storage counts %+v", measured, got, want)
+	}
+
+	answered, err := json.Marshal(second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, key := range []string{`"measured"`, `"called"`, `"statements"`, `"run"`} {
+		if strings.Contains(string(answered), key) {
+			t.Errorf("%s, measured nowhere, is answered with %s: %s", without, key, answered)
+		}
 	}
 }

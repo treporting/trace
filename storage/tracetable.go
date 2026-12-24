@@ -102,7 +102,7 @@ type ReactTraceRow struct {
 //	value from. Empty values are left out, the way `json:",omitempty"` left
 //	them out when each cell was a field.
 //
-// @implements SR_51@1.1.1, SR_55@1.1.1, SR_57@1.1.1
+// @implements SR_51@1.1.1, SR_55@1.1.1, SR_57@1.2.1
 func (row ReactTraceRow) MarshalJSON() ([]byte, error) {
 
 	flat := make(map[string]interface{}, len(row.Cells)+5)

@@ -168,9 +168,13 @@ func Test_CoverageReportOf_OnTheSourceCode(t *testing.T) {
 	if !ok {
 		t.Fatal("the report is not read as one")
 	}
+	texts := map[string]string{}
+	for key, c := range read {
+		texts[key] = c.text
+	}
 	want := map[string]string{"check/check.go@Check": "called; 7/15", "check/check.go@Helper": "not called; 0/3"}
-	if !maps.Equal(read, want) {
-		t.Errorf("the coverage is %q, wanted %q", read, want)
+	if !maps.Equal(texts, want) {
+		t.Errorf("the coverage is %q, wanted %q", texts, want)
 	}
 
 	file := filepath.Join(t.TempDir(), "trace.db")
@@ -205,6 +209,53 @@ func Test_ObjectCodeOf_TheCoverageOfItsRow(t *testing.T) {
 	}
 	if !slices.Equal(got, want) {
 		t.Errorf("the object code is\n%s\nwanted\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
+	}
+}
+
+// A coverage report that lists a function the tests call that runs 7 of its
+// 15 statements, one they do not call with 3, and a function it does not
+// list: the first has called, 15 statements and 7 run beside the text of its
+// coverage, the second not called, 3 and 0, the third none.
+//
+// @implements TC_230@1.1.1
+func Test_CoverageReportOf_TheCoverageAsNumbers(t *testing.T) {
+
+	withUnlisted := runsWith(process.Request{Op: "content", Path: "/tag/T046.0/testreports/coverage.md",
+		Content: coverageReportFor("| check/check.go@Check | yes | 7/15 |", "| check/check.go@Helper | no | 0/3 |")})
+	tools := withUnlisted[1]
+	tools.requests = slices.Clone(tools.requests)
+	for i, request := range tools.requests {
+		if request.Path == "/tag/T046.0/check/check.go" && request.Op == "content" {
+			tools.requests[i].Content = append(slices.Clone(request.Content), []byte("\nfunc Unlisted() {}\n")...)
+		}
+	}
+	withUnlisted[1] = tools
+	file := filepath.Join(t.TempDir(), "trace.db")
+	extractRunsInto(t, withUnlisted, sqliteOf(file), "", "", false)
+	store, err := sqlstore.Open(sqlite.Open(file), false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = store.Close() })
+	var found []storages.EdgedbCode
+	if err := store.Find("code", storages.Narrowing{Organization: "treporting", Projects: []string{"tools"}}, &found); err != nil {
+		t.Fatal(err)
+	}
+	got := map[string]string{}
+	for _, code := range found {
+		got[code.ObjectKey] = fmt.Sprintf("%q %v %d %d", code.Coverage, code.Called, code.Statements, code.Run)
+	}
+	want := map[string]string{
+		"check/check.go@Check":  `"called; 7/15" true 15 7`,
+		"check/check.go@Helper": `"not called; 0/3" false 3 0`,
+	}
+	for key, numbers := range want {
+		if got[key] != numbers {
+			t.Errorf("%s has %s, want %s", key, got[key], numbers)
+		}
+	}
+	if got["check/check.go@Unlisted"] != `"" false 0 0` {
+		t.Errorf("check/check.go@Unlisted, not in the report, has %s, want none", got["check/check.go@Unlisted"])
 	}
 }
 

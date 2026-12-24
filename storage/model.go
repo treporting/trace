@@ -177,6 +177,8 @@ type EdgedbHazard struct {
 //	MStatus is no state of review but the change against the library before -
 //	new, changed, unchanged. See default.gel.
 //
+// @implements SR_58@1.1.1
+//
 // swagger:model
 type EdgedbCode struct {
 	Type string `edgedb:"$type" value:"default::Code" json:"-"`
@@ -205,7 +207,14 @@ type EdgedbCode struct {
 	//	"called; 7/15". The object code report measures on the source code, so
 	//	its coverage stands on the source code and the object code has none
 	//	(attributes.md 25.1.1, coverage)
-	Coverage        string `gel:"coverage" json:"coverage,omitempty"`
+	Coverage string `gel:"coverage" json:"coverage,omitempty"`
+	//	the same as numbers, so that a library can be counted without taking
+	//	the text apart: whether the tests call it, its statements and those
+	//	they run. Measured where Coverage is not empty; false and 0 where it
+	//	is (attributes.md 28.1.1, called, statements, run)
+	Called          bool   `gel:"called" json:"called,omitempty"`
+	Statements      int64  `gel:"statements" json:"statements,omitempty"`
+	Run             int64  `gel:"run" json:"run,omitempty"`
 	Function        string `gel:"function" json:"function,omitempty"`
 	MFunction       string `gel:"mfunction" json:"mfunction,omitempty"`
 	Feature         string `gel:"feature" json:"feature,omitempty"`
