@@ -51,6 +51,9 @@ func (e *extractor) testcasesOf(document *document, file File, baseline string) 
 	numbers := numbers{}
 	for _, tc := range file.Testcases {
 		id, err := e.numberOf(numbers, document.system, tc.ObjectKey)
+		if numberTaken(err, document.modulePath) {
+			continue
+		}
 		if err != nil {
 			return err
 		}
