@@ -84,6 +84,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"hash/fnv"
 	"maps"
@@ -743,6 +744,9 @@ func (e *extractor) requirementsOf(document *document, list []Requirement, level
 	numbers := numbers{}
 	for _, r := range list {
 		id, err := e.numberOf(numbers, document.system, r.ObjectKey)
+		if numberTaken(err, document.modulePath) {
+			continue
+		}
 		if err != nil {
 			return err
 		}
@@ -832,7 +836,9 @@ func (e *extractor) hazardsOf(document *document, file File, baseline string) er
 			id := objectID(h.ObjectKey)
 			if list.level == level {
 				var err error
-				if id, err = numbers.of(h.ObjectKey); err != nil {
+				if id, err = numbers.of(h.ObjectKey); numberTaken(err, document.modulePath) {
+					continue
+				} else if err != nil {
 					return err
 				}
 			}
@@ -935,9 +941,10 @@ type numbers map[int64]string
 // ends in, 57 of SR_57, so that the ids sort as the keys count - the user's
 // call of 2026-11-17
 //
-//	A key without one, or a number another key of the file has, is refused
-//	rather than given a number of some other kind: the id is unique per file,
-//	and no rule guessed here would keep it so.
+//	A key without one is refused rather than given a number of some other
+//	kind: the id is unique per file, and no rule guessed here would keep it
+//	so. A number another key of the file has already is a takenNumber, and
+//	the key is left unread - see numberTaken.
 func (n numbers) of(key string) (int64, error) {
 
 	underscore := strings.LastIndex(key, "_")
@@ -946,10 +953,37 @@ func (n numbers) of(key string) (int64, error) {
 		return 0, fmt.Errorf("the key %q ends in no number, so it has no object_id", key)
 	}
 	if other, taken := n[int64(number)]; taken {
-		return 0, fmt.Errorf("the keys %s and %s have the same number %d", other, key, number)
+		return 0, takenNumber{first: other, second: key, number: int64(number)}
 	}
 	n[int64(number)] = key
 	return int64(number), nil
+}
+
+// takenNumber is a key whose number another key of the same file has already
+type takenNumber struct {
+	first, second string
+	number        int64
+}
+
+func (t takenNumber) Error() string {
+	return fmt.Sprintf("the keys %s and %s have the same number %d", t.first, t.second, t.number)
+}
+
+// numberTaken says whether a key is left unread rather than its file refused: a
+// number another key of the file has already. The warning names both keys
+// and the file, and the run goes on with the rest of it - one key of an old
+// tag, numbered before a number stood once in its document, kept a whole
+// release from being read again until 2026-12-24.
+//
+// @implements SR_22@1.3.1
+func numberTaken(err error, modulePath string) bool {
+
+	var taken takenNumber
+	if !errors.As(err, &taken) {
+		return false
+	}
+	sayWarning("%s: %s, %s not read", modulePath, err, taken.second)
+	return true
 }
 
 // numberOf is the object_id of a key the head of the system's repository
