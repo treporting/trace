@@ -1576,7 +1576,7 @@ testcases:
   design_technique: boundary value analysis
   target_ids:
   - SR_90@1.2.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_165
