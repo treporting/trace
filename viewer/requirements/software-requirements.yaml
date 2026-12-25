@@ -535,11 +535,9 @@ requirements:
   verification_method:
   - test
 - object_key: SR_46
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: export
-  object_text: hand out the table of every view as a CSV file named trace-<tab>.csv after the label of
-    the tab, for tests and code with the level shown, e.g. trace-requirements.csv,
-    trace-tests-SwVal.csv, trace-code-SC.csv
+  object_text: hand out the table of every view as a CSV file
   source_ids:
   - ARC_247@1.1.1
   priority: 'medium'
@@ -1091,9 +1089,11 @@ requirements:
   verification_method:
   - test
 - object_key: SR_94
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: export
-  object_text: name every file it hands out after the view it shows
+  object_text: name every file it hands out after the view it shows, beginning with trace- and the label
+    of the tab, e.g. trace-requirements.csv, trace-tests-SwVal.csv, trace-code-SC.csv,
+    trace-maturity-feature-1.1.png
   source_ids:
   - ARC_247@1.1.1
   priority: 'medium'
