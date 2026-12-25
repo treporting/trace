@@ -235,12 +235,19 @@ func Test_ATestRowCarriesItsOwnTests(t *testing.T) {
 		}
 		var answer struct {
 			Rows    []json.RawMessage `json:"rows"`
-			Summary map[string]string `json:"summary"`
+			Summary map[string]any    `json:"summary"`
 		}
 		if err := json.Unmarshal([]byte(body), &answer); err != nil {
 			t.Fatal(err)
 		}
-		return len(answer.Rows), answer.Summary
+		//	the cells of the summary, without its row, which is a number
+		summary = map[string]string{}
+		for key, value := range answer.Summary {
+			if text, ok := value.(string); ok {
+				summary[key] = text
+			}
+		}
+		return len(answer.Rows), summary
 	}
 	counted := func(cell string) int {
 		n := 0

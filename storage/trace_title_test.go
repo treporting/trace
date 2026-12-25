@@ -92,15 +92,15 @@ func Test_TheRowOfAnObjectCarriesItsTitle(t *testing.T) {
 					t.Fatal(err)
 				}
 				title, named := flat["object_title"]
-				if row.Mode == "" {
+				if row.ObjectKey == "" {
 					//	a row below a subject names no object of its own
 					if named {
 						t.Errorf("a row below a subject hands object_title %v, want none", title)
 					}
 					continue
 				}
-				if title != c.want[row.Mode] {
-					t.Errorf("the row of %s hands object_title %v, want %q", row.Mode, title, c.want[row.Mode])
+				if title != c.want[row.ObjectKey] {
+					t.Errorf("the row of %s hands object_title %v, want %q", row.ObjectKey, title, c.want[row.ObjectKey])
 				}
 			}
 		})

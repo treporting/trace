@@ -26,8 +26,8 @@ func Test_TheSummaryRowIsTheTotalOfEachColumn(t *testing.T) {
 		t.Fatalf("status %d: %s", status, body)
 	}
 	var answer struct {
-		Rows    []map[string]any  `json:"rows"`
-		Summary map[string]string `json:"summary"`
+		Rows    []map[string]any `json:"rows"`
+		Summary map[string]any   `json:"summary"`
 	}
 	if err := json.Unmarshal([]byte(body), &answer); err != nil {
 		t.Fatal(err)
@@ -69,7 +69,8 @@ func Test_TheSummaryRowIsTheTotalOfEachColumn(t *testing.T) {
 		if len(want) == 0 {
 			continue
 		}
-		got := counts(answer.Summary[key])
+		cell, _ := answer.Summary[key].(string)
+		got := counts(cell)
 		for state, n := range want {
 			if got[state] != n {
 				t.Errorf("column %s: the summary says %s=%d, the rows add up to %d", key, state, got[state], n)

@@ -23,7 +23,7 @@
 	"rows": [
 		{
 			"id": 1,
-			"mode": "feature-1.1",
+			"feature": "feature-1.1",
 			"r1": "draft=3",
 			"r1tc": "draft=1, missingTestresult=1",
 			"r2": "draft=9",
@@ -40,7 +40,7 @@
 		},
 		{
 			"id": 2,
-			"mode": "feature-1.2",
+			"feature": "feature-1.2",
 			"r1": "draft=3",
 			"r1tc": "draft=2, missingTestresult=2",
 			"r2": "draft=6",
@@ -56,7 +56,7 @@
 		},
 		{
 			"id": 3,
-			"mode": "feature-1.3",
+			"feature": "feature-1.3",
 			"r1": "draft=3",
 			"r2": "draft=6",
 			"r3": "draft=12",
@@ -69,7 +69,7 @@
 		},
 		{
 			"id": 4,
-			"mode": "feature-1.4",
+			"feature": "feature-1.4",
 			"r1": "draft=3",
 			"r1tc": "draft=1, missingTestresult=1",
 			"r2": "draft=9",
@@ -84,7 +84,7 @@
 		},
 		{
 			"id": 5,
-			"mode": "feature-1.5",
+			"feature": "feature-1.5",
 			"r1": "draft=3",
 			"r2": "draft=6",
 			"r3": "draft=12",
@@ -97,7 +97,7 @@
 		},
 		{
 			"id": 6,
-			"mode": "feature-1.6",
+			"feature": "feature-1.6",
 			"r1": "draft=3",
 			"r1tc": "draft=1, missingTestresult=1",
 			"r2": "draft=6",
@@ -112,7 +112,7 @@
 		}
 	],
 	"summary": {
-		"mode": "31 rows",
+		"row": 31,
 		"r1": "draft=90",
 		"r1tc": "draft=17, missingTestresult=17",
 		"r2": "draft=239",

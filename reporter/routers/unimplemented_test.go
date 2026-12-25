@@ -31,8 +31,8 @@ func Test_GetRequirements_TheCodeTabShowsWhatImplementsNothing(t *testing.T) {
 		}
 		byMode := map[string]map[string]any{}
 		for _, row := range table.Rows {
-			mode, _ := row["mode"].(string)
-			byMode[mode] = row
+			key, _ := row["object_key"].(string)
+			byMode[key] = row
 		}
 		return byMode
 	}
@@ -58,7 +58,7 @@ func Test_GetRequirements_TheCodeTabShowsWhatImplementsNothing(t *testing.T) {
 		t.Errorf("its cell is %v, want new=1", row["sc1"])
 	}
 	for key := range row {
-		if key != "id" && key != "mode" && key != "sc1" {
+		if key != "id" && key != "object_key" && key != "sc1" {
 			t.Errorf("it has %s = %v, want nothing above it", key, row[key])
 		}
 	}
@@ -82,7 +82,7 @@ func Test_GetRequirements_TheCodeTabIsSortedByName(t *testing.T) {
 	}
 	var table struct {
 		Rows []struct {
-			Mode string `json:"mode"`
+			ObjectKey string `json:"object_key"`
 		} `json:"rows"`
 	}
 	if err := json.Unmarshal([]byte(body), &table); err != nil {
@@ -92,12 +92,12 @@ func Test_GetRequirements_TheCodeTabIsSortedByName(t *testing.T) {
 		t.Fatalf("%d rows - the rest would pass on nothing", len(table.Rows))
 	}
 	for i := 1; i < len(table.Rows); i++ {
-		if table.Rows[i-1].Mode > table.Rows[i].Mode {
-			t.Fatalf("row %d %q stands before %q", i-1, table.Rows[i-1].Mode, table.Rows[i].Mode)
+		if table.Rows[i-1].ObjectKey > table.Rows[i].ObjectKey {
+			t.Fatalf("row %d %q stands before %q", i-1, table.Rows[i-1].ObjectKey, table.Rows[i].ObjectKey)
 		}
 	}
-	if table.Rows[0].Mode != "0/first.c@first" {
-		t.Errorf("the first row is %q, want 0/first.c@first", table.Rows[0].Mode)
+	if table.Rows[0].ObjectKey != "0/first.c@first" {
+		t.Errorf("the first row is %q, want 0/first.c@first", table.Rows[0].ObjectKey)
 	}
 }
 
@@ -142,8 +142,8 @@ func Test_GetRequirements_TheCodeTabHasTheRowsOfItsColumn(t *testing.T) {
 		}
 		byMode := map[string]map[string]any{}
 		for _, row := range table.Rows {
-			mode, _ := row["mode"].(string)
-			byMode[mode] = row
+			key, _ := row["object_key"].(string)
+			byMode[key] = row
 		}
 		return byMode
 	}

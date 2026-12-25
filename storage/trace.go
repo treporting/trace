@@ -561,6 +561,7 @@ func ProcessRequirements(verbose bool, outputTable *EdgedbTraceTable, requiremen
 				thisFeatureRow.Components = make(map[string]string)
 				thisFeatureRow.Units = make(map[string]string)
 				thisFeatureRow.Mode = subject.name
+				thisFeatureRow.Feature = mode == "feature"
 				thisFeatureRow.Method = subject.method
 				thisFeatureRow.ObjectTitle = subject.title
 				outputTable.Rows = append(outputTable.Rows, thisFeatureRow)

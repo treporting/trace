@@ -222,7 +222,7 @@ func Test_ARequirementRowCarriesItsVerificationMethod(t *testing.T) {
 	if err := json.Unmarshal(written, &back); err != nil {
 		t.Fatal(err)
 	}
-	if back.Mode != "SYS 1.1" || back.Method != "test,review" {
-		t.Errorf("the answer carries %s, read back as mode %q and method %q", written, back.Mode, back.Method)
+	if back.ObjectKey != "SYS 1.1" || back.Method != "test,review" {
+		t.Errorf("the answer carries %s, read back as object_key %q and method %q", written, back.ObjectKey, back.Method)
 	}
 }

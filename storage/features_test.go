@@ -236,7 +236,7 @@ func Test_AFeatureWithNothingOnALevelHasNoCellThere(t *testing.T) {
 
 	rows := map[string]ReactTraceRow{}
 	for _, row := range WriteMaturityToObjectJson(&out, out.Header, ShapeTotals).Rows {
-		rows[row.Mode] = row
+		rows[row.Feature] = row
 	}
 	if len(rows) != 2 {
 		t.Fatalf("rows %v, want one per feature", rows)

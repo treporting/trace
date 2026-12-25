@@ -86,8 +86,8 @@ func fakeReporter(t *testing.T, asked *[]string) *httptest.Server {
 	mux.HandleFunc("GET /api/v1/maturity/features", func(w http.ResponseWriter, r *http.Request) {
 		*asked = append(*asked, r.URL.RawQuery)
 		_, _ = w.Write([]byte(`{"header":["SYS.1","SYS.2"],
-			"rows":[{"id":1,"mode":"feature-1.1","r4":"approved=22"},{"id":2,"mode":"feature-1.2","r4":"draft=2"}],
-			"summary":{"mode":"2 rows","r4":"approved=22, draft=2"}}`))
+			"rows":[{"id":1,"feature":"feature-1.1","r4":"approved=22"},{"id":2,"feature":"feature-1.2","r4":"draft=2"}],
+			"summary":{"row":2,"r4":"approved=22, draft=2"}}`))
 	})
 	mux.HandleFunc("GET /api/v1/maturity/requirements", func(w http.ResponseWriter, r *http.Request) {
 		*asked = append(*asked, r.URL.RawQuery)
@@ -95,8 +95,8 @@ func fakeReporter(t *testing.T, asked *[]string) *httptest.Server {
 			keyAnswer(w, q)
 			return
 		}
-		_, _ = w.Write([]byte(`{"rows":[{"id":1,"mode":"R1F1:1","r4":"approved=1","r5":"approved=2"},
-			{"id":2,"mode":"R1F1:2","r4":"draft=1"}],"summary":{"mode":"2 rows","r4":"approved=1, draft=1"}}`))
+		_, _ = w.Write([]byte(`{"rows":[{"id":1,"object_key":"R1F1:1","r4":"approved=1","r5":"approved=2"},
+			{"id":2,"object_key":"R1F1:2","r4":"draft=1"}],"summary":{"row":2,"r4":"approved=1, draft=1"}}`))
 	})
 	mux.HandleFunc("GET /api/v1/maturity/states", func(w http.ResponseWriter, r *http.Request) {
 		*asked = append(*asked, r.URL.RawQuery)
@@ -146,10 +146,10 @@ func keyAnswer(w http.ResponseWriter, q url.Values) {
 		level = "r4"
 	}
 	if level != "r4" {
-		_ = json.NewEncoder(w).Encode(map[string]any{"level": level, "summary": map[string]any{"mode": "0 rows"}})
+		_ = json.NewEncoder(w).Encode(map[string]any{"level": level, "summary": map[string]any{"row": 0}})
 		return
 	}
-	row := map[string]any{"id": 1, "mode": key, "r4": "draft=1"}
+	row := map[string]any{"id": 1, "object_key": key, "r4": "draft=1"}
 	if q.Get("keys") == "true" {
 		row["r4"] = key + " = draft"
 	}
@@ -157,7 +157,7 @@ func keyAnswer(w http.ResponseWriter, q url.Values) {
 		row["h1"] = "HAZ_1 = approved"
 	}
 	_ = json.NewEncoder(w).Encode(map[string]any{"level": "r4", "rows": []any{row},
-		"summary": map[string]any{"mode": "1 rows"}})
+		"summary": map[string]any{"row": 1}})
 }
 
 // connect starts the server against base and answers a client session on it.
@@ -581,7 +581,7 @@ func Test_maturity_choosesAsTheViewerDoes(t *testing.T) {
 	if asked[len(asked)-1] != want {
 		t.Errorf("asked %s", asked[len(asked)-1])
 	}
-	if a.Scope["level"] != "SYS.1" || a.Answered != 2 || a.Summary["mode"] != "2 rows" || a.Columns["r4"].Name != "SYS.1" {
+	if a.Scope["level"] != "SYS.1" || a.Answered != 2 || a.Summary["row"] != float64(2) || a.Columns["r4"].Name != "SYS.1" {
 		t.Errorf("answer = %+v", a)
 	}
 	if a.Scope["platform"] != "*" || a.Scope["launch"] != "*" || a.Scope["stream"] != "*" {
@@ -674,7 +674,7 @@ func Test_requirements_tableIsOneBaseline(t *testing.T) {
 	if !strings.Contains(got, "release=release-1.1.5") || !strings.Contains(got, "level=r4") {
 		t.Errorf("asked %s", got)
 	}
-	if a.Scope["view"] != "table" || a.Answered != 2 || a.Summary["mode"] != "2 rows" {
+	if a.Scope["view"] != "table" || a.Answered != 2 || a.Summary["row"] != float64(2) {
 		t.Errorf("answer = %+v", a)
 	}
 }
@@ -711,7 +711,7 @@ func Test_requirements_keyWithoutLevel(t *testing.T) {
 	if !strings.Contains(got, "key=R1F1%3A2") || strings.Contains(got, "level=") {
 		t.Errorf("asked %s", got)
 	}
-	if a.Answered != 1 || a.Rows[0]["mode"] != "R1F1:2" || a.Scope["requirement"] != "R1F1:2" || a.Scope["level"] != "SYS.1" {
+	if a.Answered != 1 || a.Rows[0]["object_key"] != "R1F1:2" || a.Scope["requirement"] != "R1F1:2" || a.Scope["level"] != "SYS.1" {
 		t.Errorf("answer = %+v", a)
 	}
 	notes := strings.Join(a.Notes, "|")

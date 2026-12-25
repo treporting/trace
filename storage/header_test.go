@@ -130,7 +130,7 @@ func Test_ARowCarriesOneCellPerColumn(t *testing.T) {
 //	json tags before, which is the shape this has to keep.
 func Test_ARowIsWrittenFlat(t *testing.T) {
 
-	row := ReactTraceRow{ID: 3, Mode: "feature-1",
+	row := ReactTraceRow{ID: 3, Feature: "feature-1",
 		Cells: map[string]string{"r1": "draft=2", "r7a": "", "r4": "approved=1"}}
 
 	written, err := json.Marshal(row)
@@ -144,7 +144,7 @@ func Test_ARowIsWrittenFlat(t *testing.T) {
 	}
 
 	for key, want := range map[string]interface{}{
-		"id": float64(3), "mode": "feature-1", "r1": "draft=2", "r4": "approved=1",
+		"id": float64(3), "feature": "feature-1", "r1": "draft=2", "r4": "approved=1",
 	} {
 		if flat[key] != want {
 			t.Errorf("row[%q] = %v, want %v", key, flat[key], want)
@@ -160,21 +160,21 @@ func Test_ARowIsWrittenFlat(t *testing.T) {
 	if err := json.Unmarshal(written, &again); err != nil {
 		t.Fatalf("Unmarshal: %v", err)
 	}
-	if again.ID != 3 || again.Mode != "feature-1" || again.Cells["r1"] != "draft=2" {
+	if again.ID != 3 || again.Feature != "feature-1" || again.Cells["r1"] != "draft=2" {
 		t.Errorf("read back %+v, want the row that went in", again)
 	}
 }
 
-// A column keyed "id" or "mode" is refused rather than written over the row's
-// own name for something else.
+// A column keyed like one of the row's own fields is refused rather than
+// written over the row's own name for something else.
 //
 //	The keys come out of a database now, so one of them can be anything. A
-//	cell keyed "mode" would have replaced the row's first column - the name it
-//	is listed by - and the table would show a state where the feature stands.
+//	cell keyed "feature" would have replaced the row's first column - the name
+//	it is listed by - and the table would show a state where the feature stands.
 func Test_ARowRefusesAColumnKeyedLikeItsOwnFields(t *testing.T) {
 
-	for _, key := range []string{"id", "mode"} {
-		row := ReactTraceRow{ID: 1, Mode: "feature-1", Cells: map[string]string{key: "draft=2"}}
+	for _, key := range []string{"id", "object_key", "feature", "row", "method", "object_title", "coverage"} {
+		row := ReactTraceRow{ID: 1, Feature: "feature-1", Cells: map[string]string{key: "draft=2"}}
 		if _, err := json.Marshal(row); err == nil {
 			t.Errorf("a column keyed %q was written, want an error", key)
 		}
@@ -343,14 +343,15 @@ func Test_AHeaderNamesEachColumnOnce(t *testing.T) {
 
 // A key is a name a row can carry.
 //
-//	The row writes its cells flat - id, mode and one per cell - so a key that
-//	is "id" or "mode" would stand over the row's own fields. MarshalJSON
+//	The row writes its cells flat - id, object_key, feature and the others of
+//	ownField, and one per cell - so a key that is one of them would stand over
+//	the row's own fields. MarshalJSON
 //	refuses it, and this says so before any head is written rather than when
 //	one is served.
 func Test_NoKeyCollidesWithTheRowsOwnFields(t *testing.T) {
 
 	for key := range keyColumns {
-		if key == "id" || key == "mode" {
+		if ownField[key] {
 			t.Errorf("a column is keyed %q, which is the row's own name for something else", key)
 		}
 	}
