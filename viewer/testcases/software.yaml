@@ -807,12 +807,12 @@ testcases:
   verification_method:
   - review
 - object_key: TC_84
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'the table of each view handed out as CSV: the file holds the rows and columns of the
     table'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_46@1.2.1
+  - SR_46@2.1.1
   status: approved
   verification_method:
   - review
@@ -1506,6 +1506,17 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_98@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_156
+  object_version: '1.1.1'
+  object_text: 'the table of each tab handed out as CSV: the file is named trace-<tab>.csv after the
+    label of the tab, e.g. trace-requirements.csv, trace-maturity.csv; that of tests and of code with
+    the level shown, e.g. trace-tests-SwVal.csv, trace-code-SC.csv'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_46@2.1.1
   status: approved
   verification_method:
   - review
