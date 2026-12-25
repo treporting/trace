@@ -535,14 +535,16 @@ requirements:
   verification_method:
   - test
 - object_key: SR_46
-  object_version: '1.2.1'
+  object_version: '2.1.1'
   component: export
-  object_text: hand out the table of every view as a CSV file
+  object_text: hand out the table of every view as a CSV file named trace-<tab>.csv after the label of
+    the tab, for tests and code with the level shown, e.g. trace-requirements.csv,
+    trace-tests-SwVal.csv, trace-code-SC.csv
   source_ids:
   - ARC_247@1.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_47
