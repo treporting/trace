@@ -84,7 +84,7 @@ func GetConfiguration(c *fiber.Ctx) (err error) {
 // parameters:
 //   - name: format
 //     in: query
-//     description: format = json|csv
+//     description: format = json
 //     type: string
 //     required: true
 //   - name: organization
@@ -125,18 +125,13 @@ func GetConfiguration(c *fiber.Ctx) (err error) {
 // Every baseline of an rproject, its own and those of its lprojects - or of
 // the one lproject asked for, beside the releases of the rproject.
 //
-// csv answers the columns of the table, in their order. It was documented here
-// as json|csv and the handler took json alone, which the swagger gate does not
-// catch: it asks whether every query key is documented, not whether what the
-// description promises is answered.
-//
 // @implements SR_45@2.1.1, SR_116@1.1.1
 func GetBaselines(c *fiber.Ctx) (err error) {
 
 	var filterTrace model.FilterTrace
 
 	format := c.Query("format")
-	if format != "json" && format != "csv" {
+	if format != "json" {
 		return c.Status(422).SendString("unknown on parameter=format")
 	}
 
@@ -159,10 +154,6 @@ func GetBaselines(c *fiber.Ctx) (err error) {
 		return sourceGone(c, "GetBaselines", err)
 	}
 
-	if format == "csv" {
-		return answerCsv(c, baselines)
-	}
-
 	return c.JSON(baselines)
 }
 
@@ -172,7 +163,7 @@ func GetBaselines(c *fiber.Ctx) (err error) {
 // parameters:
 //   - name: format
 //     in: query
-//     description: format = json|csv
+//     description: format = json
 //     type: string
 //     required: true
 //   - name: organization
@@ -216,10 +207,6 @@ func GetBaselines(c *fiber.Ctx) (err error) {
 //	  schema:
 //	    type: string
 //
-// csv answers the columns of the table, in their order - see GetBaselines for
-// the same correction on the same day: this route had been documented as
-// json|csv since it was written and took json alone.
-//
 // @implements SR_42@2.1.1
 func GetArtefacts(c *fiber.Ctx) (err error) {
 
@@ -228,7 +215,7 @@ func GetArtefacts(c *fiber.Ctx) (err error) {
 	//
 	// parameter from url
 	format := c.Query("format")
-	if format != "json" && format != "csv" {
+	if format != "json" {
 		return c.Status(422).SendString("unknown on parameter=format")
 	}
 
@@ -258,10 +245,6 @@ func GetArtefacts(c *fiber.Ctx) (err error) {
 
 	//
 	// return output
-	if format == "csv" {
-		return answerCsv(c, artifacts)
-	}
-
 	return c.JSON(artifacts)
 }
 
@@ -271,7 +254,7 @@ func GetArtefacts(c *fiber.Ctx) (err error) {
 // parameters:
 //   - name: format
 //     in: query
-//     description: format = json|csv
+//     description: format = json
 //     type: string
 //     required: true
 //   - name: organization
@@ -337,7 +320,7 @@ func GetFunctions(c *fiber.Ctx) (err error) {
 	//
 	// parameter from url
 	format := c.Query("format")
-	if format != "json" && format != "csv" {
+	if format != "json" {
 		return c.Status(422).SendString("unknown on parameter=format")
 	}
 
@@ -383,10 +366,6 @@ func GetFunctions(c *fiber.Ctx) (err error) {
 
 	//
 	// return output
-	if format == "csv" {
-		return answerCsv(c, functions)
-	}
-
 	return c.JSON(functions)
 }
 
@@ -396,7 +375,7 @@ func GetFunctions(c *fiber.Ctx) (err error) {
 // parameters:
 //   - name: format
 //     in: query
-//     description: format = json|csv
+//     description: format = json
 //     type: string
 //     required: true
 //   - name: organization
@@ -448,7 +427,7 @@ func GetComponentList(c *fiber.Ctx) (err error) {
 	var filterTrace model.FilterTrace
 
 	format := c.Query("format")
-	if format != "json" && format != "csv" {
+	if format != "json" {
 		return c.Status(422).SendString("unknown on parameter=format")
 	}
 	if key := missingQuery(c, "organization", "rproject", "release", "lproject"); key != "" {
@@ -465,9 +444,6 @@ func GetComponentList(c *fiber.Ctx) (err error) {
 		return sourceGone(c, "GetComponentList", err)
 	}
 
-	if format == "csv" {
-		return answerCsv(c, list)
-	}
 	return c.JSON(list)
 }
 
@@ -477,7 +453,7 @@ func GetComponentList(c *fiber.Ctx) (err error) {
 // parameters:
 //   - name: format
 //     in: query
-//     description: format = json|csv
+//     description: format = json
 //     type: string
 //     required: true
 //   - name: organization
@@ -536,7 +512,7 @@ func GetSafety(c *fiber.Ctx) (err error) {
 	//
 	// parameter from url
 	format := c.Query("format")
-	if format != "json" && format != "csv" {
+	if format != "json" {
 		return c.Status(422).SendString("unknown on parameter=format")
 	}
 
@@ -564,10 +540,6 @@ func GetSafety(c *fiber.Ctx) (err error) {
 
 	//
 	// return output
-	if format == "csv" {
-		return answerCsv(c, classes)
-	}
-
 	return c.JSON(classes)
 }
 
@@ -577,7 +549,7 @@ func GetSafety(c *fiber.Ctx) (err error) {
 // parameters:
 //   - name: format
 //     in: query
-//     description: format = json|csv
+//     description: format = json
 //     type: string
 //     required: true
 //   - name: organization
@@ -643,7 +615,7 @@ func GetFeatures(c *fiber.Ctx) (err error) {
 	//
 	// parameter from url
 	format := c.Query("format")
-	if format != "json" && format != "csv" {
+	if format != "json" {
 		return c.Status(422).SendString("unknown on parameter=format")
 	}
 
@@ -689,10 +661,6 @@ func GetFeatures(c *fiber.Ctx) (err error) {
 
 	//
 	// return output
-	if format == "csv" {
-		return answerCsv(c, features)
-	}
-
 	return c.JSON(features)
 }
 
@@ -702,7 +670,7 @@ func GetFeatures(c *fiber.Ctx) (err error) {
 // parameters:
 //   - name: format
 //     in: query
-//     description: format = json|csv
+//     description: format = json
 //     type: string
 //     required: true
 //   - name: organization
@@ -768,7 +736,7 @@ func GetPriorities(c *fiber.Ctx) (err error) {
 	//
 	// parameter from url
 	format := c.Query("format")
-	if format != "json" && format != "csv" {
+	if format != "json" {
 		return c.Status(422).SendString("unknown on parameter=format")
 	}
 
@@ -815,10 +783,6 @@ func GetPriorities(c *fiber.Ctx) (err error) {
 
 	//
 	// return output
-	if format == "csv" {
-		return answerCsv(c, priorities)
-	}
-
 	return c.JSON(priorities)
 }
 
@@ -828,7 +792,7 @@ func GetPriorities(c *fiber.Ctx) (err error) {
 // parameters:
 //   - name: format
 //     in: query
-//     description: format = json|csv
+//     description: format = json
 //     type: string
 //     required: true
 //   - name: organization
@@ -866,7 +830,7 @@ func GetProjects(c *fiber.Ctx) (err error) {
 	var filterTrace model.FilterTrace
 
 	format := c.Query("format")
-	if format != "json" && format != "csv" {
+	if format != "json" {
 		return c.Status(422).SendString("unknown on parameter=format")
 	}
 
@@ -885,10 +849,6 @@ func GetProjects(c *fiber.Ctx) (err error) {
 		return sourceGone(c, "GetProjects", err)
 	}
 
-	if format == "csv" {
-		return answerCsv(c, projects)
-	}
-
 	return c.JSON(projects)
 }
 
@@ -898,7 +858,7 @@ func GetProjects(c *fiber.Ctx) (err error) {
 // parameters:
 //   - name: format
 //     in: query
-//     description: format = json|csv
+//     description: format = json
 //     type: string
 //     required: true
 //   - name: organization
@@ -938,7 +898,7 @@ func GetSystems(c *fiber.Ctx) (err error) {
 	var filterTrace model.FilterTrace
 
 	format := c.Query("format")
-	if format != "json" && format != "csv" {
+	if format != "json" {
 		return c.Status(422).SendString("unknown on parameter=format")
 	}
 
@@ -961,10 +921,6 @@ func GetSystems(c *fiber.Ctx) (err error) {
 	systems, err := localmodel.GetSystems(filterTrace)
 	if err != nil {
 		return sourceGone(c, "GetSystems", err)
-	}
-
-	if format == "csv" {
-		return answerCsv(c, systems)
 	}
 
 	return c.JSON(systems)

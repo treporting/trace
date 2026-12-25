@@ -134,30 +134,3 @@ func Test_AnUnknownPriorityLeavesOnlyWhatCarriesNone(t *testing.T) {
 	}
 	t.Logf("%d of %d rows survived, named %v", len(with), len(without), with[0]["feature"])
 }
-
-// the csv is narrowed the same way the table is
-//
-//	The download goes to the same route with format=csv, so a key the json
-//	branch reads and the csv branch does not would hand out more than the
-//	table shows.
-func Test_ThePriorityNarrowsTheCsv(t *testing.T) {
-
-	newSyntheticData(t)
-
-	query := "format=csv&level=r1&" + testFilterQuery
-
-	status, without := get(t, "/api/v1/maturity/requirements", GetRequirements, query)
-	if status != http.StatusOK {
-		t.Fatalf("status %d: %s", status, without)
-	}
-	status, with := get(t, "/api/v1/maturity/requirements", GetRequirements,
-		query+"&priority="+url.QueryEscape("high"))
-	if status != http.StatusOK {
-		t.Fatalf("status %d: %s", status, with)
-	}
-
-	if len(with) >= len(without) {
-		t.Errorf("the csv is %d bytes with priority=high and %d without; it was not narrowed",
-			len(with), len(without))
-	}
-}

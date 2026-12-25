@@ -13,7 +13,7 @@ import (
 // parameters:
 //   - name: format
 //     in: query
-//     description: format = json|csv
+//     description: format = json
 //     type: string
 //     required: true
 //   - name: organization
@@ -98,7 +98,7 @@ func GetRequirementsForFeature(c *fiber.Ctx) (err error) {
 	//
 	// parameter from url
 	format := c.Query("format")
-	if format != "json" && format != "csv" {
+	if format != "json" {
 		return c.Status(422).SendString("unknown on parameter=format")
 	}
 
@@ -152,9 +152,5 @@ func GetRequirementsForFeature(c *fiber.Ctx) (err error) {
 
 	//
 	// return output
-	if format == "csv" {
-		return answerCsv(c, requirement)
-	}
-
 	return c.JSON(requirement)
 }

@@ -87,7 +87,7 @@ describe("app-trace.js", () => {
 		for (const call of callsOf("requirementsUrl")) {
 			expect(call).toMatch(/keys: this\.keysQuery\(\)/);
 		}
-		expect(source).toMatch(/codeQuery\(format\) \{[^}]*keys: this\.keysQuery\(\)/);
+		expect(source).toMatch(/codeQuery\(\) \{[^}]*keys: this\.keysQuery\(\)/);
 	});
 
 	//	the process goes with every request whose route reads a head - the
@@ -97,7 +97,7 @@ describe("app-trace.js", () => {
 	it("hands every url that carries the process the chosen one, wherever it calls it", () => {
 		const scopes = {};
 		for (const helper of ["codeQuery", "complianceScope"]) {
-			const body = source.match(new RegExp(helper + "\\(format\\) \\{[^]*?\\n\\t\\}"));
+			const body = source.match(new RegExp(helper + "\\(\\) \\{[^]*?\\n\\t\\}"));
 			expect(body, helper).not.toBeNull();
 			scopes[helper] = body[0];
 		}

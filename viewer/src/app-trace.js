@@ -1672,9 +1672,8 @@ export default class App extends Component {
 	//	the clauses of the norm in the release chosen, and the bar per release
 	//
 	//	Since 2026-10-18 - see /maturity/compliance.
-	complianceScope(format) {
+	complianceScope() {
 		return {
-			format,
 			organization: this.state.selectedOrganization,
 			rproject: this.state.selectedRProject,
 			release: this.state.selectedRelease,
@@ -1684,14 +1683,14 @@ export default class App extends Component {
 		};
 	}
 	async loadCompliance() {
-		const response = await this.ask(complianceUrl(apiBase(window.location), this.complianceScope("json")));
+		const response = await this.ask(complianceUrl(apiBase(window.location), this.complianceScope()));
 		const json = await response.json();
 		if (json != null) {
 			this.setState(() => ({compliance: json}));
 		}
 	}
 	async loadComplianceStates() {
-		const response = await this.ask(complianceStatesUrl(apiBase(window.location), this.complianceScope("json")));
+		const response = await this.ask(complianceStatesUrl(apiBase(window.location), this.complianceScope()));
 		const json = await response.json();
 		if (json != null) {
 			this.setState(() => ({complianceStates: json}));
@@ -1803,7 +1802,6 @@ export default class App extends Component {
 	async loadMaturity() {
 	
 		const reqUrl = maturityUrl(apiBase(window.location), {
-			format: "json",
 			organization: this.state.selectedOrganization,
 			rproject: this.state.selectedRProject,
 			release: this.state.selectedRelease,
@@ -1853,7 +1851,6 @@ export default class App extends Component {
 		
 		const key = this.state.selectedKey;
 		const reqUrl = requirementsUrl(apiBase(window.location), {
-			format: "json",
 			organization: this.state.selectedOrganization,
 			rproject: this.state.selectedRProject,
 			release: this.state.selectedRelease,
@@ -1911,7 +1908,6 @@ export default class App extends Component {
 		const kind = testKindIn(this.state.selectedTestKind, "table");
 
 		const reqUrl = requirementsUrl(apiBase(window.location), {
-			format: "json",
 			organization: this.state.selectedOrganization,
 			rproject: this.state.selectedRProject,
 			release: this.state.selectedRelease,
@@ -1978,9 +1974,8 @@ export default class App extends Component {
 	//	the filters every request of the code tab carries
 	//
 	// @implements SR_25@1.2.1, SR_27@1.2.1
-	codeQuery(format) {
+	codeQuery() {
 		return {
-			format: format,
 			organization: this.state.selectedOrganization,
 			rproject: this.state.selectedRProject,
 			release: this.state.selectedRelease,
@@ -2009,7 +2004,7 @@ export default class App extends Component {
 	// @implements SR_89@1.1.1
 	async loadCode() {
 
-		const response = await this.ask(requirementsUrl(apiBase(window.location), this.codeQuery("json")));
+		const response = await this.ask(requirementsUrl(apiBase(window.location), this.codeQuery()));
 		const json = await response.json();
 
 		if (json != null) {
@@ -2029,7 +2024,7 @@ export default class App extends Component {
 	// @implements SR_12@2.1.1, SR_76@1.1.1
 	async loadCodeStates() {
 
-		const response = await this.ask(statesUrl(apiBase(window.location), this.codeQuery("json")));
+		const response = await this.ask(statesUrl(apiBase(window.location), this.codeQuery()));
 		const json = await response.json();
 
 		if (json != null) {

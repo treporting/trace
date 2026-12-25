@@ -9,7 +9,6 @@
 //
 //	Produces:
 //	- application/json
-//	- text/csv
 //
 // swagger:meta
 package main

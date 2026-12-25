@@ -202,7 +202,7 @@ export function componentListUrl(base, p) {
 // @implements SR_8@1.2.1, SR_20@2.2.1, SR_77@1.1.1
 export function maturityUrl(base, p) {
 	return base + "/api/v1/maturity/features?" + query([
-		["format", p.format],
+		["format", "json"],
 		...scope(p),
 		["level", p.level],
 		...platformFilter(p),
@@ -231,7 +231,7 @@ export function maturityUrl(base, p) {
 // @implements SR_20@2.2.1, SR_96@1.1.1
 export function requirementsUrl(base, p) {
 	const pairs = [
-		["format", p.format],
+		["format", "json"],
 		...scope(p),
 		["level", p.level],
 		["key", p.key],
@@ -331,7 +331,7 @@ export function featureTreeUrl(base, p) {
 // @implements SR_16@2.1.1
 export function projectsUrl(base, p) {
 	return base + "/api/v1/configuration/projects?" + query([
-		["format", p.format === "csv" ? "csv" : "json"],
+		["format", "json"],
 		["organization", p.organization],
 	]).slice(1);
 }
@@ -341,7 +341,7 @@ export function projectsUrl(base, p) {
 // @implements SR_16@2.1.1
 export function systemsUrl(base, p) {
 	return base + "/api/v1/configuration/systems?" + query([
-		["format", p.format === "csv" ? "csv" : "json"],
+		["format", "json"],
 		["organization", p.organization],
 		...processFilter(p),
 	]).slice(1);
@@ -353,7 +353,7 @@ export function systemsUrl(base, p) {
 // @implements SR_16@2.1.1, SR_38@1.2.1
 export function baselinesUrl(base, p) {
 	return base + "/api/v1/configuration/baselines?" + query([
-		["format", p.format === "csv" ? "csv" : "json"],
+		["format", "json"],
 		["organization", p.organization],
 		["rproject", p.rproject],
 		["lproject", p.lproject],
@@ -374,7 +374,7 @@ export function baselinesUrl(base, p) {
 // @implements SR_16@2.1.1
 export function componentsUrl(base, p) {
 	return base + "/api/v1/maturity/components?" + query([
-		["format", p.format === "csv" ? "csv" : "json"],
+		["format", "json"],
 		["organization", p.organization],
 		["rproject", p.rproject],
 		["release", p.release],
@@ -391,13 +391,12 @@ export function componentsUrl(base, p) {
 //
 //	No release and no library since 2026-10-17: the tab lists every artifact
 //	of the two projects, the ones no baseline labelled among them, and its
-//	table's filter narrows to a delivery. json for the table, csv for the
-//	download.
+//	table's filter narrows to a delivery.
 //
 // @implements SR_16@2.1.1, SR_35@2.1.1
 export function artifactsUrl(base, p) {
 	return base + "/api/v1/configuration/artefacts?" + query([
-		["format", p.format === "csv" ? "csv" : "json"],
+		["format", "json"],
 		["organization", p.organization],
 		["rproject", p.rproject],
 		["lproject", p.lproject],
@@ -423,7 +422,7 @@ export function versionUrl(base) {
 // @implements SR_30@2.1.1
 export function complianceUrl(base, p) {
 	return base + "/api/v1/maturity/compliance?" + query([
-		["format", p.format === "csv" ? "csv" : "json"],
+		["format", "json"],
 		...scope(p),
 		...processFilter(p),
 	]).slice(1);
