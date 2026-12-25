@@ -2,13 +2,13 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-//	what app-maturity.js hands the url builders
+//	what app-trace.js hands the url builders
 //
 //	urls.test.js checks that a builder sends what it is given; this checks that
 //	it is given it. componentsUrl sent p.library from 2026-11-16 on, and both
 //	callers here passed none: the tab asked library= and the reporter answered
 //	422, an empty tab and nothing on screen to say why.
-const source = readFileSync(join(__dirname, "app-maturity.js"), "utf8");
+const source = readFileSync(join(__dirname, "app-trace.js"), "utf8");
 
 function callsOf(builder) {
 	const calls = [];
@@ -19,7 +19,7 @@ function callsOf(builder) {
 	return calls;
 }
 
-describe("app-maturity.js", () => {
+describe("app-trace.js", () => {
 	// @implements TC_33@2.1.1
 	it("hands componentsUrl the chosen library, wherever it calls it", () => {
 		const calls = callsOf("componentsUrl");

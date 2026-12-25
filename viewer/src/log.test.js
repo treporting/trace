@@ -66,7 +66,7 @@ describe('the sources', () => {
 	});
 
 	it('has ask write every failure', () => {
-		const source = readFileSync(join(__dirname, 'app-maturity.js'), 'utf8');
+		const source = readFileSync(join(__dirname, 'app-trace.js'), 'utf8');
 		const ask = source.match(/async ask\(url, init\) \{[^]*?\n\t\}/)[0];
 		expect(ask.match(/logError\(/g).length).toBe(2);
 	});

@@ -42,7 +42,7 @@ COPY viewer/dist ./dist
 ARG VIEWER_BUILD=
 ENV VIEWER_BUILD=$VIEWER_BUILD
 RUN npm run build
-RUN gzip -9 dist/maturity.js
+RUN gzip -9 dist/trace.js
 
 #
 # stage: build the reporter and the mcp server

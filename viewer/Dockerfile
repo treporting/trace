@@ -32,7 +32,7 @@ COPY ./dist ./dist
 #	the build's own number, into the bundle
 #
 #	VIEWER_BUILD is `git rev-list --count HEAD`, read by webpack's DefinePlugin
-#	and shown in the band and at the foot. It was written into app-maturity.js
+#	and shown in the band and at the foot. It was written into app-trace.js
 #	by hand until 2026-10-10. An empty one leaves "unknown" in the page, which
 #	is what the api answers for an unstamped build - a number nobody set is
 #	worse than none.
@@ -48,7 +48,7 @@ RUN rm -f dist/*.map
 
 #	the bundle is shipped packed, and only packed - see nginx.conf for
 #	gzip_static
-RUN gzip -9 dist/maturity.js
+RUN gzip -9 dist/trace.js
 # tells Docker which network port your container listens on 
 # also defined at starting webpack
 #EXPOSE 3000

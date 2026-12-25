@@ -99,7 +99,7 @@ const rowValueStyle = { fontFamily: 'monospace' };
 //	OverlayTrigger rather than a css :hover, because it answers the keyboard
 //	too: the trigger is a real button, so Tab reaches it and focus opens the
 //	same panel the mouse does.
-//	alarm turns the mark red: the backend is not answering, see app-maturity.
+//	alarm turns the mark red: the backend is not answering, see app-trace.
 //	It does nothing to the label form - the foot of Rail carries the version,
 //	and a red version would say the version is wrong.
 //

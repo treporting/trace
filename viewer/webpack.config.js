@@ -12,12 +12,12 @@ module.exports = {
   mode: "development",
   //	one entry, one page. app-requirements was the second until 2026-10-07:
   //	the tree it drew lives in components/ChartFeatureTree.js, which
-  //	app-maturity uses, so the page had nothing of its own left and nothing
+  //	app-trace uses, so the page had nothing of its own left and nothing
   //	linked to it any more.
   entry: {
-	maturity: "./src/app-maturity.js",
+	trace: "./src/app-trace.js",
   },
-  //	the source map of the bundle, dist/maturity.js.map, for the object
+  //	the source map of the bundle, dist/trace.js.map, for the object
   //	code report: tools finds the functions of a bundle in it by their
   //	place in the source. Hidden, so the bundle names no map and a browser
   //	asks for none; the image leaves it out, see the Dockerfile. None was
@@ -83,7 +83,7 @@ module.exports = {
       hash: true,
       title: 'trace',
 	  template: "./src/index.html",
-	  chunks: ['maturity'],
+	  chunks: ['trace'],
 	  filename: "./app-trace.html"
     }),
   ],

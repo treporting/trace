@@ -77,7 +77,7 @@ func Test_GetVersion(t *testing.T) {
 
 // the json keys are the ones the viewer reads
 //
-//	urls.js asks for this route and app-maturity reads json.revision,
+//	urls.js asks for this route and app-trace reads json.revision,
 //	json.built and json.data. A renamed key here is an empty value there, and
 //	an empty value is left out of the band - silently.
 func Test_GetVersion_KeysTheViewerReads(t *testing.T) {
