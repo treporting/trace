@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import ReactDataGrid from 'react-data-grid';
 
 //	the projects of an organization: the rprojects and their lprojects
@@ -104,7 +104,7 @@ function combineComparisonFunctions(compareFunctions) {
 }
 
 /** @implements SR_40@1.2.1 */
-export default function TableProjects ({ initialRows, height }) {
+export default function TableProjects ({ initialRows, height, onShown }) {
 
 	const [sortColumns, setSortColumns] = useState([]);
 	const [filters, setFilters] = useState({});
@@ -133,6 +133,16 @@ export default function TableProjects ({ initialRows, height }) {
 	function rowKeyGetter(row) {
 		return row.name;
 	}
+
+	//	the columns and the rows on the screen, for the csv of this table:
+	//	the names of the head, filtered and sorted as drawn - see csvOfTable
+	// @implements SR_46@3.1.1
+	useEffect(() => {
+		if (onShown) {
+			onShown({ columns, rows: sortedRows });
+			return () => onShown(null);
+		}
+	});
 
 	return (
 		<ReactDataGrid

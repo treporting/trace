@@ -677,6 +677,83 @@ describe("a file handed out", () => {
 	});
 });
 
+describe("the csv of a table", () => {
+
+	//	the download pressed once, its file as lines
+	async function download() {
+		const blobs = [];
+		URL.createObjectURL = (blob) => { blobs.push(blob); return "blob:test"; };
+		const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+		try {
+			fireEvent.click(screen.getByTitle("download"));
+			await vi.waitFor(() => expect(blobs).toHaveLength(1));
+			//	jsdom's Blob has no text()
+			const text = await new Promise((resolve) => {
+				const reader = new FileReader();
+				reader.onload = () => resolve(reader.result);
+				reader.readAsText(blobs[0]);
+			});
+			return text.trimEnd().split("\n");
+		} finally {
+			click.mockRestore();
+			delete URL.createObjectURL;
+		}
+	}
+
+	// the table of each view handed out as CSV: the file holds the rows and columns of the table
+	// @implements TC_84@1.3.1
+	it("holds the columns of the view and the rows the requirements tab draws", async () => {
+		const asked = reporter(requirements);
+		const { container } = await renderApp();
+		await chooseTab("requirements");
+		await asksFor(asked, "/api/v1/maturity/requirements");
+		await vi.waitFor(() => expect(drawnRowNames(container)).toEqual(requirementsR1.rows.map((row) => row.mode)));
+
+		//	the view SYS+SWE: no column of the risk or the norm view
+		const shown = configuration.headerColumns.filter((column) => /sys|swe/.test(column.views));
+		const lines = await download();
+		expect(lines[0]).toBe(["requirements", "verification_method", ...shown.map((column) => column.name)].join(";"));
+		expect(lines.slice(1)).toEqual(requirementsR1.rows.map((row) =>
+			[row.mode, row.method, ...shown.map((column) => row[column.key] || "")].join(";")));
+	});
+
+	// @implements TC_84@1.3.1
+	it("holds only the rows the filter boxes leave", async () => {
+		const asked = reporter(requirements);
+		const { container } = await renderApp();
+		await chooseTab("requirements");
+		await asksFor(asked, "/api/v1/maturity/requirements");
+		await vi.waitFor(() => expect(drawnRowNames(container)).toEqual(requirementsR1.rows.map((row) => row.mode)));
+
+		const wanted = requirementsR1.rows[0].mode;
+		fireEvent.change(container.querySelector(".rdg-header-row input"), { target: { value: wanted } });
+		await vi.waitFor(() => expect(drawnRowNames(container)).toEqual([wanted]));
+
+		const lines = await download();
+		expect(lines.slice(1).map((line) => line.split(";")[0])).toEqual([wanted]);
+	});
+
+	// @implements TC_84@1.3.1
+	it("names the columns of the baselines tab as the table does", async () => {
+		const baselines = [
+			{ name: "release-1.1.5", project: "rproject-1.1", category: "release", assignedTo: "rproject-1.1",
+				childOf: "", startAt: "2026-11-18", endAt: "2026-11-19", artifacts: 14,
+				platforms: "platform-1=launch-1", safeties: "EMPTY", streams: "" },
+		];
+		const asked = reporter({ "/api/v1/configuration/baselines": baselines });
+		const { container } = await renderApp();
+		await chooseTab("baselines");
+		await asksFor(asked, "/api/v1/configuration/baselines");
+		await vi.waitFor(() => expect(drawnRows(container)).toHaveLength(1));
+
+		const lines = await download();
+		expect(lines).toEqual([
+			"project;name;category;childOf;assignedTo;start;end;platforms;safeties;streams",
+			"rproject-1.1;release-1.1.5;release;;rproject-1.1;2026-11-18;2026-11-19;platform-1=launch-1;EMPTY;",
+		]);
+	});
+});
+
 describe("the projects tab", () => {
 
 	//	the rows of the table, as the reporter answers them

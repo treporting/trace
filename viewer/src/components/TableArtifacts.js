@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import ReactDataGrid from 'react-data-grid';
 
 //	this table is the delivery list
@@ -119,7 +119,7 @@ function combineComparisonFunctions(compareFunctions) {
 }
 
 /** @implements SR_35@2.1.1 */
-export default function TableArtifacts ({ initialRows, height }) {
+export default function TableArtifacts ({ initialRows, height, onShown }) {
 	//console.table(initialRows)
 	
 	//	the rows come from the prop, they are not copied into state
@@ -168,7 +168,17 @@ export default function TableArtifacts ({ initialRows, height }) {
 			row.baseline +
 			row.name;
 	}
-	
+
+	//	the columns and the rows on the screen, for the csv of this table:
+	//	the names of the head, filtered and sorted as drawn - see csvOfTable
+	// @implements SR_46@3.1.1
+	useEffect(() => {
+		if (onShown) {
+			onShown({ columns, rows: sortedRows });
+			return () => onShown(null);
+		}
+	});
+
 	return (
 		<ReactDataGrid
 			columns={columns} 

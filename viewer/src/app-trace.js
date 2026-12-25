@@ -39,6 +39,7 @@ import { countsLines } from './counts';
 import { isConfiguration, awayReason, refusalReason } from './configuration';
 import { versionOf } from './version';
 import { logError, logWarning } from './log';
+import { csvOfTable } from './csv';
 import { apiBase, maturityUrl, requirementsUrl, statesUrl, featureTreeUrl, versionUrl,
 	projectsUrl, systemsUrl, baselinesUrl, componentsUrl, artifactsUrl,
 	complianceUrl, complianceStatesUrl, componentListUrl, entriesListUrl } from './urls';
@@ -170,6 +171,8 @@ export default class App extends Component {
 	/** @implements SR_78@3.1.1 */
 	constructor(props) {
 		super(props);
+		//	what each tab's table draws, for its csv - see downloadShown
+		this.shownTables = {};
 		this.state = { 
 			//	what the api says about itself, for the foot and the mark
 			//
@@ -264,7 +267,7 @@ export default class App extends Component {
 			//
 			//	"SYS+SWE" and not "SYS" since 2026-10-14. It reaches further
 			//	than the name suggests: three tables take it as showLevel,
-			//	and the requirements csv goes out with it. The function and
+			//	and the csv of each is written as it shows. The function and
 			//	feature lists were handed it as their level until 2026-11-12,
 			//	which the reporter never read - see entriesLevelOf. So the first screen
 			//	shows the whole trace rather than its upper half, and a reader
@@ -460,7 +463,6 @@ export default class App extends Component {
 		this.handleButtonGet = this.handleButtonGet.bind(this);
 		this.handleSelectHome = this.handleSelectHome.bind(this);
 		this.loadSystems = this.loadSystems.bind(this);
-		this.downloadSystems = this.downloadSystems.bind(this);
 		this.handleButtonDownload = this.handleButtonDownload.bind(this);
 		this.handleChangeSelectedOrganization = this.handleChangeSelectedOrganization.bind(this);
 		this.handleChangeSelectedProcess = this.handleChangeSelectedProcess.bind(this);
@@ -494,15 +496,11 @@ export default class App extends Component {
 		// functions to load data
 		this.loadArtifacts = this.loadArtifacts.bind(this);
 		this.loadMaturity = this.loadMaturity.bind(this);
-		this.downloadMaturity = this.downloadMaturity.bind(this);
 		this.loadRequirements = this.loadRequirements.bind(this);
-		this.downloadRequirements = this.downloadRequirements.bind(this);
 		this.loadTestcases = this.loadTestcases.bind(this);
 		this.loadTestcaseStates = this.loadTestcaseStates.bind(this);
-		this.downloadTestcases = this.downloadTestcases.bind(this);
 		this.loadCode = this.loadCode.bind(this);
 		this.loadCodeStates = this.loadCodeStates.bind(this);
-		this.downloadCode = this.downloadCode.bind(this);
 	}
 	//	what the api says about its own build, for the foot and the mark
 	//
@@ -845,7 +843,7 @@ export default class App extends Component {
 	handleButtonDownload() {
 		this.setState({isDownloading: true});
 
-		//	the chart saves itself as a png, the table asks the api for csv
+		//	the chart saves itself as a png, the table writes its csv
 		//
 		//	The branches below read selectedMode, which holds the tab's name.
 		//	They read a selectedNavItem holding "1" to "5" once, so the button
@@ -871,32 +869,37 @@ export default class App extends Component {
 			return;
 		}
 
-		if (this.state.selectedMode === "artifacts") {
-			this.downloadArtifacts();
-		} else if (this.state.selectedMode === "features") {
-			this.downloadMaturity();
-		} else if (this.state.selectedMode === "baselines") {
-			this.downloadBaselines();
-		} else if (this.state.selectedMode === "projects") {
-			this.downloadProjects();
-		} else if (this.state.selectedMode === "systems") {
-			this.downloadSystems();
-		} else if (this.state.selectedMode === "components") {
-			this.downloadComponents();
-		} else if (this.state.selectedMode === "requirements") {
-			this.downloadRequirements();
-		} else if (this.state.selectedMode === "testcases") {
-			//	the level the table was drawn with, not the SYS/SWE view
-			//
-			//	The requirements tab hands its csv selectedLevelToShow where it
-			//	hands its table selectedLevel, so the two disagree whenever the
-			//	level is not the first of its part. Here both get the same one.
-			this.downloadTestcases();
-		} else if (this.state.selectedMode === "code") {
-			this.downloadCode();
-		} else if (this.state.selectedMode === "compliance") {
-			this.downloadCompliance();
+		this.downloadShown();
+	}
+	//	the table on the screen, as csv
+	//
+	//	Written from the columns and the rows the tab's table drew - see
+	//	csvOfTable - so the file holds what the view shows: the columns of the
+	//	view under their names and in their order, the key with its title, the
+	//	rows the filter boxes left. The tests tab and the code tab show one
+	//	level at a time, and its name goes into the name of the file.
+	//
+	// @implements SR_46@3.1.1, SR_94@3.1.1
+	downloadShown() {
+		const tab = this.state.selectedMode;
+		const table = this.shownTables[tab];
+		this.setState({isDownloading: false});
+		if (!table) {
+			logWarning("the table of " + tab + " is not drawn");
+			return;
 		}
+		const level = tab === "testcases" ? (this.testColumn() || {}).name
+			: tab === "code" ? (this.codeColumn() || {}).name
+			: "";
+		const blob = new Blob([csvOfTable(table.columns, table.rows)], { type: "text/csv;charset=utf-8" });
+		const a = document.createElement('a');
+		a.href = window.URL.createObjectURL(blob);
+		a.download = fileName(tab, level, "csv");
+		a.click();
+	}
+	//	the callback a table hands what it draws to, one per tab
+	keepShown(tab) {
+		return (table) => { this.shownTables[tab] = table; };
 	}
 	// from sidebar
 	//	another process reads the same data under another head: the columns,
@@ -1652,26 +1655,6 @@ export default class App extends Component {
 			this.setState(() => ({projects: json}));
 		}
 	}
-	/** @implements SR_46@3.1.1 */
-	async downloadProjects() {
-
-		const baseUrl = apiBase(window.location);
-
-		var reqUrl = projectsUrl(baseUrl, { format: "csv", organization: this.state.selectedOrganization });
-
-		await this.ask(reqUrl)
-			.then(response => {
-				response.blob().then(blob => {
-					let url = window.URL.createObjectURL(blob);
-					let a = document.createElement('a');
-					a.href = url;
-					a.download = fileName("projects", "", "csv");
-					a.click();
-				});
-		});
-
-		this.setState({isDownloading: false});
-	}
 	async loadSystems() {
 
 		const baseUrl = apiBase(window.location);
@@ -1713,41 +1696,6 @@ export default class App extends Component {
 			this.setState(() => ({complianceStates: json}));
 		}
 	}
-	/** @implements SR_46@3.1.1 */
-	async downloadCompliance() {
-		await this.ask(complianceUrl(apiBase(window.location), this.complianceScope("csv")))
-			.then(response => {
-				response.blob().then(blob => {
-					let url = window.URL.createObjectURL(blob);
-					let a = document.createElement('a');
-					a.href = url;
-					a.download = fileName("compliance", "", "csv");
-					a.click();
-				});
-		});
-
-		this.setState({isDownloading: false});
-	}
-	/** @implements SR_46@3.1.1 */
-	async downloadSystems() {
-
-		const baseUrl = apiBase(window.location);
-
-		var reqUrl = systemsUrl(baseUrl, { format: "csv", organization: this.state.selectedOrganization, process: this.state.selectedProcess });
-
-		await this.ask(reqUrl)
-			.then(response => {
-				response.blob().then(blob => {
-					let url = window.URL.createObjectURL(blob);
-					let a = document.createElement('a');
-					a.href = url;
-					a.download = fileName("systems", "", "csv");
-					a.click();
-				});
-		});
-
-		this.setState({isDownloading: false});
-	}
 	//	the components of an rproject, in the release that is chosen
 	//
 	//	The chosen lproject and no library. It drew the subsystems beside each
@@ -1787,36 +1735,6 @@ export default class App extends Component {
 				componentsLevel: counted || kind}));
 		}
 	}
-	/** @implements SR_46@3.1.1 */
-	async downloadComponents() {
-
-		const baseUrl = apiBase(window.location);
-
-		//	the same filter and the same count as the view, see loadComponents
-		var reqUrl = componentsUrl(baseUrl, {
-			format: "csv",
-			organization: this.state.selectedOrganization,
-			rproject: this.state.selectedRProject,
-			release: this.state.selectedRelease,
-			lproject: this.state.selectedLProject,
-			library: this.state.selectedLibrary,
-			kind: this.componentKindIn(),
-			process: this.state.selectedProcess,
-		});
-
-		await this.ask(reqUrl)
-			.then(response => {
-				response.blob().then(blob => {
-					let url = window.URL.createObjectURL(blob);
-					let a = document.createElement('a');
-					a.href = url;
-					a.download = fileName("components", "", "csv");
-					a.click();
-				});
-		});
-
-		this.setState({isDownloading: false});
-	}
 	//
 	//	The loaders below take no arguments and read what they need from the
 	//	state.
@@ -1840,13 +1758,8 @@ export default class App extends Component {
 	//	magnifier here. It takes its five from the state at that one call
 	//	site now and could lose them, which is a tidy-up of its own.
 	//
-	//	Two things turned up while they were taken apart. loadRequirements
-	//	took a selMode it never read. And downloadRequirements was handed
-	//	selectedLevelToShow where loadRequirements beside it was handed
-	//	selectedLevel, so the csv of the requirements tab was of the SYS or
-	//	SWE part while the table was of the one level chosen - they agreed
-	//	only where the level is the first of its part. It reads selectedLevel
-	//	now, which is the level the table was drawn with.
+	//	One thing turned up while they were taken apart: loadRequirements
+	//	took a selMode it never read.
 	async loadBaselines() {
 
 		const baseUrl = apiBase(window.location);
@@ -1864,61 +1777,6 @@ export default class App extends Component {
 			this.setState(() => ({baselines: json}));
 		}
 
-	}
-	//	the artifacts of the chosen scope, as csv
-	//
-	//	The same five keys loadArtifacts sends, read off the state rather than
-	//	passed in: the call that stood here commented out handed in those five
-	//	plus a stream the route does not read, and a download that takes its
-	//	scope from somewhere other than the table above it is a download of
-	//	something else.
-	//
-	// @implements SR_46@3.1.1
-	async downloadArtifacts() {
-
-		const baseUrl = apiBase(window.location);
-
-		var reqUrl = artifactsUrl(baseUrl, {
-			format: "csv",
-			organization: this.state.selectedOrganization,
-			rproject: this.state.selectedRProject,
-			lproject: this.state.selectedLProject,
-			process: this.state.selectedProcess,
-		});
-
-		await this.ask(reqUrl)
-			.then(response => {
-				response.blob().then(blob => {
-					let url = window.URL.createObjectURL(blob);
-					let a = document.createElement('a');
-					a.href = url;
-					a.download = fileName("artifacts", "", "csv");
-					a.click();
-				});
-		});
-
-		this.setState({isDownloading: false});
-	}
-	/** @implements SR_46@3.1.1 */
-	async downloadBaselines() {
-
-		const baseUrl = apiBase(window.location);
-
-		var reqUrl = baselinesUrl(baseUrl, { format: "csv", organization: this.state.selectedOrganization,
-			rproject: this.state.selectedRProject, lproject: this.state.selectedLProject });
-
-		await this.ask(reqUrl)
-			.then(response => {
-				response.blob().then(blob => {
-					let url = window.URL.createObjectURL(blob);
-					let a = document.createElement('a');
-					a.href = url;
-					a.download = fileName("baselines", "", "csv");
-					a.click();
-				});
-		});
-
-		this.setState({isDownloading: false});
 	}
 	async loadArtifacts() {
 
@@ -1982,41 +1840,6 @@ export default class App extends Component {
 		
 		
 	}
-	/** @implements SR_46@3.1.1 */
-	async downloadMaturity() {
-		
-		const reqUrl = maturityUrl(apiBase(window.location), {
-			format: "csv",
-			organization: this.state.selectedOrganization,
-			rproject: this.state.selectedRProject,
-			release: this.state.selectedRelease,
-			lproject: this.state.selectedLProject,
-			library: this.state.selectedLibrary,
-			level: this.entryLevel(),
-			launch: this.state.selectedLaunch,
-			platform: this.state.selectedPlatform,
-			stream: this.state.selectedStream,
-			function: this.state.selectedFunction,
-			feature: this.state.selectedFeature,
-			priority: this.state.selectedPriority,
-			safety: this.state.selectedSafety,
-			process: this.state.selectedProcess,
-		});
-		
-		await this.ask(reqUrl)
-			.then(response => {
-				response.blob().then(blob => {
-					let url = window.URL.createObjectURL(blob);
-					let a = document.createElement('a');
-					a.href = url;
-					a.download = fileName(this.state.selectedMode, "", "csv");
-					a.click();
-				});
-				//window.location.href = response.url;
-		});	
-		
-		this.setState({ isDownloading: false });
-	}
 	//	the rows of the chosen level, or the row of the key named
 	//
 	//	A key goes without a level: the reporter answers the level that holds
@@ -2070,45 +1893,6 @@ export default class App extends Component {
 			} }));
 		}
 		
-	}
-	//	with the key, so the csv holds the row on screen
-	//
-	// @implements SR_46@3.1.1, SR_96@1.1.1
-	async downloadRequirements() {
-			
-		const reqUrl = requirementsUrl(apiBase(window.location), {
-			format: "csv",
-			organization: this.state.selectedOrganization,
-			rproject: this.state.selectedRProject,
-			release: this.state.selectedRelease,
-			lproject: this.state.selectedLProject,
-			library: this.state.selectedLibrary,
-			level: this.state.selectedLevel,
-			key: this.state.selectedKey,
-			launch: this.state.selectedLaunch,
-			feature: this.state.selectedFeature,
-			platform: this.state.selectedPlatform,
-			stream: this.state.selectedStream,
-			priority: this.state.selectedPriority,
-			safety: this.state.selectedSafety,
-			above: this.aboveQuery(),
-			keys: this.keysQuery(),
-			process: this.state.selectedProcess,
-		});
-		
-		await this.ask(reqUrl)
-			.then(response => {
-				response.blob().then(blob => {
-					let url = window.URL.createObjectURL(blob);
-					let a = document.createElement('a');
-					a.href = url;
-					a.download = fileName(this.state.selectedMode, "", "csv");
-					a.click();
-				});
-				//window.location.href = response.url;
-		});	
-		
-		this.setState({ isDownloading: false });
 	}
 	//	the testcases of the chosen level, each with its trace
 	//
@@ -2189,42 +1973,6 @@ export default class App extends Component {
 			this.setState(() => ({ testcaseStates: json }));
 		}
 	}
-	/** @implements SR_46@3.1.1 */
-	async downloadTestcases() {
-
-		const reqUrl = requirementsUrl(apiBase(window.location), {
-			format: "csv",
-			organization: this.state.selectedOrganization,
-			rproject: this.state.selectedRProject,
-			release: this.state.selectedRelease,
-			lproject: this.state.selectedLProject,
-			library: this.state.selectedLibrary,
-			level: this.testLevel(),
-			launch: this.state.selectedLaunch,
-			feature: this.state.selectedFeature,
-			platform: this.state.selectedPlatform,
-			stream: this.state.selectedStream,
-			priority: this.state.selectedPriority,
-			safety: this.state.selectedSafety,
-			above: this.aboveQuery(),
-			keys: this.keysQuery(),
-			process: this.state.selectedProcess,
-		});
-
-		await this.ask(reqUrl)
-			.then(response => {
-				response.blob().then(blob => {
-					let url = window.URL.createObjectURL(blob);
-					let a = document.createElement('a');
-					a.href = url;
-					//	the level is in the name, because the tab shows one at a time
-					a.download = fileName("testcases", (this.testColumn() || {}).name, "csv");
-					a.click();
-				});
-		});
-
-		this.setState({ isDownloading: false });
-	}
 	//	the filters every request of the code tab carries
 	//
 	// @implements SR_25@1.2.1, SR_27@1.2.1
@@ -2285,22 +2033,6 @@ export default class App extends Component {
 		if (json != null) {
 			this.setState(() => ({ codeStates: json }));
 		}
-	}
-	/** @implements SR_46@3.1.1 */
-	async downloadCode() {
-
-		await this.ask(requirementsUrl(apiBase(window.location), this.codeQuery("csv")))
-			.then(response => {
-				response.blob().then(blob => {
-					let url = window.URL.createObjectURL(blob);
-					let a = document.createElement('a');
-					a.href = url;
-					a.download = fileName("code", (this.codeColumn() || {}).name, "csv");
-					a.click();
-				});
-		});
-
-		this.setState({ isDownloading: false });
 	}
 	/** @implements SR_2@1.2.1, SR_3@1.2.1, SR_4@1.2.1, SR_5@1.2.1, SR_11@1.2.1, SR_15@1.2.1, SR_18@3.1.1, SR_19@2.1.1, SR_23@1.2.1, SR_24@1.2.1, SR_27@1.2.1, SR_41@2.1.1, SR_44@1.2.1, SR_52@2.1.1, SR_54@1.2.1, SR_56@1.2.1, SR_69@1.2.1, SR_77@1.1.1, SR_78@3.1.1, SR_96@1.1.1 */
 	render() {
@@ -3065,7 +2797,7 @@ export default class App extends Component {
 					{ 
 						(this.state.selectedMode === "baselines" && this.state.selectedView !== "chart") 
 						? 
-							<TableBaselines initialRows={this.state.baselines} height={tableHeight} />
+							<TableBaselines initialRows={this.state.baselines} height={tableHeight} onShown={this.keepShown("baselines")} />
 						: 
 						null 
 					}
@@ -3082,7 +2814,7 @@ export default class App extends Component {
 					{ 
 						(this.state.selectedMode === "artifacts" && this.state.selectedView !== "chart") 
 						? 
-							<TableArtifacts initialRows={this.state.artifacts} height={tableHeight} /> 
+							<TableArtifacts initialRows={this.state.artifacts} height={tableHeight} onShown={this.keepShown("artifacts")} /> 
 						: 
 						null 
 					}
@@ -3114,7 +2846,7 @@ export default class App extends Component {
 					{ 
 						(this.state.selectedMode === "features" && this.state.selectedView !== "chart") 
 						? 
-							<TableMaturity initialRows={this.state.maturityFeatures.rows} summary={this.state.maturityFeatures.summary} head={this.state.configuration.headerColumns} mode="feature" showLevel={this.state.selectedLevelToShow} height={tableHeight} /> 
+							<TableMaturity initialRows={this.state.maturityFeatures.rows} summary={this.state.maturityFeatures.summary} head={this.state.configuration.headerColumns} mode="feature" showLevel={this.state.selectedLevelToShow} height={tableHeight} onShown={this.keepShown("features")} /> 
 						: 
 						null 
 					}
@@ -3122,7 +2854,7 @@ export default class App extends Component {
 					{ 
 						(this.state.selectedMode === "projects" && this.state.selectedView !== "chart") 
 						? 
-							<TableProjects initialRows={this.state.projects} height={tableHeight} />
+							<TableProjects initialRows={this.state.projects} height={tableHeight} onShown={this.keepShown("projects")} />
 						: 
 						null 
 					}
@@ -3150,7 +2882,7 @@ export default class App extends Component {
 					{ 
 						(this.state.selectedMode === "compliance" && this.state.selectedView !== "chart") 
 						? 
-							<TableCompliance initialRows={this.state.compliance} height={tableHeight} />
+							<TableCompliance initialRows={this.state.compliance} height={tableHeight} onShown={this.keepShown("compliance")} />
 						: 
 						null 
 					}
@@ -3167,7 +2899,7 @@ export default class App extends Component {
 					{ 
 						(this.state.selectedMode === "systems" && this.state.selectedView !== "chart") 
 						? 
-							<TableSystems initialRows={this.state.systems} height={tableHeight} />
+							<TableSystems initialRows={this.state.systems} height={tableHeight} onShown={this.keepShown("systems")} />
 						: 
 						null 
 					}
@@ -3185,7 +2917,7 @@ export default class App extends Component {
 					{ 
 						(this.state.selectedMode === "components" && this.state.selectedView !== "chart") 
 						? 
-							<TableComponents initialRows={this.state.components} height={tableHeight} />
+							<TableComponents initialRows={this.state.components} height={tableHeight} onShown={this.keepShown("components")} />
 						: 
 						null 
 					}
@@ -3205,7 +2937,7 @@ export default class App extends Component {
 					{ 
 						(this.state.selectedMode === "requirements" && this.state.selectedView !== "chart") 
 						? 
-							<TableMaturity initialRows={this.state.maturityRequirements.rows} summary={this.state.maturityRequirements.summary} head={this.state.configuration.headerColumns} mode="requirements" showLevel={this.state.selectedLevelToShow} marked={markedColumns(this.state.configuration.headerColumns, this.state.loadedLevel[loadedAt("requirements", "table")])} height={tableHeight} /> 
+							<TableMaturity initialRows={this.state.maturityRequirements.rows} summary={this.state.maturityRequirements.summary} head={this.state.configuration.headerColumns} mode="requirements" showLevel={this.state.selectedLevelToShow} marked={markedColumns(this.state.configuration.headerColumns, this.state.loadedLevel[loadedAt("requirements", "table")])} height={tableHeight} onShown={this.keepShown("requirements")} /> 
 						: 
 						null 
 					}
@@ -3225,7 +2957,7 @@ export default class App extends Component {
 					{ 
 						(this.state.selectedMode === "code" && this.state.selectedView !== "chart") 
 						? 
-							<TableMaturity initialRows={this.state.maturityCode.rows} summary={this.state.maturityCode.summary} head={this.state.configuration.headerColumns} mode="functions" showLevel={this.state.selectedLevelToShow} height={tableHeight} /> 
+							<TableMaturity initialRows={this.state.maturityCode.rows} summary={this.state.maturityCode.summary} head={this.state.configuration.headerColumns} mode="functions" showLevel={this.state.selectedLevelToShow} height={tableHeight} onShown={this.keepShown("code")} /> 
 						: 
 						null 
 					}
@@ -3245,7 +2977,7 @@ export default class App extends Component {
 					{ 
 						(this.state.selectedMode === "testcases" && this.state.selectedView !== "chart") 
 						? 
-							<TableMaturity initialRows={this.state.maturityTestcases.rows} summary={this.state.maturityTestcases.summary} head={this.state.configuration.headerColumns} mode={(testKinds.find((k) => k.kind === this.state.maturityTestcasesKind) || testKinds.find((k) => k.kind === "TC")).label} showLevel={this.state.selectedLevelToShow} marked={markedColumns(this.state.configuration.headerColumns, this.state.loadedLevel[loadedAt("testcases", "table")])} height={tableHeight} /> 
+							<TableMaturity initialRows={this.state.maturityTestcases.rows} summary={this.state.maturityTestcases.summary} head={this.state.configuration.headerColumns} mode={(testKinds.find((k) => k.kind === this.state.maturityTestcasesKind) || testKinds.find((k) => k.kind === "TC")).label} showLevel={this.state.selectedLevelToShow} marked={markedColumns(this.state.configuration.headerColumns, this.state.loadedLevel[loadedAt("testcases", "table")])} height={tableHeight} onShown={this.keepShown("testcases")} /> 
 						: 
 						null 
 					}
