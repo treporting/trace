@@ -12,6 +12,7 @@ import (
 	"testing"
 
 	"gorm.io/driver/sqlite"
+	"gorm.io/gorm"
 
 	model "github.com/treporting/trace/storage"
 	"github.com/treporting/trace/storage/rest"
@@ -86,13 +87,15 @@ func Test_Import_ThroughTheRoutesAsIntoTheStorage(t *testing.T) {
 	}
 }
 
-// What the routes cannot take is refused with the reason, and a reporter
-// with no storage behind it - data in memory or a file - writes nothing.
+// What the routes cannot take is refused with the reason, a request that
+// fails part way keeps none of what it wrote, and a reporter with no storage
+// behind it - data in memory or a file - writes nothing.
 //
 // @implements TC_213@2.1.1
 func Test_Import_RefusedWithTheReason(t *testing.T) {
 
-	store, err := sqlstore.Open(sqlite.Open(filepath.Join(t.TempDir(), "trace.db")), false)
+	file := filepath.Join(t.TempDir(), "trace.db")
+	store, err := sqlstore.Open(sqlite.Open(file), false)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -130,11 +133,54 @@ func Test_Import_RefusedWithTheReason(t *testing.T) {
 		}
 	}
 
+	//	the second link names a test case where a requirement belongs: the
+	//	request fails after the first link was written, and keeps it not
+	reporter := rest.NewReporter(strings.TrimSuffix(base, "/api/v1/import"))
+	parent := &model.EdgedbRequirement{Organization: "o", Project: "p", Release: "R1", ObjectKey: "UN_1", Level: "r1"}
+	child := &model.EdgedbRequirement{Organization: "o", Project: "p", Release: "R1", ObjectKey: "SYS_1", Level: "r2"}
+	test := &model.EdgedbTest{Organization: "o", Project: "p", Release: "R1", ObjectKey: "TC_1", Level: "r5tc"}
+	for _, err := range []error{reporter.WriteRequirement(parent), reporter.WriteRequirement(child), reporter.WriteTestcase(test)} {
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	err = reporter.Links("requirement-requirement", []model.Link{
+		{From: model.End{ID: parent.ID}, To: model.End{ID: child.ID}},
+		{From: model.End{ID: parent.ID}, To: model.End{ID: test.ID}},
+	})
+	if err == nil || !strings.Contains(err.Error(), "503 "+unwritable) {
+		t.Errorf("links to a test case as a requirement: %v", err)
+	}
+	if n := linksIn(t, file, "requirement_parent_of"); n != 0 {
+		t.Errorf("a request that failed kept %d links of it", n)
+	}
+
 	SetImportStore(nil)
-	err = rest.NewReporter(strings.TrimSuffix(base, "/api/v1/import")).WriteProject(&model.EdgedbProject{Name: "p"})
+	err = reporter.WriteProject(&model.EdgedbProject{Name: "p"})
 	if err == nil || !strings.Contains(err.Error(), "503 "+unwritable) {
 		t.Errorf("a reporter on memory took the write: %v", err)
 	}
+}
+
+// linksIn is how many rows a link table of the sqlite file holds, read
+// beside the storage.
+func linksIn(t *testing.T, file, table string) int64 {
+	t.Helper()
+
+	db, err := gorm.Open(sqlite.Open(file), &gorm.Config{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	raw, err := db.DB()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = raw.Close() }()
+	var rows int64
+	if err := db.Table(table).Count(&rows).Error; err != nil {
+		t.Fatal(err)
+	}
+	return rows
 }
 
 // sqliteIn is a sqlite file of the test's, open for its length.

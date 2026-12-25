@@ -24,6 +24,20 @@ import (
 
 var _ storage.Import = (*Store)(nil)
 
+// InOneTransaction runs write on the store in one transaction: committed once
+// where write returns no error, and nothing of it kept where it does.
+//
+//	Open sets no default transaction, so each statement of an import is
+//	committed on its own; a request of the REST API carries up to 10000
+//	links, and committing each of them took most of the time it was written
+//	in.
+func (s *Store) InOneTransaction(write func(storage.Import) error) error {
+
+	return s.db.Transaction(func(tx *gorm.DB) error {
+		return write(&Store{db: tx, held: s.held})
+	})
+}
+
 // insert writes one object as the next row of its table and sets its id.
 func (s *Store) insert(t *table, object reflect.Value) error {
 
