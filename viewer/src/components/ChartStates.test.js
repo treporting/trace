@@ -201,7 +201,7 @@ describe("ChartStates over libraries", () => {
 describe("ChartStates handed out", () => {
 
 	// a chart handed out: the file is named after the view it shows
-	// @implements TC_150@2.1.1
+	// @implements TC_150@2.2.1, TC_156@2.1.1
 	it("names the png of the tests tab after the tests", async () => {
 		let save;
 		render(<ChartStates rows={[]} tab="testcases" column={{ name: "VAL.1 TC", kind: "testcase" }}
@@ -209,7 +209,7 @@ describe("ChartStates handed out", () => {
 
 		saved.length = 0;
 		await save();
-		expect(saved).toEqual(["testcases_VAL.1-TC.png"]);
+		expect(saved).toEqual(["trace-tests-VAL.1-TC.png"]);
 	});
 });
 

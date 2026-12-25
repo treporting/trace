@@ -4,6 +4,7 @@ import { useGenerateImage } from 'recharts-to-png';
 import FileSaver from 'file-saver';
 import ChartTitle from './ChartTitle';
 import { logError } from '../log';
+import { fileName } from '../tabs';
 
 //	the projects of an organization as two rings
 //
@@ -97,7 +98,7 @@ export function projectRings(rows, counted) {
     .filter((p) => p.value > 0);
 }
 
-/** @implements SR_26@1.2.1, SR_40@1.2.1, SR_47@1.2.1, SR_59@1.2.1, SR_94@2.1.1 */
+/** @implements SR_26@1.2.1, SR_40@1.2.1, SR_47@1.2.1, SR_59@1.2.1, SR_94@3.1.1 */
 export default function ChartProjects({ rows, counted = 'baselines', onSaver }) {
 
   const noun = (projectCounts.find((c) => c.key === counted) || projectCounts[0]).label;
@@ -110,7 +111,7 @@ export default function ChartProjects({ rows, counted = 'baselines', onSaver }) 
       logError('the chart gave no image - is the ref on a DOM node?');
       return;
     }
-    FileSaver.saveAs(png, 'maturity-projects.png');
+    FileSaver.saveAs(png, fileName('projects', '', 'png'));
   }, [getPng]);
 
   useEffect(() => {

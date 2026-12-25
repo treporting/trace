@@ -8,6 +8,7 @@ import FileSaver from 'file-saver';
 import ChartTitle from './ChartTitle';
 import { FilterAllLabel, filterChosen } from '../filters';
 import { logError } from '../log';
+import { fileName } from '../tabs';
 
 //	the states of one level over the libraries it was delivered in
 //
@@ -119,12 +120,10 @@ export default function ChartStates({ rows, column, onSaver, tab = 'requirements
       logError('the chart gave no image - is the ref on a DOM node?');
       return;
     }
-    //	named after the tab, as its csv is: the tests tab drew this chart too
-    //	and handed it out as maturity-requirements
+    //	named after the tab and the level, as its csv is
     //
-    // @implements SR_94@2.1.1
-    const prefix = tab === 'requirements' ? 'maturity-requirements_' : tab + '_';
-    FileSaver.saveAs(png, prefix + String(level).replace(/[^A-Za-z0-9.=]+/g, '-') + '.png');
+    // @implements SR_94@3.1.1
+    FileSaver.saveAs(png, fileName(tab, level, 'png'));
   }, [getPng, level, tab]);
 
   //	the toolbar's download button saves it

@@ -4,6 +4,7 @@ import { useGenerateImage } from 'recharts-to-png';
 import FileSaver from 'file-saver';
 import ChartTitle from './ChartTitle';
 import { logError } from '../log';
+import { fileName } from '../tabs';
 
 //	the detailed design as three rings
 //
@@ -133,7 +134,8 @@ export default function ChartComponents({ rows, counted, level, onSaver }) {
       logError('the chart gave no image - is the ref on a DOM node?');
       return;
     }
-    FileSaver.saveAs(png, 'maturity-components.png');
+    // @implements SR_94@3.1.1
+    FileSaver.saveAs(png, fileName('components', '', 'png'));
   }, [getPng]);
 
   useEffect(() => {

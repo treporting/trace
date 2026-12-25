@@ -4,6 +4,7 @@ import Tree from 'react-d3-tree';
 import * as print from 'save-svg-as-png';
 import ChartTitle from './ChartTitle';
 import { logWarning } from '../log';
+import { fileName } from '../tabs';
 
 //	the requirements of one feature as a tree
 //
@@ -119,8 +120,8 @@ export default function ChartFeatureTree({ tree, feature, onSaver }) {
     //	transparent - which reads as black in most viewers
     found[0].style.backgroundColor = 'white';
 
-    await print.saveSvgAsPng(found[0],
-      'maturity-feature_' + String(feature || 'all').replace(/[^A-Za-z0-9.=-]+/g, '-') + '.png');
+    // @implements SR_94@3.1.1
+    await print.saveSvgAsPng(found[0], fileName('features', feature || 'all', 'png'));
   }, [feature]);
 
   useEffect(() => {
