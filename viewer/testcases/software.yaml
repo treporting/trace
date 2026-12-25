@@ -807,12 +807,12 @@ testcases:
   verification_method:
   - review
 - object_key: TC_84
-  object_version: '1.2.1'
+  object_version: '1.3.1'
   object_text: 'the table of each view handed out as CSV: the file holds the rows and columns of the
     table'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_46@2.1.1
+  - SR_46@3.1.1
   status: approved
   verification_method:
   - review
@@ -1440,20 +1440,20 @@ testcases:
   verification_method:
   - review
 - object_key: TC_149
-  object_version: '2.1.1'
+  object_version: '2.2.1'
   object_text: 'a table handed out: the file is named after the view it shows'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_94@2.1.1
+  - SR_94@3.1.1
   status: approved
   verification_method:
   - review
 - object_key: TC_150
-  object_version: '2.1.1'
+  object_version: '2.2.1'
   object_text: 'a chart handed out: the file is named after the view it shows'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_94@2.1.1
+  - SR_94@3.1.1
   status: approved
   verification_method:
   - review
@@ -1510,13 +1510,13 @@ testcases:
   verification_method:
   - review
 - object_key: TC_156
-  object_version: '1.1.1'
-  object_text: 'the table of each tab handed out as CSV: the file is named trace-<tab>.csv after the
-    label of the tab, e.g. trace-requirements.csv, trace-maturity.csv; that of tests and of code with
-    the level shown, e.g. trace-tests-SwVal.csv, trace-code-SC.csv'
+  object_version: '2.1.1'
+  object_text: 'each file handed out, the table of a tab as CSV and its chart as a picture: its name
+    begins with trace- and the label of the tab, e.g. trace-requirements.csv, trace-maturity.csv,
+    trace-tests-SwVal.csv, trace-code-SC.csv, trace-maturity-feature-1.1.png'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_46@2.1.1
+  - SR_94@3.1.1
   status: approved
   verification_method:
   - review
