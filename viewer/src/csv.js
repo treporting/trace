@@ -5,10 +5,8 @@
 //	reporter's csv is the csv of its json: every field, under the json's
 //	name, whatever the view shows.
 //
-//	A column may say how its cell reads in the file - csvCell - where the
-//	grid draws more than the row's field, such as the key and its title in
-//	the first column of the trace tables. Any other cell is the row's field
-//	as text: a list of names one per line, as the reporter writes it.
+//	A cell is the row's field as text: a list of names one per line, as the
+//	reporter writes it.
 //
 //	The separator is ";", as the reporter's csv has it.
 //
@@ -23,9 +21,6 @@ export function csvOfTable(columns, rows) {
 }
 
 function cellText(column, row) {
-	if (typeof column.csvCell === "function") {
-		return column.csvCell(row);
-	}
 	const value = row[column.key];
 	if (value === undefined || value === null) {
 		return "";

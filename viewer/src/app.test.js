@@ -712,9 +712,9 @@ describe("the csv of a table", () => {
 		//	the view SYS+SWE: no column of the risk or the norm view
 		const shown = configuration.headerColumns.filter((column) => /sys|swe/.test(column.views));
 		const lines = await download();
-		expect(lines[0]).toBe(["requirements", "verification_method", ...shown.map((column) => column.name)].join(";"));
+		expect(lines[0]).toBe(["key", "title", "verification_method", ...shown.map((column) => column.name)].join(";"));
 		expect(lines.slice(1)).toEqual(requirementsR1.rows.map((row) =>
-			[row.object_key, row.method, ...shown.map((column) => row[column.key] || "")].join(";")));
+			[row.object_key, row.object_title || "", row.method, ...shown.map((column) => row[column.key] || "")].join(";")));
 	});
 
 	// @implements TC_84@1.3.1

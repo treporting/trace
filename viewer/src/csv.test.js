@@ -19,13 +19,6 @@ describe("csvOfTable", () => {
 	});
 
 	// @implements TC_84@1.3.1
-	it("writes a cell the way its column says it reads", () => {
-		const columns = [{ key: "mode", name: "requirements", csvCell: (row) => row.mode + " " + row.object_title }];
-
-		expect(csvOfTable(columns, [{ mode: "SR_2", object_title: "a title" }])).toBe("requirements\nSR_2 a title\n");
-	});
-
-	// @implements TC_84@1.3.1
 	it("quotes a cell holding the separator, a quote or a line break", () => {
 		const columns = [{ key: "a", name: "a;b" }, { key: "b", name: "b" }, { key: "c", name: "c" }];
 		const rows = [{ a: 'say "so"', b: ["one", "two"], c: undefined }];

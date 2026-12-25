@@ -160,22 +160,10 @@ export function subjectOf(row) {
 	return ''
 }
 
-//	SubjectFormatter is the first cell of a row: the key of its object, and
-//	beside it the title the reporter answers, as it answers it.
-//
-//	A row that is no object, such as a feature, has no title and shows its
-//	name alone.
-//
-// @implements SR_95@1.1.1
-export const SubjectFormatter = ({ row }) => {
-	if (!row.object_title) {
-		return (<>{subjectOf(row)}</>)
-	}
-	return (
-		<span title={row.object_title}>
-			{subjectOf(row)} <span className="object-title">{row.object_title}</span>
-		</span>
-	)
+//	whether the rows of a table are objects, with a key and a title, or
+//	features, which have a name and no title
+function ofObjects(mode) {
+	return mode !== 'feature'
 }
 
 //	columnsOfHead is the grid's columns for the head the server answered.
@@ -204,18 +192,27 @@ export function methodOf(mode) {
 	}
 }
 
-/** @implements SR_73@1.2.1, SR_75@1.1.1, SR_97@1.2.1 */
+/** @implements SR_73@1.2.1, SR_75@1.1.1, SR_95@2.1.1, SR_97@2.1.1 */
 function columnsOfHead(head, mode) {
 
 	//	every view, risk among them since 2026-10-18 - the row's name stood
 	//	in sys and swe alone, and the risk view drew rows nobody could name
+	//
+	//	The key of the object, headed key, and its title beside it, headed
+	//	title, where the rows are objects; the name of the feature, headed
+	//	feature, where they are features. One column held the key and the
+	//	title until 2026-12-25, headed after the tab.
 	const columns = [{
-		key: 'subject', views: ['sys', 'swe', 'risk'], name: mode,
-		width: 300, resizable: true, sortable: false, filterable: false, frozen: true,
-		renderCell(props) { return (<SubjectFormatter row={props.row} />); },
-		//	in the file as on the screen: the key, and its title after it
-		csvCell(row) { return row.object_title ? subjectOf(row) + " " + row.object_title : subjectOf(row); },
+		key: 'subject', views: ['sys', 'swe', 'risk'], name: ofObjects(mode) ? 'key' : mode,
+		width: 200, resizable: true, sortable: false, filterable: false, frozen: true,
 	}]
+	if (ofObjects(mode)) {
+		columns.push({
+			key: 'object_title', views: ['sys', 'swe', 'risk'], name: 'title',
+			width: 300, resizable: true, sortable: false, filterable: false, frozen: true,
+			renderCell(props) { return (<span title={props.row.object_title}>{props.row.object_title}</span>); },
+		})
+	}
 
 	//	the method of the row's own object, frozen beside its name
 	//
@@ -305,7 +302,7 @@ export default function TableMaturity ({ initialRows, summary, head, mode, showL
 	//	subject column is the row's own name and is always filled, so it does not
 	//	count towards a row having something to show.
 	// @implements SR_88@1.1.1
-	const columnsWithValue = columns.filter(obj => obj.key !== "subject" && obj.key !== "method" && obj.key !== "coverage")
+	const columnsWithValue = columns.filter(obj => !["subject", "object_title", "method", "coverage"].includes(obj.key))
 	//	each with its name under the key of the first column, which the filter
 	//	box of that column reads
 	const rows = (Array.isArray(initialRows) ? initialRows : [])

@@ -122,65 +122,68 @@ describe("the maturity table", () => {
 		return screen.getAllByRole("columnheader").map((e) => e.textContent.trim());
 	}
 
-	it("names the first column after the mode", () => {
+	it("names the first column of the features table feature, and has no title", () => {
 		renderTable({ mode: "feature" });
 		expect(headerCells()[0]).toBe("feature");
+		expect(headerCells()).not.toContain("title");
 	});
 
-	//	the requirements tab names how a requirement is shown to be met, in
-	//	the second column and frozen beside the name, so it stays in view
-	//	while the levels scroll
+	//	the requirements tab names how a requirement is shown to be met,
+	//	frozen beside the key and the title, so it stays in view while the
+	//	levels scroll
 	// @implements TC_114@1.1.1
-	it("puts the verification method second on the requirements tab", () => {
+	it("puts the verification method beside the key and the title on the requirements tab", () => {
 		renderTable({ mode: "requirements", initialRows: [{ id: 1, object_key: "R5P1:1", method: "test", r5: "draft" }] });
-		expect(headerCells().slice(0, 2)).toEqual(["requirements", "verification_method"]);
+		expect(headerCells().slice(0, 3)).toEqual(["key", "title", "verification_method"]);
 		expect(screen.getByText("test")).toBeTruthy();
-		const frozen = screen.getAllByRole("columnheader").slice(0, 2)
+		const frozen = screen.getAllByRole("columnheader").slice(0, 3)
 			.map((e) => e.className.includes("frozen"));
-		expect(frozen).toEqual([true, true]);
+		expect(frozen).toEqual([true, true, true]);
 	});
 
-	it("puts the design technique second for the test cases", () => {
+	it("puts the design technique beside the key and the title for the test cases", () => {
 		renderTable({ mode: "test cases", initialRows: [{ id: 1, object_key: "TC_1", method: "boundary values", r5tc: "draft" }] });
-		expect(headerCells().slice(0, 2)).toEqual(["test cases", "design_technique"]);
+		expect(headerCells().slice(0, 3)).toEqual(["key", "title", "design_technique"]);
 		expect(screen.getByText("boundary values")).toBeTruthy();
 	});
 
-	//	the first column shows the key of each object with its title, as the
-	//	reporter answers it, on the requirements tab and on the tests tab
-	// @implements TC_151@1.1.1
+	//	the key of each object in the first column, headed key, and its title
+	//	in the second, headed title, as the reporter answers them, on the
+	//	requirements, the tests and the code tab; empty for a function
+	// @implements TC_151@2.2.1
 	it.each([
-		["requirements", { id: 1, object_key: "SR_1", object_title: "show the trace", r5: "draft" }],
-		["test cases", { id: 1, object_key: "TC_1", object_title: "a request for the trace", r5: "draft" }],
-		["test procedures", { id: 1, object_key: "check/check_test.go@TestCheck", object_title: "func TestCheck(t *testing.T) {}", r5: "passed" }],
-		["test results", { id: 1, object_key: "TestCheck", object_title: "TestCheck", r5: "passed" }],
-	])("shows the key with its title on the %s tab", (mode, row) => {
+		["requirements", { id: 1, object_key: "SR_1", object_title: "show the trace", r5: "draft" }, "show the trace"],
+		["test cases", { id: 1, object_key: "TC_1", object_title: "a request for the trace", r5: "draft" }, "a request for the trace"],
+		["test procedures", { id: 1, object_key: "check/check_test.go@TestCheck", object_title: "func TestCheck(t *testing.T) {}", r5: "passed" }, "func TestCheck(t *testing.T) {}"],
+		["test results", { id: 1, object_key: "TestCheck", object_title: "TestCheck", r5: "passed" }, "TestCheck"],
+		["functions", { id: 1, object_key: "check.go@Check", r5: "draft" }, ""],
+	])("shows the key and the title apart on the %s tab", (mode, row, title) => {
 		const { container } = renderTable({ mode, initialRows: [row] });
-		const first = container.querySelector('[role="row"][aria-rowindex="3"] [role="gridcell"]');
-		expect(first.textContent).toBe(row.object_key + " " + row.object_title);
-		expect(screen.getAllByText(row.object_title, { selector: ".object-title" })).toHaveLength(1);
+		expect(headerCells().slice(0, 2)).toEqual(["key", "title"]);
+		const cells = container.querySelectorAll('[role="row"][aria-rowindex="3"] [role="gridcell"]');
+		expect(cells[0].textContent).toBe(row.object_key);
+		expect(cells[1].textContent).toBe(title);
 	});
 
-	// @implements TC_151@1.1.1
-	it("shows a row with no title by its name alone", () => {
+	// @implements TC_151@2.2.1
+	it("shows a feature by its name alone", () => {
 		const { container } = renderTable({ mode: "feature", initialRows: [{ id: 1, feature: "feature-1", r5: "draft" }] });
 		const first = container.querySelector('[role="row"][aria-rowindex="3"] [role="gridcell"]');
 		expect(first.textContent).toBe("feature-1");
-		expect(container.querySelector(".object-title")).toBeNull();
 	});
 
-	//	the code tab shows the coverage of each function in the second column,
+	//	the code tab shows the coverage of each function in the third column,
 	//	as the reporter answers it, and an empty cell where it answers none
-	// @implements TC_154@1.2.1
+	// @implements TC_154@2.3.1
 	it.each([
 		["the coverage the reporter answers", { id: 1, object_key: "check.go@Check", coverage: "called; 12/15", r5: "draft" }, "called; 12/15"],
 		["an empty cell where it answers none", { id: 1, object_key: "check.go@Other", r5: "draft" }, ""],
-	])("puts the coverage second on the code tab: %s", (_, row, want) => {
+	])("puts the coverage third on the code tab: %s", (_, row, want) => {
 		const { container } = renderTable({ mode: "functions", initialRows: [row] });
-		expect(headerCells().slice(0, 2)).toEqual(["functions", "coverage"]);
+		expect(headerCells().slice(0, 3)).toEqual(["key", "title", "coverage"]);
 		const cells = container.querySelectorAll('[role="row"][aria-rowindex="3"] [role="gridcell"]');
 		expect(cells[0].textContent).toBe(row.object_key);
-		expect(cells[1].textContent).toBe(want);
+		expect(cells[2].textContent).toBe(want);
 	});
 
 	it("has no coverage column on the requirements tab", () => {
