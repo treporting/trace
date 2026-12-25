@@ -814,14 +814,14 @@ requirements:
   verification_method:
   - test
 - object_key: SR_69
-  object_version: '2.1.1'
+  object_version: '3.2.1'
   component: export
-  object_text: answer each table as JSON, or as CSV with the same content for download
+  object_text: answer each table as JSON
   source_ids:
-  - ARC_36@3.1.1
+  - ARC_36@4.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_70
