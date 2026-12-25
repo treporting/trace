@@ -1458,12 +1458,13 @@ testcases:
   verification_method:
   - review
 - object_key: TC_151
-  object_version: '1.1.1'
-  object_text: 'the tables of the requirements and of the tests, with rows whose title the reporter
-    answers: the first column shows the key of each object with its title'
+  object_version: '2.2.1'
+  object_text: 'the tables of the requirements, of the tests and of the code, with rows whose title
+    the reporter answers and a function without one: the first column, headed key, shows the key of
+    each object, the second, headed title, its title, and is empty for the function'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_95@1.1.1
+  - SR_95@2.1.1
   status: approved
   verification_method:
   - review
@@ -1488,12 +1489,12 @@ testcases:
   verification_method:
   - review
 - object_key: TC_154
-  object_version: '1.2.1'
+  object_version: '2.3.1'
   object_text: 'the table of the code, with rows whose coverage the reporter answers and one without:
-    the second column shows the coverage of each function, and is empty for the one without'
+    the third column shows the coverage of each function, and is empty for the one without'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_97@1.2.1
+  - SR_97@2.1.1
   status: approved
   verification_method:
   - review
