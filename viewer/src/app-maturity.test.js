@@ -129,4 +129,27 @@ describe("app-maturity.js", () => {
 		expect(source).toMatch(/\{ this\.refusedHere\(\) \?\s*<div style=\{backendAwayStyle\}>[^]*?this\.state\.refused\.reason/);
 		expect(source).toMatch(/<div style=\{\{ display: this\.refusedHere\(\) \? 'none' : undefined \}\}>\s*\{\s*\(this\.state\.selectedMode === "brand"\)/);
 	});
+
+	//	every csv it hands out is named by fileName, none by a name of its own
+	// @implements TC_156@2.1.1
+	it("names every csv it hands out by fileName", () => {
+		const names = [...source.matchAll(/a\.download = ([^;]*);/g)].map((m) => m[1]);
+		expect(names.length).toBe(10);
+		for (const name of names) {
+			expect(name).toMatch(/^fileName\(.*"csv"\)$/);
+		}
+	});
+
+	//	and every picture a chart hands out
+	// @implements TC_156@2.1.1
+	it("names every picture a chart hands out by fileName", () => {
+		const charts = ["ChartArtifacts", "ChartBaselines", "ChartComponents", "ChartCompliance",
+			"ChartFeatureTree", "ChartProjects", "ChartStates", "ChartSystems"];
+		for (const chart of charts) {
+			const code = readFileSync(join(__dirname, "components", chart + ".js"), "utf8");
+			const saves = [...code.matchAll(/(?:saveAs|saveSvgAsPng)\(([^;]*)\);/g)].map((m) => m[1]);
+			expect(saves.length, chart).toBe(1);
+			expect(saves[0], chart).toMatch(/fileName\(.*'png'\)/);
+		}
+	});
 });

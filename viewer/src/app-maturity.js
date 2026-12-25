@@ -32,7 +32,7 @@ import BuildMark from './components/BuildMark';
 import Rail from './components/Rail';
 import { navTabs, downloadable, chartable, tabLabel, appliedFilters, testKinds, testKindIn, testColumnOf,
 	componentKinds, componentColumnOf, codeKinds, codeColumnOf, unitsOfComponent, viewsOfTab, viewOnTab,
-	loadKeyOf, loadedAt, needsLoad, hintOf, entriesLevelOf } from './tabs';
+	loadKeyOf, loadedAt, needsLoad, hintOf, entriesLevelOf, fileName } from './tabs';
 import { FilterAll, FilterAllLabel, keptOrAll, keptOrFirst, standsInView, platformChoices, launchChoices,
 	launchAfter, platformAfter, choicesOf } from './filters';
 import { countsLines } from './counts';
@@ -841,7 +841,7 @@ export default class App extends Component {
 			this.handleButtonGet();
 		}
 	}
-	/** @implements SR_46@1.2.1, SR_47@1.2.1, SR_63@2.1.1 */
+	/** @implements SR_46@3.1.1, SR_47@1.2.1, SR_63@2.1.1 */
 	handleButtonDownload() {
 		this.setState({isDownloading: true});
 
@@ -1652,7 +1652,7 @@ export default class App extends Component {
 			this.setState(() => ({projects: json}));
 		}
 	}
-	/** @implements SR_46@1.2.1 */
+	/** @implements SR_46@3.1.1 */
 	async downloadProjects() {
 
 		const baseUrl = apiBase(window.location);
@@ -1665,7 +1665,7 @@ export default class App extends Component {
 					let url = window.URL.createObjectURL(blob);
 					let a = document.createElement('a');
 					a.href = url;
-					a.download = 'maturity-projects.csv';
+					a.download = fileName("projects", "", "csv");
 					a.click();
 				});
 		});
@@ -1713,7 +1713,7 @@ export default class App extends Component {
 			this.setState(() => ({complianceStates: json}));
 		}
 	}
-	/** @implements SR_46@1.2.1 */
+	/** @implements SR_46@3.1.1 */
 	async downloadCompliance() {
 		await this.ask(complianceUrl(apiBase(window.location), this.complianceScope("csv")))
 			.then(response => {
@@ -1721,14 +1721,14 @@ export default class App extends Component {
 					let url = window.URL.createObjectURL(blob);
 					let a = document.createElement('a');
 					a.href = url;
-					a.download = 'maturity-compliance.csv';
+					a.download = fileName("compliance", "", "csv");
 					a.click();
 				});
 		});
 
 		this.setState({isDownloading: false});
 	}
-	/** @implements SR_46@1.2.1 */
+	/** @implements SR_46@3.1.1 */
 	async downloadSystems() {
 
 		const baseUrl = apiBase(window.location);
@@ -1741,7 +1741,7 @@ export default class App extends Component {
 					let url = window.URL.createObjectURL(blob);
 					let a = document.createElement('a');
 					a.href = url;
-					a.download = 'maturity-systems.csv';
+					a.download = fileName("systems", "", "csv");
 					a.click();
 				});
 		});
@@ -1787,7 +1787,7 @@ export default class App extends Component {
 				componentsLevel: counted || kind}));
 		}
 	}
-	/** @implements SR_46@1.2.1 */
+	/** @implements SR_46@3.1.1 */
 	async downloadComponents() {
 
 		const baseUrl = apiBase(window.location);
@@ -1810,7 +1810,7 @@ export default class App extends Component {
 					let url = window.URL.createObjectURL(blob);
 					let a = document.createElement('a');
 					a.href = url;
-					a.download = 'maturity-components.csv';
+					a.download = fileName("components", "", "csv");
 					a.click();
 				});
 		});
@@ -1873,7 +1873,7 @@ export default class App extends Component {
 	//	scope from somewhere other than the table above it is a download of
 	//	something else.
 	//
-	// @implements SR_46@1.2.1
+	// @implements SR_46@3.1.1
 	async downloadArtifacts() {
 
 		const baseUrl = apiBase(window.location);
@@ -1892,14 +1892,14 @@ export default class App extends Component {
 					let url = window.URL.createObjectURL(blob);
 					let a = document.createElement('a');
 					a.href = url;
-					a.download = 'maturity-artifacts.csv';
+					a.download = fileName("artifacts", "", "csv");
 					a.click();
 				});
 		});
 
 		this.setState({isDownloading: false});
 	}
-	/** @implements SR_46@1.2.1 */
+	/** @implements SR_46@3.1.1 */
 	async downloadBaselines() {
 
 		const baseUrl = apiBase(window.location);
@@ -1913,7 +1913,7 @@ export default class App extends Component {
 					let url = window.URL.createObjectURL(blob);
 					let a = document.createElement('a');
 					a.href = url;
-					a.download = 'maturity-baselines.csv';
+					a.download = fileName("baselines", "", "csv");
 					a.click();
 				});
 		});
@@ -1982,7 +1982,7 @@ export default class App extends Component {
 		
 		
 	}
-	/** @implements SR_46@1.2.1 */
+	/** @implements SR_46@3.1.1 */
 	async downloadMaturity() {
 		
 		const reqUrl = maturityUrl(apiBase(window.location), {
@@ -2009,7 +2009,7 @@ export default class App extends Component {
 					let url = window.URL.createObjectURL(blob);
 					let a = document.createElement('a');
 					a.href = url;
-					a.download = 'maturity-' + this.state.selectedMode + '.csv';
+					a.download = fileName(this.state.selectedMode, "", "csv");
 					a.click();
 				});
 				//window.location.href = response.url;
@@ -2073,7 +2073,7 @@ export default class App extends Component {
 	}
 	//	with the key, so the csv holds the row on screen
 	//
-	// @implements SR_46@1.2.1, SR_96@1.1.1
+	// @implements SR_46@3.1.1, SR_96@1.1.1
 	async downloadRequirements() {
 			
 		const reqUrl = requirementsUrl(apiBase(window.location), {
@@ -2102,7 +2102,7 @@ export default class App extends Component {
 					let url = window.URL.createObjectURL(blob);
 					let a = document.createElement('a');
 					a.href = url;
-					a.download = 'maturity-' + this.state.selectedMode + '.csv';
+					a.download = fileName(this.state.selectedMode, "", "csv");
 					a.click();
 				});
 				//window.location.href = response.url;
@@ -2189,7 +2189,7 @@ export default class App extends Component {
 			this.setState(() => ({ testcaseStates: json }));
 		}
 	}
-	/** @implements SR_46@1.2.1 */
+	/** @implements SR_46@3.1.1 */
 	async downloadTestcases() {
 
 		const reqUrl = requirementsUrl(apiBase(window.location), {
@@ -2218,7 +2218,7 @@ export default class App extends Component {
 					let a = document.createElement('a');
 					a.href = url;
 					//	the level is in the name, because the tab shows one at a time
-					a.download = 'testcases-' + String(this.testLevel()).replace(/[^A-Za-z0-9.=]+/g, '-') + '.csv';
+					a.download = fileName("testcases", (this.testColumn() || {}).name, "csv");
 					a.click();
 				});
 		});
@@ -2286,7 +2286,7 @@ export default class App extends Component {
 			this.setState(() => ({ codeStates: json }));
 		}
 	}
-	/** @implements SR_46@1.2.1 */
+	/** @implements SR_46@3.1.1 */
 	async downloadCode() {
 
 		await this.ask(requirementsUrl(apiBase(window.location), this.codeQuery("csv")))
@@ -2295,7 +2295,7 @@ export default class App extends Component {
 					let url = window.URL.createObjectURL(blob);
 					let a = document.createElement('a');
 					a.href = url;
-					a.download = 'code-' + String(this.codeLevel()).replace(/[^A-Za-z0-9.=]+/g, '-') + '.csv';
+					a.download = fileName("code", (this.codeColumn() || {}).name, "csv");
 					a.click();
 				});
 		});

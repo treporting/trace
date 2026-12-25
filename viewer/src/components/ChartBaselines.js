@@ -7,6 +7,7 @@ import { useGenerateImage } from 'recharts-to-png';
 import FileSaver from 'file-saver';
 import ChartTitle from './ChartTitle';
 import { logError } from '../log';
+import { fileName } from '../tabs';
 
 //	the baselines on a time axis
 //
@@ -90,7 +91,8 @@ export default function ChartBaselines({ rows, onSaver }) {
       logError('the chart gave no image - is the ref on a DOM node?');
       return;
     }
-    FileSaver.saveAs(png, 'maturity-baselines.png');
+    // @implements SR_94@3.1.1
+    FileSaver.saveAs(png, fileName('baselines', '', 'png'));
   }, [getPng]);
 
   useEffect(() => {

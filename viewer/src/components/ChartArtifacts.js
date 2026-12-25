@@ -8,6 +8,7 @@ import FileSaver from 'file-saver';
 import ChartTitle from './ChartTitle';
 import { logCountDomain } from './logAxis';
 import { logError } from '../log';
+import { fileName } from '../tabs';
 
 //	the artifacts of one delivery, by level and by store
 //
@@ -115,7 +116,8 @@ export default function ChartArtifacts({ rows, onSaver }) {
       logError('the chart gave no image - is the ref on a DOM node?');
       return;
     }
-    FileSaver.saveAs(png, 'maturity-artifacts.png');
+    // @implements SR_94@3.1.1
+    FileSaver.saveAs(png, fileName('artifacts', '', 'png'));
   }, [getPng]);
 
   useEffect(() => {

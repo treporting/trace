@@ -6,6 +6,7 @@ import {
 import { useGenerateImage } from 'recharts-to-png';
 import FileSaver from 'file-saver';
 import ChartTitle from './ChartTitle';
+import { fileName } from '../tabs';
 
 //	how far the clauses of the norm are shown, release by release
 //
@@ -30,7 +31,8 @@ export default function ChartCompliance({ rows, onSaver }) {
 	const save = useCallback(async () => {
 		const png = await getPng();
 		if (png) {
-			FileSaver.saveAs(png, 'maturity-compliance.png');
+			// @implements SR_94@3.1.1
+			FileSaver.saveAs(png, fileName('compliance', '', 'png'));
 		}
 	}, [getPng]);
 

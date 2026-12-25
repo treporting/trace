@@ -655,7 +655,7 @@ describe("the address of the reporter", () => {
 describe("a file handed out", () => {
 
 	// a table handed out: the file is named after the view it shows
-	// @implements TC_149@2.1.1
+	// @implements TC_149@2.2.1, TC_156@2.1.1
 	it("names the csv of the tests tab after the tests", async () => {
 		const named = [];
 		URL.createObjectURL = () => "blob:test";
@@ -669,7 +669,7 @@ describe("a file handed out", () => {
 
 			fireEvent.click(screen.getByTitle("download"));
 			await vi.waitFor(() => expect(named).toHaveLength(1));
-			expect(named[0]).toBe("testcases-r1tc.csv");
+			expect(named[0], "the label of the tab and the name of the level, VAL.1 TC").toBe("trace-tests-VAL.1-TC.csv");
 		} finally {
 			click.mockRestore();
 			delete URL.createObjectURL;

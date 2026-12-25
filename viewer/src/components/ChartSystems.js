@@ -8,6 +8,7 @@ import FileSaver from 'file-saver';
 import ChartTitle from './ChartTitle';
 import { logCountDomain } from './logAxis';
 import { logError } from '../log';
+import { fileName } from '../tabs';
 
 //	what each store holds, at a glance
 //
@@ -65,7 +66,8 @@ export default function ChartSystems({ rows, onSaver }) {
       logError('the chart gave no image - is the ref on a DOM node?');
       return;
     }
-    FileSaver.saveAs(png, 'maturity-systems.png');
+    // @implements SR_94@3.1.1
+    FileSaver.saveAs(png, fileName('systems', '', 'png'));
   }, [getPng]);
 
   useEffect(() => {

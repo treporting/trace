@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { designColumnOf, designLevelOf, navTabs, downloadable, chartable, tabLabel, appliedFilters, bandFilters, testKindIn, testColumnOf, componentColumnOf, componentKinds, codeKinds, codeColumnOf, unitsOfComponent, viewChoices, viewsOfTab, viewOnTab, loadKeyOf, loadedAt, needsLoad, hintOf, entriesLevelOf } from "./tabs";
+import { designColumnOf, designLevelOf, navTabs, downloadable, chartable, tabLabel, appliedFilters, bandFilters, testKindIn, testColumnOf, componentColumnOf, componentKinds, codeKinds, codeColumnOf, unitsOfComponent, viewChoices, viewsOfTab, viewOnTab, loadKeyOf, loadedAt, needsLoad, hintOf, entriesLevelOf, fileName } from "./tabs";
 import { statesUrl } from "./urls";
 
 //	what the download button has to hand out, per tab and per view
@@ -30,7 +30,7 @@ describe("the download button", () => {
 	//	not over a spelled-out set, so a tab added without a csv route fails
 	//	here rather than handing out nothing quietly - which is what baselines
 	//	and artifacts did until 2026-10-12.
-	// @implements TC_84@1.1.1
+	// @implements TC_84@1.3.1
 	it("hands out a csv in the table view of every tab that has one", () => {
 		for (const tab of navTabs.filter((t) => t.csv)) {
 			expect(downloadable(tab.mode, "table"),
@@ -53,7 +53,7 @@ describe("the download button", () => {
 	});
 
 	//	and projects, which drew its table in both views until it had rings
-	// @implements TC_84@1.1.1
+	// @implements TC_84@1.3.1
 	it("hands out the csv of projects in the table view and its picture in the chart view", () => {
 		expect(chartable("projects", "feature-1.1"), "projects draws its rings").toBe(true);
 		expect(downloadable("projects", "table")).toBe(true);
@@ -90,7 +90,7 @@ describe("the download button", () => {
 	});
 
 	//	the new tab, which has a csv route and a chart of its own
-	// @implements TC_84@1.1.1, TC_85@1.1.1
+	// @implements TC_84@1.3.1, TC_85@1.1.1
 	it("hands out both on testcases", () => {
 		expect(downloadable("testcases", "table")).toBe(true);
 		expect(downloadable("testcases", "chart")).toBe(true);
@@ -364,7 +364,7 @@ describe("the code tab", () => {
 		expect(modes.indexOf("testcases")).toBe(modes.indexOf("code") + 1);
 	});
 
-	// @implements TC_84@1.1.1, TC_85@1.1.1
+	// @implements TC_84@1.3.1, TC_85@1.1.1
 	it("hands out a csv and a picture", () => {
 		expect(downloadable("code", "table")).toBe(true);
 		expect(downloadable("code", "chart")).toBe(true);
@@ -475,5 +475,30 @@ describe("the design column", () => {
 	it("is r7 while there is no head", () => {
 		expect(designLevelOf([])).toBe("r7");
 		expect(designLevelOf(undefined)).toBe("r7");
+	});
+});
+
+//	the name of a file a tab hands out
+describe("fileName", () => {
+	// @implements TC_156@2.1.1
+	it("names a file of a tab trace and the label of the tab", () => {
+		expect(fileName("requirements", "", "csv")).toBe("trace-requirements.csv");
+		expect(fileName("projects", "", "png")).toBe("trace-projects.png");
+		expect(fileName("features", "", "csv"), "the tab of the features is labelled maturity").toBe("trace-maturity.csv");
+	});
+
+	// @implements TC_156@2.1.1
+	it("puts what the tab shows one of in the name", () => {
+		expect(fileName("testcases", "SwVal", "csv")).toBe("trace-tests-SwVal.csv");
+		expect(fileName("code", "SC", "csv")).toBe("trace-code-SC.csv");
+		expect(fileName("features", "feature-1.1", "png")).toBe("trace-maturity-feature-1.1.png");
+		expect(fileName("testcases", "SWE.4 TC", "png"), "no space in a file name").toBe("trace-tests-SWE.4-TC.png");
+	});
+
+	// @implements TC_156@2.1.1
+	it("names every tab with a csv after its label", () => {
+		for (const tab of navTabs.filter((t) => t.csv)) {
+			expect(fileName(tab.mode, "", "csv")).toBe("trace-" + tab.label + ".csv");
+		}
 	});
 });

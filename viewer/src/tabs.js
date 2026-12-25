@@ -66,7 +66,7 @@ import {
 //	alone, so the button had nothing to ask for. Every tab hands out a csv in
 //	the table view now, which is what Test_tabs holds.
 //
-// @implements SR_46@1.2.1
+// @implements SR_46@3.1.1
 export const navTabs = [
 	{ mode: "projects", label: "projects", icon: BsBuilding, csv: true, chart: true },
 	{ mode: "baselines", label: "baselines", icon: BsTags, csv: true, chart: true },
@@ -107,6 +107,24 @@ export function tabLabel(mode) {
 	return tab ? tab.label : "";
 }
 
+//	the name of a file a tab hands out: trace and the label of the tab, and
+//	what of the tab it shows where it shows one of several - the level of
+//	the tests, the code and a chart of the states, the feature of the tree
+//
+//	The name is the label on the tab, not its mode: the tab of the features
+//	is labelled maturity, that of the test cases tests. Anything but a letter,
+//	a digit, a dot or = in what is shown becomes -, as "SWE.4 TC" would put a
+//	space in the name of the file.
+//
+// @implements SR_94@3.1.1
+export function fileName(mode, shown, extension) {
+	const parts = ["trace", tabLabel(mode) || mode];
+	if (shown) {
+		parts.push(String(shown).replace(/[^A-Za-z0-9.=]+/g, "-"));
+	}
+	return parts.join("-") + "." + extension;
+}
+
 //	is there anything to download on this tab in this view
 //
 //	The two views hand out different things: the table asks the api for csv,
@@ -118,7 +136,7 @@ export function tabLabel(mode) {
 //	picture to hand out. The saver of the chart drawn before it would be, which
 //	is the fault this question was written to avoid.
 //
-// @implements SR_46@1.2.1, SR_47@1.2.1
+// @implements SR_46@3.1.1, SR_47@1.2.1
 export function downloadable(mode, view, feature) {
 	const tab = navTabs.find((item) => item.mode === mode);
 	if (!tab) {
