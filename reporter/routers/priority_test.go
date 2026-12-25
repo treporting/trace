@@ -128,11 +128,11 @@ func Test_AnUnknownPriorityLeavesOnlyWhatCarriesNone(t *testing.T) {
 	}
 	//	and it is the row of the work without a feature, which is the orphans
 	for _, z := range with {
-		if z["mode"] != model.EntryEmpty {
-			t.Errorf("row %v survived a priority nothing matches; only the work without one should", z["mode"])
+		if z["feature"] != model.EntryEmpty {
+			t.Errorf("row %v survived a priority nothing matches; only the work without one should", z["feature"])
 		}
 	}
-	t.Logf("%d of %d rows survived, named %v", len(with), len(without), with[0]["mode"])
+	t.Logf("%d of %d rows survived, named %v", len(with), len(without), with[0]["feature"])
 }
 
 // the csv is narrowed the same way the table is

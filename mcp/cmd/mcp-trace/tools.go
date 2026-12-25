@@ -115,7 +115,7 @@ type requirementsInput struct {
 	LProject    string `json:"lproject,omitempty" jsonschema:"the subsystem of the rproject; the reporter chooses the first if not named"`
 	Library     string `json:"library,omitempty" jsonschema:"table only: a library of the lproject; the latest the release delivered if not named"`
 	Level       string `json:"level,omitempty" jsonschema:"the level, by name as the head says it (SYS.1, SWE.2, HARA ...); the first requirement level if not named, or where a requirement is named the level that holds it"`
-	Requirement string `json:"requirement,omitempty" jsonschema:"table only: one requirement, by its key as the rows name it in mode (R1F1:1 ...), at the level named or, where none is named, at the level that holds it; every requirement of the level if not named"`
+	Requirement string `json:"requirement,omitempty" jsonschema:"table only: one requirement, by its key as the rows name it in object_key (R1F1:1 ...), at the level named or, where none is named, at the level that holds it; every requirement of the level if not named"`
 	Platform    string `json:"platform,omitempty" jsonschema:"the platform the results ran on; every one, *, if not named"`
 	Launch      string `json:"launch,omitempty" jsonschema:"a launch of the platform; every one, *, if not named"`
 	Stream      string `json:"stream,omitempty" jsonschema:"the stream; every one, *, if not named"`

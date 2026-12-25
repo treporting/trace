@@ -167,8 +167,8 @@ func Test_GetMaturity_Csv(t *testing.T) {
 	}
 
 	lines := strings.Split(body, "\n")
-	if !strings.HasPrefix(lines[0], "id;mode;method;") {
-		t.Errorf("first line = %q, want it to start with %q", lines[0], "id;mode;method;")
+	if !strings.HasPrefix(lines[0], "id;object_key;feature;row;method;") {
+		t.Errorf("first line = %q, want it to start with %q", lines[0], "id;object_key;feature;row;method;")
 	}
 }
 
@@ -203,21 +203,21 @@ func Test_tableCsv(t *testing.T) {
 	}{
 		{
 			name: "an empty table is the heading only",
-			want: "id;mode;method",
+			want: "id;object_key;feature;row;method",
 		},
 		{
 			name: "rows by the key of each column, the summary last",
 			table: model.ReactTraceTable{
 				Header: []string{"SYS.1", "SYS.2"},
 				Rows: []model.ReactTraceRow{
-					{ID: 1, Mode: "R1F1:1", Method: "test,inspection",
+					{ID: 1, ObjectKey: "R1F1:1", Method: "test,inspection",
 						Cells: map[string]string{"r1": "approved=1", "r2": "draft=1, review=2"}},
 				},
-				Summary: &model.ReactTraceRow{Mode: "1 rows", Cells: map[string]string{"r1": "approved=1"}},
+				Summary: &model.ReactTraceRow{Row: 1, Cells: map[string]string{"r1": "approved=1"}},
 			},
-			want: "id;mode;method;SYS.1;SYS.2\n" +
-				"1;R1F1:1;test,inspection;approved=1;draft=1, review=2\n" +
-				";1 rows;;approved=1;",
+			want: "id;object_key;feature;row;method;SYS.1;SYS.2\n" +
+				"1;R1F1:1;;;test,inspection;approved=1;draft=1, review=2\n" +
+				";;;1;;approved=1;",
 		},
 	}
 

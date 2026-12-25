@@ -19,8 +19,12 @@ type EdgedbTraceTable struct {
 	Rows   []EdgedbTraceRow `json:"rows,omitempty"`
 }
 type EdgedbTraceRow struct {
-	ID          int               `json:"id,omitempty"`
+	ID int `json:"id,omitempty"`
+
+	//	the name of the row's subject - the object_key of its object, or the
+	//	name of its feature where Feature is set; empty in a row below it
 	Mode        string            `json:"mode,omitempty"`
+	Feature     bool              `json:"feature,omitempty"`
 	Method      string            `json:"method,omitempty"`
 	ObjectTitle string            `json:"object_title,omitempty"`
 	Coverage    string            `json:"coverage,omitempty"`
@@ -74,8 +78,16 @@ type ReactTraceTable struct {
 //	The names also outlived their levels. SYS6TC and SYS6TR carried Vehicle TC
 //	and Vehicle TR, and nothing said so.
 type ReactTraceRow struct {
-	ID   int
-	Mode string
+	ID int
+
+	//	what the row stands for, one of the two: the object_key of its object,
+	//	or the name of its feature in the features table; neither in a row
+	//	below an object
+	ObjectKey string
+	Feature   string
+
+	//	the summary only: the number of rows of the table
+	Row int
 
 	//	the method of the row's own object, the second column beside its
 	//	name: the verification_method of a requirement, the design_technique
@@ -94,8 +106,15 @@ type ReactTraceRow struct {
 	Cells map[string]string
 }
 
-// MarshalJSON writes the row flat: id, mode, method, object_title, coverage and
-// one entry per cell.
+// ownField names the fields a row has besides its cells; no column of a head
+// may be keyed on one of them.
+var ownField = map[string]bool{
+	"id": true, "object_key": true, "feature": true, "row": true,
+	"method": true, "object_title": true, "coverage": true,
+}
+
+// MarshalJSON writes the row flat: id, object_key, feature, row, method,
+// object_title, coverage and one entry per cell.
 //
 //	The cells are the row's own keys and not an object under "cells", because
 //	that is the shape the grid reads - a column names the key it takes its
@@ -109,8 +128,14 @@ func (row ReactTraceRow) MarshalJSON() ([]byte, error) {
 	if row.ID != 0 {
 		flat["id"] = row.ID
 	}
-	if row.Mode != "" {
-		flat["mode"] = row.Mode
+	if row.ObjectKey != "" {
+		flat["object_key"] = row.ObjectKey
+	}
+	if row.Feature != "" {
+		flat["feature"] = row.Feature
+	}
+	if row.Row != 0 {
+		flat["row"] = row.Row
 	}
 	if row.Method != "" {
 		flat["method"] = row.Method
@@ -125,7 +150,7 @@ func (row ReactTraceRow) MarshalJSON() ([]byte, error) {
 		if value == "" {
 			continue
 		}
-		if key == "id" || key == "mode" || key == "method" || key == "object_title" || key == "coverage" {
+		if ownField[key] {
 			return nil, errors.New("error: a header column is keyed on " + key +
 				", which is the row's own name for something else")
 		}
@@ -151,8 +176,14 @@ func (row *ReactTraceRow) UnmarshalJSON(data []byte) error {
 			if number, ok := value.(float64); ok {
 				row.ID = int(number)
 			}
-		case "mode":
-			row.Mode, _ = value.(string)
+		case "object_key":
+			row.ObjectKey, _ = value.(string)
+		case "feature":
+			row.Feature, _ = value.(string)
+		case "row":
+			if number, ok := value.(float64); ok {
+				row.Row = int(number)
+			}
 		case "method":
 			row.Method, _ = value.(string)
 		case "object_title":
@@ -401,7 +432,11 @@ func WriteMaturityToObjectJson(traceTable *EdgedbTraceTable, columns []EdgedbHea
 		newRowCount++
 		var newRow ReactTraceRow
 		newRow.ID = newRowCount
-		newRow.Mode = traceTable.Rows[countRow].Mode
+		if traceTable.Rows[countRow].Feature {
+			newRow.Feature = traceTable.Rows[countRow].Mode
+		} else {
+			newRow.ObjectKey = traceTable.Rows[countRow].Mode
+		}
 		newRow.Method = traceTable.Rows[countRow].Method
 		newRow.ObjectTitle = traceTable.Rows[countRow].ObjectTitle
 		newRow.Coverage = traceTable.Rows[countRow].Coverage
@@ -459,7 +494,7 @@ func WriteMaturityToObjectJson(traceTable *EdgedbTraceTable, columns []EdgedbHea
 
 	//	the summary row, over every row that was built
 	var summary ReactTraceRow
-	summary.Mode = strconv.Itoa(len(reactTable.Rows)) + " rows"
+	summary.Row = len(reactTable.Rows)
 	for i, column := range columns {
 		summary.cell(column.Key, sumAsText(summed[i], order[i]))
 	}
@@ -482,24 +517,25 @@ func WriteMaturityToObjectJson(traceTable *EdgedbTraceTable, columns []EdgedbHea
 //	no counts, so the sum would happen to match today and stop matching the
 //	first time one of them carried a number.
 //
-//	Its Mode is the name of the feature, and that is what the summary row says
-//	in its first column.
+//	Its feature is the name of the feature, and that is what the summary row
+//	says in its first column; row is the number of rows left below it.
 //
 //	Only where the rows below have no name of their own. The functions view
 //	lists one row per feature, each with its own totals and no opening row -
 //	lifting there took the first feature out of the table and called it the
 //	summary, and fifteen features became fourteen. Which of the two views this
 //	is stands in the rows themselves: the rows under an opening row carry no
-//	Mode, the features of a function all carry one. Read rather than taken on
+//	name, the features of a function all carry one. Read rather than taken on
 //	the caller's word, because the caller is where it went wrong.
 func (t *ReactTraceTable) LiftFirstRowIntoSummary() {
 
-	if len(t.Rows) < 2 || t.Rows[1].Mode != "" {
+	if len(t.Rows) < 2 || t.Rows[1].ObjectKey != "" || t.Rows[1].Feature != "" {
 		return
 	}
 
 	first := t.Rows[0]
 	first.ID = 0
+	first.Row = len(t.Rows) - 1
 	t.Summary = &first
 	t.Rows = t.Rows[1:]
 }

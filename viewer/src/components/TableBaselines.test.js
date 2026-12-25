@@ -81,9 +81,9 @@ describe("a trace table", () => {
 			{ key: "r2", name: "SYS.2", views: "sys", at: 1 },
 		];
 		const rows = [
-			{ id: 1, mode: "feature-b", r1: "draft=1", r2: "approved=1" },
-			{ id: 2, mode: "feature-c", r1: "approved=2", r2: "draft=2" },
-			{ id: 3, mode: "feature-a", r1: "review=1", r2: "review=3" },
+			{ id: 1, feature: "feature-b", r1: "draft=1", r2: "approved=1" },
+			{ id: 2, feature: "feature-c", r1: "approved=2", r2: "draft=2" },
+			{ id: 3, feature: "feature-a", r1: "review=1", r2: "review=3" },
 		];
 		render(<TableMaturity initialRows={rows} head={head} mode="feature" showLevel="SYS" height={1000} />);
 		const headers = screen.getAllByRole("columnheader");

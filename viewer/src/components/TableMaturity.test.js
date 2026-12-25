@@ -26,9 +26,10 @@ import testHead from "./testdata/configuration-head.json";
 //	written out here is the fourth copy of the head - which is what this whole
 //	change is against.
 
-//	id and mode are the row's own, not columns of the head: the grid numbers
-//	its own rows and the first column is the name the row is listed by
-const ownKeys = ["id", "mode", "method", "object_title"];
+//	id, object_key, feature and row are the row's own, not columns of the
+//	head: the grid numbers its own rows and the first column is the name the
+//	row is listed by
+const ownKeys = ["id", "object_key", "feature", "row", "method", "object_title", "coverage"];
 
 const headKeys = testHead.headerColumns.map((c) => c.key);
 
@@ -131,7 +132,7 @@ describe("the maturity table", () => {
 	//	while the levels scroll
 	// @implements TC_114@1.1.1
 	it("puts the verification method second on the requirements tab", () => {
-		renderTable({ mode: "requirements", initialRows: [{ id: 1, mode: "R5P1:1", method: "test", r5: "draft" }] });
+		renderTable({ mode: "requirements", initialRows: [{ id: 1, object_key: "R5P1:1", method: "test", r5: "draft" }] });
 		expect(headerCells().slice(0, 2)).toEqual(["requirements", "verification_method"]);
 		expect(screen.getByText("test")).toBeTruthy();
 		const frozen = screen.getAllByRole("columnheader").slice(0, 2)
@@ -140,7 +141,7 @@ describe("the maturity table", () => {
 	});
 
 	it("puts the design technique second for the test cases", () => {
-		renderTable({ mode: "test cases", initialRows: [{ id: 1, mode: "TC_1", method: "boundary values", r5tc: "draft" }] });
+		renderTable({ mode: "test cases", initialRows: [{ id: 1, object_key: "TC_1", method: "boundary values", r5tc: "draft" }] });
 		expect(headerCells().slice(0, 2)).toEqual(["test cases", "design_technique"]);
 		expect(screen.getByText("boundary values")).toBeTruthy();
 	});
@@ -149,20 +150,20 @@ describe("the maturity table", () => {
 	//	reporter answers it, on the requirements tab and on the tests tab
 	// @implements TC_151@1.1.1
 	it.each([
-		["requirements", { id: 1, mode: "SR_1", object_title: "show the trace", r5: "draft" }],
-		["test cases", { id: 1, mode: "TC_1", object_title: "a request for the trace", r5: "draft" }],
-		["test procedures", { id: 1, mode: "check/check_test.go@TestCheck", object_title: "func TestCheck(t *testing.T) {}", r5: "passed" }],
-		["test results", { id: 1, mode: "TestCheck", object_title: "TestCheck", r5: "passed" }],
+		["requirements", { id: 1, object_key: "SR_1", object_title: "show the trace", r5: "draft" }],
+		["test cases", { id: 1, object_key: "TC_1", object_title: "a request for the trace", r5: "draft" }],
+		["test procedures", { id: 1, object_key: "check/check_test.go@TestCheck", object_title: "func TestCheck(t *testing.T) {}", r5: "passed" }],
+		["test results", { id: 1, object_key: "TestCheck", object_title: "TestCheck", r5: "passed" }],
 	])("shows the key with its title on the %s tab", (mode, row) => {
 		const { container } = renderTable({ mode, initialRows: [row] });
 		const first = container.querySelector('[role="row"][aria-rowindex="3"] [role="gridcell"]');
-		expect(first.textContent).toBe(row.mode + " " + row.object_title);
+		expect(first.textContent).toBe(row.object_key + " " + row.object_title);
 		expect(screen.getAllByText(row.object_title, { selector: ".object-title" })).toHaveLength(1);
 	});
 
 	// @implements TC_151@1.1.1
 	it("shows a row with no title by its name alone", () => {
-		const { container } = renderTable({ mode: "feature", initialRows: [{ id: 1, mode: "feature-1", r5: "draft" }] });
+		const { container } = renderTable({ mode: "feature", initialRows: [{ id: 1, feature: "feature-1", r5: "draft" }] });
 		const first = container.querySelector('[role="row"][aria-rowindex="3"] [role="gridcell"]');
 		expect(first.textContent).toBe("feature-1");
 		expect(container.querySelector(".object-title")).toBeNull();
@@ -172,13 +173,13 @@ describe("the maturity table", () => {
 	//	as the reporter answers it, and an empty cell where it answers none
 	// @implements TC_154@1.2.1
 	it.each([
-		["the coverage the reporter answers", { id: 1, mode: "check.go@Check", coverage: "called; 12/15", r5: "draft" }, "called; 12/15"],
-		["an empty cell where it answers none", { id: 1, mode: "check.go@Other", r5: "draft" }, ""],
+		["the coverage the reporter answers", { id: 1, object_key: "check.go@Check", coverage: "called; 12/15", r5: "draft" }, "called; 12/15"],
+		["an empty cell where it answers none", { id: 1, object_key: "check.go@Other", r5: "draft" }, ""],
 	])("puts the coverage second on the code tab: %s", (_, row, want) => {
 		const { container } = renderTable({ mode: "functions", initialRows: [row] });
 		expect(headerCells().slice(0, 2)).toEqual(["functions", "coverage"]);
 		const cells = container.querySelectorAll('[role="row"][aria-rowindex="3"] [role="gridcell"]');
-		expect(cells[0].textContent).toBe(row.mode);
+		expect(cells[0].textContent).toBe(row.object_key);
 		expect(cells[1].textContent).toBe(want);
 	});
 
@@ -310,7 +311,7 @@ describe("the maturity table", () => {
 			.toBe("ALLEIN");
 	});
 
-	//	a head that has not arrived yet draws the mode column and no more
+	//	a head that has not arrived yet draws the subject column and no more
 	it("draws an empty table before the head arrives", () => {
 		renderTable({ head: [] });
 		expect(headerCells()).toEqual(["feature"]);
@@ -321,8 +322,8 @@ describe("the maturity table", () => {
 	it("draws the first row the reporter sent", () => {
 		renderTable();
 		const firstRow = traceAnswer.rows[0];
-		expect(screen.getAllByText(firstRow.mode).length,
-			"the row " + firstRow.mode + " is not drawn").toBeGreaterThan(0);
+		expect(screen.getAllByText(firstRow.feature).length,
+			"the row " + firstRow.feature + " is not drawn").toBeGreaterThan(0);
 		expect(screen.getAllByText(firstRow.r1).length,
 			"its SYS.1 cell says " + firstRow.r1).toBeGreaterThan(0);
 	});
@@ -332,8 +333,8 @@ describe("the maturity table", () => {
 	//	one thing there is to say about the rows: how many.
 	it("draws the summary row", () => {
 		renderTable();
-		expect(screen.getAllByText(traceAnswer.summary.mode).length,
-			"the summary says " + traceAnswer.summary.mode).toBeGreaterThan(0);
+		expect(screen.getAllByText(traceAnswer.summary.row + " rows").length,
+			"the summary says " + traceAnswer.summary.row + " rows").toBeGreaterThan(0);
 		expect(screen.getAllByText(traceAnswer.summary.r1).length,
 			"its SYS.1 sum says " + traceAnswer.summary.r1).toBeGreaterThan(0);
 	});
@@ -415,7 +416,7 @@ describe("the column of the level chosen", () => {
 	it("draws the frame on the header and the cells of the column", () => {
 		render(
 			<TableMaturity
-				initialRows={[{ id: 1, mode: "R3P1:1", r3: "draft" }]}
+				initialRows={[{ id: 1, object_key: "R3P1:1", r3: "draft" }]}
 				head={[headWithTests[1]]}
 				mode="feature"
 				showLevel="SYS"
@@ -464,14 +465,14 @@ describe("the rows of a trace table", () => {
 	// @implements TC_19@1.1.1
 	it("draws one row per feature with the counted states of each level", () => {
 		const rows = [
-			{ id: 1, mode: "feature-A", r1: "draft=2", r2: "approved=3, review=1", r3: "draft=1, missingLink=1" },
-			{ id: 2, mode: "feature-B", r1: "approved=1", r2: "draft=4", r3: "review=2" },
+			{ id: 1, feature: "feature-A", r1: "draft=2", r2: "approved=3, review=1", r3: "draft=1, missingLink=1" },
+			{ id: 2, feature: "feature-B", r1: "approved=1", r2: "draft=4", r3: "review=2" },
 		];
 		for (const key of ["r1", "r2", "r3"]) {
 			renderTable({ initialRows: rows, summary: null, head: [columnOf(key)] });
 			expect(drawnRowNames(), "rows under " + key).toEqual(["feature-A", "feature-B"]);
 			for (const row of rows) {
-				expect(screen.getByText(row[key]), row.mode + " under " + key).toBeTruthy();
+				expect(screen.getByText(row[key]), row.feature + " under " + key).toBeTruthy();
 			}
 			cleanup();
 		}
@@ -489,15 +490,15 @@ describe("the rows of a trace table", () => {
 	// @implements TC_27@1.1.1
 	it("draws one row per test case with its result and the requirement it verifies", () => {
 		const rows = [
-			{ id: 1, mode: "TC.1", method: "boundary values", r7a: "SWE 3.1 = draft", r7tc: "TC.1 = draft", r7btr: "TR.1 = passed" },
-			{ id: 2, mode: "TC.2", method: "equivalence classes", r7a: "SWE 3.2 = review", r7tc: "TC.2 = review", r7btr: "TR.2 = failed" },
+			{ id: 1, object_key: "TC.1", method: "boundary values", r7a: "SWE 3.1 = draft", r7tc: "TC.1 = draft", r7btr: "TR.1 = passed" },
+			{ id: 2, object_key: "TC.2", method: "equivalence classes", r7a: "SWE 3.2 = review", r7tc: "TC.2 = review", r7btr: "TR.2 = failed" },
 		];
 		for (const key of ["r7btr", "r7a"]) {
 			renderTable({ mode: "test cases", showLevel: "SWE", initialRows: rows, summary: null, head: [columnOf(key)] });
 			expect(drawnRowNames(), "rows under " + key).toEqual(["TC.1", "TC.2"]);
 			for (const row of rows) {
-				expect(rowIndexOf(screen.getByText(row[key])), row.mode + " under " + key)
-					.toBe(rowIndexOf(screen.getByText(row.mode)));
+				expect(rowIndexOf(screen.getByText(row[key])), row.object_key + " under " + key)
+					.toBe(rowIndexOf(screen.getByText(row.object_key)));
 			}
 			cleanup();
 		}
@@ -508,7 +509,7 @@ describe("the rows of a trace table", () => {
 	it("shows the missing result in the row of a test case that has none", () => {
 		renderTable({
 			mode: "test cases", showLevel: "SWE", summary: null, head: [columnOf("r7btr")],
-			initialRows: [{ id: 1, mode: "TC.3", r7tc: "draft=1", r7btr: "missingTestresult=1" }],
+			initialRows: [{ id: 1, object_key: "TC.3", r7tc: "draft=1", r7btr: "missingTestresult=1" }],
 		});
 		const cell = screen.getByText("missingTestresult=1");
 		expect(rowIndexOf(cell)).toBe(rowIndexOf(screen.getByText("TC.3")));
@@ -543,8 +544,8 @@ describe("the rows of a trace table", () => {
 		renderTable({
 			showLevel: "SYS", summary: null,
 			initialRows: [
-				{ id: 1, mode: "only-swe", r5: "draft=2", r6: "draft=1", r7a: "draft=3" },
-				{ id: 2, mode: "with-sys", r1: "draft=1" },
+				{ id: 1, object_key: "only-swe", r5: "draft=2", r6: "draft=1", r7a: "draft=3" },
+				{ id: 2, object_key: "with-sys", r1: "draft=1" },
 			],
 		});
 		expect(drawnRowNames()).toEqual(["with-sys"]);
@@ -556,15 +557,15 @@ describe("the rows of a trace table", () => {
 	// @implements TC_140@1.1.1
 	it("draws one row per function with the chain the reporter answers", () => {
 		const rows = [
-			{ id: 1, mode: "func_a", r5: "SWE 1.1 = draft", r6: "SWE 2.1 = draft", r7a: "SWE 3.1 = draft", r7tc: "TC.1 = draft" },
-			{ id: 2, mode: "func_b", r5: "SWE 1.2 = review", r6: "SWE 2.2 = review", r7a: "SWE 3.2 = review", r7tc: "TC.2 = review" },
+			{ id: 1, object_key: "func_a", r5: "SWE 1.1 = draft", r6: "SWE 2.1 = draft", r7a: "SWE 3.1 = draft", r7tc: "TC.1 = draft" },
+			{ id: 2, object_key: "func_b", r5: "SWE 1.2 = review", r6: "SWE 2.2 = review", r7a: "SWE 3.2 = review", r7tc: "TC.2 = review" },
 		];
 		for (const key of ["r5", "r6", "r7a", "r7tc"]) {
 			renderTable({ mode: "functions", showLevel: "SWE", initialRows: rows, summary: null, head: [columnOf(key)] });
 			expect(drawnRowNames(), "rows under " + key).toEqual(["func_a", "func_b"]);
 			for (const row of rows) {
-				expect(rowIndexOf(screen.getByText(row[key])), row.mode + " under " + key)
-					.toBe(rowIndexOf(screen.getByText(row.mode)));
+				expect(rowIndexOf(screen.getByText(row[key])), row.object_key + " under " + key)
+					.toBe(rowIndexOf(screen.getByText(row.object_key)));
 			}
 			cleanup();
 		}
@@ -575,13 +576,13 @@ describe("the rows of a trace table", () => {
 	// @implements TC_142@1.1.1
 	it("draws the summary row above and below the rows", () => {
 		renderTable({ initialRows: traceAnswer.rows.slice(0, 3) });
-		const wanted = [traceAnswer.summary.mode, traceAnswer.summary.r1];
+		const wanted = [traceAnswer.summary.row + " rows", traceAnswer.summary.r1];
 		expect(summaryCells()).toEqual([wanted, wanted]);
 
 		//	with the summary rows jsdom draws the first row only; the grid
 		//	numbers the rows it does not draw all the same, so the last of the
 		//	three stands two below the first
-		const [above, below] = screen.getAllByText(traceAnswer.summary.mode).map(rowIndexOf);
+		const [above, below] = screen.getAllByText(traceAnswer.summary.row + " rows").map(rowIndexOf);
 		const first = rowIndexOf(screen.getByText("feature-1.1"));
 		expect(above).toBeLessThan(first);
 		expect(below).toBeGreaterThan(first + 2);
@@ -592,7 +593,7 @@ describe("the rows of a trace table", () => {
 	// @implements TC_143@1.1.1
 	it("keeps the summary row the reporter answers when a column filter narrows the rows", () => {
 		renderTable({ initialRows: traceAnswer.rows.slice(0, 3), head: [columnOf("r5")] });
-		const wanted = [traceAnswer.summary.mode, traceAnswer.summary.r5];
+		const wanted = [traceAnswer.summary.row + " rows", traceAnswer.summary.r5];
 		expect(summaryCells()).toEqual([wanted, wanted]);
 
 		//	the filter boxes run in the order of the columns: the name, then SWE.1
@@ -624,7 +625,7 @@ describe("the missing links of the hazards", () => {
 	//	a hazard without a measure: a missing link in the hazard's column
 	// @implements TC_59@2.1.1
 	it("shows a hazard with no measure as a missing link in its column", () => {
-		showHazards(hazard, { id: 1, mode: "HZ-1", h1: "approved=1, missingLink=1" });
+		showHazards(hazard, { id: 1, object_key: "HZ-1", h1: "approved=1, missingLink=1" });
 		expect(screen.getByText("approved=1, missingLink=1").style.backgroundColor).toBe("lightblue");
 	});
 
@@ -632,7 +633,7 @@ describe("the missing links of the hazards", () => {
 	//	measure's column
 	// @implements TC_60@2.1.1
 	it("shows a measure that controls no requirement as a missing link in its column", () => {
-		showHazards(measure, { id: 1, mode: "HZ-2", h1: "approved=1", h2: "approved=1, missingLink=1" });
+		showHazards(measure, { id: 1, object_key: "HZ-2", h1: "approved=1", h2: "approved=1, missingLink=1" });
 		expect(screen.getByText("approved=1, missingLink=1").style.backgroundColor).toBe("lightblue");
 	});
 
@@ -640,7 +641,7 @@ describe("the missing links of the hazards", () => {
 	//	column nor in the measure's
 	// @implements TC_61@2.1.1
 	it("shows no missing link where each measure controls a requirement", () => {
-		const row = { id: 1, mode: "HZ-3", h1: "approved=1", h2: "approved=2", r1: "approved=2" };
+		const row = { id: 1, object_key: "HZ-3", h1: "approved=1", h2: "approved=2", r1: "approved=2" };
 		for (const column of [hazard, measure]) {
 			showHazards(column, row);
 			const cell = screen.getByText(row[column.key]);

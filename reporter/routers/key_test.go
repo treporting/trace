@@ -12,7 +12,7 @@ import (
 type keyTable struct {
 	Level string `json:"level"`
 	Rows  []struct {
-		Mode string `json:"mode"`
+		ObjectKey string `json:"object_key"`
 	} `json:"rows"`
 }
 
@@ -48,7 +48,7 @@ func Test_GetRequirements_KeyWithoutLevel(t *testing.T) {
 	if table.Level != "r3" {
 		t.Errorf("level %q, want r3", table.Level)
 	}
-	if len(table.Rows) != 1 || table.Rows[0].Mode != "R3P1:1" {
+	if len(table.Rows) != 1 || table.Rows[0].ObjectKey != "R3P1:1" {
 		t.Errorf("rows %+v, want the one row of R3P1:1", table.Rows)
 	}
 }
@@ -64,7 +64,7 @@ func Test_GetRequirements_KeyAtItsLevel(t *testing.T) {
 	if status != http.StatusOK {
 		t.Fatalf("status %d, want %d: %s", status, http.StatusOK, body)
 	}
-	if table.Level != "r3" || len(table.Rows) != 1 || table.Rows[0].Mode != "R3P1:1" {
+	if table.Level != "r3" || len(table.Rows) != 1 || table.Rows[0].ObjectKey != "R3P1:1" {
 		t.Errorf("level %q, rows %+v, want the one row of R3P1:1 at r3", table.Level, table.Rows)
 	}
 }

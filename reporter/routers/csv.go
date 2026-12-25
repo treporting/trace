@@ -101,12 +101,16 @@ func tableCsv(table model.ReactTraceTable, columns []model.EdgedbHeader) (string
 	w := csv.NewWriter(&out)
 	w.Comma = ';'
 
-	heading := append([]string{"id", "mode", "method"}, table.Header...)
+	heading := append([]string{"id", "object_key", "feature", "row", "method"}, table.Header...)
 	if err := w.Write(heading); err != nil {
 		return "", err
 	}
 	line := func(row model.ReactTraceRow, id string) error {
-		values := []string{id, row.Mode, row.Method}
+		count := ""
+		if row.Row != 0 {
+			count = fmt.Sprint(row.Row)
+		}
+		values := []string{id, row.ObjectKey, row.Feature, count, row.Method}
 		for _, name := range table.Header {
 			values = append(values, row.Cells[keyOf[name]])
 		}

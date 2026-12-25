@@ -58,14 +58,14 @@ func Test_TheRowOfAFunctionCarriesItsCoverage(t *testing.T) {
 				t.Fatal(err)
 			}
 			coverage, named := flat["coverage"]
-			if want[row.Mode] == "" {
+			if want[row.ObjectKey] == "" {
 				if named {
-					t.Errorf("shape %d: the row of %q hands coverage %v, want none", shape, row.Mode, coverage)
+					t.Errorf("shape %d: the row of %q hands coverage %v, want none", shape, row.ObjectKey, coverage)
 				}
 				continue
 			}
-			if coverage != want[row.Mode] {
-				t.Errorf("shape %d: the row of %s hands coverage %v, want %q", shape, row.Mode, coverage, want[row.Mode])
+			if coverage != want[row.ObjectKey] {
+				t.Errorf("shape %d: the row of %s hands coverage %v, want %q", shape, row.ObjectKey, coverage, want[row.ObjectKey])
 			}
 
 			//	and reads it back
@@ -73,8 +73,8 @@ func Test_TheRowOfAFunctionCarriesItsCoverage(t *testing.T) {
 			if err := json.Unmarshal(data, &back); err != nil {
 				t.Fatal(err)
 			}
-			if back.Coverage != want[row.Mode] || back.Cells["coverage"] != "" {
-				t.Errorf("shape %d: the row of %s reads back coverage %q, cell %q", shape, row.Mode, back.Coverage, back.Cells["coverage"])
+			if back.Coverage != want[row.ObjectKey] || back.Cells["coverage"] != "" {
+				t.Errorf("shape %d: the row of %s reads back coverage %q, cell %q", shape, row.ObjectKey, back.Coverage, back.Cells["coverage"])
 			}
 		}
 	}

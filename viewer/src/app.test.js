@@ -106,7 +106,7 @@ describe("the level of the requirements tab", () => {
 
 		const request = await asksFor(asked, "/api/v1/maturity/requirements", 2);
 		expect(request.query.get("level")).toBe("r2");
-		await vi.waitFor(() => expect(drawnRowNames(container)).toEqual(requirementsR2.rows.map((row) => row.mode)));
+		await vi.waitFor(() => expect(drawnRowNames(container)).toEqual(requirementsR2.rows.map((row) => row.object_key)));
 	});
 });
 
@@ -129,7 +129,7 @@ describe("the level a trace starts at", () => {
 		expect(bandSelect("level").selectedOptions[0].textContent).toBe(first.name);
 
 		//	and the table frames its column
-		await vi.waitFor(() => expect(drawnRowNames(container)).toEqual(requirementsR1.rows.map((row) => row.mode)));
+		await vi.waitFor(() => expect(drawnRowNames(container)).toEqual(requirementsR1.rows.map((row) => row.object_key)));
 		const framed = [...container.querySelectorAll('[role="columnheader"].level-chosen')];
 		expect(framed.map((header) => header.textContent)).toEqual([expect.stringContaining(first.name)]);
 	});
@@ -188,7 +188,7 @@ describe("a key named", () => {
 
 	//	what the reporter answers for a key it holds at r3: that row, and r3
 	const keyAtR3 = { ...requirementsR1, level: "r3",
-		rows: [{ ...requirementsR1.rows[0], mode: "SYS_4" }] };
+		rows: [{ ...requirementsR1.rows[0], object_key: "SYS_4" }] };
 
 	//	the requirements route: the key where one is sent, else by level
 	function byKey(keys) {
@@ -232,7 +232,7 @@ describe("a key named", () => {
 		const back = await asksFor(asked, "/api/v1/maturity/requirements", 3);
 		expect(back.query.get("level")).toBe("r3");
 		expect(back.query.has("key")).toBe(false);
-		await vi.waitFor(() => expect(drawnRowNames(container)).toEqual(requirementsR2.rows.map((row) => row.mode)));
+		await vi.waitFor(() => expect(drawnRowNames(container)).toEqual(requirementsR2.rows.map((row) => row.object_key)));
 	});
 
 	// negative case: a key entered that the baseline holds at no level: the viewer says that the baseline holds no requirement of that key
@@ -274,7 +274,7 @@ describe("another release", () => {
 		await asksFor(asked, "/api/v1/maturity/features");
 
 		//	the name of each row and its cell of the first level
-		const drawn = (rows) => rows.map((row) => [row.mode, row.r1]);
+		const drawn = (rows) => rows.map((row) => [row.feature, row.r1]);
 		await vi.waitFor(() => expect(drawnRows(container)).toEqual(drawn(maturityNewest.rows)));
 
 		await chooseInFilters("Release", configurationOfRelease.release);
@@ -480,7 +480,7 @@ describe("loading", () => {
 
 		await act(async () => answer(requirementsR1));
 		await vi.waitFor(() => expect(magnifier().querySelector(".spinner-grow")).toBeNull());
-		expect(drawnRowNames(container)).toEqual(requirementsR1.rows.map((row) => row.mode));
+		expect(drawnRowNames(container)).toEqual(requirementsR1.rows.map((row) => row.object_key));
 	});
 
 	// negative case: a filter changed: nothing is loaded, and the view says that the filters changed and how to load it with them
@@ -608,7 +608,7 @@ describe("a reporter whose data are not there yet", () => {
 		await waitForTheRetry();
 
 		await asksFor(asked, "/api/v1/maturity/requirements", 2);
-		await vi.waitFor(() => expect(drawnRowNames(container)).toEqual(requirementsR1.rows.map((row) => row.mode)));
+		await vi.waitFor(() => expect(drawnRowNames(container)).toEqual(requirementsR1.rows.map((row) => row.object_key)));
 		expect(screen.queryByText("Waiting for the backend")).toBeNull();
 	});
 });
@@ -707,14 +707,14 @@ describe("the csv of a table", () => {
 		const { container } = await renderApp();
 		await chooseTab("requirements");
 		await asksFor(asked, "/api/v1/maturity/requirements");
-		await vi.waitFor(() => expect(drawnRowNames(container)).toEqual(requirementsR1.rows.map((row) => row.mode)));
+		await vi.waitFor(() => expect(drawnRowNames(container)).toEqual(requirementsR1.rows.map((row) => row.object_key)));
 
 		//	the view SYS+SWE: no column of the risk or the norm view
 		const shown = configuration.headerColumns.filter((column) => /sys|swe/.test(column.views));
 		const lines = await download();
 		expect(lines[0]).toBe(["requirements", "verification_method", ...shown.map((column) => column.name)].join(";"));
 		expect(lines.slice(1)).toEqual(requirementsR1.rows.map((row) =>
-			[row.mode, row.method, ...shown.map((column) => row[column.key] || "")].join(";")));
+			[row.object_key, row.method, ...shown.map((column) => row[column.key] || "")].join(";")));
 	});
 
 	// @implements TC_84@1.3.1
@@ -723,9 +723,9 @@ describe("the csv of a table", () => {
 		const { container } = await renderApp();
 		await chooseTab("requirements");
 		await asksFor(asked, "/api/v1/maturity/requirements");
-		await vi.waitFor(() => expect(drawnRowNames(container)).toEqual(requirementsR1.rows.map((row) => row.mode)));
+		await vi.waitFor(() => expect(drawnRowNames(container)).toEqual(requirementsR1.rows.map((row) => row.object_key)));
 
-		const wanted = requirementsR1.rows[0].mode;
+		const wanted = requirementsR1.rows[0].object_key;
 		fireEvent.change(container.querySelector(".rdg-header-row input"), { target: { value: wanted } });
 		await vi.waitFor(() => expect(drawnRowNames(container)).toEqual([wanted]));
 

@@ -3,7 +3,6 @@
 package storage
 
 import (
-	"strconv"
 	"strings"
 	"testing"
 )
@@ -89,8 +88,9 @@ func Test_TheSummaryAddsUpTheContents(t *testing.T) {
 
 	//	the first column names the row, and the count of rows is the one thing
 	//	there is to say about it
-	if want := strconv.Itoa(len(out.Rows)) + " rows"; out.Summary.Mode != want {
-		t.Errorf("summary mode = %q, want %q", out.Summary.Mode, want)
+	if out.Summary.Row != len(out.Rows) || out.Summary.ObjectKey != "" || out.Summary.Feature != "" {
+		t.Errorf("summary row = %d, object_key %q, feature %q, want %d and no name", out.Summary.Row,
+			out.Summary.ObjectKey, out.Summary.Feature, len(out.Rows))
 	}
 }
 
@@ -166,7 +166,7 @@ func Test_TheFirstRowBecomesTheSummary(t *testing.T) {
 	table := EdgedbTraceTable{
 		Header: headerOf(t, "SYS.1,SYS.2"),
 		Rows: []EdgedbTraceRow{
-			{Mode: "feature-1.10", States: byKey(map[string]string{
+			{Mode: "feature-1.10", Feature: true, States: byKey(map[string]string{
 				"SYS.1": "draft=3", "SYS.2": "draft=9",
 			})},
 			{Mode: "", Names: byKey(map[string]string{"SYS.1": "SYS 1.28"}),
@@ -186,15 +186,15 @@ func Test_TheFirstRowBecomesTheSummary(t *testing.T) {
 	if out.Summary == nil {
 		t.Fatal("no summary after lifting")
 	}
-	if out.Summary.Mode != "feature-1.10" {
-		t.Errorf("the summary is named %q, want the feature", out.Summary.Mode)
+	if out.Summary.Feature != "feature-1.10" || out.Summary.Row != len(out.Rows) {
+		t.Errorf("the summary is named %q with row %d, want the feature and %d", out.Summary.Feature, out.Summary.Row, len(out.Rows))
 	}
 	if cellAt(t, out.Summary, "SYS.1") != "draft=3" || cellAt(t, out.Summary, "SYS.2") != "draft=9" {
 		t.Errorf("the summary carries %q and %q, want the totals of the first row",
 			cellAt(t, out.Summary, "SYS.1"), cellAt(t, out.Summary, "SYS.2"))
 	}
 	for _, row := range out.Rows {
-		if row.Mode == "feature-1.10" {
+		if row.Feature == "feature-1.10" {
 			t.Error("the feature row is still in the table")
 		}
 	}

@@ -159,7 +159,7 @@ func csvHoldsTheTable(t *testing.T, asJSON, asCsv string) {
 		t.Fatalf("the json does not read: %v", err)
 	}
 	heading, rows := sheet(t, asCsv)
-	if want := append([]string{"id", "mode", "method"}, table.Header...); strings.Join(heading, ";") != strings.Join(want, ";") {
+	if want := append([]string{"id", "object_key", "feature", "row", "method"}, table.Header...); strings.Join(heading, ";") != strings.Join(want, ";") {
 		t.Fatalf("the heading is %v, want %v", heading, want)
 	}
 	all := table.Rows
@@ -173,11 +173,11 @@ func csvHoldsTheTable(t *testing.T, asJSON, asCsv string) {
 		var want, got []string
 		for key, v := range row {
 			switch key {
-			case "id":
-				if fmt.Sprint(v) != rows[i]["id"] {
-					t.Fatalf("row %d: id %q, the json %v", i+1, rows[i]["id"], v)
+			case "id", "row":
+				if fmt.Sprint(v) != rows[i][key] {
+					t.Fatalf("row %d: %s %q, the json %v", i+1, key, rows[i][key], v)
 				}
-			case "mode", "method":
+			case "object_key", "feature", "method":
 				if v != rows[i][key] {
 					t.Fatalf("row %d: %s %q, the json %v", i+1, key, rows[i][key], v)
 				}

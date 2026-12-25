@@ -150,8 +150,8 @@ func Test_GetRequirements_Csv(t *testing.T) {
 	if status != http.StatusOK {
 		t.Fatalf("GetRequirements(csv) = status %d, want %d", status, http.StatusOK)
 	}
-	if !strings.HasPrefix(body, "id;mode;method;") {
-		t.Errorf("body = %q, want it to start with %q", body, "id;mode;method;")
+	if !strings.HasPrefix(body, "id;object_key;feature;row;method;") {
+		t.Errorf("body = %q, want it to start with %q", body, "id;object_key;feature;row;method;")
 	}
 }
 
