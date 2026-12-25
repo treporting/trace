@@ -127,9 +127,10 @@ describe("the maturity url", () => {
 		}
 	});
 
-	it("asks for the format it was given", () => {
+	//	the reporter answers json only; the viewer writes the csv itself
+	it("always asks for json", () => {
 		const p = paramsOf(maturityUrl("https://host", { ...complete, format: "csv", mode: "features" }));
-		expect(p.get("format")).toBe("csv");
+		expect(p.get("format")).toBe("json");
 	});
 });
 
@@ -148,7 +149,7 @@ describe("the requirements url", () => {
 	//	of the two then and is gone now, so this asks about what stands there
 	//	today - the point is the keys after the truncation, not their names.
 	it("carries the keys after stream, which the csv download once dropped", () => {
-		const p = paramsOf(requirementsUrl("https://host", { ...complete, format: "csv" }));
+		const p = paramsOf(requirementsUrl("https://host", complete));
 		expect(p.get("stream")).toBe("stream-1");
 		expect(p.get("priority")).toBe("high");
 	});
@@ -329,8 +330,7 @@ describe("the states url", () => {
 		expect(params.get("priority")).toBe("*");
 	});
 
-	//	json and not whatever the caller holds: this route answers no csv, and
-	//	the two callers used to pass format: "json" by hand at both ends
+	//	json and not whatever the caller holds: the reporter answers no csv
 	it("always asks for json", () => {
 		const params = paramsOf(statesUrl("https://host", { ...complete, format: "csv" }));
 		expect(params.get("format")).toBe("json");
@@ -409,9 +409,8 @@ describe("the artifacts url", () => {
 		expect(keys).toEqual(["format", "organization", "rproject", "lproject", "process"]);
 	});
 
-	it("asks for json, and for csv when the download does", () => {
-		expect(paramsOf(artifactsUrl("https://host", complete)).get("format")).toBe("json");
-		expect(paramsOf(artifactsUrl("https://host", { ...complete, format: "csv" })).get("format")).toBe("csv");
+	it("always asks for json", () => {
+		expect(paramsOf(artifactsUrl("https://host", { ...complete, format: "csv" })).get("format")).toBe("json");
 	});
 });
 
@@ -457,9 +456,8 @@ describe("the components url", () => {
 		}
 	});
 
-	it("asks for json, and for csv when the download does", () => {
-		expect(paramsOf(componentsUrl("https://host", complete)).get("format")).toBe("json");
-		expect(paramsOf(componentsUrl("https://host", { ...complete, format: "csv" })).get("format")).toBe("csv");
+	it("always asks for json", () => {
+		expect(paramsOf(componentsUrl("https://host", { ...complete, format: "csv" })).get("format")).toBe("json");
 	});
 });
 
@@ -560,14 +558,14 @@ describe("a scope name with an ampersand", () => {
 		expect([...q.keys()]).toEqual(["format", "organization", "rproject", "release", "lproject", "library"]);
 		expect(q.get("rproject")).toBe("process & tools");
 	});
-	it("is one value on the csv downloads", () => {
+	it("is one value on the projects, systems and baselines urls", () => {
 		for (const url of [
-			projectsUrl("https://host", { ...p, format: "csv" }),
-			systemsUrl("https://host", { ...p, format: "csv", process: "automotive" }),
-			baselinesUrl("https://host", { ...p, format: "csv" }),
+			projectsUrl("https://host", p),
+			systemsUrl("https://host", { ...p, process: "automotive" }),
+			baselinesUrl("https://host", p),
 		]) {
 			const q = paramsOf(url);
-			expect(q.get("format")).toBe("csv");
+			expect(q.get("format")).toBe("json");
 			expect([...q.keys()].every((key) => key.trim() === key)).toBe(true);
 			if (q.has("rproject")) {
 				expect(q.get("rproject")).toBe("process & tools");

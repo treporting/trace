@@ -6,7 +6,6 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/url"
-	"strings"
 	"testing"
 )
 
@@ -136,22 +135,6 @@ func Test_GetRequirements_StateSelection(t *testing.T) {
 				t.Errorf("GetRequirements(feature=%q) = status %d, want %d", tt.feature, status, http.StatusOK)
 			}
 		})
-	}
-}
-
-// get requirements as csv
-func Test_GetRequirements_Csv(t *testing.T) {
-
-	newSyntheticData(t)
-
-	query := "format=csv&level=r1&" + testFilterQuery
-
-	status, body := get(t, "/api/v1/maturity/requirements", GetRequirements, query)
-	if status != http.StatusOK {
-		t.Fatalf("GetRequirements(csv) = status %d, want %d", status, http.StatusOK)
-	}
-	if !strings.HasPrefix(body, "id;object_key;feature;row;method;") {
-		t.Errorf("body = %q, want it to start with %q", body, "id;object_key;feature;row;method;")
 	}
 }
 

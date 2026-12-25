@@ -38,8 +38,7 @@ func Test_Configuration_ParameterValidation(t *testing.T) {
 		{name: "GetFunctions", route: "/api/v1/configuration/functions", handler: GetFunctions},
 		{name: "GetFeatures", route: "/api/v1/configuration/features", handler: GetFeatures},
 		{name: "GetPriorities", route: "/api/v1/configuration/priorities", handler: GetPriorities},
-		//	GetSystems takes csv as well as json, and rejects the two cases
-		//	below the same way the others do. It was in neither this table nor
+		//	GetSystems rejects the two cases below the same way the others do. It was in neither this table nor
 		//	a test of its own until 2026-10-14: both it and the model function
 		//	behind it read 0.0% in the coverage html, while the route is
 		//	registered and the viewer has a tab on it.
@@ -207,13 +206,7 @@ func Test_GetArtefacts(t *testing.T) {
 	}
 }
 
-// the systems of one organization, in both formats it answers
-//
-//	csv as well as json, because they are two paths through the handler and
-//	the download button on that tab asks for the second. The csv is built
-//	here by hand - a header line and name;category;text per system - so it is
-//	the kind that goes wrong silently when a field is added to the struct and
-//	not to the line.
+// the systems of one organization
 func Test_GetSystems(t *testing.T) {
 
 	newSyntheticData(t)
@@ -237,33 +230,6 @@ func Test_GetSystems(t *testing.T) {
 			if system.Name == "" {
 				t.Error("a system came back without a name")
 			}
-		}
-	})
-
-	t.Run("csv is the header and a line per system", func(t *testing.T) {
-
-		status, body := get(t, "/api/v1/configuration/systems", GetSystems,
-			"format=csv&organization="+testOrganization)
-		if status != http.StatusOK {
-			t.Fatalf("GetSystems() = status %d, want %d", status, http.StatusOK)
-		}
-
-		lines := strings.Split(strings.TrimSpace(body), "\n")
-		if lines[0] != "name;category;text;levels;total" {
-			t.Errorf("the first line is %q, want the header", lines[0])
-		}
-		if len(lines) < 2 {
-			t.Fatal("the csv is a header and nothing else")
-		}
-		//	the same count the json answers, or one of the two is wrong
-		_, asJSON := get(t, "/api/v1/configuration/systems", GetSystems,
-			"format=json&organization="+testOrganization)
-		var systems []*localmodel.SystemState
-		if err := json.Unmarshal([]byte(asJSON), &systems); err != nil {
-			t.Fatalf("response is not a list of systems: %v", err)
-		}
-		if len(lines)-1 != len(systems) {
-			t.Errorf("csv has %d rows and json %d systems", len(lines)-1, len(systems))
 		}
 	})
 
@@ -430,56 +396,6 @@ func Test_GetFeatures(t *testing.T) {
 	assertSorted(t, "GetFeatures", features)
 }
 
-// get the lists as csv
-//
-//	the endpoints documented as json|csv answer one entry per line
-func Test_Configuration_Csv(t *testing.T) {
-
-	newSyntheticData(t)
-
-	tests := []struct {
-		name    string
-		route   string
-		handler fiber.Handler
-		want    string
-	}{
-		{
-			name: "GetFunctions", route: "/api/v1/configuration/functions", handler: GetFunctions,
-			//	EMPTY first, for the requirements written without a link
-			//	upwards: without the entry the gui cannot pick them at all,
-			//	which is the same reason the feature list carries it
-			want: "EMPTY\nfunction-1\nfunction-2",
-		},
-		{
-			name: "GetFeatures", route: "/api/v1/configuration/features", handler: GetFeatures,
-			//	EMPTY is the feature of the requirements that have none,
-			//	and the csv comes out sorted
-			want: "EMPTY\nfeature-1.1\nfeature-1.2\nfeature-1.3\nfeature-2.1\nfeature-2.2",
-		},
-		{
-			name: "GetPriorities", route: "/api/v1/configuration/priorities", handler: GetPriorities,
-			//	the ones the roots carry, in the order of the project - lowest
-			//	first since 2026-12-10, sorted before - and no EMPTY: an object
-			//	without a priority is kept whatever priority is asked for
-			want: "low\nmedium\nhigh",
-		},
-	}
-
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-
-			status, body := get(t, tt.route, tt.handler, "format=csv&"+testFilterQuery)
-
-			if status != http.StatusOK {
-				t.Fatalf("%s(csv) = status %d, want %d", tt.name, status, http.StatusOK)
-			}
-			if body != tt.want {
-				t.Errorf("%s(csv) = %q, want %q", tt.name, body, tt.want)
-			}
-		})
-	}
-}
-
 // source is not a key any more, and an unknown key changes nothing
 //
 //	The key was validated as file|edgedb|db on every route from the day the
@@ -529,9 +445,9 @@ func Test_Configuration_SourceIsNotAKey(t *testing.T) {
 
 // get the configuration
 //
-//	this endpoint is documented as json only, csv is rejected
+//	json only, csv is refused like any other format
 //
-// @implements TC_132@2.1.1
+// @implements TC_132@3.2.1
 func Test_GetConfiguration_CsvIsRejected(t *testing.T) {
 
 	newSyntheticData(t)
@@ -552,115 +468,48 @@ func Test_GetConfiguration_CsvIsRejected(t *testing.T) {
 	}
 }
 
-// the artefacts as csv, the columns of the table in their order
+// the projects of an organization as json, each rproject followed by its
+// subsystems
 //
-//	This test said the opposite until 2026-10-12 - "this endpoint is documented
-//	as json only, csv is rejected" - and it was wrong about the documentation:
-//	the swagger block of GetArtefacts has said format = json|csv since the day
-//	the route was written, and the handler took json alone. The test recorded
-//	the behaviour and named the wrong reason for it, so it read as a decision
-//	rather than as the gap it was. The same held for GetBaselines.
-//
-//	tools/swaggerkeys cannot see this: it asks whether every query key the
-//	handler reads is documented, not whether the values the description names
-//	are answered.
-func Test_GetArtefacts_AnswersCsv(t *testing.T) {
-
-	newSyntheticData(t)
-
-	status, body := get(t, "/api/v1/configuration/artefacts", GetArtefacts,
-		"format=csv&"+testFilterQuery)
-
-	if status != http.StatusOK {
-		t.Fatalf("GetArtefacts(csv) = status %d, want %d - %s", status, http.StatusOK, body)
-	}
-
-	//	the json's content, since 2026-12-09 - see csvHoldsTheJson
-	_, asJSON := get(t, "/api/v1/configuration/artefacts", GetArtefacts,
-		"format=json&"+testFilterQuery)
-	if strings.Count(body, "\n") < 1 {
-		t.Fatal("the csv is a header and nothing else")
-	}
-	csvHoldsTheJson(t, asJSON, body)
-}
-
-// and the baselines as csv, for the same reason
-func Test_GetBaselines_AnswersCsv(t *testing.T) {
-
-	newSyntheticData(t)
-
-	status, body := get(t, "/api/v1/configuration/baselines", GetBaselines,
-		"format=csv&organization="+testOrganization+"&rproject="+testRProject)
-
-	if status != http.StatusOK {
-		t.Fatalf("GetBaselines(csv) = status %d, want %d - %s", status, http.StatusOK, body)
-	}
-
-	//	the json's content, since 2026-12-09 - see csvHoldsTheJson
-	_, asJSON := get(t, "/api/v1/configuration/baselines", GetBaselines,
-		"format=json&organization="+testOrganization+"&rproject="+testRProject)
-	if strings.Count(body, "\n") < 1 {
-		t.Fatal("the csv is a header and nothing else")
-	}
-	csvHoldsTheJson(t, asJSON, body)
-}
-
-// and the projects, the tab added the same day
-//
-// @implements TC_130@1.2.1
-func Test_GetProjects_AnswersJsonAndCsv(t *testing.T) {
+// @implements TC_130@1.3.1
+func Test_GetProjects_AnswersJson(t *testing.T) {
 
 	newSyntheticData(t)
 
 	status, body := get(t, "/api/v1/configuration/projects", GetProjects,
-		"format=csv&organization="+testOrganization)
-
+		"format=json&organization="+testOrganization)
 	if status != http.StatusOK {
-		t.Fatalf("GetProjects(csv) = status %d, want %d - %s", status, http.StatusOK, body)
+		t.Fatalf("GetProjects(json) = status %d, want %d - %s", status, http.StatusOK, body)
 	}
-
-	lines := strings.Split(strings.TrimSpace(body), "\n")
-	wantHeader := "name;category;childOf;storedAt;baselines;artifacts"
-	if lines[0] != wantHeader {
-		t.Errorf("the header is %q, want %q", lines[0], wantHeader)
+	var projects []map[string]any
+	if err := json.Unmarshal([]byte(body), &projects); err != nil {
+		t.Fatalf("the answer is no json list: %v", err)
 	}
 
 	//	an rproject has no childOf and a subsystem has one - the relation
 	//	this tab was added for, which was in the name until 2026-10-11 and in
 	//	no field until 2026-10-12
 	rproject, lproject := 0, 0
-	for _, line := range lines[1:] {
-		field := strings.Split(line, ";")
-		if len(field) < 3 {
-			t.Fatalf("a row with %d columns: %q", len(field), line)
-		}
-		switch field[1] {
+	for _, project := range projects {
+		childOf, _ := project["childOf"].(string)
+		switch project["category"] {
 		case "rproject":
 			rproject++
-			if field[2] != "" {
-				t.Errorf("the rproject %s is childOf %q", field[0], field[2])
+			if childOf != "" {
+				t.Errorf("the rproject %v is childOf %q", project["name"], childOf)
 			}
 		case "lproject":
 			lproject++
-			if field[2] == "" {
-				t.Errorf("the subsystem %s is childOf nothing", field[0])
+			if childOf == "" {
+				t.Errorf("the subsystem %v is childOf nothing", project["name"])
 			}
 		default:
-			t.Errorf("%s is category %q, want rproject or lproject", field[0], field[1])
+			t.Errorf("%v is category %v, want rproject or lproject", project["name"], project["category"])
 		}
 	}
 	if rproject == 0 || lproject == 0 {
 		t.Fatalf("%d rprojects and %d subsystems; both are needed here",
 			rproject, lproject)
-	}
-
-	status, body = get(t, "/api/v1/configuration/projects", GetProjects,
-		"format=json&organization="+testOrganization)
-	if status != http.StatusOK {
-		t.Fatalf("GetProjects(json) = status %d, want %d - %s", status, http.StatusOK, body)
-	}
-	if !strings.Contains(body, `"childOf"`) {
-		t.Errorf("the json answers no childOf: %s", body[:min(200, len(body))])
 	}
 }
 

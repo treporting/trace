@@ -6,7 +6,6 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/url"
-	"strings"
 	"testing"
 
 	model "github.com/treporting/trace/storage"
@@ -154,24 +153,6 @@ func Test_GetMaturity_StateSelection(t *testing.T) {
 	}
 }
 
-// get maturity as csv
-func Test_GetMaturity_Csv(t *testing.T) {
-
-	newSyntheticData(t)
-
-	query := "format=csv&level=r1&" + testFilterQuery
-
-	status, body := get(t, "/api/v1/maturity/features", GetMaturity, query)
-	if status != http.StatusOK {
-		t.Fatalf("GetMaturity(csv) = status %d, want %d", status, http.StatusOK)
-	}
-
-	lines := strings.Split(body, "\n")
-	if !strings.HasPrefix(lines[0], "id;object_key;feature;row;method;") {
-		t.Errorf("first line = %q, want it to start with %q", lines[0], "id;object_key;feature;row;method;")
-	}
-}
-
 // get maturity
 //
 //	a release that cannot be cloned is logged, the answer stays valid
@@ -184,53 +165,6 @@ func Test_GetMaturity_CloneError(t *testing.T) {
 	status, _ := get(t, "/api/v1/maturity/features", GetMaturity, query)
 	if status != http.StatusOK {
 		t.Fatalf("GetMaturity() = status %d, want %d", status, http.StatusOK)
-	}
-}
-
-// the csv of a trace table: id, mode and method, a column per entry of the
-// header by its name, and the summary last
-//
-//	maturityAsCsv until 2026-12-09, which wrote the table from a csv form of
-//	its own, headed the first column "feature" and left the summary out.
-func Test_tableCsv(t *testing.T) {
-
-	columns := []model.EdgedbHeader{{Key: "r1", Name: "SYS.1"}, {Key: "r2", Name: "SYS.2"}}
-
-	tests := []struct {
-		name  string
-		table model.ReactTraceTable
-		want  string
-	}{
-		{
-			name: "an empty table is the heading only",
-			want: "id;object_key;feature;row;method",
-		},
-		{
-			name: "rows by the key of each column, the summary last",
-			table: model.ReactTraceTable{
-				Header: []string{"SYS.1", "SYS.2"},
-				Rows: []model.ReactTraceRow{
-					{ID: 1, ObjectKey: "R1F1:1", Method: "test,inspection",
-						Cells: map[string]string{"r1": "approved=1", "r2": "draft=1, review=2"}},
-				},
-				Summary: &model.ReactTraceRow{Row: 1, Cells: map[string]string{"r1": "approved=1"}},
-			},
-			want: "id;object_key;feature;row;method;SYS.1;SYS.2\n" +
-				"1;R1F1:1;;;test,inspection;approved=1;draft=1, review=2\n" +
-				";;;1;;approved=1;",
-		},
-	}
-
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			got, err := tableCsv(tt.table, columns)
-			if err != nil {
-				t.Fatal(err)
-			}
-			if got != tt.want {
-				t.Errorf("tableCsv() = %q, want %q", got, tt.want)
-			}
-		})
 	}
 }
 

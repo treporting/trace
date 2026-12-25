@@ -75,12 +75,6 @@ func Test_GetComplianceAnswersEachClause(t *testing.T) {
 		t.Logf("%s: %+v", tt.process, rows[0])
 	}
 
-	//	the csv, with its header
-	status, body := get(t, "/api/v1/maturity/compliance", GetCompliance, "format=csv&"+testFilterQuery)
-	if status != http.StatusOK || !strings.HasPrefix(body, "standard;spec;clause;text;levels") {
-		t.Errorf("csv: status %d, begins %.40q", status, body)
-	}
-
 	//	a key it cannot answer without
 	if status, _ := get(t, "/api/v1/maturity/compliance", GetCompliance,
 		"format=json&organization="+testOrganization); status != http.StatusUnprocessableEntity {

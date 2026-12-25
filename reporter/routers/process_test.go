@@ -5,7 +5,6 @@ package routers
 import (
 	"encoding/json"
 	"net/http"
-	"strings"
 	"testing"
 
 	"github.com/gofiber/fiber/v2"
@@ -54,12 +53,6 @@ func Test_GetComponentStates_CountsTheKindAsked(t *testing.T) {
 				t.Fatalf("%s: a row counted %q, want %q", tt.kind, row.Counted, tt.counted)
 			}
 		}
-	}
-
-	//	the csv, with its header
-	status, body := get(t, "/api/v1/maturity/components", GetComponentStates, "format=csv&"+base+"&kind=R")
-	if status != http.StatusOK || !strings.HasPrefix(body, "name;") {
-		t.Errorf("csv: status %d, begins %.40q", status, body)
 	}
 
 	//	what is no kind, a column key among them

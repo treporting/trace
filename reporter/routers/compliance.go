@@ -13,7 +13,7 @@ import (
 // parameters:
 //   - name: format
 //     in: query
-//     description: format = json|csv
+//     description: format = json
 //     type: string
 //     required: true
 //   - name: organization
@@ -75,7 +75,7 @@ import (
 func GetCompliance(c *fiber.Ctx) (err error) {
 
 	format := c.Query("format")
-	if format != "json" && format != "csv" {
+	if format != "json" {
 		return c.Status(422).SendString("unknown on parameter=format")
 	}
 	if key := missingQuery(c, "organization", "rproject", "release", "lproject", "library"); key != "" {
@@ -99,9 +99,6 @@ func GetCompliance(c *fiber.Ctx) (err error) {
 		return sourceGone(c, "GetCompliance", err)
 	}
 
-	if format == "csv" {
-		return answerCsv(c, rows)
-	}
 	return c.JSON(rows)
 }
 
@@ -111,7 +108,7 @@ func GetCompliance(c *fiber.Ctx) (err error) {
 // parameters:
 //   - name: format
 //     in: query
-//     description: format = json|csv
+//     description: format = json
 //     type: string
 //     required: true
 //   - name: organization
@@ -166,7 +163,7 @@ func GetCompliance(c *fiber.Ctx) (err error) {
 func GetComplianceStates(c *fiber.Ctx) (err error) {
 
 	format := c.Query("format")
-	if format != "json" && format != "csv" {
+	if format != "json" {
 		return c.Status(422).SendString("unknown on parameter=format")
 	}
 	if key := missingQuery(c, "organization", "rproject", "lproject", "library"); key != "" {
@@ -187,9 +184,6 @@ func GetComplianceStates(c *fiber.Ctx) (err error) {
 	states, err := localmodel.GetComplianceStates(filterTrace)
 	if err != nil {
 		return sourceGone(c, "GetComplianceStates", err)
-	}
-	if format == "csv" {
-		return answerCsv(c, states)
 	}
 	return c.JSON(states)
 }

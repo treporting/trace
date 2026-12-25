@@ -12,7 +12,6 @@ import (
 //
 // The model of /requirements/features since 2026-10-18, built in its handler
 // until then. The feature at the root, below it requirements of that feature.
-// Its csv is the json's since 2026-12-09 - see answerCsv in routers.
 func Test_GetFeatureTreeIsTheFeaturesTrace(t *testing.T) {
 
 	readOnlyData(t, "small")

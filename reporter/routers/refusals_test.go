@@ -55,25 +55,28 @@ var refusingRoutes = []struct {
 //
 //	"xml" and not the empty string: a missing format is the same branch and
 //	is already asked of the configuration routes, and a value that is simply
-//	not one of the two says more - it is the shape a typo takes.
+//	not json says more - it is the shape a typo takes. And "csv", which the
+//	routes answered until 2026-12-25.
 //
-// @implements TC_120@3.1.1, TC_132@2.1.1
+// @implements TC_120@3.1.1, TC_132@3.2.1
 func Test_EveryRouteRefusesAnUnknownFormat(t *testing.T) {
 
 	newSyntheticData(t)
 
 	for _, r := range refusingRoutes {
-		t.Run(r.name, func(t *testing.T) {
+		for _, format := range []string{"xml", "csv"} {
+			t.Run(r.name+"/"+format, func(t *testing.T) {
 
-			status, body := get(t, r.route, r.handler, "format=xml")
-			if status != http.StatusUnprocessableEntity {
-				t.Fatalf("%s(format=xml) = status %d, want %d", r.name, status,
-					http.StatusUnprocessableEntity)
-			}
-			if body != "unknown on parameter=format" {
-				t.Errorf("%s(format=xml) = %q, want the format to be named", r.name, body)
-			}
-		})
+				status, body := get(t, r.route, r.handler, "format="+format)
+				if status != http.StatusUnprocessableEntity {
+					t.Fatalf("%s(format=%s) = status %d, want %d", r.name, format, status,
+						http.StatusUnprocessableEntity)
+				}
+				if body != "unknown on parameter=format" {
+					t.Errorf("%s(format=%s) = %q, want the format to be named", r.name, format, body)
+				}
+			})
+		}
 	}
 }
 

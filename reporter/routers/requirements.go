@@ -16,7 +16,7 @@ import (
 // parameters:
 //   - name: format
 //     in: query
-//     description: format = json|csv
+//     description: format = json
 //     type: string
 //     required: true
 //   - name: organization
@@ -136,7 +136,7 @@ func GetRequirements(c *fiber.Ctx) (err error) {
 	//
 	// parameter from url
 	format := c.Query("format")
-	if format != "json" && format != "csv" {
+	if format != "json" {
 		return c.Status(422).SendString("unknown on parameter=format")
 	}
 
@@ -272,8 +272,8 @@ func GetRequirements(c *fiber.Ctx) (err error) {
 	}
 	level := filterTrace.Level
 
-	//	the columns, which the csv and the excel writers head with their names
-	//	and fill by their keys
+	//	the columns, which the table is headed with by their names and filled
+	//	by their keys
 	outputTable.Header = headerColumns
 
 	//	the names of the status attributes to read, in priority order
@@ -307,7 +307,7 @@ func GetRequirements(c *fiber.Ctx) (err error) {
 		filterTrace.Level = ""
 		model.ProcessHazards(false, &outputTable, hazards, entry, below, above == "true", filterTrace)
 
-		return answerLevel(c, format, level, model.WriteMaturityToObjectJson(&outputTable, headerColumns, shape), headerColumns)
+		return answerLevel(c, level, model.WriteMaturityToObjectJson(&outputTable, headerColumns, shape))
 	}
 
 	// prepare new root
@@ -329,7 +329,7 @@ func GetRequirements(c *fiber.Ctx) (err error) {
 		filterTrace.Level = ""
 		model.ProcessCode(false, &outputTable, codes, filterTrace)
 
-		return answerLevel(c, format, level, model.WriteMaturityToObjectJson(&outputTable, headerColumns, shape), headerColumns)
+		return answerLevel(c, level, model.WriteMaturityToObjectJson(&outputTable, headerColumns, shape))
 	}
 
 	var requirementsOnSelectedLevel model.EdgedbRequirement
@@ -401,18 +401,13 @@ func GetRequirements(c *fiber.Ctx) (err error) {
 
 	//
 	// return output
-	return answerLevel(c, format, level, model.WriteMaturityToObjectJson(&outputTable, headerColumns, shape), headerColumns)
+	return answerLevel(c, level, model.WriteMaturityToObjectJson(&outputTable, headerColumns, shape))
 }
 
-// answerLevel answers the table as answerTable does, and in json with the
-// level it stands at.
+// answerLevel answers the table with the level it stands at.
 //
-// @implements SR_119@1.1.1
-func answerLevel(c *fiber.Ctx, format, level string, table model.ReactTraceTable, columns []model.EdgedbHeader) error {
-
-	if format == "csv" {
-		return answerTable(c, format, table, columns)
-	}
+// @implements SR_69@3.2.1, SR_119@1.1.1
+func answerLevel(c *fiber.Ctx, level string, table model.ReactTraceTable) error {
 	return c.JSON(levelTable{Level: level, ReactTraceTable: table})
 }
 

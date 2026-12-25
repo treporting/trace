@@ -15,7 +15,7 @@ import (
 // parameters:
 //   - name: format
 //     in: query
-//     description: format = json|csv
+//     description: format = json
 //     type: string
 //     required: true
 //   - name: organization
@@ -107,7 +107,7 @@ func GetStates(c *fiber.Ctx) (err error) {
 	var filterTrace model.FilterTrace
 
 	format := c.Query("format")
-	if format != "json" && format != "csv" {
+	if format != "json" {
 		return c.Status(422).SendString("unknown on parameter=format")
 	}
 
@@ -178,9 +178,6 @@ func GetStates(c *fiber.Ctx) (err error) {
 		return sourceGone(c, "GetStates", err)
 	}
 
-	if format == "csv" {
-		return answerCsv(c, states)
-	}
 	return c.JSON(states)
 }
 
@@ -190,7 +187,7 @@ func GetStates(c *fiber.Ctx) (err error) {
 // parameters:
 //   - name: format
 //     in: query
-//     description: format = json|csv
+//     description: format = json
 //     type: string
 //     required: true
 //   - name: organization
@@ -256,7 +253,7 @@ func GetComponentStates(c *fiber.Ctx) (err error) {
 	var filterTrace model.FilterTrace
 
 	format := c.Query("format")
-	if format != "json" && format != "csv" {
+	if format != "json" {
 		return c.Status(422).SendString("unknown on parameter=format")
 	}
 
@@ -319,10 +316,6 @@ func GetComponentStates(c *fiber.Ctx) (err error) {
 		e.Counted = column.Name
 	}
 
-	if format == "csv" {
-		return answerCsv(c, components)
-	}
-
 	return c.JSON(components)
 }
 
@@ -363,7 +356,7 @@ func componentColumn(head model.Head, kind string) (model.EdgedbHeader, bool) {
 // parameters:
 //   - name: format
 //     in: query
-//     description: format = json|csv
+//     description: format = json
 //     type: string
 //     required: true
 //   - name: organization
@@ -468,7 +461,7 @@ func GetMaturity(c *fiber.Ctx) (err error) {
 	//
 	// parameter from url
 	format := c.Query("format")
-	if format != "json" && format != "csv" {
+	if format != "json" {
 		return c.Status(422).SendString("unknown on parameter=format")
 	}
 
@@ -524,8 +517,8 @@ func GetMaturity(c *fiber.Ctx) (err error) {
 	// get data from model
 	// @todo: move to model
 
-	//	the columns, which the csv and the excel writers head with their names
-	//	and fill by their keys
+	//	the columns, which the table is headed with by their names and filled
+	//	by their keys
 	outputTable.Header = headerColumns
 
 	//	the names of the status attributes to read, in priority order
@@ -575,5 +568,5 @@ func GetMaturity(c *fiber.Ctx) (err error) {
 	table := model.WriteMaturityToObjectJson(&outputTable, headerColumns, shape)
 	table.LiftFirstRowIntoSummary()
 
-	return answerTable(c, format, table, headerColumns)
+	return c.JSON(table)
 }

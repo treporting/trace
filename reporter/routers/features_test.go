@@ -6,7 +6,6 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/url"
-	"strings"
 	"testing"
 
 	model "github.com/treporting/trace/storage"
@@ -138,43 +137,6 @@ func Test_GetRequirementsForFeature(t *testing.T) {
 	}
 }
 
-// get requirements for a feature as csv
-func Test_GetRequirementsForFeature_Csv(t *testing.T) {
-
-	newSyntheticData(t)
-
-	tests := []struct {
-		name      string
-		direction string
-		wantLines int
-	}{
-		{name: "direction down writes the tree", direction: "down", wantLines: 2},
-		{name: "another direction writes the header only", direction: "up", wantLines: 1},
-	}
-
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-
-			query := "format=csv&direction=" + tt.direction +
-				"&feature=feature-1.1&level=r1&" + testFilterQuery
-
-			status, body := get(t, "/api/v1/requirements/features", GetRequirementsForFeature, query)
-			if status != http.StatusOK {
-				t.Fatalf("GetRequirementsForFeature(csv) = status %d, want %d", status, http.StatusOK)
-			}
-
-			//	the tree's json, a row per object, since 2026-12-09
-			_, asJSON := get(t, "/api/v1/requirements/features", GetRequirementsForFeature,
-				strings.Replace(query, "format=csv", "format=json", 1))
-			csvHoldsTheJson(t, asJSON, body)
-			lines := strings.Split(body, "\n")
-			if len(lines) < tt.wantLines {
-				t.Errorf("got %d lines, want at least %d", len(lines), tt.wantLines)
-			}
-		})
-	}
-}
-
 // get requirements for a feature
 //
 //	a release that cannot be cloned is logged, the answer stays valid
@@ -258,17 +220,11 @@ func Test_TheTreeAndTheTableAgreeOnEmptiness(t *testing.T) {
 	}
 }
 
-// direction is not a key any more, and the csv carries rows whatever is sent
+// direction is not a key any more
 //
 //	It was a required key of this route that the json path never read: down, up
-//	and a misspelling all answered the same downward tree. The only live branch
-//	on it was in the csv path, where "up" answered the header line and nothing
-//	else with status 200 - an empty answer that looks like an answer.
-//
-//	Two halves, because the two paths failed differently. The json half holds
-//	that nothing changed for it: it answered downwards and still does. The csv
-//	half holds what did change: "up" used to be 54 bytes of header and is the
-//	table now.
+//	and a misspelling all answered the same downward tree. It answered
+//	downwards and still does.
 //
 //	The handler alone: through the router the key is refused before it is
 //	reached, since 2026-12-09 - see RefuseAnUnknownKey.
@@ -303,30 +259,4 @@ func Test_GetRequirementsForFeature_DirectionIsNotAKey(t *testing.T) {
 		}
 	})
 
-	t.Run("csv carries rows and not only its header", func(t *testing.T) {
-
-		status, want := get(t, "/api/v1/requirements/features", GetRequirementsForFeature,
-			"format=csv&"+query)
-		if status != http.StatusOK {
-			t.Fatalf("GetRequirementsForFeature(csv) = status %d, want %d", status, http.StatusOK)
-		}
-
-		//	more than the header, which is the whole point of the change
-		rows := strings.Count(want, "\n")
-		if rows < 2 {
-			t.Fatalf("the csv has %d line break(s), so it is the header alone: %q", rows, want)
-		}
-
-		for _, direction := range []string{"down", "up", "does-not-exist"} {
-			status, body := get(t, "/api/v1/requirements/features", GetRequirementsForFeature,
-				"format=csv&direction="+direction+"&"+query)
-			if status != http.StatusOK {
-				t.Fatalf("csv direction=%s = status %d, want %d", direction, status, http.StatusOK)
-			}
-			if body != want {
-				t.Errorf("csv direction=%s answers %d bytes, want the same %d",
-					direction, len(body), len(want))
-			}
-		}
-	})
 }
