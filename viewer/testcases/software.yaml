@@ -1449,12 +1449,12 @@ testcases:
   verification_method:
   - review
 - object_key: TC_150
-  object_version: '2.1.1'
+  object_version: '2.2.1'
   object_text: 'a chart handed out: the file is named after the view it shows'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_94@2.1.1
-  status: approved
+  - SR_94@3.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_151
