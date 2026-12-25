@@ -1250,11 +1250,11 @@ testcases:
   verification_method:
   - review
 - object_key: TC_130
-  object_version: '1.2.1'
+  object_version: '1.3.1'
   object_text: 'a table asked for as JSON: the answer is JSON'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_69@2.1.1
+  - SR_69@3.2.1
   status: approved
   verification_method:
   - review
@@ -1265,16 +1265,16 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_69@2.1.1
-  status: approved
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_132
-  object_version: '2.1.1'
-  object_text: 'negative case: a table asked for in a format other than JSON and CSV: the reporter
-    refuses it with the reason'
+  object_version: '3.2.1'
+  object_text: 'negative case: a table asked for in a format other than JSON, CSV among them: the
+    reporter refuses it with the reason'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_69@2.1.1
+  - SR_69@3.2.1
   status: approved
   verification_method:
   - review
