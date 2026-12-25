@@ -238,7 +238,7 @@ var shapeOfType = map[string]string{
 	"Project": shapeProject, "System": shapeSystem, "Baseline": shapeBaseline, "Component": shapeComponent,
 	"Artifact": shapeArtifact, "Requirement": shapeRequirement, "Testcase": shapeTestcase,
 	"Testprocedure": shapeTestprocedure, "Testresult": shapeTestresult, "Hazard": shapeHazard, "Code": shapeCode,
-	"Header": shapeHeader,
+	"Normative": shapeNormative, "Header": shapeHeader,
 }
 
 // Find reads the objects of a kind the narrowing takes into all, a pointer

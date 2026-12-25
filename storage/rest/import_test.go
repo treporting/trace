@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"gorm.io/driver/sqlite"
+	"gorm.io/gorm"
 
 	storage "github.com/treporting/trace/storage"
 	"github.com/treporting/trace/storage/rest"
@@ -116,6 +117,77 @@ func Test_ObjectCode_LinkedToItsSourceCode(t *testing.T) {
 	}
 }
 
+// A clause of a norm linked to the requirement that addresses it, and a
+// component to the requirement allocated to it, in the storage of each mode:
+// the file holds both links, the same in every mode.
+//
+//	Read off the tables of the links: no read of the store follows a link
+//	from a component to a requirement, and none of a clause without the scope
+//	of a release.
+//
+// @verifies SR_19@1.1.2
+func Test_ClauseAndComponent_LinkedToTheirRequirement(t *testing.T) {
+
+	direct := filepath.Join(t.TempDir(), "direct.db")
+	behind := filepath.Join(t.TempDir(), "behind.db")
+	stores := map[string]string{"sqlite": direct, "reporter": behind}
+	for mode, file := range stores {
+		t.Run(mode, func(t *testing.T) {
+			held, err := sqlstore.Open(sqlite.Open(file), false)
+			if err != nil {
+				t.Fatal(err)
+			}
+			t.Cleanup(func() { _ = held.Close() })
+			var store storage.Import = held
+			if mode == "reporter" {
+				store = reporterOn(t, held)
+			}
+			requirement := &storage.EdgedbRequirement{Organization: "o", Project: "lp", Release: "R1",
+				Level: "r5", ModuleID: "sr.yaml", ObjectID: 1, ObjectKey: "SR_1", Version: "1.1.1"}
+			clause := &storage.EdgedbNormative{Organization: "o", Project: "lp", Release: "R1",
+				Level: "n1", ModuleID: "norm.yaml", ObjectID: 1, ObjectKey: "6.4.1", Version: "1.1.1"}
+			component := &storage.EdgedbComponent{Organization: "o", Project: "lp", Release: "R1", Name: "c"}
+			for _, err := range []error{
+				store.WriteRequirement(requirement),
+				store.WriteNormativeBatch([]*storage.EdgedbNormative{clause}),
+				store.WriteComponent(component),
+				store.InsertLinkNormativeRequirement(*clause, *requirement),
+				store.InsertLinkComponentRequirement(*component, *requirement),
+			} {
+				if err != nil {
+					t.Fatal(err)
+				}
+			}
+
+			for _, table := range []string{"normative_addressed_by", "component_assigned_from"} {
+				if rows := rowsOf(t, file, table); rows != 1 {
+					t.Errorf("%s holds %d links, want 1", table, rows)
+				}
+			}
+		})
+	}
+}
+
+// the number of rows of a table of the sqlite file
+func rowsOf(t *testing.T, file, table string) int64 {
+	t.Helper()
+
+	db, err := gorm.Open(sqlite.Open(file), &gorm.Config{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	raw, err := db.DB()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = raw.Close() }()
+	var rows int64
+	if err := db.Table(table).Count(&rows).Error; err != nil {
+		t.Fatal(err)
+	}
+	return rows
+}
+
 // One object of each kind written, and each kind deleted, in the storage of
 // each mode: each delete answers that it removed one, and nothing of the kind
 // is found after it, the same in every mode.
@@ -142,6 +214,8 @@ func Test_Delete_EachKindLeavesNothingOfIt(t *testing.T) {
 				ModuleID: "t.yaml", ObjectID: 1, ObjectKey: "TC_1", Version: "1.1.1"}))
 			write(store.WriteTestresult(&storage.EdgedbTestresult{Organization: "o", Project: "lp", Level: "r5tr",
 				ModuleID: "t.xml", ObjectID: 1, ObjectKey: "t.xml@1", Version: "1.1.1"}))
+			write(store.WriteNormativeBatch([]*storage.EdgedbNormative{{Organization: "o", Project: "lp",
+				Level: "n1", ModuleID: "norm.yaml", ObjectID: 1, ObjectKey: "6.4.1", Version: "1.1.1"}}))
 			head, err := storage.ColumnsOfHeader([]storage.NamedColumn{{Key: "r5", Name: "SR"}})
 			write(err)
 			write(store.WriteHeader("o", "lp", head))
@@ -159,6 +233,7 @@ func Test_Delete_EachKindLeavesNothingOfIt(t *testing.T) {
 				{"testcases", func() (int, error) { return store.DeleteTestcase("") }, &[]storage.EdgedbTest{}},
 				{"testresults", func() (int, error) { return store.DeleteTestresult("") },
 					&[]storage.EdgedbTestresult{}},
+				{"normatives", store.DeleteNormative, &[]storage.EdgedbNormative{}},
 				{"head", store.DeleteHeader, &[]storage.EdgedbHeader{}},
 			} {
 				removed, err := each.delete()
@@ -196,6 +271,8 @@ func lengthOf(found any) int {
 	case *[]storage.EdgedbTest:
 		return len(*all)
 	case *[]storage.EdgedbTestresult:
+		return len(*all)
+	case *[]storage.EdgedbNormative:
 		return len(*all)
 	case *[]storage.EdgedbHeader:
 		return len(*all)

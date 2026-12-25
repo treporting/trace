@@ -52,6 +52,7 @@ var ImportKinds = []ImportKind{
 	{"testprocedures", "Testprocedure", reflect.TypeOf(EdgedbTest{})},
 	{"testresults", "Testresult", reflect.TypeOf(EdgedbTestresult{})},
 	{"hazards", "Hazard", reflect.TypeOf(EdgedbHazard{})},
+	{"normatives", "Normative", reflect.TypeOf(EdgedbNormative{})},
 	{"code", "Code", reflect.TypeOf(EdgedbCode{})},
 	{"head", "Header", reflect.TypeOf(EdgedbHeader{})},
 }

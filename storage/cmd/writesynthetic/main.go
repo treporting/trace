@@ -1,9 +1,10 @@
 // Command writesynthetic writes a data set generated in the size named into a
-// store, for a reporter-trace to answer from it.
+// store, for a reporter-trace to answer from it, or hands it to a running
+// reporter-trace.
 //
 // usage: writesynthetic -format <size> [-configuration <file>]
 //
-//	(-sqlite <file> | -fo <options file> -branch <branch>)
+//	(-sqlite <file> | -fo <options file> -branch <branch> | -rest <url>)
 //
 //	-format         the size, a preset of the configuration, e.g. tiny, small,
 //	                medium, large
@@ -13,8 +14,10 @@
 //	-fo             the options file of the gel instance to write
 //	-branch         the branch of that instance to write, instead of the one
 //	                the options file names
+//	-rest           the address of a running reporter-trace to hand it to,
+//	                e.g. http://localhost:8086, which keeps it in its storage
 //
-// One store per run. It has to be empty: a file or a branch that holds data
+// One store per run. A file or a branch has to be empty: one that holds data
 // already is refused and left as it was. The reporter reads it with the same
 // options, e.g.
 //
@@ -23,6 +26,12 @@
 //
 //	go run ./storage/cmd/writesynthetic -format small -fo gel.json -branch small
 //	go run ./reporter/cmd/reporter-trace -fo gel.json -branch small
+//
+// A running reporter keeps what it is handed in the storage it was started
+// with, a sqlite file or a gel branch:
+//
+//	go run ./reporter/cmd/reporter-trace -sqlite small.db
+//	go run ./storage/cmd/writesynthetic -format small -rest http://localhost:8086
 package main
 
 import (
@@ -54,6 +63,7 @@ type options struct {
 	sqliteFile    string
 	gelOptions    string
 	gelBranch     string
+	reporter      string
 }
 
 // parse reads the command line; a size the configuration has no preset of is
@@ -68,6 +78,7 @@ func parse(args []string, out io.Writer) (options, error) {
 	flags.StringVar(&o.sqliteFile, "sqlite", "", "the sqlite file to write, created where it does not exist")
 	flags.StringVar(&o.gelOptions, "fo", "", "the options file of the gel instance to write")
 	flags.StringVar(&o.gelBranch, "branch", "", "the branch of that instance to write, instead of the one the options file names")
+	flags.StringVar(&o.reporter, "rest", "", "the address of a running reporter-trace to hand it to, e.g. http://localhost:8086")
 	if err := flags.Parse(args); err != nil {
 		return o, err
 	}
@@ -77,11 +88,17 @@ func parse(args []string, out io.Writer) (options, error) {
 	if o.format == "" {
 		return o, errors.New("-format names no size, e.g. -format small")
 	}
+	given := 0
+	for _, store := range []string{o.sqliteFile, o.gelOptions, o.reporter} {
+		if store != "" {
+			given++
+		}
+	}
 	switch {
-	case o.sqliteFile != "" && o.gelOptions != "":
-		return o, errors.New("-sqlite writes a sqlite file and -fo a gel branch: give one")
-	case o.sqliteFile == "" && o.gelOptions == "":
-		return o, errors.New("no store to write: -sqlite <file> or -fo <options file>")
+	case given > 1:
+		return o, errors.New("-sqlite writes a sqlite file, -fo a gel branch and -rest a running reporter: give one")
+	case given == 0:
+		return o, errors.New("no store to write: -sqlite <file>, -fo <options file> or -rest <url>")
 	case o.gelBranch != "" && o.gelOptions == "":
 		return o, errors.New("-branch names a branch of the instance -fo names, and -fo is not given")
 	}
@@ -101,6 +118,9 @@ func run(args []string, out io.Writer) error {
 	}
 	if o.sqliteFile != "" {
 		return writeSqlite(o.sqliteFile, data, out)
+	}
+	if o.reporter != "" {
+		return writeRest(o.reporter, data, out)
 	}
 	gel := storage.New(false)
 	if err := gel.InitDatabases(o.gelOptions, o.gelBranch); err != nil {

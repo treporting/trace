@@ -45,7 +45,8 @@ func Test_Import_ThroughTheRoutesAsIntoTheStorage(t *testing.T) {
 	}
 	if len(written) < 19 || !slices.Contains(written, "find testprocedures [check_test.go@TestCheck]") ||
 		!slices.Contains(written, "find testcases [TC_1]") ||
-		!slices.Contains(written, "find hazards [HAZ_1 MEAS_1]") || !slices.Contains(written, "code digests map[check.go@Check:d2]") ||
+		!slices.Contains(written, "find hazards [HAZ_1 MEAS_1]") || !slices.Contains(written, "find normatives [6.4.1]") ||
+		!slices.Contains(written, "find components [component-1]") || !slices.Contains(written, "code digests map[check.go@Check:d2]") ||
 		!slices.Contains(written, "test digests map[check_test.go@TestCheck:d3]") {
 		t.Errorf("next to nothing kept:\n%s", strings.Join(written, "\n"))
 	}
@@ -56,7 +57,7 @@ func Test_Import_ThroughTheRoutesAsIntoTheStorage(t *testing.T) {
 		t.Fatal(err)
 	}
 	if counts.Hazards != 2 || counts.Requirements != 2 || counts.Testcases != 1 || counts.Testprocedures != 1 || counts.Testresults != 1 ||
-		counts.Codes != 1 || counts.Artifacts != 1 {
+		counts.Codes != 1 || counts.Artifacts != 1 || counts.Normatives != 1 {
 		t.Errorf("counts %+v", counts)
 	}
 
@@ -79,6 +80,9 @@ func Test_Import_ThroughTheRoutesAsIntoTheStorage(t *testing.T) {
 	}
 	if n, err := reporter.DeleteCode(); err != nil || n != 1 {
 		t.Errorf("DeleteCode = %d, %v; want 1", n, err)
+	}
+	if n, err := reporter.DeleteNormative(); err != nil || n != 1 {
+		t.Errorf("DeleteNormative = %d, %v; want 1", n, err)
 	}
 }
 

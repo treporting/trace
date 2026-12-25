@@ -371,6 +371,15 @@ func (s *Store) WriteHazardBatch(hazards []*storage.EdgedbHazard) error {
 	return nil
 }
 
+func (s *Store) WriteNormativeBatch(clauses []*storage.EdgedbNormative) error {
+	for _, clause := range clauses {
+		if err := s.insert(tableNormative, reflect.ValueOf(clause)); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
 func (s *Store) WriteCodeBatch(pieces []*storage.EdgedbCode) error {
 	for _, piece := range pieces {
 		if err := s.insert(tableCode, reflect.ValueOf(piece)); err != nil {
@@ -427,6 +436,10 @@ func (s *Store) InsertLinkComponentComponent(component, unit storage.EdgedbCompo
 	return s.link(linkNamed(tableComponent, "parent_of"), component.ID, unit.ID)
 }
 
+func (s *Store) InsertLinkComponentRequirement(component storage.EdgedbComponent, requirement storage.EdgedbRequirement) error {
+	return s.link(linkNamed(tableComponent, "assigned_from"), component.ID, requirement.ID)
+}
+
 func (s *Store) InsertLinkArtifactBaseline(artifact storage.EdgedbArtifact, baseline storage.EdgedbBaseline) error {
 	return s.link(linkNamed(tableBaseline, "consist_of"), baseline.ID, artifact.ID)
 }
@@ -477,6 +490,10 @@ func (s *Store) InsertLinkHazardHazard(hazard, measure storage.EdgedbHazard) err
 
 func (s *Store) InsertLinkHazardRequirement(measure storage.EdgedbHazard, requirement storage.EdgedbRequirement) error {
 	return s.link(linkNamed(tableHazard, "controls"), measure.ID, requirement.ID)
+}
+
+func (s *Store) InsertLinkNormativeRequirement(clause storage.EdgedbNormative, requirement storage.EdgedbRequirement) error {
+	return s.link(linkNamed(tableNormative, "addressed_by"), clause.ID, requirement.ID)
 }
 
 // remove deletes the rows of a table a where takes, and every link from or to
@@ -562,6 +579,7 @@ func (s *Store) DeleteTestresult(level string) (int, error) {
 	return s.remove(tableTestresult, s.ofLevel(level))
 }
 
+func (s *Store) DeleteNormative() (int, error) { return s.remove(tableNormative, nil) }
 func (s *Store) DeleteCode() (int, error)      { return s.remove(tableCode, nil) }
 func (s *Store) DeleteComponent() (int, error) { return s.remove(tableComponent, nil) }
 func (s *Store) DeleteArtifact() (int, error)  { return s.remove(tableArtifact, nil) }
