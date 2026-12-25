@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { standsInView } from "../filters";
 import 'react-data-grid/lib/styles.css';
 import './TableMaturity.css';
@@ -198,6 +198,8 @@ function columnsOfHead(head, mode) {
 		key: 'mode', views: ['sys', 'swe', 'risk'], name: mode,
 		width: 300, resizable: true, sortable: false, filterable: false, frozen: true,
 		renderCell(props) { return (<SubjectFormatter row={props.row} />); },
+		//	in the file as on the screen: the key, and its title after it
+		csvCell(row) { return row.object_title ? row.mode + " " + row.object_title : row.mode; },
 	}]
 
 	//	the method of the row's own object, frozen beside its name
@@ -238,7 +240,7 @@ function columnsOfHead(head, mode) {
 	return columns
 }
 
-export default function TableMaturity ({ initialRows, summary, head, mode, showLevel, marked, height }) {
+export default function TableMaturity ({ initialRows, summary, head, mode, showLevel, marked, height, onShown }) {
 
 	const [filters, setFilters] = useState({});
 
@@ -312,6 +314,19 @@ export default function TableMaturity ({ initialRows, summary, head, mode, showL
 	//	data.
 	// @implements SR_90@1.1.1
 	const summaryRow = summary ? { id: 'summary', ...summary } : null
+
+	//	the columns and the rows on the screen, for the csv of this table
+	//
+	//	The view, the filter boxes and the names are applied here, so the file
+	//	is written from what this render draws and not asked of the reporter
+	//	again. The summary row is not one of the rows.
+	// @implements SR_46@3.1.1
+	useEffect(() => {
+		if (onShown) {
+			onShown({ columns, rows });
+			return () => onShown(null);
+		}
+	});
 
 	//	the filter boxes and the summary cell, one closure per column
 	//

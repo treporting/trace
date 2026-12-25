@@ -49,13 +49,13 @@ describe("app-trace.js", () => {
 		}
 	});
 
-	//	the requirements and the tests tab, table and csv: four calls, and
+	//	the tables of the requirements and the tests tab: two calls, and
 	//	each sends the switch of the levels above - the code tab asks through
-	//	codeQuery and sends none
+	//	codeQuery and sends none. The csv is written from the table drawn.
 	// @implements TC_9@1.1.1
 	it("hands requirementsUrl the switch of the levels above, wherever it lists the keys", () => {
 		const calls = callsOf("requirementsUrl");
-		expect(calls.length).toBe(4);
+		expect(calls.length).toBe(2);
 		for (const call of calls) {
 			expect(call).toMatch(/above: this\.aboveQuery\(\)/);
 		}
@@ -78,10 +78,10 @@ describe("app-trace.js", () => {
 		const plain = [...source.matchAll(/[^.\w]fetch\(/g)];
 		expect(plain.length).toBe(1);
 		expect(source).toMatch(/async ask\(url, init\) \{[^]*?response = await fetch\(url, init\);/);
-		expect(source.match(/this\.ask\(/g).length).toBeGreaterThan(20);
+		expect(source.match(/this\.ask\(/g).length).toBeGreaterThan(15);
 	});
 
-	//	the same four, and the code tab's query, send the switch of the keys
+	//	the same two, and the code tab's query, send the switch of the keys
 	// @implements TC_12@1.1.1
 	it("hands requirementsUrl the switch of the keys, the code tab too", () => {
 		for (const call of callsOf("requirementsUrl")) {
@@ -130,11 +130,12 @@ describe("app-trace.js", () => {
 		expect(source).toMatch(/<div style=\{\{ display: this\.refusedHere\(\) \? 'none' : undefined \}\}>\s*\{\s*\(this\.state\.selectedMode === "brand"\)/);
 	});
 
-	//	every csv it hands out is named by fileName, none by a name of its own
+	//	every csv it hands out is named by fileName, none by a name of its own:
+	//	one download writes the table of every tab
 	// @implements TC_156@2.1.1
 	it("names every csv it hands out by fileName", () => {
 		const names = [...source.matchAll(/a\.download = ([^;]*);/g)].map((m) => m[1]);
-		expect(names.length).toBe(10);
+		expect(names.length).toBe(1);
 		for (const name of names) {
 			expect(name).toMatch(/^fileName\(.*"csv"\)$/);
 		}

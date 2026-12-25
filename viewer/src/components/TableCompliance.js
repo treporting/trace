@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import ReactDataGrid from 'react-data-grid';
 
 //	the clauses of the norm, what addresses each, and how far it is shown
@@ -76,7 +76,7 @@ function byColumns(criteria) {
 	};
 }
 
-export default function TableCompliance({ initialRows, height }) {
+export default function TableCompliance({ initialRows, height, onShown }) {
 
 	const [sortColumns, setSortColumns] = useState([]);
 	const [filters, setFilters] = useState({});
@@ -97,6 +97,16 @@ export default function TableCompliance({ initialRows, height }) {
 		shown = shown.filter((row) => matchesFilters(row, filters));
 		return sortColumns.length === 0 ? shown : shown.toSorted(byColumns(sortColumns));
 	}, [initialRows, sortColumns, filters]);
+
+	//	the columns and the rows on the screen, for the csv of this table:
+	//	the names of the head, filtered and sorted as drawn - see csvOfTable
+	// @implements SR_46@3.1.1
+	useEffect(() => {
+		if (onShown) {
+			onShown({ columns, rows });
+			return () => onShown(null);
+		}
+	});
 
 	return (
 		<ReactDataGrid
