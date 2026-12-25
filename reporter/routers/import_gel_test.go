@@ -46,6 +46,7 @@ func Test_Import_GelAndSqliteKeepTheSame(t *testing.T) {
 		func() (int, error) { return storage.DeleteTestprocedure("") },
 		func() (int, error) { return storage.DeleteTestresult("") },
 		func() (int, error) { return storage.DeleteHazard("") },
+		storage.DeleteNormative, storage.DeleteComponent,
 		storage.DeleteCode, storage.DeleteArtifact, storage.DeleteBaseline, storage.DeleteSystem,
 		storage.DeleteProject, storage.DeleteHeader,
 	} {

@@ -41,6 +41,7 @@ type Import interface {
 	WriteTestcase(test *EdgedbTest) error
 	WriteTestresult(result *EdgedbTestresult) error
 	WriteHazardBatch(hazards []*EdgedbHazard) error
+	WriteNormativeBatch(clauses []*EdgedbNormative) error
 	WriteCodeBatch(pieces []*EdgedbCode) error
 	WriteHeader(organization, project string, columns []EdgedbHeader) error
 
@@ -49,6 +50,7 @@ type Import interface {
 	InsertLinkBaselineProject(baseline EdgedbBaseline, project EdgedbProject) error
 	InsertLinkBaselineBaseline(release, library EdgedbBaseline) error
 	InsertLinkComponentComponent(component, unit EdgedbComponent) error
+	InsertLinkComponentRequirement(component EdgedbComponent, requirement EdgedbRequirement) error
 	InsertLinkArtifactBaseline(artifact EdgedbArtifact, baseline EdgedbBaseline) error
 	InsertLinkArtifactSystem(artifact EdgedbArtifact, system EdgedbSystem) error
 	InsertLinkRequirement(parent, child EdgedbRequirement) error
@@ -59,12 +61,14 @@ type Import interface {
 	InsertLinkObjectCodeSourceCode(object, source EdgedbCode) error
 	InsertLinkHazardHazard(hazard, measure EdgedbHazard) error
 	InsertLinkHazardRequirement(measure EdgedbHazard, requirement EdgedbRequirement) error
+	InsertLinkNormativeRequirement(clause EdgedbNormative, requirement EdgedbRequirement) error
 
 	DeleteRequirement(level string) (int, error)
 	DeleteTestcase(level string) (int, error)
 	DeleteTestprocedure(level string) (int, error)
 	DeleteTestresult(level string) (int, error)
 	DeleteHazard(level string) (int, error)
+	DeleteNormative() (int, error)
 	DeleteCode() (int, error)
 	DeleteComponent() (int, error)
 	DeleteArtifact() (int, error)

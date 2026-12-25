@@ -83,9 +83,34 @@ func sameAnswers(t *testing.T, want, got storage.Source, inAnyOrder bool) {
 				compare("Roots "+at, func(s storage.Source) (any, error) { return s.Roots(scope) })
 				compare("Tree "+at, func(s storage.Source) (any, error) { return s.Tree(scope) })
 				compare("Hazards "+at, func(s storage.Source) (any, error) { return s.Hazards(scope) })
+				compare("Normatives "+at, func(s storage.Source) (any, error) { return addressed(s.Normatives(scope)) })
 			}
 		}
 	}
+}
+
+// addressedClause is a clause with the keys of the requirements addressing
+// it: the json of a clause leaves that link out
+//
+//	The key alone: gel reads no more of a requirement a clause names, and the
+//	key tells the requirements of a release apart.
+type addressedClause struct {
+	Clause      *storage.EdgedbNormative
+	AddressedBy []string
+}
+
+// addressed are the clauses, each with the requirements addressing it
+func addressed(clauses []*storage.EdgedbNormative, err error) (any, error) {
+
+	all := make([]addressedClause, 0, len(clauses))
+	for _, clause := range clauses {
+		keys := []string{}
+		for _, requirement := range clause.Requirements {
+			keys = append(keys, requirement.ObjectKey)
+		}
+		all = append(all, addressedClause{Clause: clause, AddressedBy: keys})
+	}
+	return all, err
 }
 
 // apart is the first byte at which two texts differ

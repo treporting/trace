@@ -363,11 +363,18 @@ func (s *Storage) InsertLinkHazardRequirement(measure EdgedbHazard, requirement 
 func (s *Storage) InsertLinkNormative(clause EdgedbNormative) error {
 
 	for _, requirement := range clause.Requirements {
-		if err := s.link("Normative.addressedBy", linkNormativeRequirement, clause.ID, requirement.ID); err != nil {
+		if err := s.InsertLinkNormativeRequirement(clause, *requirement); err != nil {
 			return err
 		}
 	}
 	return nil
+}
+
+// InsertLinkNormativeRequirement writes a clause to one requirement that
+// addresses it.
+func (s *Storage) InsertLinkNormativeRequirement(clause EdgedbNormative, requirement EdgedbRequirement) error {
+
+	return s.link("Normative.addressedBy", linkNormativeRequirement, clause.ID, requirement.ID)
 }
 func (s *Storage) WriteComponent(component *EdgedbComponent) (err error) {
 

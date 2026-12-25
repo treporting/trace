@@ -507,6 +507,63 @@ func FindImportHazards(c *fiber.Ctx) error {
 	return foundAll[model.EdgedbHazard](c, "hazards", narrowing)
 }
 
+// swagger:operation Get /import/normatives import findImportNormatives
+// Find the clauses of the norms the keys named narrow to, each with its id.
+// ---
+// parameters:
+//   - name: organization
+//     in: query
+//     description: the organization
+//     type: string
+//   - name: project
+//     in: query
+//     description: a project; several by repeating it
+//     type: string
+//   - name: release
+//     in: query
+//     description: the release
+//     type: string
+//   - name: library
+//     in: query
+//     description: the library; named but empty: the objects with no library
+//     type: string
+//   - name: key
+//     in: query
+//     description: the key of an object
+//     type: string
+//   - name: level
+//     in: query
+//     description: the level, by its key
+//     type: string
+//
+// responses:
+//
+//	'200':
+//	  description: the clauses found
+//	  schema:
+//	    type: array
+//	    items:
+//	      type: object
+//	'422':
+//	  description: a kind, a key or information it cannot take, with the reason
+//	  schema:
+//	    type: string
+//	'503':
+//	  description: the storage cannot be written, or the reporter keeps its data in memory or in a file
+//	  schema:
+//	    type: string
+//
+// @implements SR_112@1.1.1
+func FindImportNormatives(c *fiber.Ctx) error {
+	narrowing := model.Narrowing{Organization: c.Query("organization"), Release: c.Query("release"), Key: c.Query("key"), Level: c.Query("level")}
+	narrowing.Projects = projectsOf(c, c.Query("project"))
+	if c.Context().QueryArgs().Has("library") {
+		library := c.Query("library")
+		narrowing.Library = &library
+	}
+	return foundAll[model.EdgedbNormative](c, "normatives", narrowing)
+}
+
 // swagger:operation Get /import/code import findImportCode
 // Find the code the keys named narrow to, each with its id.
 // ---
@@ -955,6 +1012,41 @@ func WriteImportHazards(c *fiber.Ctx) error {
 	return written(c, "/import/hazards", model.Import.WriteHazardBatch)
 }
 
+// swagger:operation Put /import/normatives import writeImportNormatives
+// Write clauses of the norms, as an extractor writes them to the storage.
+// ---
+// parameters:
+//   - name: objects
+//     in: body
+//     description: the clauses, each with the attributes the storage keeps
+//     required: true
+//     schema:
+//     type: array
+//     items:
+//     type: object
+//
+// responses:
+//
+//	'200':
+//	  description: the clauses written, each with the id the storage gave it
+//	  schema:
+//	    type: array
+//	    items:
+//	      type: object
+//	'422':
+//	  description: a kind, a key or information it cannot take, with the reason
+//	  schema:
+//	    type: string
+//	'503':
+//	  description: the storage cannot be written, or the reporter keeps its data in memory or in a file
+//	  schema:
+//	    type: string
+//
+// @implements SR_112@1.1.1
+func WriteImportNormatives(c *fiber.Ctx) error {
+	return written(c, "/import/normatives", model.Import.WriteNormativeBatch)
+}
+
 // swagger:operation Put /import/code import writeImportCode
 // Write pieces of code, as an extractor writes them to the storage.
 // ---
@@ -1188,6 +1280,39 @@ func WriteImportLinksBaselineBaseline(c *fiber.Ctx) error {
 // @implements SR_112@1.1.1
 func WriteImportLinksComponentComponent(c *fiber.Ctx) error {
 	return linked(c, "component-component")
+}
+
+// swagger:operation Put /import/links/component-requirement import writeImportLinksComponentRequirement
+// Link each component to a requirement allocated to it, as an extractor links them in the storage.
+// ---
+// parameters:
+//   - name: objects
+//     in: body
+//     description: the pairs, each a component as from and a requirement as to, by their ids
+//     required: true
+//     schema:
+//     type: array
+//     items:
+//     type: object
+//
+// responses:
+//
+//	'200':
+//	  description: how many links were written
+//	  schema:
+//	    type: object
+//	'422':
+//	  description: a kind, a key or information it cannot take, with the reason
+//	  schema:
+//	    type: string
+//	'503':
+//	  description: the storage cannot be written, or the reporter keeps its data in memory or in a file
+//	  schema:
+//	    type: string
+//
+// @implements SR_112@1.1.1
+func WriteImportLinksComponentRequirement(c *fiber.Ctx) error {
+	return linked(c, "component-requirement")
 }
 
 // swagger:operation Put /import/links/artifact-baseline import writeImportLinksArtifactBaseline
@@ -1518,6 +1643,39 @@ func WriteImportLinksHazardHazard(c *fiber.Ctx) error {
 // @implements SR_112@1.1.1
 func WriteImportLinksHazardRequirement(c *fiber.Ctx) error {
 	return linked(c, "hazard-requirement")
+}
+
+// swagger:operation Put /import/links/normative-requirement import writeImportLinksNormativeRequirement
+// Link each clause to a requirement that addresses it, as an extractor links them in the storage.
+// ---
+// parameters:
+//   - name: objects
+//     in: body
+//     description: the pairs, each a clause as from and a requirement as to, by their ids
+//     required: true
+//     schema:
+//     type: array
+//     items:
+//     type: object
+//
+// responses:
+//
+//	'200':
+//	  description: how many links were written
+//	  schema:
+//	    type: object
+//	'422':
+//	  description: a kind, a key or information it cannot take, with the reason
+//	  schema:
+//	    type: string
+//	'503':
+//	  description: the storage cannot be written, or the reporter keeps its data in memory or in a file
+//	  schema:
+//	    type: string
+//
+// @implements SR_112@1.1.1
+func WriteImportLinksNormativeRequirement(c *fiber.Ctx) error {
+	return linked(c, "normative-requirement")
 }
 
 // swagger:operation Put /import/baselines/filters import writeImportBaselineFilters
@@ -1889,6 +2047,32 @@ func DeleteImportHazards(c *fiber.Ctx) error {
 func DeleteImportCode(c *fiber.Ctx) error {
 	return withStore(c, "/import/code", func(s model.Import) (any, error) {
 		return counted(s.DeleteCode())
+	})
+}
+
+// swagger:operation Delete /import/normatives import deleteImportNormatives
+// Delete the clauses of the norms.
+// ---
+//
+// responses:
+//
+//	'200':
+//	  description: how many were deleted
+//	  schema:
+//	    type: object
+//	'422':
+//	  description: a kind, a key or information it cannot take, with the reason
+//	  schema:
+//	    type: string
+//	'503':
+//	  description: the storage cannot be written, or the reporter keeps its data in memory or in a file
+//	  schema:
+//	    type: string
+//
+// @implements SR_112@1.1.1
+func DeleteImportNormatives(c *fiber.Ctx) error {
+	return withStore(c, "/import/normatives", func(s model.Import) (any, error) {
+		return counted(s.DeleteNormative())
 	})
 }
 

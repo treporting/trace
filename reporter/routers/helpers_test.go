@@ -39,7 +39,8 @@ func importOn(t *testing.T, store model.Import) string {
 // handed is a small import, handed by the calls an extractor makes: a
 // release of a project, a requirement of the project and one of a level
 // below it, a test case with its result and a test procedure, a hazard and
-// a measure that asks for the requirement, a piece of code, and the head.
+// a measure that asks for the requirement, a clause the requirement
+// addresses, a component it is allocated to, a piece of code, and the head.
 func handed(t *testing.T, to model.Import) {
 	t.Helper()
 
@@ -91,6 +92,14 @@ func handed(t *testing.T, to model.Import) {
 	must(to.WriteHazardBatch([]*model.EdgedbHazard{hazard, measure}))
 	must(to.InsertLinkHazardHazard(*hazard, *measure))
 	must(to.InsertLinkHazardRequirement(*measure, *child))
+
+	clause := &model.EdgedbNormative{Organization: "o", Project: "p", Release: "R1", ObjectKey: "6.4.1",
+		ModuleID: "norm.yaml", ObjectID: 1, Version: "1.1.1", Level: "n1"}
+	must(to.WriteNormativeBatch([]*model.EdgedbNormative{clause}))
+	must(to.InsertLinkNormativeRequirement(*clause, *child))
+	component := &model.EdgedbComponent{Organization: "o", Project: "p", Release: "R1", Name: "component-1"}
+	must(to.WriteComponent(component))
+	must(to.InsertLinkComponentRequirement(*component, *child))
 
 	code := &model.EdgedbCode{Organization: "o", Project: "p", Release: "R1", ModuleID: "check.go",
 		ObjectKey: "check.go@Check", Level: "sc1", Digest: "d2"}

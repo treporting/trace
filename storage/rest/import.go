@@ -127,12 +127,43 @@ func findOne[T any](r *Reporter, path string, query url.Values, take func(T)) (b
 
 func (r *Reporter) link(kind string, from, to geltypes.UUID) error {
 
-	body, err := json.Marshal([]storage.Link{{From: storage.End{ID: from}, To: storage.End{ID: to}}})
-	if err != nil {
-		return err
+	return r.Links(kind, []storage.Link{{From: storage.End{ID: from}, To: storage.End{ID: to}}})
+}
+
+// The objects and the links one request of a batch carries at most: the
+// reporter takes a body of 4 MB, and a generated object is well under 4 kB.
+const (
+	objectsPerRequest = 500
+	linksPerRequest   = 10000
+)
+
+// inBatches writes objects of one type in requests of objectsPerRequest
+// each, and sets the id each got.
+func inBatches[T any](r *Reporter, path string, objects []*T, id func(*T) *geltypes.UUID) error {
+
+	for start := 0; start < len(objects); start += objectsPerRequest {
+		end := min(start+objectsPerRequest, len(objects))
+		if err := write(r, path, nil, objects[start:end], id); err != nil {
+			return err
+		}
 	}
-	_, err = r.send(http.MethodPut, "/links/"+kind, nil, body)
-	return err
+	return nil
+}
+
+// Links writes links of one kind, as rest-api-trace.json names it, in
+// requests of linksPerRequest each.
+func (r *Reporter) Links(kind string, links []storage.Link) error {
+
+	for start := 0; start < len(links); start += linksPerRequest {
+		body, err := json.Marshal(links[start:min(start+linksPerRequest, len(links))])
+		if err != nil {
+			return err
+		}
+		if _, err := r.send(http.MethodPut, "/links/"+kind, nil, body); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 func (r *Reporter) remove(path, level string) (int, error) {
@@ -312,13 +343,61 @@ func (r *Reporter) WriteTestresult(result *storage.EdgedbTestresult) error {
 }
 
 func (r *Reporter) WriteHazardBatch(hazards []*storage.EdgedbHazard) error {
-	return write(r, "/hazards", nil, hazards,
+	return inBatches(r, "/hazards", hazards,
 		func(o *storage.EdgedbHazard) *geltypes.UUID { return &o.ID })
 }
 
+func (r *Reporter) WriteNormativeBatch(clauses []*storage.EdgedbNormative) error {
+	return inBatches(r, "/normatives", clauses,
+		func(o *storage.EdgedbNormative) *geltypes.UUID { return &o.ID })
+}
+
 func (r *Reporter) WriteCodeBatch(pieces []*storage.EdgedbCode) error {
-	return write(r, "/code", nil, pieces,
+	return inBatches(r, "/code", pieces,
 		func(o *storage.EdgedbCode) *geltypes.UUID { return &o.ID })
+}
+
+//	The batches gel's Storage writes as well, beside the one object of
+//	storage.Import: a data set of thousands of objects goes in hundreds of
+//	requests, and not one each.
+
+func (r *Reporter) WriteRequirementBatch(requirements []*storage.EdgedbRequirement) error {
+	return inBatches(r, "/requirements", requirements,
+		func(o *storage.EdgedbRequirement) *geltypes.UUID { return &o.ID })
+}
+
+// WriteTestcaseBatch writes test cases and test procedures, each to its
+// kind, as WriteTestcase does.
+func (r *Reporter) WriteTestcaseBatch(tests []*storage.EdgedbTest) error {
+
+	var cases, procedures []*storage.EdgedbTest
+	for _, test := range tests {
+		if storage.KindOfKey(test.Level) == storage.LevelTestprocedure {
+			procedures = append(procedures, test)
+		} else {
+			cases = append(cases, test)
+		}
+	}
+	id := func(o *storage.EdgedbTest) *geltypes.UUID { return &o.ID }
+	if err := inBatches(r, "/testcases", cases, id); err != nil {
+		return err
+	}
+	return inBatches(r, "/testprocedures", procedures, id)
+}
+
+func (r *Reporter) WriteTestresultBatch(results []*storage.EdgedbTestresult) error {
+	return inBatches(r, "/testresults", results,
+		func(o *storage.EdgedbTestresult) *geltypes.UUID { return &o.ID })
+}
+
+func (r *Reporter) WriteComponentBatch(components []*storage.EdgedbComponent) error {
+	return inBatches(r, "/components", components,
+		func(o *storage.EdgedbComponent) *geltypes.UUID { return &o.ID })
+}
+
+func (r *Reporter) WriteArtifactBatch(artifacts []*storage.EdgedbArtifact) error {
+	return inBatches(r, "/artifacts", artifacts,
+		func(o *storage.EdgedbArtifact) *geltypes.UUID { return &o.ID })
 }
 
 // WriteHeader writes the columns of a head, each naming its organization
@@ -356,6 +435,10 @@ func (r *Reporter) InsertLinkBaselineBaseline(release, library storage.EdgedbBas
 
 func (r *Reporter) InsertLinkComponentComponent(component, unit storage.EdgedbComponent) error {
 	return r.link("component-component", component.ID, unit.ID)
+}
+
+func (r *Reporter) InsertLinkComponentRequirement(component storage.EdgedbComponent, requirement storage.EdgedbRequirement) error {
+	return r.link("component-requirement", component.ID, requirement.ID)
 }
 
 func (r *Reporter) InsertLinkArtifactBaseline(artifact storage.EdgedbArtifact, baseline storage.EdgedbBaseline) error {
@@ -398,6 +481,10 @@ func (r *Reporter) InsertLinkHazardRequirement(measure storage.EdgedbHazard, req
 	return r.link("hazard-requirement", measure.ID, requirement.ID)
 }
 
+func (r *Reporter) InsertLinkNormativeRequirement(clause storage.EdgedbNormative, requirement storage.EdgedbRequirement) error {
+	return r.link("normative-requirement", clause.ID, requirement.ID)
+}
+
 //
 // deletes
 //
@@ -413,6 +500,7 @@ func (r *Reporter) DeleteHazard(level string) (int, error) { return r.remove("/h
 func (r *Reporter) DeleteTestresult(level string) (int, error) {
 	return r.remove("/testresults", level)
 }
+func (r *Reporter) DeleteNormative() (int, error) { return r.remove("/normatives", "") }
 func (r *Reporter) DeleteCode() (int, error)      { return r.remove("/code", "") }
 func (r *Reporter) DeleteComponent() (int, error) { return r.remove("/components", "") }
 func (r *Reporter) DeleteArtifact() (int, error)  { return r.remove("/artifacts", "") }

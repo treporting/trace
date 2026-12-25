@@ -194,6 +194,9 @@ var LinkKinds = map[string]func(Import, Link) error{
 	"component-component": func(s Import, l Link) error {
 		return s.InsertLinkComponentComponent(EdgedbComponent{ID: l.From.ID}, EdgedbComponent{ID: l.To.ID})
 	},
+	"component-requirement": func(s Import, l Link) error {
+		return s.InsertLinkComponentRequirement(EdgedbComponent{ID: l.From.ID}, EdgedbRequirement{ID: l.To.ID})
+	},
 	"artifact-baseline": func(s Import, l Link) error {
 		return s.InsertLinkArtifactBaseline(EdgedbArtifact{ID: l.From.ID}, EdgedbBaseline{ID: l.To.ID})
 	},
@@ -223,5 +226,8 @@ var LinkKinds = map[string]func(Import, Link) error{
 	},
 	"hazard-requirement": func(s Import, l Link) error {
 		return s.InsertLinkHazardRequirement(EdgedbHazard{ID: l.From.ID}, EdgedbRequirement{ID: l.To.ID})
+	},
+	"normative-requirement": func(s Import, l Link) error {
+		return s.InsertLinkNormativeRequirement(EdgedbNormative{ID: l.From.ID}, EdgedbRequirement{ID: l.To.ID})
 	},
 }

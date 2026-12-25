@@ -59,6 +59,7 @@ var routeKeys = map[string][]string{
 	"/api/v1/import/testprocedures":                {"organization", "project", "release", "library", "key", "level"},
 	"/api/v1/import/testresults":                   {"organization", "project", "release", "library", "key", "level"},
 	"/api/v1/import/hazards":                       {"organization", "project", "release", "library", "key", "level"},
+	"/api/v1/import/normatives":                    {"organization", "project", "release", "library", "key", "level"},
 	"/api/v1/import/code":                          {"organization", "project", "release", "library", "key", "level"},
 	"/api/v1/import/head":                          {"organization", "project", "name"},
 	"/api/v1/import/baselines/filters":             {"organization", "project", "release"},
@@ -67,6 +68,7 @@ var routeKeys = map[string][]string{
 	"/api/v1/import/links/baseline-project":        {},
 	"/api/v1/import/links/baseline-baseline":       {},
 	"/api/v1/import/links/component-component":     {},
+	"/api/v1/import/links/component-requirement":   {},
 	"/api/v1/import/links/artifact-baseline":       {},
 	"/api/v1/import/links/artifact-system":         {},
 	"/api/v1/import/links/requirement-requirement": {},
@@ -77,6 +79,7 @@ var routeKeys = map[string][]string{
 	"/api/v1/import/links/objectcode-sourcecode":   {},
 	"/api/v1/import/links/hazard-hazard":           {},
 	"/api/v1/import/links/hazard-requirement":      {},
+	"/api/v1/import/links/normative-requirement":   {},
 }
 
 // Operations are the routes of the REST API, sorted - the ones routeKeys
