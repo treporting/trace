@@ -393,9 +393,10 @@ export default class App extends Component {
 			},
 			//	what the rows of the tests table were loaded for, TP or TC
 			//
-			//	The heading of their first column, so a switch that has not
-			//	been fetched yet does not put the new kind's name over the old
-			//	kind's rows - see componentsKind.
+			//	The kind the table is drawn as - the design technique beside
+			//	the test cases, none beside the procedures - so a switch that
+			//	has not been fetched yet does not draw the old kind's rows as
+			//	the new kind - see componentsKind.
 			maturityTestcasesKind: "TC",
 			testcaseStates: [],
 			//	the code tab, its table and its chart - slots of its own, for
@@ -1900,8 +1901,9 @@ export default class App extends Component {
 	//	of a requirement level: GetRequirements enters at the requirement the
 	//	testcase was written for, so the whole chain from SYS.1 down stands
 	//	beside it, and makes a row of each testcase - the route's "testcases"
-	//	mode. So the first column names testcases, and its heading says which
-	//	kind; it said "requirements" until 2026-10-17.
+	//	mode. So the first column names testcases, headed key as on the other
+	//	tabs since 2026-12-25; it said "requirements" until 2026-10-17, then
+	//	the kind.
 	//
 	// @implements SR_13@1.2.1
 	async loadTestcases() {
