@@ -813,7 +813,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_46@3.1.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_85
@@ -1445,7 +1445,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_94@3.1.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_150
@@ -1517,6 +1517,6 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_94@3.1.1
-  status: draft
+  status: approved
   verification_method:
   - review
