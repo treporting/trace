@@ -14,7 +14,7 @@
 //	answers no match here, the narrow layout.
 import { afterEach, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import App from "../app-maturity";
+import App from "../app-trace";
 import configuration from "./configuration.json";
 import safety from "./safety.json";
 import components from "./components.json";
