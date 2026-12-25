@@ -1,19 +1,28 @@
 // Command writesynthetic writes a data set generated in the size named into a
 // store, for a reporter-trace to answer from it.
 //
-// usage: writesynthetic -format <size> [-configuration <file>] -sqlite <file>
+// usage: writesynthetic -format <size> [-configuration <file>]
+//
+//	(-sqlite <file> | -fo <options file> -branch <branch>)
 //
 //	-format         the size, a preset of the configuration, e.g. tiny, small,
 //	                medium, large
 //	-configuration  the configuration of the generator, instead of the one
 //	                built in
 //	-sqlite         the sqlite file to write, created where it does not exist
+//	-fo             the options file of the gel instance to write
+//	-branch         the branch of that instance to write, instead of the one
+//	                the options file names
 //
-// The store has to be empty: a file that holds data already is refused and
-// left as it was. The reporter reads the file with -sqlite, e.g.
+// One store per run. It has to be empty: a file or a branch that holds data
+// already is refused and left as it was. The reporter reads it with the same
+// options, e.g.
 //
 //	go run ./storage/cmd/writesynthetic -format small -sqlite small.db
 //	go run ./reporter/cmd/reporter-trace -sqlite small.db
+//
+//	go run ./storage/cmd/writesynthetic -format small -fo gel.json -branch small
+//	go run ./reporter/cmd/reporter-trace -fo gel.json -branch small
 package main
 
 import (
@@ -43,6 +52,8 @@ type options struct {
 	format        string
 	configuration string
 	sqliteFile    string
+	gelOptions    string
+	gelBranch     string
 }
 
 // parse reads the command line; a size the configuration has no preset of is
@@ -55,6 +66,8 @@ func parse(args []string, out io.Writer) (options, error) {
 	flags.StringVar(&o.format, "format", "", "the size, a preset of the configuration, e.g. tiny, small, medium, large")
 	flags.StringVar(&o.configuration, "configuration", "", "the configuration of the generator, instead of the one built in")
 	flags.StringVar(&o.sqliteFile, "sqlite", "", "the sqlite file to write, created where it does not exist")
+	flags.StringVar(&o.gelOptions, "fo", "", "the options file of the gel instance to write")
+	flags.StringVar(&o.gelBranch, "branch", "", "the branch of that instance to write, instead of the one the options file names")
 	if err := flags.Parse(args); err != nil {
 		return o, err
 	}
@@ -64,8 +77,13 @@ func parse(args []string, out io.Writer) (options, error) {
 	if o.format == "" {
 		return o, errors.New("-format names no size, e.g. -format small")
 	}
-	if o.sqliteFile == "" {
-		return o, errors.New("-sqlite names no file to write")
+	switch {
+	case o.sqliteFile != "" && o.gelOptions != "":
+		return o, errors.New("-sqlite writes a sqlite file and -fo a gel branch: give one")
+	case o.sqliteFile == "" && o.gelOptions == "":
+		return o, errors.New("no store to write: -sqlite <file> or -fo <options file>")
+	case o.gelBranch != "" && o.gelOptions == "":
+		return o, errors.New("-branch names a branch of the instance -fo names, and -fo is not given")
 	}
 	return o, nil
 }
@@ -81,7 +99,18 @@ func run(args []string, out io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return writeSqlite(o.sqliteFile, data, out)
+	if o.sqliteFile != "" {
+		return writeSqlite(o.sqliteFile, data, out)
+	}
+	gel := storage.New(false)
+	if err := gel.InitDatabases(o.gelOptions, o.gelBranch); err != nil {
+		return fmt.Errorf("cannot connect to the instance %s names: %w", o.gelOptions, err)
+	}
+	branch := o.gelBranch
+	if branch == "" {
+		branch = "of " + o.gelOptions
+	}
+	return writeGel(gel, branch, data, out)
 }
 
 // generated is the data set of the size named, by the configuration named or
