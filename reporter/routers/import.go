@@ -125,7 +125,7 @@ func withStore(c *fiber.Ctx, route string, do func(model.Import) (any, error)) e
 		return c.Status(503).SendString(unwritable + ": the reporter keeps its data in memory or in a file")
 	}
 	importing.Lock()
-	answer, err := do(importStore)
+	answer, err := inOneTransaction(importStore, do)
 	importing.Unlock()
 	var refused *refusal
 	if errors.As(err, &refused) {
@@ -141,6 +141,30 @@ func withStore(c *fiber.Ctx, route string, do func(model.Import) (any, error)) e
 		return c.Send(raw)
 	}
 	return c.JSON(answer)
+}
+
+// transactional is a storage that writes what one call does in one
+// transaction: sqlstore's Store.
+type transactional interface {
+	InOneTransaction(write func(model.Import) error) error
+}
+
+// inOneTransaction is what do makes of the storage, written in one
+// transaction where the storage has them and kept not at all where do fails;
+// gel's Storage writes each call as it comes.
+func inOneTransaction(store model.Import, do func(model.Import) (any, error)) (any, error) {
+
+	inOne, ok := store.(transactional)
+	if !ok {
+		return do(store)
+	}
+	var answer any
+	err := inOne.InOneTransaction(func(s model.Import) error {
+		var err error
+		answer, err = do(s)
+		return err
+	})
+	return answer, err
 }
 
 // written writes the list of the body and answers it with the ids.
