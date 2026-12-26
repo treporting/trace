@@ -761,3 +761,16 @@ requirements:
   status: approved
   verification_method:
   - test
+- object_key: SR_64
+  object_version: '1.1.1'
+  component: import
+  object_text: remove on request the data of one library of a subsystem, named by the subsystem and
+    the library - the library and what it holds, with their links - and leave the releases it is
+    delivered into, every other library and every other project as they are
+  source_ids:
+  - ARC_74@4.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
