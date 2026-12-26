@@ -3,6 +3,7 @@
 package storage
 
 import (
+	"encoding/json"
 	"testing"
 )
 
@@ -61,5 +62,68 @@ func Test_EachPieceOfObjectCodeIsARow(t *testing.T) {
 					key, row.Names[design3], row.Names[system1], want, above)
 			}
 		}
+	}
+}
+
+// a row from the object code hands its build output
+//
+//	The pieces of a.go@Both in reporter and in encryptsystems, and its
+//	source code: at the object code each row hands output, the module of its
+//	piece, as the viewer reads it; at the source code no row does, and
+//	neither does the summary or a row below a function.
+//
+// @implements TC_89@1.1.1
+func Test_ARowFromTheObjectCodeHandsItsBuildOutput(t *testing.T) {
+
+	of := func(level, module string) *EdgedbCode {
+		return &EdgedbCode{ObjectKey: "a.go@Both", Level: level, ModuleID: module, Release: "R1",
+			Library: "R1.0", MStatus: ChangeNew}
+	}
+	source := of("sc1", "a.go")
+	inScope := []*EdgedbCode{source, of("oc1", "reporter"), of("oc1", "encryptsystems")}
+
+	head := headerOf(t, "SWE.3,SC,OC")
+	filterTrace := FilterTrace{Status: "Status", Header: head, Feature: "*", Function: "*", Priority: "*"}
+
+	outputsAt := func(level string) (outputs []string, others int) {
+		out := EdgedbTraceTable{Header: head}
+		ProcessCode(false, &out, CodesInScope(nil, inScope,
+			func(code *EdgedbCode) bool { return code.Level == level }), filterTrace)
+		react := WriteMaturityToObjectJson(&out, out.Header, ShapeSingleRequirements)
+		rows := append([]ReactTraceRow{}, react.Rows...)
+		if react.Summary != nil {
+			rows = append(rows, *react.Summary)
+		}
+		for _, row := range rows {
+			data, err := json.Marshal(row)
+			if err != nil {
+				t.Fatal(err)
+			}
+			var flat map[string]interface{}
+			if err := json.Unmarshal(data, &flat); err != nil {
+				t.Fatal(err)
+			}
+			output, named := flat["output"]
+			switch {
+			case row.ObjectKey != "":
+				if named {
+					outputs = append(outputs, output.(string))
+				}
+			case named:
+				others++
+			}
+		}
+		return outputs, others
+	}
+
+	outputs, others := outputsAt("oc1")
+	if len(outputs) != 2 || outputs[0] != "reporter" || outputs[1] != "encryptsystems" {
+		t.Errorf("the rows from the object code hand output %v, want [reporter encryptsystems]", outputs)
+	}
+	if others != 0 {
+		t.Errorf("%d rows that are no piece of object code hand an output, want none", others)
+	}
+	if outputs, others := outputsAt("sc1"); len(outputs)+others != 0 {
+		t.Errorf("at the source code %v rows and %d others hand an output, want none", outputs, others)
 	}
 }

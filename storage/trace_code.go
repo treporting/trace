@@ -231,6 +231,18 @@ func FileOfCode(code *EdgedbCode) string {
 	return file
 }
 
+// outputOf is the build output of a piece of object code, its module: what
+// tells the pieces of one function in two outputs apart. None for source
+// code, whose module is its file and stands in its key already.
+//
+// @implements SR_65@1.1.1
+func outputOf(code *EdgedbCode) string {
+	if code.Level == "" || strings.HasPrefix(code.Level, "sc") {
+		return ""
+	}
+	return code.ModuleID
+}
+
 // ProcessCode fills the table of the code tab: a row per function.
 //
 //	The row is its change against the library before, the same function on
@@ -240,7 +252,7 @@ func FileOfCode(code *EdgedbCode) string {
 //	what does this function stand for. The cells count as the requirements
 //	table counts them, so its summary and its csv come out the same way.
 //
-// @implements SR_20@3.1.1, SR_57@1.2.1, SR_63@1.1.1
+// @implements SR_20@3.1.1, SR_57@1.2.1, SR_63@1.1.1, SR_65@1.1.1
 func ProcessCode(verbose bool, outputTable *EdgedbTraceTable, codes []*CodeInTrace, filterTrace FilterTrace) {
 
 	for _, entry := range codes {
@@ -255,6 +267,7 @@ func ProcessCode(verbose bool, outputTable *EdgedbTraceTable, codes []*CodeInTra
 		//	its coverage, as the extractor wrote it, beside its key
 		outputTable.Rows[at].Coverage = entry.Code.Coverage
 		outputTable.Rows[at].LProject = lprojectOf(entry.Code.Project, filterTrace)
+		outputTable.Rows[at].Output = outputOf(entry.Code)
 
 		//	and below it the row of its keys, each with its state, as the
 		//	requirements table has one per requirement: the user's call of

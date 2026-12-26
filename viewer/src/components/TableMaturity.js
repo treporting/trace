@@ -192,8 +192,8 @@ export function methodOf(mode) {
 	}
 }
 
-/** @implements SR_73@1.2.1, SR_75@1.1.1, SR_95@3.1.1, SR_97@2.1.1 */
-function columnsOfHead(head, mode, withProject) {
+/** @implements SR_73@1.2.1, SR_75@1.1.1, SR_95@4.1.1, SR_97@3.1.1, SR_99@1.1.1 */
+function columnsOfHead(head, mode, withProject, withOutput) {
 
 	//	every view, risk among them since 2026-10-18 - the row's name stood
 	//	in sys and swe alone, and the risk view drew rows nobody could name
@@ -207,6 +207,16 @@ function columnsOfHead(head, mode, withProject) {
 	//	table asked for every lproject: each numbers its keys itself, so two
 	//	rows may carry the same key.
 	const columns = []
+
+	//	first the build output of each piece of object code, headed output,
+	//	on the code tab at the object code: a function linked into two build
+	//	outputs is two rows with the same key, told apart by it
+	if (withOutput) {
+		columns.push({
+			key: 'output', views: ['sys', 'swe', 'risk'], name: 'output',
+			width: 150, resizable: true, sortable: false, filterable: false, frozen: true,
+		})
+	}
 	if (withProject) {
 		columns.push({
 			key: 'lproject', views: ['sys', 'swe', 'risk'], name: 'project',
@@ -288,7 +298,13 @@ export default function TableMaturity ({ initialRows, summary, head, mode, showL
 	//	at UN, SYS and ARC it stays away.
 	const withProject = Boolean(everyLProject) &&
 		(Array.isArray(initialRows) ? initialRows : []).some((row) => row.lproject)
-	const columnsNamed = columnsOfHead(head, mode, withProject)
+
+	//	The column output stands on the code tab where a row carries one: the
+	//	reporter names it for object code alone, so at the source code it
+	//	stays away.
+	const withOutput = mode === 'functions' &&
+		(Array.isArray(initialRows) ? initialRows : []).some((row) => row.output)
+	const columnsNamed = columnsOfHead(head, mode, withProject, withOutput)
 
 	//	the columns the view asked for shows
 	//
@@ -319,7 +335,7 @@ export default function TableMaturity ({ initialRows, summary, head, mode, showL
 	//	subject column is the row's own name and is always filled, so it does not
 	//	count towards a row having something to show.
 	// @implements SR_88@1.1.1
-	const columnsWithValue = columns.filter(obj => !["lproject", "subject", "object_title", "method", "coverage"].includes(obj.key))
+	const columnsWithValue = columns.filter(obj => !["output", "lproject", "subject", "object_title", "method", "coverage"].includes(obj.key))
 	//	each with its name under the key of the first column, which the filter
 	//	box of that column reads
 	const rows = (Array.isArray(initialRows) ? initialRows : [])
