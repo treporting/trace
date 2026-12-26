@@ -74,6 +74,13 @@ describe("app-trace.js", () => {
 		expect(source).not.toMatch(/"high", "medium", "low"/);
 	});
 
+	//	each query of the three lists is asked once: coming back to a tab
+	//	shows what its query was answered before
+	it("asks the lists of a query once and shows them again from what it kept", () => {
+		expect(source).toMatch(/const known = this\.entriesKnown && this\.entriesKnown\[key\];\s*if \(known\) \{\s*this\.showEntries\(known\);\s*\} else \{\s*this\.loadEntries\(q, key\);/);
+		expect(source).toMatch(/this\.entriesKnown = \{ \.\.\.this\.entriesKnown, \[key\]: lists \};/);
+	});
+
 	it("asks the reporter through ask alone", () => {
 		const plain = [...source.matchAll(/[^.\w]fetch\(/g)];
 		expect(plain.length).toBe(1);
