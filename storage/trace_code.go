@@ -41,21 +41,82 @@ type CodeInTrace struct {
 // @implements SR_20@3.1.1
 func JoinLevelsOfCode(entries []*CodeInTrace, codes []*EdgedbCode) {
 
-	identity := func(code *EdgedbCode) string {
-		return strings.Join([]string{code.Project, code.Release, code.Library, CodeIdentity(*code)}, "\x00")
-	}
 	inScope := make(map[string]*EdgedbCode, len(codes))
 	for _, code := range codes {
-		inScope[identity(code)] = code
+		inScope[pieceOfCode(code)] = code
 	}
 	for _, entry := range entries {
 		for _, linked := range append(append([]*EdgedbCode{}, entry.Code.BuiltFrom...), entry.Code.BuiltInto...) {
-			code, found := inScope[identity(linked)]
+			code, found := inScope[pieceOfCode(linked)]
 			if found && !slices.Contains(entry.OtherLevels, code) {
 				entry.OtherLevels = append(entry.OtherLevels, code)
 			}
 		}
 	}
+}
+
+// pieceOfCode is what tells a piece of code apart wherever it was read: its
+// project, release, library and CodeIdentity - the build output of a piece
+// of object code among them.
+func pieceOfCode(code *EdgedbCode) string {
+	return strings.Join([]string{code.Project, code.Release, code.Library, CodeIdentity(*code)}, "\x00")
+}
+
+// CodesInScope is every function of the code tab: one per piece of code of
+// the scope at the column, each with the requirements it implements and the
+// chain above them.
+//
+//	Read from the code and its links upwards, and not from the tree down: a
+//	function in two build outputs is two pieces of object code, and each is
+//	a row of its own whether a requirement reaches it or not. Until
+//	2026-12-26 the rows were the functions the tree reached, and the others
+//	were added by their key, so the second piece of a function no
+//	requirement reaches was dropped (trace#506).
+//
+//	What a piece implements is read off the tree, where the links are -
+//	implementedBy, from the requirement down - by what tells the piece
+//	apart, as JoinLevelsOfCode finds it. A piece of object code the tree does
+//	not reach takes what the source code it is built from implements.
+//
+// @implements SR_20@3.1.1
+func CodesInScope(roots []*EdgedbRequirement, codes []*EdgedbCode, atColumn func(*EdgedbCode) bool) []*CodeInTrace {
+
+	reached := map[string]*CodeInTrace{}
+	for _, entry := range CodesOfTree(roots) {
+		reached[pieceOfCode(entry.Code)] = entry
+	}
+
+	var entries []*CodeInTrace
+	for _, code := range codes {
+		if !atColumn(code) {
+			continue
+		}
+		entry := &CodeInTrace{Code: code}
+		linked := []*CodeInTrace{reached[pieceOfCode(code)]}
+		if linked[0] == nil {
+			linked = nil
+			for _, source := range code.BuiltFrom {
+				linked = append(linked, reached[pieceOfCode(source)])
+			}
+		}
+		for _, from := range linked {
+			if from == nil {
+				continue
+			}
+			for _, design := range from.Designs {
+				if !slices.Contains(entry.Designs, design) {
+					entry.Designs = append(entry.Designs, design)
+				}
+			}
+			for _, above := range from.Above {
+				if !slices.Contains(entry.Above, above) {
+					entry.Above = append(entry.Above, above)
+				}
+			}
+		}
+		entries = append(entries, entry)
+	}
+	return entries
 }
 
 // CodesOfTree is every function under a tree, in the order the walk meets

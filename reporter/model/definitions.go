@@ -507,21 +507,14 @@ func GetCodeTrace(filterTrace model.FilterTrace) ([]*model.CodeInTrace, error) {
 	atColumn := func(code *model.EdgedbCode) bool {
 		return filterTrace.Header.KeyOf(code.Level) == filterTrace.Level
 	}
-	codes := slices.DeleteFunc(model.CodesOfTree(requirements), func(entry *model.CodeInTrace) bool {
-		return !atColumn(entry.Code)
-	})
 
-	//	and every function of the library no requirement of the tree reaches,
-	//	with nothing above it: what implements nothing is what the tab has to
-	//	show - the user's call of 2026-11-18. The tree knows a function only
-	//	from below a requirement, so these are read beside it.
+	//	every piece of code of the release and library, each a row with what
+	//	its links reach - a function no requirement reaches with nothing
+	//	above it: what implements nothing is what the tab has to show, the
+	//	user's call of 2026-11-18
 	data, err := model.Data.ScopedReduced(filterTrace, model.TypeCode)
 	if err != nil {
 		return nil, err
-	}
-	reached := map[string]bool{}
-	for _, entry := range codes {
-		reached[entry.Code.ObjectKey] = true
 	}
 	var inScope []*model.EdgedbCode
 	for _, code := range data.Codes {
@@ -530,12 +523,8 @@ func GetCodeTrace(filterTrace model.FilterTrace) ([]*model.CodeInTrace, error) {
 			continue
 		}
 		inScope = append(inScope, code)
-		if !atColumn(code) || reached[code.ObjectKey] {
-			continue
-		}
-		reached[code.ObjectKey] = true
-		codes = append(codes, &model.CodeInTrace{Code: code})
 	}
+	codes := model.CodesInScope(requirements, inScope, atColumn)
 
 	//	and beside each the same function on the other column of code
 	model.JoinLevelsOfCode(codes, inScope)
