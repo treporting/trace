@@ -2934,7 +2934,7 @@ export default class App extends Component {
 					{ 
 						(this.state.selectedMode === "requirements" && this.state.selectedView !== "chart") 
 						? 
-							<TableMaturity initialRows={this.state.maturityRequirements.rows} summary={this.state.maturityRequirements.summary} head={this.state.configuration.headerColumns} mode="requirements" showLevel={this.state.selectedLevelToShow} marked={markedColumns(this.state.configuration.headerColumns, this.state.loadedLevel[loadedAt("requirements", "table")])} height={tableHeight} onShown={this.keepShown("requirements")} /> 
+							<TableMaturity initialRows={this.state.maturityRequirements.rows} summary={this.state.maturityRequirements.summary} head={this.state.configuration.headerColumns} mode="requirements" everyLProject={this.state.selectedLProject === "*"} showLevel={this.state.selectedLevelToShow} marked={markedColumns(this.state.configuration.headerColumns, this.state.loadedLevel[loadedAt("requirements", "table")])} height={tableHeight} onShown={this.keepShown("requirements")} /> 
 						: 
 						null 
 					}
@@ -2974,7 +2974,7 @@ export default class App extends Component {
 					{ 
 						(this.state.selectedMode === "testcases" && this.state.selectedView !== "chart") 
 						? 
-							<TableMaturity initialRows={this.state.maturityTestcases.rows} summary={this.state.maturityTestcases.summary} head={this.state.configuration.headerColumns} mode={(testKinds.find((k) => k.kind === this.state.maturityTestcasesKind) || testKinds.find((k) => k.kind === "TC")).label} showLevel={this.state.selectedLevelToShow} marked={markedColumns(this.state.configuration.headerColumns, this.state.loadedLevel[loadedAt("testcases", "table")])} height={tableHeight} onShown={this.keepShown("testcases")} /> 
+							<TableMaturity initialRows={this.state.maturityTestcases.rows} summary={this.state.maturityTestcases.summary} head={this.state.configuration.headerColumns} mode={(testKinds.find((k) => k.kind === this.state.maturityTestcasesKind) || testKinds.find((k) => k.kind === "TC")).label} everyLProject={this.state.selectedLProject === "*"} showLevel={this.state.selectedLevelToShow} marked={markedColumns(this.state.configuration.headerColumns, this.state.loadedLevel[loadedAt("testcases", "table")])} height={tableHeight} onShown={this.keepShown("testcases")} /> 
 						: 
 						null 
 					}

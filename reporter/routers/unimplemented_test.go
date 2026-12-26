@@ -58,7 +58,7 @@ func Test_GetRequirements_TheCodeTabShowsWhatImplementsNothing(t *testing.T) {
 		t.Errorf("its cell is %v, want new=1", row["sc1"])
 	}
 	for key := range row {
-		if key != "id" && key != "object_key" && key != "sc1" {
+		if key != "id" && key != "object_key" && key != "lproject" && key != "sc1" {
 			t.Errorf("it has %s = %v, want nothing above it", key, row[key])
 		}
 	}

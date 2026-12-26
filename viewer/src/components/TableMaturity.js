@@ -192,8 +192,8 @@ export function methodOf(mode) {
 	}
 }
 
-/** @implements SR_73@1.2.1, SR_75@1.1.1, SR_95@2.1.1, SR_97@2.1.1 */
-function columnsOfHead(head, mode) {
+/** @implements SR_73@1.2.1, SR_75@1.1.1, SR_95@3.1.1, SR_97@2.1.1 */
+function columnsOfHead(head, mode, withProject) {
 
 	//	every view, risk among them since 2026-10-18 - the row's name stood
 	//	in sys and swe alone, and the risk view drew rows nobody could name
@@ -202,10 +202,21 @@ function columnsOfHead(head, mode) {
 	//	title, where the rows are objects; the name of the feature, headed
 	//	feature, where they are features. One column held the key and the
 	//	title until 2026-12-25, headed after the tab.
-	const columns = [{
+	//
+	//	Before them the lproject of each object, headed project, where the
+	//	table asked for every lproject: each numbers its keys itself, so two
+	//	rows may carry the same key.
+	const columns = []
+	if (withProject) {
+		columns.push({
+			key: 'lproject', views: ['sys', 'swe', 'risk'], name: 'project',
+			width: 200, resizable: true, sortable: false, filterable: false, frozen: true,
+		})
+	}
+	columns.push({
 		key: 'subject', views: ['sys', 'swe', 'risk'], name: ofObjects(mode) ? 'key' : mode,
 		width: 200, resizable: true, sortable: false, filterable: false, frozen: true,
-	}]
+	})
 	if (ofObjects(mode)) {
 		columns.push({
 			key: 'object_title', views: ['sys', 'swe', 'risk'], name: 'title',
@@ -252,7 +263,7 @@ function columnsOfHead(head, mode) {
 	return columns
 }
 
-export default function TableMaturity ({ initialRows, summary, head, mode, showLevel, marked, height, onShown }) {
+export default function TableMaturity ({ initialRows, summary, head, mode, showLevel, marked, height, onShown, everyLProject }) {
 
 	const [filters, setFilters] = useState({});
 
@@ -271,7 +282,13 @@ export default function TableMaturity ({ initialRows, summary, head, mode, showL
 	//	skipped the loop, and then the previous answer's names stood over this
 	//	answer's columns. Three places draw this table, and two of them at once
 	//	would have shown the names of whichever drew last.
-	const columnsNamed = columnsOfHead(head, mode)
+	//
+	//	The column project stands where every lproject was asked for and a row
+	//	carries one: the reporter names none for an object of the rproject, so
+	//	at UN, SYS and ARC it stays away.
+	const withProject = Boolean(everyLProject) &&
+		(Array.isArray(initialRows) ? initialRows : []).some((row) => row.lproject)
+	const columnsNamed = columnsOfHead(head, mode, withProject)
 
 	//	the columns the view asked for shows
 	//
@@ -287,7 +304,7 @@ export default function TableMaturity ({ initialRows, summary, head, mode, showL
 	//	So it is data, and since 2026-10-14 it comes from the server with the
 	//	column rather than being written down on this side - see EdgedbHeader.
 	//
-	//	the subject is the first column and stands in every view.
+	//	the subject stands in every view, and the project beside it where it is shown.
 	//
 	//	The choice names its parts since 2026-10-18 - SYS+SWE, RISK+SYS - and a
 	//	column is shown where one of its views is chosen: see standsInView.
@@ -302,7 +319,7 @@ export default function TableMaturity ({ initialRows, summary, head, mode, showL
 	//	subject column is the row's own name and is always filled, so it does not
 	//	count towards a row having something to show.
 	// @implements SR_88@1.1.1
-	const columnsWithValue = columns.filter(obj => !["subject", "object_title", "method", "coverage"].includes(obj.key))
+	const columnsWithValue = columns.filter(obj => !["lproject", "subject", "object_title", "method", "coverage"].includes(obj.key))
 	//	each with its name under the key of the first column, which the filter
 	//	box of that column reads
 	const rows = (Array.isArray(initialRows) ? initialRows : [])

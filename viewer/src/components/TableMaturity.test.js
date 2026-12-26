@@ -29,7 +29,7 @@ import testHead from "./testdata/configuration-head.json";
 //	id, object_key, feature and row are the row's own, not columns of the
 //	head: the grid numbers its own rows and the first column is the name the
 //	row is listed by
-const ownKeys = ["id", "object_key", "feature", "row", "method", "object_title", "coverage"];
+const ownKeys = ["id", "object_key", "feature", "row", "method", "object_title", "lproject", "coverage"];
 
 const headKeys = testHead.headerColumns.map((c) => c.key);
 
@@ -149,8 +149,9 @@ describe("the maturity table", () => {
 
 	//	the key of each object in the first column, headed key, and its title
 	//	in the second, headed title, as the reporter answers them, on the
-	//	requirements, the tests and the code tab; empty for a function
-	// @implements TC_151@2.2.1
+	//	requirements, the tests and the code tab with one lproject chosen;
+	//	empty for a function
+	// @implements TC_151@3.3.1
 	it.each([
 		["requirements", { id: 1, object_key: "SR_1", object_title: "show the trace", r5: "draft" }, "show the trace"],
 		["test cases", { id: 1, object_key: "TC_1", object_title: "a request for the trace", r5: "draft" }, "a request for the trace"],
@@ -158,18 +159,56 @@ describe("the maturity table", () => {
 		["test results", { id: 1, object_key: "TestCheck", object_title: "TestCheck", r5: "passed" }, "TestCheck"],
 		["functions", { id: 1, object_key: "check.go@Check", r5: "draft" }, ""],
 	])("shows the key and the title apart on the %s tab", (mode, row, title) => {
-		const { container } = renderTable({ mode, initialRows: [row] });
+		const { container } = renderTable({ mode, initialRows: [{ ...row, lproject: "connector/jira" }] });
 		expect(headerCells().slice(0, 2)).toEqual(["key", "title"]);
 		const cells = container.querySelectorAll('[role="row"][aria-rowindex="3"] [role="gridcell"]');
 		expect(cells[0].textContent).toBe(row.object_key);
 		expect(cells[1].textContent).toBe(title);
 	});
 
-	// @implements TC_151@2.2.1
+	// @implements TC_151@3.3.1
 	it("shows a feature by its name alone", () => {
 		const { container } = renderTable({ mode: "feature", initialRows: [{ id: 1, feature: "feature-1", r5: "draft" }] });
 		const first = container.querySelector('[role="row"][aria-rowindex="3"] [role="gridcell"]');
 		expect(first.textContent).toBe("feature-1");
+	});
+
+	//	every lproject asked for, on the requirements tab at SR and the tests
+	//	tab at TC: the project of each row before its key and title, which
+	//	tells apart two rows of the same key
+	// @implements TC_157@1.1.1
+	it.each([
+		["requirements", "SR_2", "send the system only requests that read, GET"],
+		["test cases", "TC_2", "a request that writes"],
+	])("shows the project first on the %s tab with every lproject", (mode, key, title) => {
+		let shown = null;
+		const { container } = renderTable({ mode, everyLProject: true, onShown: (table) => { shown = table || shown; }, initialRows: [
+			{ id: 1, lproject: "connector/bitbucket", object_key: key, object_title: title, r5: "draft" },
+			{ id: 2, lproject: "connector/jira", object_key: key, object_title: title, r5: "draft" },
+		] });
+		expect(headerCells().slice(0, 3)).toEqual(["project", "key", "title"]);
+		const first = [...container.querySelectorAll('[role="row"][aria-rowindex="3"] [role="gridcell"]')].slice(0, 3);
+		expect(first.map((cell) => cell.textContent)).toEqual(["connector/bitbucket", key, title]);
+
+		//	jsdom draws the first row only; the rows the table shows, as its
+		//	csv takes them, hold the second
+		const keys = shown.columns.slice(0, 3).map((column) => column.key);
+		expect(shown.rows.map((row) => keys.map((k) => row[k]))).toEqual([
+			["connector/bitbucket", key, title],
+			["connector/jira", key, title],
+		]);
+	});
+
+	//	no column project where the rows are the rproject's, at SYS, nor with
+	//	one lproject chosen at SR: key stays first
+	// @implements TC_158@1.1.1
+	it.each([
+		["every lproject at SYS", true, { id: 1, object_key: "SYS_2", object_title: "read only", r3: "draft" }],
+		["one lproject at SR", false, { id: 1, lproject: "connector/jira", object_key: "SR_2", object_title: "read only", r5: "draft" }],
+	])("shows no project with %s", (_, everyLProject, row) => {
+		renderTable({ mode: "requirements", everyLProject, initialRows: [row] });
+		expect(headerCells()).not.toContain("project");
+		expect(headerCells()[0]).toBe("key");
 	});
 
 	//	the code tab shows the coverage of each function in the third column,
