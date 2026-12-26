@@ -152,6 +152,26 @@ func (b *levelBuilder) BuildSourceCode(release *storage.Release, ctx buildContex
 	}
 }
 
+// coverageOf is the coverage at sc1 of function n of a unit, as text and as
+// numbers: 4 + n statements, none run and not called where n is divisible by
+// 3, else called and all run but n mod 2 - so the data holds a function run in
+// full, one run in part and one not called, the same in every library.
+//
+// @implements SR_57@1.1.1
+func coverageOf(n int64) (text string, called bool, statements, run int64) {
+
+	statements = 4 + n
+	if n%3 != 0 {
+		called = true
+		run = statements - n%2
+	}
+	text = "not called"
+	if called {
+		text = "called"
+	}
+	return text + "; " + strconv.FormatInt(run, 10) + "/" + strconv.FormatInt(statements, 10), called, statements, run
+}
+
 // requirementsPerFunction is how many requirements of a unit a function
 // implements.
 const requirementsPerFunction = 2
@@ -187,6 +207,7 @@ func (b *levelBuilder) function(lvl Level, ctx buildContext, file, module, prefi
 		//	original stays empty and the change is the mapped value alone
 		MStatus: change,
 	}
+	sc.Coverage, sc.Called, sc.Statements, sc.Run = coverageOf(n)
 
 	//	what its requirements carry, all of them together
 	//
