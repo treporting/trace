@@ -891,6 +891,6 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_65@1.1.1
-  status: draft
+  status: approved
   verification_method:
   - review

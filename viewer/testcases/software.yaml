@@ -1465,7 +1465,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_95@4.1.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_152
@@ -1495,7 +1495,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_97@3.1.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_155
@@ -1529,7 +1529,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_95@4.1.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_158
@@ -1539,7 +1539,7 @@ testcases:
   design_technique: boundary value analysis
   target_ids:
   - SR_95@4.1.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_159
@@ -1550,7 +1550,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_99@1.1.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_160
@@ -1559,6 +1559,6 @@ testcases:
   design_technique: boundary value analysis
   target_ids:
   - SR_99@1.1.1
-  status: draft
+  status: approved
   verification_method:
   - review
