@@ -883,3 +883,14 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_89
+  object_version: '1.1.1'
+  object_text: 'the trace from the object code of a function in two build outputs, and from the
+    source code: each row from the object code carries the build output of its piece of object
+    code, its module; each row from the source code and the summary carry none'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_65@1.1.1
+  status: draft
+  verification_method:
+  - review
