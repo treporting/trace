@@ -34,7 +34,8 @@
 //
 // Usage, as the program of -plugin:
 //
-//	extractYaml [-fo FileForOptionsEdgedb [-branch branch]] [-delete] [-delete-release release] [-v]
+//	extractYaml [-fo FileForOptionsEdgedb [-branch branch]] [-delete] [-delete-release release]
+//	    [-delete-library lproject@library] [-v]
 //
 // -fo and -branch name the instance and the branch where the storage is gel;
 // a configuration that says storage: sqlite:<file> or reporter:<url> needs
@@ -52,6 +53,12 @@
 // again is held once, and every other release stays as it is. A running
 // reporter removes none: the run then ends at its greeting, before any file
 // is read.
+//
+// -delete-library removes one library first, named by its lproject and its
+// name, e.g. connector/svn@P0521.0 - a name alone would name the library of
+// that name of every lproject - so that a library imported again is held
+// once, and the release it is delivered into and every other library stay
+// as they are. A running reporter removes none, as for -delete-release.
 //
 // One run is one repository, since 2026-11-15, and what the repository does
 // not say comes with the greeting: the configuration the operator gathered
@@ -222,6 +229,9 @@ type extractor struct {
 	// the release of the rproject to remove before anything is written,
 	// from -delete-release; empty where none is
 	removing string
+	// the library to remove before anything is written, from
+	// -delete-library; empty where none is
+	removingLibrary namedLibrary
 	// whether -rm empties the storage before anything is written
 	clearing bool
 
@@ -242,6 +252,7 @@ func main() {
 	os.Stdout = os.Stderr
 
 	var options, branch, release string
+	var library namedLibrary
 	verbose, remove := false, false
 	args := os.Args[1:]
 	for i := 0; i < len(args); i++ {
@@ -257,6 +268,13 @@ func main() {
 		case args[i] == "-delete-release" && i+1 < len(args):
 			i++
 			release = args[i]
+		case args[i] == "-delete-library" && i+1 < len(args):
+			i++
+			named, err := libraryNamed(args[i])
+			if err != nil {
+				fail(err)
+			}
+			library = named
 		case args[i] == "-v":
 			verbose = true
 		}
@@ -265,7 +283,7 @@ func main() {
 	//	read the whole walk first: a file names keys of files that come later,
 	//	and a revision comes after its content
 	e := &extractor{kept: map[string]*document{}, found: map[string]*storages.EdgedbRequirement{},
-		removing: release, clearing: remove, options: options, branch: branch, verbose: verbose}
+		removing: release, removingLibrary: library, clearing: remove, options: options, branch: branch, verbose: verbose}
 	input := bufio.NewReaderSize(os.Stdin, 1<<20)
 	for {
 		line, err := input.ReadBytes('\n')
@@ -296,8 +314,8 @@ func main() {
 	}
 }
 
-// finish is what follows the walk: the release -delete-release names
-// removed, and then the walk written into the storage the configuration
+// finish is what follows the walk: the release -delete-release names and
+// the library -delete-library names removed, and then the walk written into the storage the configuration
 // names, emptied first where -delete asks for it.
 //
 //	The removal first, as it was asked for, and on its own: a file the walk
@@ -319,6 +337,9 @@ func (e *extractor) finish(remove bool) error {
 	}
 	defer e.done()
 	if err := e.removeRelease(storage); err != nil {
+		return err
+	}
+	if err := e.removeLibrary(storage); err != nil {
 		return err
 	}
 	if err := e.ready(); err != nil {
@@ -392,12 +413,13 @@ func (e *extractor) storage() (storages.Import, error) {
 // release - and names it then: it is not read again.
 //
 //	Nothing is kept where the run empties the storage or removes this
-//	release before it writes: what it reads is the only one there will be.
+//	release or this library before it writes: what it reads is the only one
+//	there will be.
 //
-// @implements SR_51@1.1.1, SR_52@1.1.1
+// @implements SR_51@1.1.1, SR_52@1.1.1, SR_54@1.1.1
 func (e *extractor) keptAlready(current *label) (bool, error) {
 
-	if e.clearing || current.name == e.removing {
+	if e.clearing || current.name == e.removing || e.removingLibrary.is(e.project, current.library) {
 		return false, nil
 	}
 	storage, err := e.storage()
@@ -479,23 +501,26 @@ func clear(storage storages.Import) error {
 }
 
 // removable is an error, at the greeting and so before any file is read,
-// where a release is to be removed and the storage is a running reporter,
-// which removes none.
+// where a release or a library is to be removed and the storage is a
+// running reporter, which removes none.
 //
-// @implements SR_43@1.1.1
-func removable(config *configuration.Configuration, release string) error {
+// @implements SR_43@1.1.1, SR_54@1.1.1
+func removable(config *configuration.Configuration, release string, library namedLibrary) error {
 
-	if release == "" {
+	if release == "" && library.name == "" {
 		return nil
 	}
 	mode, _, err := config.StorageMode()
 	if err != nil {
 		return err
 	}
-	if mode == "reporter" {
+	if mode != "reporter" {
+		return nil
+	}
+	if release != "" {
 		return fmt.Errorf("-delete-release %s: %w", release, rest.ErrNoReleaseRemoval)
 	}
-	return nil
+	return fmt.Errorf("-delete-library %s: %w", library, rest.ErrNoLibraryRemoval)
 }
 
 // removeRelease removes the release -delete-release names from the storage,
@@ -525,7 +550,7 @@ func (e *extractor) handle(request process.Request) (answer process.Response) {
 			answer.Error = "hello: " + err.Error()
 			break
 		}
-		if err := removable(config, e.removing); err != nil {
+		if err := removable(config, e.removing, e.removingLibrary); err != nil {
 			answer.Error = "hello: " + err.Error()
 			break
 		}

@@ -540,3 +540,13 @@ var ErrNoReleaseRemoval = fmt.Errorf("the REST API of the reporter removes no re
 func (r *Reporter) DeleteRelease(organization, rproject, release string) (int, error) {
 	return 0, ErrNoReleaseRemoval
 }
+
+// ErrNoLibraryRemoval is the answer of a running reporter to the removal of
+// a library: rest-api-trace.json names no operation for it.
+var ErrNoLibraryRemoval = fmt.Errorf("the REST API of the reporter removes no library: " +
+	"name a storage of gel or sqlite in the configuration to remove one")
+
+// DeleteLibrary removes nothing and says so - see ErrNoLibraryRemoval.
+func (r *Reporter) DeleteLibrary(organization, lproject, library string) (int, error) {
+	return 0, ErrNoLibraryRemoval
+}
