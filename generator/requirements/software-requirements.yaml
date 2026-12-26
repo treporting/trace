@@ -790,3 +790,17 @@ requirements:
   status: approved
   verification_method:
   - test
+- object_key: SR_57
+  object_version: '1.1.1'
+  component: code
+  object_text: 'give function n of a unit (SR_48) a coverage at sc1 of 4 + n statements, as text
+    and as numbers: not called and none run where n is divisible by 3, else called with all but
+    n mod 2 run, e.g. called; 4/5 for function 1, called; 6/6 for function 2, not called; 0/7 for
+    function 3'
+  source_ids:
+  - ARC_129@3.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
