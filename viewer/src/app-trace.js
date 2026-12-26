@@ -1507,6 +1507,12 @@ export default class App extends Component {
 	//	follow both since that day. So they are asked wherever the state ends
 	//	up different, and only then. Not before the scope is complete: the
 	//	routes refuse an empty one.
+	//
+	//	Each query is asked once for the life of the page, as each table is:
+	//	the requirements, tests and code tabs ask with a level of their own,
+	//	and coming back to one asked its lists again, three requests of about
+	//	six seconds each on the data set large, while its table was drawn
+	//	from what the viewer had.
 	componentDidUpdate() {
 		this.measurePicture();
 		const q = this.entriesQuery();
@@ -1516,7 +1522,12 @@ export default class App extends Component {
 		const key = JSON.stringify(q);
 		if (key !== this.entriesKey) {
 			this.entriesKey = key;
-			this.loadEntries(q, key);
+			const known = this.entriesKnown && this.entriesKnown[key];
+			if (known) {
+				this.showEntries(known);
+			} else {
+				this.loadEntries(q, key);
+			}
 		}
 	}
 	//	the functions, the features and the priorities for one query
@@ -1525,16 +1536,29 @@ export default class App extends Component {
 	//	configuration sets the five scope values one after the other, so the
 	//	first requests go out with a half-new scope and may come back last.
 	//
-	// @implements SR_22@3.1.1, SR_78@3.1.1
+	// @implements SR_78@3.1.1
 	async loadEntries(q, key) {
 		const base = apiBase(window.location);
 		const [functions, features, priorities] = await Promise.all(["functions", "features", "priorities"].map((list) =>
 			this.ask(entriesListUrl(base, list, q))
 				.then((response) => response.ok ? response.json() : null)
 				.catch(() => null)));
+		const lists = { functions, features, priorities };
+
+		//	kept only where all three were answered: one that failed is asked
+		//	again when the query comes back
+		if (Array.isArray(functions) && Array.isArray(features) && Array.isArray(priorities)) {
+			this.entriesKnown = { ...this.entriesKnown, [key]: lists };
+		}
 		if (key !== this.entriesKey) {
 			return;
 		}
+		this.showEntries(lists);
+	}
+	//	the three lists of one query on screen
+	//
+	// @implements SR_22@3.1.1
+	showEntries({ functions, features, priorities }) {
 
 		//	the choice survives a filter change
 		//
