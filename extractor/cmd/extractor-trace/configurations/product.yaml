@@ -263,6 +263,7 @@ lproject:
     head:
       - {key: r5, name: SR, prefix: SR}
       - {key: sc1, name: SC}
+      - {key: oc1, name: OC}
   - name: connector/svn
     repository: connector
     system: GITHUB
@@ -279,6 +280,7 @@ lproject:
     head:
       - {key: r5, name: SR, prefix: SR}
       - {key: sc1, name: SC}
+      - {key: oc1, name: OC}
 # the libraries each release delivers, by subsystem; in the order in time
 releases:
   P0471:
