@@ -852,3 +852,34 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_86
+  object_version: '1.1.1'
+  object_text: 'a request to remove one library of a subsystem: the library and what it holds, with
+    their links, are gone, and the releases it is delivered into, every other library and every
+    other project are kept'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_64@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_87
+  object_version: '1.1.1'
+  object_text: 'a library of the same name in another subsystem of the same release: it and what it
+    holds are kept'
+  design_technique: boundary value analysis
+  target_ids:
+  - SR_64@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_88
+  object_version: '1.1.1'
+  object_text: 'negative case: a request to remove a library the storage does not hold: nothing is
+    removed'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_64@1.1.1
+  status: approved
+  verification_method:
+  - review
