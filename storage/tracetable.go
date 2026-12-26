@@ -28,6 +28,7 @@ type EdgedbTraceRow struct {
 	Method      string            `json:"method,omitempty"`
 	ObjectTitle string            `json:"object_title,omitempty"`
 	LProject    string            `json:"lproject,omitempty"`
+	Output      string            `json:"output,omitempty"`
 	Coverage    string            `json:"coverage,omitempty"`
 	Names       map[string]string `json:"names,omitempty"`
 	States      map[string]string `json:"states,omitempty"`
@@ -103,6 +104,10 @@ type ReactTraceRow struct {
 	//	rproject's or the row is no object
 	LProject string
 
+	//	the build output of the row's own piece of object code, its module;
+	//	empty where the row is no object code
+	Output string
+
 	//	the coverage of the row's own function, as the extractor wrote it;
 	//	empty where the row is no code or none is measured on it
 	Coverage string
@@ -115,18 +120,19 @@ type ReactTraceRow struct {
 // may be keyed on one of them.
 var ownField = map[string]bool{
 	"id": true, "object_key": true, "feature": true, "row": true,
-	"method": true, "object_title": true, "lproject": true, "coverage": true,
+	"method": true, "object_title": true, "lproject": true, "output": true,
+	"coverage": true,
 }
 
 // MarshalJSON writes the row flat: id, object_key, feature, row, method,
-// object_title, lproject, coverage and one entry per cell.
+// object_title, lproject, output, coverage and one entry per cell.
 //
 //	The cells are the row's own keys and not an object under "cells", because
 //	that is the shape the grid reads - a column names the key it takes its
 //	value from. Empty values are left out, the way `json:",omitempty"` left
 //	them out when each cell was a field.
 //
-// @implements SR_51@1.1.1, SR_55@1.1.1, SR_57@1.2.1, SR_63@1.1.1
+// @implements SR_51@1.1.1, SR_55@1.1.1, SR_57@1.2.1, SR_63@1.1.1, SR_65@1.1.1
 func (row ReactTraceRow) MarshalJSON() ([]byte, error) {
 
 	flat := make(map[string]interface{}, len(row.Cells)+5)
@@ -150,6 +156,9 @@ func (row ReactTraceRow) MarshalJSON() ([]byte, error) {
 	}
 	if row.LProject != "" {
 		flat["lproject"] = row.LProject
+	}
+	if row.Output != "" {
+		flat["output"] = row.Output
 	}
 	if row.Coverage != "" {
 		flat["coverage"] = row.Coverage
@@ -198,6 +207,8 @@ func (row *ReactTraceRow) UnmarshalJSON(data []byte) error {
 			row.ObjectTitle, _ = value.(string)
 		case "lproject":
 			row.LProject, _ = value.(string)
+		case "output":
+			row.Output, _ = value.(string)
 		case "coverage":
 			row.Coverage, _ = value.(string)
 		default:
@@ -401,7 +412,7 @@ const (
 //
 //	 @todo: calculate percentage according level and states
 //
-// @implements SR_23@1.1.1, SR_24@1.1.1, SR_63@1.1.1
+// @implements SR_23@1.1.1, SR_24@1.1.1, SR_63@1.1.1, SR_65@1.1.1
 func WriteMaturityToObjectJson(traceTable *EdgedbTraceTable, columns []EdgedbHeader, shape MaturityShape) (reactTable ReactTraceTable) {
 	GetLogger().Debug(". WriteMaturityToObject .. shape = " + strconv.Itoa(int(shape)))
 
@@ -450,6 +461,7 @@ func WriteMaturityToObjectJson(traceTable *EdgedbTraceTable, columns []EdgedbHea
 		newRow.Method = traceTable.Rows[countRow].Method
 		newRow.ObjectTitle = traceTable.Rows[countRow].ObjectTitle
 		newRow.LProject = traceTable.Rows[countRow].LProject
+		newRow.Output = traceTable.Rows[countRow].Output
 		newRow.Coverage = traceTable.Rows[countRow].Coverage
 
 		for i, column := range columns {

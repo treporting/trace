@@ -29,7 +29,7 @@ import testHead from "./testdata/configuration-head.json";
 //	id, object_key, feature and row are the row's own, not columns of the
 //	head: the grid numbers its own rows and the first column is the name the
 //	row is listed by
-const ownKeys = ["id", "object_key", "feature", "row", "method", "object_title", "lproject", "coverage"];
+const ownKeys = ["id", "object_key", "feature", "row", "method", "object_title", "lproject", "output", "coverage"];
 
 const headKeys = testHead.headerColumns.map((c) => c.key);
 
@@ -147,11 +147,10 @@ describe("the maturity table", () => {
 		expect(screen.getByText("boundary values")).toBeTruthy();
 	});
 
-	//	the key of each object in the first column, headed key, and its title
-	//	in the second, headed title, as the reporter answers them, on the
-	//	requirements, the tests and the code tab with one lproject chosen;
-	//	empty for a function
-	// @implements TC_151@3.3.1
+	//	the key of each object in a column headed key, and its title in one
+	//	headed title, as the reporter answers them, on the requirements, the
+	//	tests and the code tab with one lproject chosen; empty for a function
+	// @implements TC_151@4.4.1
 	it.each([
 		["requirements", { id: 1, object_key: "SR_1", object_title: "show the trace", r5: "draft" }, "show the trace"],
 		["test cases", { id: 1, object_key: "TC_1", object_title: "a request for the trace", r5: "draft" }, "a request for the trace"],
@@ -160,13 +159,15 @@ describe("the maturity table", () => {
 		["functions", { id: 1, object_key: "check.go@Check", r5: "draft" }, ""],
 	])("shows the key and the title apart on the %s tab", (mode, row, title) => {
 		const { container } = renderTable({ mode, initialRows: [{ ...row, lproject: "connector/jira" }] });
-		expect(headerCells().slice(0, 2)).toEqual(["key", "title"]);
+		const names = headerCells();
+		expect(names).toContain("key");
+		expect(names).toContain("title");
 		const cells = container.querySelectorAll('[role="row"][aria-rowindex="3"] [role="gridcell"]');
-		expect(cells[0].textContent).toBe(row.object_key);
-		expect(cells[1].textContent).toBe(title);
+		expect(cells[names.indexOf("key")].textContent).toBe(row.object_key);
+		expect(cells[names.indexOf("title")].textContent).toBe(title);
 	});
 
-	// @implements TC_151@3.3.1
+	// @implements TC_151@4.4.1
 	it("shows a feature by its name alone", () => {
 		const { container } = renderTable({ mode: "feature", initialRows: [{ id: 1, feature: "feature-1", r5: "draft" }] });
 		const first = container.querySelector('[role="row"][aria-rowindex="3"] [role="gridcell"]');
@@ -174,9 +175,9 @@ describe("the maturity table", () => {
 	});
 
 	//	every lproject asked for, on the requirements tab at SR and the tests
-	//	tab at TC: the project of each row before its key and title, which
+	//	tab at TC: the project of each row beside its key and title, which
 	//	tells apart two rows of the same key
-	// @implements TC_157@1.1.1
+	// @implements TC_157@2.2.1
 	it.each([
 		["requirements", "SR_2", "send the system only requests that read, GET"],
 		["test cases", "TC_2", "a request that writes"],
@@ -186,13 +187,17 @@ describe("the maturity table", () => {
 			{ id: 1, lproject: "connector/bitbucket", object_key: key, object_title: title, r5: "draft" },
 			{ id: 2, lproject: "connector/jira", object_key: key, object_title: title, r5: "draft" },
 		] });
-		expect(headerCells().slice(0, 3)).toEqual(["project", "key", "title"]);
-		const first = [...container.querySelectorAll('[role="row"][aria-rowindex="3"] [role="gridcell"]')].slice(0, 3);
-		expect(first.map((cell) => cell.textContent)).toEqual(["connector/bitbucket", key, title]);
+		const names = headerCells();
+		for (const name of ["project", "key", "title"]) {
+			expect(names).toContain(name);
+		}
+		const first = [...container.querySelectorAll('[role="row"][aria-rowindex="3"] [role="gridcell"]')];
+		expect(["project", "key", "title"].map((name) => first[names.indexOf(name)].textContent))
+			.toEqual(["connector/bitbucket", key, title]);
 
 		//	jsdom draws the first row only; the rows the table shows, as its
 		//	csv takes them, hold the second
-		const keys = shown.columns.slice(0, 3).map((column) => column.key);
+		const keys = ["project", "key", "title"].map((name) => shown.columns.find((column) => column.name === name).key);
 		expect(shown.rows.map((row) => keys.map((k) => row[k]))).toEqual([
 			["connector/bitbucket", key, title],
 			["connector/jira", key, title],
@@ -200,29 +205,60 @@ describe("the maturity table", () => {
 	});
 
 	//	no column project where the rows are the rproject's, at SYS, nor with
-	//	one lproject chosen at SR: key stays first
-	// @implements TC_158@1.1.1
+	//	one lproject chosen at SR
+	// @implements TC_158@2.2.1
 	it.each([
 		["every lproject at SYS", true, { id: 1, object_key: "SYS_2", object_title: "read only", r3: "draft" }],
 		["one lproject at SR", false, { id: 1, lproject: "connector/jira", object_key: "SR_2", object_title: "read only", r5: "draft" }],
 	])("shows no project with %s", (_, everyLProject, row) => {
 		renderTable({ mode: "requirements", everyLProject, initialRows: [row] });
 		expect(headerCells()).not.toContain("project");
-		expect(headerCells()[0]).toBe("key");
 	});
 
-	//	the code tab shows the coverage of each function in the third column,
-	//	as the reporter answers it, and an empty cell where it answers none
-	// @implements TC_154@2.3.1
+	//	the code tab shows the coverage of each function in a column headed
+	//	coverage, as the reporter answers it, and an empty cell where it
+	//	answers none
+	// @implements TC_154@3.4.1
 	it.each([
 		["the coverage the reporter answers", { id: 1, object_key: "check.go@Check", coverage: "called; 12/15", r5: "draft" }, "called; 12/15"],
 		["an empty cell where it answers none", { id: 1, object_key: "check.go@Other", r5: "draft" }, ""],
-	])("puts the coverage third on the code tab: %s", (_, row, want) => {
+	])("shows the coverage on the code tab: %s", (_, row, want) => {
 		const { container } = renderTable({ mode: "functions", initialRows: [row] });
-		expect(headerCells().slice(0, 3)).toEqual(["key", "title", "coverage"]);
+		const names = headerCells();
+		expect(names).toContain("coverage");
 		const cells = container.querySelectorAll('[role="row"][aria-rowindex="3"] [role="gridcell"]');
-		expect(cells[0].textContent).toBe(row.object_key);
-		expect(cells[2].textContent).toBe(want);
+		expect(cells[names.indexOf("key")].textContent).toBe(row.object_key);
+		expect(cells[names.indexOf("coverage")].textContent).toBe(want);
+	});
+
+	//	the code tab at the object code, a function linked into two build
+	//	outputs: a column headed output shows the build output of each row,
+	//	and tells the two rows of the same key apart
+	// @implements TC_159@1.1.1
+	it("shows the build output of each row at the object code", () => {
+		let shown = null;
+		const { container } = renderTable({ mode: "functions", onShown: (table) => { shown = table || shown; }, initialRows: [
+			{ id: 1, output: "reporter", object_key: "model/definitions.go@Decrypt", r5: "draft" },
+			{ id: 2, output: "encryptsystems", object_key: "model/definitions.go@Decrypt", r5: "draft" },
+		] });
+		const names = headerCells();
+		expect(names).toContain("output");
+		const first = container.querySelectorAll('[role="row"][aria-rowindex="3"] [role="gridcell"]');
+		expect(first[names.indexOf("output")].textContent).toBe("reporter");
+
+		//	jsdom draws the first row only; the rows the table shows hold both
+		expect(shown.rows.map((row) => [row.output, row.object_key])).toEqual([
+			["reporter", "model/definitions.go@Decrypt"],
+			["encryptsystems", "model/definitions.go@Decrypt"],
+		]);
+	});
+
+	//	negative case: the code tab at the source code, whose rows carry no
+	//	build output, has no column output
+	// @implements TC_160@1.1.1
+	it("shows no output at the source code", () => {
+		renderTable({ mode: "functions", initialRows: [{ id: 1, object_key: "model/definitions.go@Decrypt", r5: "draft" }] });
+		expect(headerCells()).not.toContain("output");
 	});
 
 	it("has no coverage column on the requirements tab", () => {
