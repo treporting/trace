@@ -840,3 +840,15 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_85
+  object_version: '1.1.1'
+  object_text: 'a request for the trace from the object code of a library with two build outputs, of
+    a function in both that implements a requirement and of one in both that implements none: one
+    row per piece of object code, two for each function; both rows of the first with the requirement
+    and the levels above it, both of the second with none'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_20@3.1.1
+  status: draft
+  verification_method:
+  - review
