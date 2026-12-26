@@ -50,7 +50,7 @@ func passesBelow(hazard *EdgedbHazard, filterTrace FilterTrace) bool {
 //	enters at h2 - the level above it, as above=true names them for a
 //	requirement. A measure's row named nothing above until 2026-12-09.
 //
-// @implements SR_10@1.2.1, SR_20@3.1.1, SR_22@1.1.1
+// @implements SR_10@1.2.1, SR_20@3.1.1, SR_22@1.1.1, SR_63@1.1.1
 func ProcessHazards(verbose bool, outputTable *EdgedbTraceTable, hazards []*EdgedbHazard,
 	entry string, below map[string]*EdgedbRequirement, above bool, filterTrace FilterTrace) {
 
@@ -77,6 +77,7 @@ func ProcessHazards(verbose bool, outputTable *EdgedbTraceTable, hazards []*Edge
 		//	row of the subject itself
 		summary := len(outputTable.Rows)
 		outputTable.Rows = append(outputTable.Rows, newTraceRow(subject.ObjectKey))
+		outputTable.Rows[summary].LProject = lprojectOf(subject.Project, filterTrace)
 		own := hazardRow(outputTable, summary, subject, filterTrace)
 		if hazard := hazardOf[subject]; above && hazard != nil {
 			writeHazardAbove(outputTable, summary, own, hazard, filterTrace)

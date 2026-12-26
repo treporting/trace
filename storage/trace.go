@@ -246,6 +246,21 @@ type traceSubject struct {
 	//	the title of the subject's object, as the extractor wrote it; empty
 	//	for a feature
 	title string
+
+	//	the lproject of the subject's object; empty where it is the
+	//	rproject's, and for a feature
+	lproject string
+}
+
+// lprojectOf answers the project of an object where it is an lproject, and
+// nothing where it is the rproject of the request.
+//
+// @implements SR_63@1.1.1
+func lprojectOf(project string, filterTrace FilterTrace) string {
+	if project == filterTrace.RProject {
+		return ""
+	}
+	return project
 }
 
 // one subject per testcase of this level, each with that testcase alone
@@ -270,7 +285,7 @@ type traceSubject struct {
 //	generator, and default.gel - so the question is asked of the object the
 //	row is actually made of.
 //
-// @implements SR_20@3.1.1, SR_52@1.1.1, SR_55@1.1.1
+// @implements SR_20@3.1.1, SR_52@1.1.1, SR_55@1.1.1, SR_63@1.1.1
 func testcaseSubjects(level string, tested []*EdgedbTest, filterTrace FilterTrace) (subjects []*traceSubject) {
 
 	if level == "" {
@@ -309,7 +324,7 @@ func testcaseSubjects(level string, tested []*EdgedbTest, filterTrace FilterTrac
 		}
 
 		subjects = append(subjects, &traceSubject{name: tc.ObjectKey, tested: own, method: tc.DesignTechnique,
-			title: tc.ObjectTitle})
+			title: tc.ObjectTitle, lproject: lprojectOf(tc.Project, filterTrace)})
 	}
 
 	return subjects
@@ -354,7 +369,7 @@ func linked(a, b *EdgedbTest) bool {
 //	once and taken once. The tests are copies holding this result only, so the
 //	row names it and not the other runs of the same test.
 //
-// @implements SR_20@3.1.1, SR_55@1.1.1
+// @implements SR_20@3.1.1, SR_55@1.1.1, SR_63@1.1.1
 func resultSubjects(level string, tested []*EdgedbTest, filterTrace FilterTrace) (subjects []*traceSubject) {
 
 	seen := map[*EdgedbTestresult]*traceSubject{}
@@ -363,7 +378,8 @@ func resultSubjects(level string, tested []*EdgedbTest, filterTrace FilterTrace)
 		holder.ResultOf = []*EdgedbTestresult{result}
 		subject, there := seen[result]
 		if !there {
-			subject = &traceSubject{name: result.ObjectKey, title: result.ObjectTitle}
+			subject = &traceSubject{name: result.ObjectKey, title: result.ObjectTitle,
+				lproject: lprojectOf(result.Project, filterTrace)}
 			seen[result] = subject
 			subjects = append(subjects, subject)
 		}
@@ -422,7 +438,7 @@ func wantedResults(level string, tested []*EdgedbTest, filterTrace FilterTrace, 
 //	-- re-check --> filterTrace.Launch, filterTrace.Status, filterTrace.Coverage and filterTrace.Stream are used on all levels
 //	filterTrace.Header is used to input data based on level only for the ones defined at header
 //
-// @implements SR_7@1.2.1, SR_20@3.1.1, SR_25@1.1.1, SR_49@1.1.1, SR_51@1.1.1, SR_55@1.1.1
+// @implements SR_7@1.2.1, SR_20@3.1.1, SR_25@1.1.1, SR_49@1.1.1, SR_51@1.1.1, SR_55@1.1.1, SR_63@1.1.1
 func ProcessRequirements(verbose bool, outputTable *EdgedbTraceTable, requirements []*EdgedbRequirement, filterTrace FilterTrace, mode string) {
 	GetLogger().Debug(". ProcessRequirements .. mode = " + mode)
 	if verbose {
@@ -518,7 +534,8 @@ func ProcessRequirements(verbose bool, outputTable *EdgedbTraceTable, requiremen
 				method = "unknown"
 			}
 			subjects = append(subjects, &traceSubject{name: requirements[i].ObjectKey, tested: requirements[i].TestedBy,
-				method: method, title: requirements[i].ObjectTitle})
+				method: method, title: requirements[i].ObjectTitle,
+				lproject: lprojectOf(requirements[i].Project, filterTrace)})
 
 		} else if mode == "testcases" {
 
@@ -564,6 +581,7 @@ func ProcessRequirements(verbose bool, outputTable *EdgedbTraceTable, requiremen
 				thisFeatureRow.Feature = mode == "feature"
 				thisFeatureRow.Method = subject.method
 				thisFeatureRow.ObjectTitle = subject.title
+				thisFeatureRow.LProject = subject.lproject
 				outputTable.Rows = append(outputTable.Rows, thisFeatureRow)
 				thisFeatureRowCount = len(outputTable.Rows) - 1
 
