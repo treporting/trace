@@ -24,6 +24,7 @@
 #	    trace-mem-small     docker-compose.yml alone, -synthetic
 #	    trace-mem-file      + docker-compose.file.yml, -fd
 #	    trace-live-sqlite   + docker-compose.sqlite.yml, -sqlite
+#	    trace-mem-sqlite    + docker-compose.sqlite.yml, -sqlite, TRACE_DATA=mem
 #	    trace-live-gel      + docker-compose.live.yml, -fo
 #
 #	and the containers of a stack are reporter-<stack> and viewer-<stack>, e.g.

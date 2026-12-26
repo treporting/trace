@@ -1,14 +1,20 @@
 #
-# SQLITE_FILE=/path/to/medium.db TRACE_API_PORT=8286 TRACE_VIEWER_PORT=8287 \
+# SQLITE_FILE=/path/to/product.db TRACE_API_PORT=8286 TRACE_VIEWER_PORT=8287 \
+# docker compose -f docker-compose.yml -f docker-compose.sqlite.yml up -d --build
+#
+# TRACE_DATA=mem SQLITE_FILE=/path/to/large.db TRACE_API_PORT=8186 TRACE_VIEWER_PORT=8187 \
 # docker compose -f docker-compose.yml -f docker-compose.sqlite.yml up -d --build
 #
 #	The same two images answering from a sqlite file, read per request. The
 #	hover over the version in the foot of the viewer says
 #	"sqlite:/data/store.db".
 #
-#	The stack and its containers are named trace-live-sqlite, apart from
-#	those of the generated stack, which compose would otherwise replace; the
-#	ports go on the command line, see docker-compose.yml.
+#	The stack and its containers are named after the data the file holds,
+#	apart from those of the generated stack, which compose would otherwise
+#	replace: trace-live-sqlite for what the import of our own repositories
+#	wrote, and trace-mem-sqlite with TRACE_DATA=mem for generated data,
+#	e.g. a size writesynthetic wrote. The ports go on the command line, see
+#	docker-compose.yml.
 #
 #	The stack also runs mcp-trace, which an assistant reaches through the
 #	viewer at /mcp, e.g. http://localhost:8287/mcp. It asks for the
@@ -21,22 +27,22 @@
 #	read-only by itself; written in journal mode "delete", a reader needs no
 #	-wal or -shm beside it.
 #
-name: trace-live-sqlite
+name: trace-${TRACE_DATA:-live}-sqlite
 
 services:
 
   reporter-trace:
-    container_name: reporter-trace-live-sqlite
+    container_name: reporter-trace-${TRACE_DATA:-live}-sqlite
     volumes:
       - ${SQLITE_FILE:?set SQLITE_FILE to the sqlite file to read}:/data/store.db:ro
     command: ["/app/server", "-sqlite", "/data/store.db"]
 
   viewer-trace:
-    container_name: viewer-trace-live-sqlite
+    container_name: viewer-trace-${TRACE_DATA:-live}-sqlite
 
   mcp-trace:
     image: mcp-trace
-    container_name: mcp-trace-live-sqlite
+    container_name: mcp-trace-${TRACE_DATA:-live}-sqlite
     build:
       dockerfile: mcp/Dockerfile
       context: ..
