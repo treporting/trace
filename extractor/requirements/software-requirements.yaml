@@ -648,3 +648,16 @@ requirements:
   status: approved
   verification_method:
   - test
+- object_key: SR_54
+  object_version: '1.1.1'
+  component: configuration
+  object_text: remove the data of the library the command line names by its lproject and its name,
+    e.g. connector/svn@P0521.0, from the storage before the first library of the run is handed, so
+    that a library imported again is held once
+  source_ids:
+  - ARC_89@2.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
