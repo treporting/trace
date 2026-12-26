@@ -942,7 +942,8 @@ func Test_GetStatesAnswersTheCoverageWhereItIsMeasured(t *testing.T) {
 	}
 
 	//	the coverage measured in the first library of source code, every
-	//	other function called with 3 of 4 statements run
+	//	other function called with 3 of 4 statements run, and measured in
+	//	none of the second - the synthetic data gives every function one
 	var libraries []string
 	for _, code := range model.SyntheticData.Codes {
 		if code.Level == "sc1" && code.Project == filterTrace.LProject && !slices.Contains(libraries, code.Library) {
@@ -960,6 +961,9 @@ func Test_GetStatesAnswersTheCoverageWhereItIsMeasured(t *testing.T) {
 			if i%2 == 0 {
 				code.Coverage, code.Called, code.Run = "called; 3/4", true, 3
 			}
+		}
+		if code.Level == "sc1" && code.Library == without {
+			code.Coverage, code.Called, code.Statements, code.Run = "", false, 0, 0
 		}
 	}
 
