@@ -199,6 +199,9 @@ lproject:
     head:
       - {key: r5, name: SR, prefix: SR}
       - {key: sc1, name: SC}
+      - {key: r5tc, name: SwVal, prefix: TC}
+      - {key: r5tp, name: SwVal TP}
+      - {key: r5tr, name: SwVal TR}
   - name: connector/configuration
     repository: connector
     system: GITHUB
@@ -207,6 +210,9 @@ lproject:
     head:
       - {key: r5, name: SR, prefix: SR}
       - {key: sc1, name: SC}
+      - {key: r5tc, name: SwVal, prefix: TC}
+      - {key: r5tp, name: SwVal TP}
+      - {key: r5tr, name: SwVal TR}
   - name: connector/confluence
     repository: connector
     system: GITHUB
@@ -215,6 +221,9 @@ lproject:
     head:
       - {key: r5, name: SR, prefix: SR}
       - {key: sc1, name: SC}
+      - {key: r5tc, name: SwVal, prefix: TC}
+      - {key: r5tp, name: SwVal TP}
+      - {key: r5tr, name: SwVal TR}
   - name: connector/file
     repository: connector
     system: GITHUB
@@ -223,6 +232,9 @@ lproject:
     head:
       - {key: r5, name: SR, prefix: SR}
       - {key: sc1, name: SC}
+      - {key: r5tc, name: SwVal, prefix: TC}
+      - {key: r5tp, name: SwVal TP}
+      - {key: r5tr, name: SwVal TR}
   - name: connector/github
     repository: connector
     system: GITHUB
@@ -231,6 +243,9 @@ lproject:
     head:
       - {key: r5, name: SR, prefix: SR}
       - {key: sc1, name: SC}
+      - {key: r5tc, name: SwVal, prefix: TC}
+      - {key: r5tp, name: SwVal TP}
+      - {key: r5tr, name: SwVal TR}
   - name: connector/jfrog
     repository: connector
     system: GITHUB
@@ -239,6 +254,9 @@ lproject:
     head:
       - {key: r5, name: SR, prefix: SR}
       - {key: sc1, name: SC}
+      - {key: r5tc, name: SwVal, prefix: TC}
+      - {key: r5tp, name: SwVal TP}
+      - {key: r5tr, name: SwVal TR}
   - name: connector/jira
     repository: connector
     system: GITHUB
@@ -247,6 +265,9 @@ lproject:
     head:
       - {key: r5, name: SR, prefix: SR}
       - {key: sc1, name: SC}
+      - {key: r5tc, name: SwVal, prefix: TC}
+      - {key: r5tp, name: SwVal TP}
+      - {key: r5tr, name: SwVal TR}
   - name: connector/process
     repository: connector
     system: GITHUB
@@ -255,6 +276,9 @@ lproject:
     head:
       - {key: r5, name: SR, prefix: SR}
       - {key: sc1, name: SC}
+      - {key: r5tc, name: SwVal, prefix: TC}
+      - {key: r5tp, name: SwVal TP}
+      - {key: r5tr, name: SwVal TR}
   - name: connector/reporter
     repository: connector
     system: GITHUB
@@ -264,6 +288,9 @@ lproject:
       - {key: r5, name: SR, prefix: SR}
       - {key: sc1, name: SC}
       - {key: oc1, name: OC}
+      - {key: r5tc, name: SwVal, prefix: TC}
+      - {key: r5tp, name: SwVal TP}
+      - {key: r5tr, name: SwVal TR}
   - name: connector/svn
     repository: connector
     system: GITHUB
@@ -272,6 +299,9 @@ lproject:
     head:
       - {key: r5, name: SR, prefix: SR}
       - {key: sc1, name: SC}
+      - {key: r5tc, name: SwVal, prefix: TC}
+      - {key: r5tp, name: SwVal TP}
+      - {key: r5tr, name: SwVal TR}
   - name: connector/viewer
     repository: connector
     system: GITHUB
@@ -281,6 +311,9 @@ lproject:
       - {key: r5, name: SR, prefix: SR}
       - {key: sc1, name: SC}
       - {key: oc1, name: OC}
+      - {key: r5tc, name: SwVal, prefix: TC}
+      - {key: r5tp, name: SwVal TP}
+      - {key: r5tr, name: SwVal TR}
 # the libraries each release delivers, by subsystem; in the order in time
 releases:
   P0471:
