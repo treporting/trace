@@ -291,3 +291,15 @@ func Test_DeleteRelease_ThroughAReporterRemovesNothing(t *testing.T) {
 		t.Errorf("removed %d, error %v; want 0 and ErrNoReleaseRemoval", removed, err)
 	}
 }
+
+// A library removed through a running reporter: nothing is removed, and the
+// answer says that the REST API names no such operation.
+//
+// @verifies SR_19@1.1.2
+func Test_DeleteLibrary_ThroughAReporterRemovesNothing(t *testing.T) {
+
+	removed, err := rest.NewReporter("http://127.0.0.1:0").DeleteLibrary("o", "s", "L1")
+	if removed != 0 || !errors.Is(err, rest.ErrNoLibraryRemoval) {
+		t.Errorf("removed %d, error %v; want 0 and ErrNoLibraryRemoval", removed, err)
+	}
+}

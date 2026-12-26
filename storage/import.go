@@ -84,6 +84,15 @@ type Import interface {
 	//	so does every other release and project, the systems and the heads.
 	//	A release the store does not hold removes nothing.
 	DeleteRelease(organization, rproject, release string) (int, error)
+
+	//	DeleteLibrary removes one library of a subsystem, named by the
+	//	subsystem and the library: the library and what it holds - every
+	//	object of the library and its artifacts - with their links. The
+	//	releases it is delivered into stay, and so do every other library,
+	//	every other project, the systems, the heads and the components,
+	//	which stand on a release. A library the store does not hold removes
+	//	nothing.
+	DeleteLibrary(organization, lproject, library string) (int, error)
 }
 
 var _ Import = (*Storage)(nil)
