@@ -1102,16 +1102,17 @@ requirements:
   verification_method:
   - test
 - object_key: SR_95
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: tables
-  object_text: show in the first column of the tables of the requirements, of the tests and of the
-    code the key of each object, headed key, and in the second its title, headed title, as the
-    reporter answers it
+  object_text: show in the tables of the requirements, of the tests and of the code the key of each
+    object, headed key, and after it its title, headed title, as the reporter answers it; with
+    LProject `*` on a level below the rproject, on the requirements and the tests tab, before them
+    the lproject of each object, headed project
   source_ids:
   - ARC_225@1.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_96
