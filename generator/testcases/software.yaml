@@ -1201,3 +1201,34 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_120
+  object_version: '1.1.1'
+  object_text: 'a function n of a unit with n divisible by 3, e.g. function 3 and function 6: at sc1
+    not called, none of its 4 + n statements run, e.g. not called; 0/7 and not called; 0/10, as text
+    and as numbers'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_57@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_121
+  object_version: '1.1.1'
+  object_text: 'a function n of a unit with n odd and not divisible by 3, e.g. function 1: at sc1
+    called, all of its 4 + n statements run but one, e.g. called; 4/5, as text and as numbers'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_57@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_122
+  object_version: '1.1.1'
+  object_text: 'a function n of a unit with n even and not divisible by 3, e.g. function 2: at sc1
+    called, all of its 4 + n statements run, e.g. called; 6/6, as text and as numbers'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_57@1.1.1
+  status: draft
+  verification_method:
+  - review
