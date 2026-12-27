@@ -133,11 +133,12 @@ testcases:
   verification_method:
   - review
 - object_key: TC_14
-  object_version: '1.1.1'
-  object_text: 'a repository of two subsystems, one named: only the files below its folder read'
+  object_version: '2.2.1'
+  object_text: 'a repository of two subsystems, one named, the folder of the other holding a file of
+    requirements and an object code report: of that folder only the object code report read'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_34@1.1.1
+  - SR_34@2.1.1
   status: approved
   verification_method:
   - review
@@ -259,12 +260,12 @@ testcases:
   verification_method:
   - review
 - object_key: TC_27
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'negative case: a subsystem whose folder the repository does not hold: an error
     naming the folder, and no file read'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_34@1.1.1
+  - SR_34@2.1.1
   status: approved
   verification_method:
   - review
@@ -831,6 +832,26 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_47@5.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_234
+  object_version: '1.1.1'
+  object_text: 'a repository with an object code report testreports/object-code.md at its root, in
+    the folder of the subsystem named and in the folder of another: all three read'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_55@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_235
+  object_version: '1.1.1'
+  object_text: 'negative case: a file object-code.md in the folder of another subsystem outside
+    testreports: not read'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_55@1.1.1
   status: approved
   verification_method:
   - review
