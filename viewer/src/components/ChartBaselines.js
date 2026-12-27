@@ -57,7 +57,7 @@ function CustomTooltip({ active, payload }) {
     <div style={{ background: '#fff', border: '1px solid #999', padding: '0.5rem' }}>
       <div><b>{row.name}</b></div>
       <div>{row.category} of {row.project}</div>
-      <div>{row.startAt} .. {row.endAt}</div>
+      <div>{row.start_at} .. {row.end_at}</div>
       <div style={{ color: '#6c757d' }}>{row.days} days</div>
       {row.release ? <div style={{ color: '#6c757d' }}>in release {row.release}</div> : null}
     </div>
@@ -78,7 +78,7 @@ export default function ChartBaselines({ rows, onSaver }) {
   //	every step on it draws this chart anew.
   const releases = useMemo(() => (Array.isArray(rows) ? rows : [])
     .filter((r) => r.category === 'release')
-    .sort((a, b) => String(a.startAt).localeCompare(String(b.startAt))), [rows]);
+    .sort((a, b) => String(a.start_at).localeCompare(String(b.start_at))), [rows]);
 
   //	what the bar chose, by the names of its two ends
   const chooseSpan = useCallback(({ startIndex, endIndex }) => setSpan({
@@ -113,7 +113,7 @@ export default function ChartBaselines({ rows, onSaver }) {
       if (a.project !== b.project) {
         return String(a.project).localeCompare(String(b.project));
       }
-      return String(a.startAt).localeCompare(String(b.startAt));
+      return String(a.start_at).localeCompare(String(b.start_at));
     });
 
 
@@ -131,7 +131,7 @@ export default function ChartBaselines({ rows, onSaver }) {
   //	the zero of the axis is the earliest of everything drawn, releases
   //	included: a release that began before the first library would otherwise
   //	sit at a negative offset, off the left edge and silently gone
-  const first = Math.min(...[...sorted, ...releases].map((r) => dayOf(r.startAt)));
+  const first = Math.min(...[...sorted, ...releases].map((r) => dayOf(r.start_at)));
 
   //	the span of releases chosen on the zoom bar below the chart
   //
@@ -144,19 +144,19 @@ export default function ChartBaselines({ rows, onSaver }) {
   //
   //	A release without an end lasts until the next begins, the last one until
   //	the latest end drawn.
-  const last = Math.max(...[...sorted, ...releases].map((r) => dayOf(r.endAt || r.startAt)));
-  const endOf = (i) => releases[i].endAt ? dayOf(releases[i].endAt)
-    : (i + 1 < releases.length ? dayOf(releases[i + 1].startAt) - 1 : last);
+  const last = Math.max(...[...sorted, ...releases].map((r) => dayOf(r.end_at || r.start_at)));
+  const endOf = (i) => releases[i].end_at ? dayOf(releases[i].end_at)
+    : (i + 1 < releases.length ? dayOf(releases[i + 1].start_at) - 1 : last);
   const fromIndex = span ? releases.findIndex((r) => r.name === span.from) : -1;
   const toIndex = span ? releases.findIndex((r) => r.name === span.to) : -1;
   const narrowed = fromIndex >= 0 && toIndex >= fromIndex
     && (fromIndex > 0 || toIndex < releases.length - 1);
-  const spanFrom = narrowed ? dayOf(releases[fromIndex].startAt) : first;
+  const spanFrom = narrowed ? dayOf(releases[fromIndex].start_at) : first;
   const spanTo = narrowed ? endOf(toIndex) : last;
-  const shown = sorted.filter((r) => dayOf(r.endAt) >= spanFrom && dayOf(r.startAt) <= spanTo);
+  const shown = sorted.filter((r) => dayOf(r.end_at) >= spanFrom && dayOf(r.start_at) <= spanTo);
   const chartData = shown.map((r) => {
-    const from = dayOf(r.startAt);
-    const to = dayOf(r.endAt);
+    const from = dayOf(r.start_at);
+    const to = dayOf(r.end_at);
     const days = Math.max(1, to - from + 1);
     return {
       ...r,
@@ -233,7 +233,7 @@ export default function ChartBaselines({ rows, onSaver }) {
 
           {/*	where a release begins, with its name along the top */}
           {releases.map((r) => (
-            <ReferenceLine key={r.name} x={dayOf(r.startAt) - first}
+            <ReferenceLine key={r.name} x={dayOf(r.start_at) - first}
               stroke={colors.release} strokeWidth={1}
               label={{ value: r.name, position: 'top', fill: colors.release, fontSize: 11 }} />
           ))}

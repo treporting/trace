@@ -56,14 +56,14 @@ describe("the title of a chart", () => {
 	// every chart: its title names the objects it counts
 	// @implements TC_99@1.1.1
 	it("names the libraries on the baselines chart", () => {
-		const rows = [{ name: "library-1", category: "library", project: "lproject-1", startAt: "2026-01-01", endAt: "2026-01-14" }];
+		const rows = [{ name: "library-1", category: "library", project: "lproject-1", start_at: "2026-01-01", end_at: "2026-01-14" }];
 		expect(titleOf(<ChartBaselines rows={rows} />)).toMatch(/^libraries /);
 	});
 
 	// every chart: its title names the objects it counts
 	// @implements TC_99@1.1.1
 	it("names the artifacts on the artifacts chart", () => {
-		const rows = [{ level: "SYS.2", category: "Requirement", system: "s-1", module: "module-1", baseline: "release-1" }];
+		const rows = [{ level: "SYS.2", category: "Requirement", system: "s-1", module_id: "module-1", baseline: "release-1" }];
 		expect(titleOf(<ChartArtifacts rows={rows} />)).toMatch(/^artifacts per level/);
 	});
 

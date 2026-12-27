@@ -216,7 +216,7 @@ func emit(out *bytes.Buffer, typeName, structName string, props []property, extr
 	fmt.Fprintf(out, "// insert%sBatchRow is one element of the json array insert%sBatch reads.\n",
 		typeName, typeName)
 	fmt.Fprintf(out, "//\n//\tKeyed on the names default.gel uses and not on the json tags of the\n")
-	fmt.Fprintf(out, "//\tstruct: the two differ - module_id carries json:\"module\" - so marshalling\n")
+	fmt.Fprintf(out, "//\tstruct: a tag may name a field the schema does not, so marshalling\n")
 	fmt.Fprintf(out, "//\tthe struct would name properties the schema does not have.\n")
 	fmt.Fprintf(out, "func insert%sBatchRow(at int, %s %s) map[string]interface{} {\n",
 		typeName, lower, structName)

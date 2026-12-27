@@ -555,7 +555,7 @@ module default {
 		# the module prefix every object_key of the module begins with -
 		# "SWE3U1.1.2.3" for "SWE3U1.1.2.3:17", spelled as ObjectKeyPrefix
 		# spells it. Empty where nothing configured one, which is a value.
-		required prefix: str;
+		required module_prefix: str;
 		#
 		index on ((.organization, .project));
 		index on (.level);

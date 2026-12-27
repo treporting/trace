@@ -1850,7 +1850,7 @@ func (e *extractor) writeBaseline(storage storages.Import, current *label,
 			Baseline:     baselineOf(current.name, document.library),
 			Category:     document.category,
 			Level:        document.level,
-			Prefix:       document.prefix,
+			ModulePrefix: document.prefix,
 		}
 		if err := storage.WriteArtifact(artifact); err != nil {
 			return written, fmt.Errorf("artifact %s in %s: %w", document.modulePath, current.name, err)

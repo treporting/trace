@@ -19,13 +19,13 @@ const daysBetween = (from, to) => Math.round((Date.parse(to) - Date.parse(from))
 describe("ChartBaselines", () => {
 
 	const releases = [
-		{ name: "release-1", category: "release", project: "rproject-1", startAt: "2026-01-01", endAt: "2026-03-31" },
-		{ name: "release-2", category: "release", project: "rproject-1", startAt: "2026-04-01", endAt: "2026-06-30" },
+		{ name: "release-1", category: "release", project: "rproject-1", start_at: "2026-01-01", end_at: "2026-03-31" },
+		{ name: "release-2", category: "release", project: "rproject-1", start_at: "2026-04-01", end_at: "2026-06-30" },
 	];
 	const libraries = [
-		{ name: "library-a1", category: "library", project: "lproject-a", startAt: "2026-01-01", endAt: "2026-02-28", release: "release-1" },
-		{ name: "library-a2", category: "library", project: "lproject-a", startAt: "2026-03-01", endAt: "2026-05-31", release: "release-2" },
-		{ name: "library-b1", category: "library", project: "lproject-b", startAt: "2026-01-15", endAt: "2026-04-15", release: "release-1" },
+		{ name: "library-a1", category: "library", project: "lproject-a", start_at: "2026-01-01", end_at: "2026-02-28", release: "release-1" },
+		{ name: "library-a2", category: "library", project: "lproject-a", start_at: "2026-03-01", end_at: "2026-05-31", release: "release-2" },
+		{ name: "library-b1", category: "library", project: "lproject-b", start_at: "2026-01-15", end_at: "2026-04-15", release: "release-1" },
 	];
 
 	// the libraries of two subsystems: shown as spans on a time axis, the releases as lines
@@ -51,12 +51,12 @@ describe("ChartBaselines", () => {
 			.filter((r) => r.getAttribute("fill") !== "transparent");
 		expect(spans.map((r) => r.getAttribute("name"))).toEqual(libraries.map((l) => l.name));
 		const first = libraries[0];
-		const perDay = Number(spans[0].getAttribute("width")) / (daysBetween(first.startAt, first.endAt) + 1);
+		const perDay = Number(spans[0].getAttribute("width")) / (daysBetween(first.start_at, first.end_at) + 1);
 		libraries.forEach((library, i) => {
 			const x = Number(spans[i].getAttribute("x"));
 			const width = Number(spans[i].getAttribute("width"));
-			expect(x, library.name).toBeCloseTo(origin + daysBetween("2026-01-01", library.startAt) * perDay, 6);
-			expect(width, library.name).toBeCloseTo((daysBetween(library.startAt, library.endAt) + 1) * perDay, 6);
+			expect(x, library.name).toBeCloseTo(origin + daysBetween("2026-01-01", library.start_at) * perDay, 6);
+			expect(width, library.name).toBeCloseTo((daysBetween(library.start_at, library.end_at) + 1) * perDay, 6);
 		});
 
 		//	a line where each release begins, named along the top
@@ -64,7 +64,7 @@ describe("ChartBaselines", () => {
 		expect(lines.map((l) => l.textContent)).toEqual(["release-1", "release-2"]);
 		releases.forEach((release, i) => {
 			const x = Number(lines[i].querySelector("line").getAttribute("x1"));
-			expect(x, release.name).toBeCloseTo(origin + daysBetween("2026-01-01", release.startAt) * perDay, 6);
+			expect(x, release.name).toBeCloseTo(origin + daysBetween("2026-01-01", release.start_at) * perDay, 6);
 		});
 	});
 });
@@ -74,9 +74,9 @@ describe("ChartBaselines over a span of baselines", () => {
 	//	five releases of a month each, and a library of each subsystem in each
 	const months = ["01", "02", "03", "04", "05"];
 	const releases = months.map((m, i) => ({ name: "release-" + (i + 1), category: "release",
-		project: "rproject-1", startAt: "2026-" + m + "-01", endAt: "2026-" + m + "-28" }));
+		project: "rproject-1", start_at: "2026-" + m + "-01", end_at: "2026-" + m + "-28" }));
 	const libraries = ["a", "b"].flatMap((s) => months.map((m, i) => ({ name: "library-" + s + (i + 1),
-		category: "library", project: "lproject-" + s, startAt: "2026-" + m + "-02", endAt: "2026-" + m + "-20",
+		category: "library", project: "lproject-" + s, start_at: "2026-" + m + "-02", end_at: "2026-" + m + "-20",
 		release: "release-" + (i + 1) })));
 
 	// a span from the first to the third of five baselines: the view over time shows those three, and none of the other two

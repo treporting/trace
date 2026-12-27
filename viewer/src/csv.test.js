@@ -6,10 +6,10 @@ describe("csvOfTable", () => {
 	// the table of each view handed out as CSV: the file holds the rows and columns of the table
 	// @implements TC_84@1.3.1
 	it("writes the columns under their names and in their order, a line per row", () => {
-		const columns = [{ key: "startAt", name: "start" }, { key: "name", name: "name" }];
+		const columns = [{ key: "start_at", name: "start" }, { key: "name", name: "name" }];
 		const rows = [
-			{ name: "release-1.1.5", startAt: "2026-11-18", artifacts: 14 },
-			{ name: "release-1.1.4", startAt: "2026-10-01", artifacts: 12 },
+			{ name: "release-1.1.5", start_at: "2026-11-18", artifacts: 14 },
+			{ name: "release-1.1.4", start_at: "2026-10-01", artifacts: 12 },
 		];
 
 		expect(csvOfTable(columns, rows)).toBe(

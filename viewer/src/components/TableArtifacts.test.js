@@ -29,9 +29,9 @@ function drawnRows() {
 
 //	a work product of each of the two projects, as the reporter answers them
 const products = [
-	{ system: "s-1", level: "SYS.3", category: "Requirement", module: "module-SYS.3:project-1",
+	{ system: "s-1", level: "SYS.3", category: "Requirement", module_id: "module-SYS.3:project-1",
 		revision: "12", baseline: "release-1.1.1", name: "Requirements SYS.3" },
-	{ system: "s-3", level: "SWE.3", category: "Sourcecode", module: "unit-1-1-1-1.c",
+	{ system: "s-3", level: "SWE.3", category: "Sourcecode", module_id: "unit-1-1-1-1.c",
 		revision: "7", baseline: "library-1.1.1.1", name: "Sourcecode SWE.3" },
 ];
 
@@ -53,10 +53,10 @@ describe("the artifacts table", () => {
 	it("shows a work product no baseline holds, with the baseline empty", () => {
 		//	the api leaves an empty baseline out altogether, so the row has no key for it
 		const unlabelled = { system: "s-2", level: "SWE.1", category: "Requirement",
-			module: "module-SWE.1:project-1", revision: "3", name: "Requirements SWE.1" };
+			module_id: "module-SWE.1:project-1", revision: "3", name: "Requirements SWE.1" };
 		render(<TableArtifacts initialRows={[products[0], unlabelled]} height={1000} />);
 		const rows = drawnRows();
-		expect(rows.map((row) => row.moduleID)).toEqual(["module-SYS.3:project-1", "module-SWE.1:project-1"]);
+		expect(rows.map((row) => row.module_id)).toEqual(["module-SYS.3:project-1", "module-SWE.1:project-1"]);
 		expect(rows[1].baseline).toBe("");
 		expect(rows[1].revision).toBe("3");
 	});

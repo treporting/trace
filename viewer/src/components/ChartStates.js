@@ -81,7 +81,7 @@ function CustomTooltip({ active, payload }) {
   return (
     <div style={{ background: '#fff', border: '1px solid #dee2e6', padding: '6px 10px', fontSize: '0.8rem' }}>
       <div><b>{row.name}</b></div>
-      <div>{row.startAt} .. {row.endAt}</div>
+      <div>{row.start_at} .. {row.end_at}</div>
       <div style={{ color: '#6c757d' }}>{row.kind === 'library' ? row.release : row.kind}</div>
       {payload.filter((p) => p.value !== null && p.value !== undefined).map((p) => (
         <div key={p.dataKey} style={{ color: p.color }}>

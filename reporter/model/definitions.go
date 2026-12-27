@@ -946,8 +946,8 @@ type StatesPerLibrary struct {
 	Kind string `json:"kind"`
 
 	Library string `json:"library"`
-	StartAt string `json:"startAt"`
-	EndAt   string `json:"endAt"`
+	StartAt string `json:"start_at"`
+	EndAt   string `json:"end_at"`
 	Release string `json:"release"`
 
 	Draft    int `json:"draft"`
@@ -1981,8 +1981,8 @@ type BaselineState struct {
 	//	baseline and on every release baseline as its own name.
 	ChildOf string `json:"childOf"`
 
-	StartAt string `json:"startAt"`
-	EndAt   string `json:"endAt"`
+	StartAt string `json:"start_at"`
+	EndAt   string `json:"end_at"`
 
 	//	how many artifacts were labelled with it
 	Artifacts int `json:"artifacts"`
