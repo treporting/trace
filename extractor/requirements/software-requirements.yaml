@@ -196,26 +196,26 @@ requirements:
   verification_method:
   - test
 - object_key: SR_17
-  object_version: '2.1.1'
+  object_version: '3.2.1'
   component: as read
-  object_text: hand every value as the file holds it, and beside it its mapped (`M`) and intermediate (`I`)
-    value, which may be empty
+  object_text: hand every value as the file holds it, and beside it its mapped (`M`) and
+    intermediate (`I`) value; an original the mapping has no entry for leaves its mapped value empty
   source_ids:
-  - ARC_69@5.1.1
+  - ARC_69@6.1.1
   priority: 'medium'
   safety: ''
   status: draft
   verification_method:
   - test
 - object_key: SR_18
-  object_version: '1.1.2'
+  object_version: '1.2.2'
   component: as read
   object_text: hand a value the file does not give as unknown, apart from an empty one
   source_ids:
-  - ARC_69@5.1.1
+  - ARC_69@6.1.1
   priority: 'medium'
   safety: ''
-  status: draft
+  status: obsolete
   verification_method:
   - test
 - object_key: SR_19
