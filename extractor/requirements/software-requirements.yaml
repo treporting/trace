@@ -400,15 +400,16 @@ requirements:
   verification_method:
   - test
 - object_key: SR_34
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: configuration
   object_text: read of a repository of several subsystems only the files below the folder the
-    configuration gives the subsystem named
+    configuration gives the subsystem named, and of every other folder its object code report,
+    testreports/object-code.md
   source_ids:
   - ARC_79@5.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_35
