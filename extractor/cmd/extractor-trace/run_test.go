@@ -214,10 +214,14 @@ func withConnectors(t *testing.T, f *fake) {
 
 func noAccess(string) connector.Access { return connector.Access{} }
 
-// @implements TC_14@1.1.1, TC_17@1.2.1
+// A repository of two subsystems, one named: of the folder of the other only
+// its object code report is read, not its requirements.
+//
+// @implements TC_14@2.2.1, TC_17@1.2.1
 func Test_Run_TheFolderOfTheSubsystemNamed(t *testing.T) {
 
 	f := newFake()
+	f.libraries["T1"] = append(f.libraries["T1"], "viewer/requirements.yaml", "viewer/testreports/object-code.md")
 	withConnectors(t, f)
 	s, err := prepare(configured(t, twoSubsystems), "trace", "tools", "", noAccess)
 	if err != nil {
@@ -225,17 +229,67 @@ func Test_Run_TheFolderOfTheSubsystemNamed(t *testing.T) {
 	}
 	all, _ := f.Labels()
 	s.plan.labels, _ = chooseLabels(all, "T1")
-	r := &recorder{name: "r", kinds: []string{"yaml", "go", "js"}}
+	r := &recorder{name: "r", kinds: []string{"yaml", "go", "js", "md"}}
 	run(f, s.plan, []Package{r})
 
 	want := []string{
 		"open T1 id-T1 2026-12-01 R1",
 		`read /tag/T1/tools/c.go go "content of /tag/T1/tools/c.go" rev-T1-tools/c.go`,
+		`read /tag/T1/viewer/testreports/object-code.md md "content of /tag/T1/viewer/testreports/object-code.md" rev-T1-viewer/testreports/object-code.md`,
 		"close",
 	}
 	if !slices.Equal(r.seen, want) {
 		t.Errorf("seen\n%s\nwant\n%s", strings.Join(r.seen, "\n"), strings.Join(want, "\n"))
 	}
+}
+
+// A repository with an object code report at its root, in the folder of the
+// subsystem named and in the folder of another: all three are read.
+//
+// @implements TC_234@1.1.1
+func Test_Run_EveryObjectCodeReportOfTheRepository(t *testing.T) {
+
+	reports := []string{"testreports/object-code.md", "tools/testreports/object-code.md",
+		"viewer/testreports/object-code.md"}
+	if got := readOf(t, reports...); !slices.Equal(got, reports) {
+		t.Errorf("read %q, want %q", got, reports)
+	}
+}
+
+// A file object-code.md in the folder of another subsystem, outside
+// testreports, is not read.
+//
+// @implements TC_235@1.1.1
+func Test_Run_NoObjectCodeReportOutsideTestreports(t *testing.T) {
+
+	if got := readOf(t, "viewer/object-code.md", "viewer/doc/object-code.md", "viewer/testreports-old/object-code.md"); len(got) > 0 {
+		t.Errorf("read %q, want none", got)
+	}
+}
+
+// readOf is the files of those given a run of the subsystem tools reads, by
+// their path in the library T1, besides the files of T1 below tools
+func readOf(t *testing.T, files ...string) []string {
+
+	t.Helper()
+	f := newFake()
+	f.libraries["T1"] = append(f.libraries["T1"], files...)
+	withConnectors(t, f)
+	s, err := prepare(configured(t, twoSubsystems), "trace", "tools", "", noAccess)
+	if err != nil {
+		t.Fatal(err)
+	}
+	all, _ := f.Labels()
+	s.plan.labels, _ = chooseLabels(all, "T1")
+	r := &recorder{name: "r", kinds: []string{"md"}}
+	run(f, s.plan, []Package{r})
+	var read []string
+	for _, line := range r.seen {
+		if path, ok := strings.CutPrefix(line, "read /tag/T1/"); ok {
+			read = append(read, strings.Fields(path)[0])
+		}
+	}
+	return read
 }
 
 // @implements TC_15@2.2.1, TC_16@2.2.1

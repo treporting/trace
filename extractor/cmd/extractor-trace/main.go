@@ -202,7 +202,7 @@ func releasesNamed(p plan) error {
 // library is the one the configuration names for it, or else the one the
 // command line names (SR_36).
 //
-// @implements SR_34@1.1.1, SR_35@2.1.1, SR_36@2.1.1, SR_40@1.1.1
+// @implements SR_34@2.1.1, SR_35@2.1.1, SR_36@2.1.1, SR_40@1.1.1
 func prepare(config *configuration.Configuration, repository, lproject, release string,
 	access func(system string) connector.Access) (setup, error) {
 
@@ -244,11 +244,25 @@ func prepare(config *configuration.Configuration, repository, lproject, release 
 	}
 	if folder := config.PathOf(project); folder != "" {
 		s.plan.within = func(label connector.Label, file connector.File) bool {
-			return strings.HasPrefix(connector.InLibrary(label, file), folder+"/")
+			inLibrary := connector.InLibrary(label, file)
+			return strings.HasPrefix(inLibrary, folder+"/") || isObjectCodeReport(inLibrary)
 		}
 	}
 	return s, nil
 }
+
+// isObjectCodeReport says whether a file of a library, by its path in it, is
+// an object code report: testreports/object-code.md at its root or in any
+// folder. A function of a subsystem may be linked into a build output another
+// folder builds, so a run reads them all.
+//
+// @implements SR_55@1.1.1
+func isObjectCodeReport(inLibrary string) bool {
+	return inLibrary == objectCodeReport || strings.HasSuffix(inLibrary, "/"+objectCodeReport)
+}
+
+// objectCodeReport is the path of an object code report below its folder
+const objectCodeReport = "testreports/object-code.md"
 
 // connectorOf is the connector of a system at the address the configuration
 // names: an error, before any file is read, for a system it has no connector
