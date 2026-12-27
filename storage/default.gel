@@ -310,6 +310,9 @@ module default {
 		required property object_key: std::str;
 		required property version: std::str;
 		required property object_text: std::str;
+		# the title of the object, as the extractor wrote it: its own, or the
+		# first 100 characters of its text where its source holds none
+		required object_title: str { default := ''; };
 		#
 		#	h1 or h2, the key of the column - or the name a project calls it
 		required property level: std::str;
@@ -369,6 +372,9 @@ module default {
 		required property object_key: std::str;
 		required property version: std::str;
 		required property object_text: std::str;
+		# the title of the object, as the extractor wrote it: its own, or the
+		# first 100 characters of its text where its source holds none
+		required object_title: str { default := ''; };
 		#
 		#	a hash of the code's text, for its change against the label
 		#	before when that one was written by another run (the extractor,
@@ -457,6 +463,9 @@ module default {
 		required property object_key: std::str;
 		required property version: std::str;
 		required property object_text: std::str;
+		# the title of the object, as the extractor wrote it: its own, or the
+		# first 100 characters of its text where its source holds none
+		required object_title: str { default := ''; };
 		#
 		#	n1, the key of the column - or the name a project calls it
 		required property level: std::str;

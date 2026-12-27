@@ -18,6 +18,9 @@ type code struct {
 	// next declaration or annotation, or the whole file for code that is
 	// the file
 	text string
+	// its title: the beginning of the comment above it, empty where it has
+	// none
+	title string
 }
 
 // the files of code, as kinds.yaml of specs-and-deploy-process lists them:
@@ -39,6 +42,8 @@ func isCodeFile(name string) bool {
 var (
 	// a line of comment, of Go, JavaScript, shell or yaml
 	commentLine = regexp.MustCompile(`^\s*(//|#|/\*|\*)`)
+	// the marks a line of comment begins with
+	commentMarks = regexp.MustCompile(`^\s*(//+|#+|/\*+|\*+)`)
 	// a declaration: a function or a method of Go, with its receiver, a
 	// type of Go, a function of the shell
 	codeDeclaration = regexp.MustCompile(`^(?:func\s+(?:\(([^)]*)\)\s*)?(\w+)|type\s+(\w+)|(?:function\s+)?([A-Za-z_][\w-]*)\s*\(\)\s*\{?\s*$)`)
@@ -205,6 +210,8 @@ func codesOf(file string, content []byte) []code {
 	// the piece whose text is being read, -1 for none
 	reading := -1
 	var text []string
+	// the lines of comment just above the line being read
+	var comment []string
 	done := func() {
 		if reading >= 0 {
 			codes[reading].text += strings.Join(text, "\n")
@@ -227,6 +234,12 @@ func codesOf(file string, content []byte) []code {
 		if declaration != nil {
 			done()
 		}
+		above := titleOfComment(comment)
+		if commentLine.MatchString(line) {
+			comment = append(comment, line)
+		} else {
+			comment = nil
+		}
 		//	a function no @implements names is read too, with no
 		//	requirement: what implements nothing is what the code tab has to
 		//	show - the user's call of 2026-11-18. A function and not a type,
@@ -235,6 +248,7 @@ func codesOf(file string, content []byte) []code {
 			name := file + "@" + declaration[1] + declaration[3]
 			codes = added(codes, name, nil)
 			reading = slices.IndexFunc(codes, func(c code) bool { return c.name == name })
+			codes[reading].titled(above)
 			text = []string{line}
 			continue
 		}
@@ -250,6 +264,7 @@ func codesOf(file string, content []byte) []code {
 		}
 		codes = added(codes, name, open)
 		open = nil
+		codes[slices.IndexFunc(codes, func(c code) bool { return c.name == name })].titled(above)
 		if declaration != nil {
 			reading = slices.IndexFunc(codes, func(c code) bool { return c.name == name })
 			text = []string{line}
@@ -266,6 +281,45 @@ func codesOf(file string, content []byte) []code {
 		}
 	}
 	return codes
+}
+
+// titled gives the code the title of the comment above it, where it has
+// none yet: a name the file has twice keeps the title of its first.
+func (c *code) titled(title string) {
+
+	if c.title == "" {
+		c.title = title
+	}
+}
+
+// titleOfComment is the title the lines of a comment hold for the code below
+// them: their text without the comment marks, without a line of an
+// annotation, a directive or a shebang, in one line and at most its first
+// 100 characters.
+//
+// @implements SR_50@2.1.1
+func titleOfComment(lines []string) string {
+
+	var words []string
+	for _, line := range lines {
+		text := strings.TrimSpace(commentMarks.ReplaceAllString(line, ""))
+		text = strings.TrimSpace(strings.TrimSuffix(text, "*/"))
+		if text == "" || strings.HasPrefix(text, "@") || strings.HasPrefix(text, "!") || strings.HasPrefix(text, "go:") {
+			continue
+		}
+		words = append(words, strings.Fields(text)...)
+	}
+	return titleOf("", strings.Join(words, " "))
+}
+
+// nameOfCode is the name of a piece of code in its file: the declaration
+// after the @, or the file where none follows.
+func nameOfCode(key string) string {
+
+	if _, name, ok := strings.Cut(key, "@"); ok {
+		return name
+	}
+	return key
 }
 
 // added is codes with this one: a name the file has already gets the ids

@@ -527,10 +527,11 @@ function helper() {
 	}
 }
 
-// withoutText is codes with their names and ids only
+// withoutText is codes with their names and ids only, without their text
+// and title
 func withoutText(codes []code) []code {
 	for i := range codes {
-		codes[i].text = ""
+		codes[i].text, codes[i].title = "", ""
 	}
 	return codes
 }

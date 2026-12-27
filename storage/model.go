@@ -140,6 +140,9 @@ type EdgedbHazard struct {
 	Library      string        `gel:"library" json:"library,omitempty"`
 	ModulePrefix string        `gel:"module_prefix" json:"module_prefix,omitempty"`
 	ObjectText   string        `gel:"object_text" json:"object_text,omitempty"`
+	//	the title of the object, as the extractor wrote it: its own, or the
+	//	first 100 characters of its text where its source holds none
+	ObjectTitle string `gel:"object_title" json:"object_title,omitempty"`
 
 	Category        string `gel:"category" json:"category,omitempty"`
 	Level           string `gel:"level" json:"level,omitempty"`
@@ -196,6 +199,9 @@ type EdgedbCode struct {
 	Library      string        `gel:"library" json:"library,omitempty"`
 	ModulePrefix string        `gel:"module_prefix" json:"module_prefix,omitempty"`
 	ObjectText   string        `gel:"object_text" json:"object_text,omitempty"`
+	//	the title of the object, as the extractor wrote it: its own, or the
+	//	first 100 characters of its text where its source holds none
+	ObjectTitle string `gel:"object_title" json:"object_title,omitempty"`
 	//	a hash of the text, for the change against the label before - not
 	//	answered, it says nothing to a reader
 	Digest string `gel:"digest" json:"-"`
@@ -271,10 +277,13 @@ type EdgedbNormative struct {
 	Library      string        `gel:"library" json:"library,omitempty"`
 	ModulePrefix string        `gel:"module_prefix" json:"module_prefix,omitempty"`
 	ObjectText   string        `gel:"object_text" json:"object_text,omitempty"`
-	Category     string        `gel:"category" json:"category,omitempty"`
-	Level        string        `gel:"level" json:"level,omitempty"`
-	Status       string        `gel:"status" json:"status,omitempty"`
-	MStatus      string        `gel:"mstatus" json:"mstatus,omitempty"`
+	//	the title of the object, as the extractor wrote it: its own, or the
+	//	first 100 characters of its text where its source holds none
+	ObjectTitle string `gel:"object_title" json:"object_title,omitempty"`
+	Category    string `gel:"category" json:"category,omitempty"`
+	Level       string `gel:"level" json:"level,omitempty"`
+	Status      string `gel:"status" json:"status,omitempty"`
+	MStatus     string `gel:"mstatus" json:"mstatus,omitempty"`
 
 	//	the requirements of any level that address the clause
 	//

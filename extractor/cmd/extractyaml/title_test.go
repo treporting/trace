@@ -4,9 +4,11 @@ package main
 
 import (
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
+	process "github.com/treporting/connector/process"
 	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"
 )
@@ -20,7 +22,7 @@ var (
 // A requirement whose file holds a title is handed with that title, one whose
 // file holds none with the first 100 characters of its text.
 //
-// @implements TC_72@1.1.1
+// @implements TC_72@1.2.1
 func Test_RequirementsOf_TheTitleAsHeldOrFromTheText(t *testing.T) {
 
 	e := &extractor{}
@@ -46,7 +48,7 @@ func Test_RequirementsOf_TheTitleAsHeldOrFromTheText(t *testing.T) {
 // A test case whose file holds no title is handed with the first 100
 // characters of its text.
 //
-// @implements TC_73@1.1.1
+// @implements TC_73@1.2.1
 func Test_TestcasesOf_TheTitleFromTheText(t *testing.T) {
 
 	e := &extractor{}
@@ -64,7 +66,7 @@ func Test_TestcasesOf_TheTitleFromTheText(t *testing.T) {
 // with the first 100 characters of their text: the runs write them into a
 // sqlite file, and each row of the file holds its title.
 //
-// @implements TC_73@1.1.1
+// @implements TC_73@1.2.1
 func Test_Storage_TheTitleOfAProcedureAndAResult(t *testing.T) {
 
 	file := filepath.Join(t.TempDir(), "trace.db")
@@ -114,7 +116,7 @@ func Test_Storage_TheTitleOfAProcedureAndAResult(t *testing.T) {
 // A text of 100 characters is the title whole, one of 101 characters with
 // umlauts its first 100 characters, no character cut in two.
 //
-// @implements TC_74@1.1.1
+// @implements TC_74@1.2.1
 func Test_TitleOf_HundredCharactersNotBytes(t *testing.T) {
 
 	hundred := strings.Repeat("a", 100)
@@ -132,5 +134,68 @@ func Test_TitleOf_HundredCharactersNotBytes(t *testing.T) {
 	}
 	if !strings.HasSuffix(got, "ö") || strings.ContainsRune(got, '\uFFFD') {
 		t.Errorf("a character is cut in two: %q", got)
+	}
+}
+
+// A hazard and a measure whose file holds no title are each handed with the
+// first 100 characters of their text as their title.
+//
+// @implements TC_236@1.1.1
+func Test_HazardsOf_TheTitleFromTheText(t *testing.T) {
+
+	e := greetedForProduct(t)
+	kept, err := e.extract(process.Request{Op: "content", Path: "/tag/P048/safety/hazards.yaml", Content: []byte(`
+type: hazards
+level: h1
+hazards:
+- object_key: HAZ_1
+  object_version: '1.1.1'
+  object_text: '` + longText + `'
+  status: draft
+controls:
+- object_key: HAZC_1
+  object_version: '1.1.1'
+  object_text: '` + longText + `'
+  source_ids: [HAZ_1@1.1.1]
+  status: draft
+`)})
+	if err != nil || !kept {
+		t.Fatalf("kept %v, %v", kept, err)
+	}
+	hazards := e.current.files[0].hazards
+	if len(hazards) != 2 {
+		t.Fatalf("%d hazards and measures, want 2", len(hazards))
+	}
+	for _, hazard := range hazards {
+		if hazard.ObjectTitle != longFirst {
+			t.Errorf("%s, %s, is handed with the title %q, want its first 100 characters", hazard.ObjectKey, hazard.Level, hazard.ObjectTitle)
+		}
+	}
+}
+
+// A function of the code with a comment above it is handed with the first
+// 100 characters of that comment, without the comment marks and annotations,
+// as its title; one without, with its name.
+//
+// @implements TC_237@1.1.1
+func Test_CodesOf_TheTitleFromTheCommentAbove(t *testing.T) {
+
+	//	over two lines of comment, read as one
+	first, second := "Check reads every file of the repo and reports each annotation", "that names no id, with the place it stands at."
+	comment := first + " " + second
+	content := annotated("package check\n\n// " + first + "\n// " + second + "\n//\n// {at}implements SR_1@1.1.1\nfunc Check() {\n}\n\nfunc helper() {\n}\n")
+	codes := codesOf("check/check.go", []byte(content))
+	titles := map[string]string{}
+	for _, c := range codes {
+		titles[c.name] = titleOf(c.title, nameOfCode(c.name))
+	}
+	if got, want := titles["check/check.go@Check"], comment[:100]; got != want {
+		t.Errorf("Check is handed with the title %q, want %q", got, want)
+	}
+	if got := titles["check/check.go@helper"]; got != "helper" {
+		t.Errorf("helper, without a comment, is handed with the title %q, want its name", got)
+	}
+	if !slices.ContainsFunc(codes, func(c code) bool { return c.name == "check/check.go@Check" }) {
+		t.Errorf("codesOf = %v, without Check", codes)
 	}
 }
