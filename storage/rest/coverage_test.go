@@ -23,7 +23,7 @@ func Test_WriteCodeBatch_TheCoverageAsNumbers(t *testing.T) {
 					Level: "sc1", ModuleID: "a.go", ObjectID: 1, ObjectKey: key, Version: "1.1.1", MStatus: "new"}
 			}
 			measured, none := piece("a.go@Measured"), piece("a.go@None")
-			measured.Coverage, measured.Called, measured.Statements, measured.Run = "called; 7/15", true, 15, 7
+			measured.Coverage, measured.CoverageCalled, measured.CoverageStatements, measured.CoverageStatementsRun = "called; 7/15", true, 15, 7
 			if err := store.WriteCodeBatch([]*storage.EdgedbCode{measured, none}); err != nil {
 				t.Fatal(err)
 			}
@@ -39,13 +39,13 @@ func Test_WriteCodeBatch_TheCoverageAsNumbers(t *testing.T) {
 			if len(byKey) != 2 {
 				t.Fatalf("%d pieces of code found, want 2: %v", len(byKey), byKey)
 			}
-			if got := byKey["a.go@Measured"]; got.Coverage != "called; 7/15" || !got.Called || got.Statements != 15 || got.Run != 7 {
+			if got := byKey["a.go@Measured"]; got.Coverage != "called; 7/15" || !got.CoverageCalled || got.CoverageStatements != 15 || got.CoverageStatementsRun != 7 {
 				t.Errorf("the measured function is handed with %q, called %v, %d statements, %d run; want called; 7/15, true, 15, 7",
-					got.Coverage, got.Called, got.Statements, got.Run)
+					got.Coverage, got.CoverageCalled, got.CoverageStatements, got.CoverageStatementsRun)
 			}
-			if got := byKey["a.go@None"]; got.Coverage != "" || got.Called || got.Statements != 0 || got.Run != 0 {
+			if got := byKey["a.go@None"]; got.Coverage != "" || got.CoverageCalled || got.CoverageStatements != 0 || got.CoverageStatementsRun != 0 {
 				t.Errorf("the function without coverage is handed with %q, called %v, %d statements, %d run; want none",
-					got.Coverage, got.Called, got.Statements, got.Run)
+					got.Coverage, got.CoverageCalled, got.CoverageStatements, got.CoverageStatementsRun)
 			}
 		})
 	}

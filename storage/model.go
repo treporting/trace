@@ -211,23 +211,24 @@ type EdgedbCode struct {
 	//	the same as numbers, so that a library can be counted without taking
 	//	the text apart: whether the tests call it, its statements and those
 	//	they run. Measured where Coverage is not empty; false and 0 where it
-	//	is (attributes.md 28.1.1, called, statements, run)
-	Called          bool   `gel:"called" json:"called,omitempty"`
-	Statements      int64  `gel:"statements" json:"statements,omitempty"`
-	Run             int64  `gel:"run" json:"run,omitempty"`
-	Function        string `gel:"function" json:"function,omitempty"`
-	MFunction       string `gel:"mfunction" json:"mfunction,omitempty"`
-	Feature         string `gel:"feature" json:"feature,omitempty"`
-	MFeature        string `gel:"mfeature" json:"mfeature,omitempty"`
-	Component       string `gel:"component" json:"component,omitempty"`
-	Status          string `gel:"status" json:"status,omitempty"`
-	MStatus         string `gel:"mstatus" json:"mstatus,omitempty"`
-	Priority        string `gel:"priority" json:"priority,omitempty"`
-	MPriority       string `gel:"mpriority" json:"mpriority,omitempty"`
-	PlatformLaunch  string `gel:"platform_launch" json:"platform_launch,omitempty"`
-	MPlatformLaunch string `gel:"mplatform_launch" json:"mplatform_launch,omitempty"`
-	Safety          string `gel:"safety" json:"safety,omitempty"`
-	MSafety         string `gel:"msafety" json:"msafety,omitempty"`
+	//	is (attributes.md 33.1.1, coverage_called, coverage_statements,
+	//	coverage_statements_run)
+	CoverageCalled        bool   `gel:"coverage_called" json:"coverage_called,omitempty"`
+	CoverageStatements    int64  `gel:"coverage_statements" json:"coverage_statements,omitempty"`
+	CoverageStatementsRun int64  `gel:"coverage_statements_run" json:"coverage_statements_run,omitempty"`
+	Function              string `gel:"function" json:"function,omitempty"`
+	MFunction             string `gel:"mfunction" json:"mfunction,omitempty"`
+	Feature               string `gel:"feature" json:"feature,omitempty"`
+	MFeature              string `gel:"mfeature" json:"mfeature,omitempty"`
+	Component             string `gel:"component" json:"component,omitempty"`
+	Status                string `gel:"status" json:"status,omitempty"`
+	MStatus               string `gel:"mstatus" json:"mstatus,omitempty"`
+	Priority              string `gel:"priority" json:"priority,omitempty"`
+	MPriority             string `gel:"mpriority" json:"mpriority,omitempty"`
+	PlatformLaunch        string `gel:"platform_launch" json:"platform_launch,omitempty"`
+	MPlatformLaunch       string `gel:"mplatform_launch" json:"mplatform_launch,omitempty"`
+	Safety                string `gel:"safety" json:"safety,omitempty"`
+	MSafety               string `gel:"msafety" json:"msafety,omitempty"`
 
 	//	the requirements it implements
 	//

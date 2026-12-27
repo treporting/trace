@@ -180,7 +180,7 @@ func coverageOf(called, statements string) coverage {
 //
 // @implements SR_53@1.1.1
 func (c coverage) on(code *storages.EdgedbCode) {
-	code.Coverage, code.Called, code.Statements, code.Run = c.text, c.called, c.statements, c.run
+	code.Coverage, code.CoverageCalled, code.CoverageStatements, code.CoverageStatementsRun = c.text, c.called, c.statements, c.run
 }
 
 // coverageText is the coverage of a row in one text: whether the tests call

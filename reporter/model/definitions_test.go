@@ -926,10 +926,10 @@ func Test_StatesPerLibrary_CountsObsolete(t *testing.T) {
 
 // A request for the states of the source code over two libraries, one with
 // its coverage measured and one without: the first is answered with
-// measured, called, statements and run as the storage counts them, the
-// second without them.
+// coverage_functions, coverage_functions_called, coverage_statements and
+// coverage_statements_run as the storage counts them, the second without them.
 //
-// @implements TC_229@1.1.1
+// @implements TC_229@2.1.1
 func Test_GetStatesAnswersTheCoverageWhereItIsMeasured(t *testing.T) {
 
 	freshData(t, "tiny")
@@ -957,13 +957,13 @@ func Test_GetStatesAnswersTheCoverageWhereItIsMeasured(t *testing.T) {
 	measured, without := libraries[0], libraries[1]
 	for i, code := range model.SyntheticData.Codes {
 		if code.Level == "sc1" && code.Library == measured {
-			code.Coverage, code.Called, code.Statements, code.Run = "not called; 0/4", false, 4, 0
+			code.Coverage, code.CoverageCalled, code.CoverageStatements, code.CoverageStatementsRun = "not called; 0/4", false, 4, 0
 			if i%2 == 0 {
-				code.Coverage, code.Called, code.Run = "called; 3/4", true, 3
+				code.Coverage, code.CoverageCalled, code.CoverageStatementsRun = "called; 3/4", true, 3
 			}
 		}
 		if code.Level == "sc1" && code.Library == without {
-			code.Coverage, code.Called, code.Statements, code.Run = "", false, 0, 0
+			code.Coverage, code.CoverageCalled, code.CoverageStatements, code.CoverageStatementsRun = "", false, 0, 0
 		}
 	}
 
@@ -983,14 +983,14 @@ func Test_GetStatesAnswersTheCoverageWhereItIsMeasured(t *testing.T) {
 	release := first.Release
 	counted := map[string]bool{filterTrace.RProject: true, filterTrace.LProject: true}
 	want := model.CoverageOf(model.SyntheticData, filterTrace, counted, release, measured)
-	if want.Measured == 0 {
+	if want.Functions == 0 {
 		t.Fatalf("the storage counts no measured function in %s", measured)
 	}
-	if first.Measured == nil || first.Called == nil || first.Statements == nil || first.Run == nil {
+	if first.CoverageFunctions == nil || first.CoverageFunctionsCalled == nil || first.CoverageStatements == nil || first.CoverageStatementsRun == nil {
 		t.Fatalf("%s is answered without its coverage: %+v", measured, first)
 	}
-	if got := (model.CodeCoverage{Measured: *first.Measured, Called: *first.Called,
-		Statements: *first.Statements, Run: *first.Run}); got != want {
+	if got := (model.CodeCoverage{Functions: *first.CoverageFunctions, FunctionsCalled: *first.CoverageFunctionsCalled,
+		Statements: *first.CoverageStatements, StatementsRun: *first.CoverageStatementsRun}); got != want {
 		t.Errorf("%s is answered with %+v, the storage counts %+v", measured, got, want)
 	}
 
@@ -998,7 +998,7 @@ func Test_GetStatesAnswersTheCoverageWhereItIsMeasured(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, key := range []string{`"measured"`, `"called"`, `"statements"`, `"run"`} {
+	for _, key := range []string{`"coverage_functions"`, `"coverage_functions_called"`, `"coverage_statements"`, `"coverage_statements_run"`} {
 		if strings.Contains(string(answered), key) {
 			t.Errorf("%s, measured nowhere, is answered with %s: %s", without, key, answered)
 		}

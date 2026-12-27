@@ -234,10 +234,10 @@ func codesCounted(data SyntheticDataModel, filterTrace FilterTrace, in inRelease
 // whose coverage is measured, those the tests call, the statements of those
 // functions and those the tests run.
 type CodeCoverage struct {
-	Measured   int
-	Called     int
-	Statements int
-	Run        int
+	Functions       int
+	FunctionsCalled int
+	Statements      int
+	StatementsRun   int
 }
 
 // CoverageOf counts the coverage of the functions the bar of a level of code
@@ -258,12 +258,12 @@ func CoverageOf(data SyntheticDataModel, filterTrace FilterTrace, projects map[s
 		if code.Coverage == "" {
 			continue
 		}
-		counted.Measured++
-		if code.Called {
-			counted.Called++
+		counted.Functions++
+		if code.CoverageCalled {
+			counted.FunctionsCalled++
 		}
-		counted.Statements += int(code.Statements)
-		counted.Run += int(code.Run)
+		counted.Statements += int(code.CoverageStatements)
+		counted.StatementsRun += int(code.CoverageStatementsRun)
 	}
 	return counted
 }

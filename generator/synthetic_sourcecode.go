@@ -207,7 +207,7 @@ func (b *levelBuilder) function(lvl Level, ctx buildContext, file, module, prefi
 		//	original stays empty and the change is the mapped value alone
 		MStatus: change,
 	}
-	sc.Coverage, sc.Called, sc.Statements, sc.Run = coverageOf(n)
+	sc.Coverage, sc.CoverageCalled, sc.CoverageStatements, sc.CoverageStatementsRun = coverageOf(n)
 
 	//	what its requirements carry, all of them together
 	//

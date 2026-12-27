@@ -30,12 +30,14 @@ func Test_CoverageAsNumbers_Gel(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	piece := func(key string) *EdgedbCode {
+	piece := func(key string, id int64) *EdgedbCode {
 		return &EdgedbCode{Organization: "o424", Project: "p424", Release: "R1", Library: "R1.0",
-			Level: "sc1", ModuleID: "a.go", ObjectID: 1, ObjectKey: key, Version: "1.1.1", MStatus: "new"}
+			Level: "sc1", ModuleID: "a.go", ObjectID: id, ObjectKey: key, Version: "1.1.1", MStatus: "new"}
 	}
-	measured, none := piece("a.go@Measured"), piece("a.go@None")
-	measured.Coverage, measured.Called, measured.Statements, measured.Run = "called; 7/15", true, 15, 7
+	//	two functions of one file, each with an id of its own: one id for both
+	//	breaks the exclusivity of Code
+	measured, none := piece("a.go@Measured", 1), piece("a.go@None", 2)
+	measured.Coverage, measured.CoverageCalled, measured.CoverageStatements, measured.CoverageStatementsRun = "called; 7/15", true, 15, 7
 	if err := s.WriteCodeBatch([]*EdgedbCode{measured, none}); err != nil {
 		t.Fatal(err)
 	}
@@ -51,12 +53,12 @@ func Test_CoverageAsNumbers_Gel(t *testing.T) {
 	if len(byKey) != 2 {
 		t.Fatalf("%d pieces of code found, want 2", len(byKey))
 	}
-	if got := byKey["a.go@Measured"]; got.Coverage != "called; 7/15" || !got.Called || got.Statements != 15 || got.Run != 7 {
+	if got := byKey["a.go@Measured"]; got.Coverage != "called; 7/15" || !got.CoverageCalled || got.CoverageStatements != 15 || got.CoverageStatementsRun != 7 {
 		t.Errorf("the measured function is found with %q, called %v, %d statements, %d run; want called; 7/15, true, 15, 7",
-			got.Coverage, got.Called, got.Statements, got.Run)
+			got.Coverage, got.CoverageCalled, got.CoverageStatements, got.CoverageStatementsRun)
 	}
-	if got := byKey["a.go@None"]; got.Coverage != "" || got.Called || got.Statements != 0 || got.Run != 0 {
+	if got := byKey["a.go@None"]; got.Coverage != "" || got.CoverageCalled || got.CoverageStatements != 0 || got.CoverageStatementsRun != 0 {
 		t.Errorf("the function without coverage is found with %q, called %v, %d statements, %d run; want none",
-			got.Coverage, got.Called, got.Statements, got.Run)
+			got.Coverage, got.CoverageCalled, got.CoverageStatements, got.CoverageStatementsRun)
 	}
 }
