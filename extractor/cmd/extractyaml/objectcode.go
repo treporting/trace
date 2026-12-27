@@ -10,17 +10,16 @@ import (
 	storages "github.com/treporting/trace/storage"
 )
 
-// objectReport is the object code report of a label, testreports/object-code.md
-// in the folder of its lproject: the commit it was built from, and each
-// function of each build output
+// objectReport is the object code reports of a label, testreports/object-code.md
+// in any folder of its repository: each function of each build output
 type objectReport struct {
-	commit    string
 	functions []objectFunction
 }
 
 // objectFunction is one row of the table of a build output in the object
 // code report
 type objectFunction struct {
+	commit     string // the build output was built from, the one its report names
 	output     string // the build output, the heading of its section
 	key        string // the function of the source code, folder/file@function
 	symbol     string // its name in the build output
@@ -116,10 +115,10 @@ func objectReportOf(content []byte) (objectReport, bool) {
 	if !ok {
 		return objectReport{}, false
 	}
-	report := objectReport{commit: commit}
+	var report objectReport
 	for _, row := range rows {
 		report.functions = append(report.functions, objectFunction{
-			output: row.section, key: row.cells["Function"], symbol: row.cells["Symbol"],
+			commit: commit, output: row.section, key: row.cells["Function"], symbol: row.cells["Symbol"],
 			inOutput: row.cells["In binary"] == "yes" || row.cells["In bundle"] == "yes", hash: row.cells["Hash"],
 			called: row.cells["Called by tests"], statements: row.cells["Statements"]})
 	}
@@ -202,7 +201,7 @@ func coverageText(called, statements string) string {
 }
 
 // objectCodeOf is the object code of the pieces of source code of a file: per
-// piece, per build output the report has it in, one piece at the level of
+// piece, per build output any of the reports has it in, one piece at the level of
 // object code where the head reads it - its module the build output, its key
 // that of the piece, the hash of its code there its digest, its status its
 // change against the label before, its coverage that of its row in the
@@ -210,7 +209,7 @@ func coverageText(called, statements string) string {
 // component and what it carries it takes from the piece of source code it is
 // built from; it implements nothing itself.
 //
-// @implements SR_47@4.1.1
+// @implements SR_47@5.1.1
 func (e *extractor) objectCodeOf(report objectReport, pieces []*storages.EdgedbCode, reads map[string]bool,
 	before map[string]string) (objects []*storages.EdgedbCode, of []int) {
 
@@ -226,7 +225,7 @@ func (e *extractor) objectCodeOf(report objectReport, pieces []*storages.EdgedbC
 	for i, piece := range pieces {
 		for _, function := range byKey[piece.ObjectKey] {
 			object := *piece
-			object.ModuleID, object.Revision, object.Level = function.output, report.commit, levelObjectCode
+			object.ModuleID, object.Revision, object.Level = function.output, function.commit, levelObjectCode
 			object.ObjectText, object.Digest = function.symbol, function.hash
 			coverageOf(function.called, function.statements).on(&object)
 			object.Implements, object.BuiltFrom, object.BuiltInto = nil, nil, nil

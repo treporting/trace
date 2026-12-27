@@ -64,7 +64,7 @@ func objectsOf(t *testing.T, report []byte, pieces []*storages.EdgedbCode, befor
 // its code there; what it carries is the piece of source code's. A bundle is
 // such a build output, its column In bundle.
 //
-// @implements TC_66@2.1.2
+// @implements TC_66@2.2.2
 func Test_ObjectCodeOf_PerBuildOutputAndLevel(t *testing.T) {
 
 	report := reportOf(map[string][]string{
@@ -111,7 +111,7 @@ func Test_ObjectCodeOf_PerBuildOutputAndLevel(t *testing.T) {
 // A function not in its build output, and one whose source code the run does
 // not hand, have no object code.
 //
-// @implements TC_67@1.2.2
+// @implements TC_67@1.3.2
 func Test_ObjectCodeOf_NotInTheOutputOrNotHanded(t *testing.T) {
 
 	report := reportOf(map[string][]string{"check": {
@@ -126,7 +126,7 @@ func Test_ObjectCodeOf_NotInTheOutputOrNotHanded(t *testing.T) {
 // Against the label before: the hash it had, another one, or none - its
 // object code unchanged, changed and new.
 //
-// @implements TC_68@1.2.2
+// @implements TC_68@1.3.2
 func Test_ObjectCodeOf_TheChangeAgainstTheLabelBefore(t *testing.T) {
 
 	report := reportOf(map[string][]string{"check": {
@@ -195,7 +195,7 @@ func Test_CoverageReportOf_OnTheSourceCode(t *testing.T) {
 // columns of the coverage, and one whose row holds - and -: the first piece
 // of object code has called; 7/15, the second none.
 //
-// @implements TC_229@1.1.1
+// @implements TC_229@1.2.1
 func Test_ObjectCodeOf_TheCoverageOfItsRow(t *testing.T) {
 
 	report := reportOf(map[string][]string{"check": {
@@ -366,7 +366,7 @@ func Test_Write_TheObjectCodeIsBuiltFromItsSourceCode(t *testing.T) {
 // A baseline whose label holds no object code report: no object code, and
 // the rest as without it.
 //
-// @implements TC_69@1.2.2
+// @implements TC_69@1.3.2
 func Test_Write_NoObjectCodeWithoutTheReport(t *testing.T) {
 
 	noReport, noLevels := filepath.Join(t.TempDir(), "no-report.db"), filepath.Join(t.TempDir(), "no-levels.db")
@@ -395,5 +395,47 @@ func Test_Write_NoObjectCodeWithoutTheReport(t *testing.T) {
 	if a, b := open(noReport), open(noLevels); !slices.Equal(a, b) {
 		t.Errorf("without a report the runs keep\n%s\nand without the levels of object code\n%s",
 			strings.Join(a, "\n"), strings.Join(b, "\n"))
+	}
+}
+
+// Object code reports in two folders of the repository, one listing a
+// function of the source code the run hands in one build output and the other
+// listing it in another: two pieces of object code, one per build output,
+// each with the hash of its code and the commit of its report.
+//
+// @implements TC_233@1.1.1
+func Test_Write_TheObjectCodeOfTheReportsOfEveryFolder(t *testing.T) {
+
+	file := filepath.Join(t.TempDir(), "trace.db")
+	own := reportOf(map[string][]string{"check": {"| check/check.go@Check | main.Check | yes | 11111111 | yes | 7/15 |"}})
+	other := []byte(strings.Replace(string(reportOf(map[string][]string{
+		"report": {"| check/check.go@Check | main.Check | yes | 22222222 | yes | 7/15 |"}})), "c0ffee1", "beefcaf", 1))
+	extractRunsInto(t, runsWith(
+		process.Request{Op: "content", Path: "/tag/T046.0/testreports/object-code.md", Content: own},
+		process.Request{Op: "content", Path: "/tag/T046.0/reporter/testreports/object-code.md", Content: other}),
+		withObjectCode(file), "", "", false)
+
+	store, err := sqlstore.Open(sqlite.Open(file), false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = store.Close() })
+	var found []storages.EdgedbCode
+	if err := store.Find("code", storages.Narrowing{Organization: "treporting", Projects: []string{"tools"}}, &found); err != nil {
+		t.Fatal(err)
+	}
+	var got []string
+	for _, code := range found {
+		if code.Level == "oc1" {
+			got = append(got, code.ModuleID+" "+code.ObjectKey+" "+code.Digest+" "+code.Revision)
+		}
+	}
+	slices.Sort(got)
+	want := []string{
+		"check check/check.go@Check 11111111 c0ffee1",
+		"report check/check.go@Check 22222222 beefcaf",
+	}
+	if !slices.Equal(got, want) {
+		t.Errorf("the object code is\n%s\nwanted\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
 	}
 }

@@ -36,7 +36,7 @@ type plan struct {
 	release func(library string) (string, bool)
 	// within says whether a file belongs to the project: one below the
 	// folder of the subsystem in the library, where a repository holds
-	// several (SR_34)
+	// several, and an object code report of any folder (SR_34)
 	within func(label connector.Label, file connector.File) bool
 }
 
@@ -74,7 +74,7 @@ func kindOf(file connector.File) string {
 // content, fetched once and only where a package wants it, and goes on past
 // a library or a package that fails - the outcome names each.
 //
-// @implements SR_34@1.1.1, SR_36@2.1.1, SR_37@1.1.1, SR_38@1.1.1, SR_39@1.1.1
+// @implements SR_34@2.1.1, SR_36@2.1.1, SR_37@1.1.1, SR_38@1.1.1, SR_39@1.1.1
 func run(conn connector.Connector, p plan, packages []Package) outcome {
 
 	var out outcome

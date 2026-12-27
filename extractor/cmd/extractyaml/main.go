@@ -150,7 +150,8 @@ type label struct {
 	library string
 	date    time.Time
 	files   []*document
-	// the object code report of the label, nil where it has none
+	// the object code reports of the label, of every folder of its
+	// repository, nil where it has none
 	report *objectReport
 	// the coverage of the functions of the source code, by their key, out of
 	// the coverage reports of the label; nil where it has none
@@ -694,7 +695,10 @@ func (e *extractor) extract(request process.Request) (bool, error) {
 		//	artifacts: what they hold is written beside the source code,
 		//	once the label is whole
 		if report, ok := objectReportOf(request.Content); ok {
-			current.report = &report
+			if current.report == nil {
+				current.report = &objectReport{}
+			}
+			current.report.functions = append(current.report.functions, report.functions...)
 			fmt.Printf("%s: %s %s, an object code report of %d functions\n",
 				name, current.name, document.modulePath, len(report.functions))
 			return false, nil
