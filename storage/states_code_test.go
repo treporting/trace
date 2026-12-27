@@ -54,14 +54,15 @@ func Test_SourceAndObjectCodeAreCountedApart(t *testing.T) {
 // A library whose source code holds a function called with 12 of 15
 // statements run, one not called with 0 of 4, and one without coverage, and
 // a library none of whose functions has its coverage measured: the first
-// counts measured 2, called 1, statements 19 and run 12, the second none.
+// counts 2 functions measured, 1 called, 19 statements and 12 run, the second
+// none.
 //
-// @implements TC_78@1.1.1
+// @implements TC_78@2.1.1
 func Test_CoverageOf_CountsTheMeasuredFunctions(t *testing.T) {
 
 	of := func(key, library, coverage string, called bool, statements, run int64) *EdgedbCode {
 		return &EdgedbCode{ObjectKey: key, Level: "sc1", Project: "lproject-1", Release: "R1", Library: library,
-			MStatus: ChangeNew, Coverage: coverage, Called: called, Statements: statements, Run: run}
+			MStatus: ChangeNew, Coverage: coverage, CoverageCalled: called, CoverageStatements: statements, CoverageStatementsRun: run}
 	}
 	data := SyntheticDataModel{Codes: []*EdgedbCode{
 		of("f1", "L1", "called; 12/15", true, 15, 12),
@@ -76,7 +77,7 @@ func Test_CoverageOf_CountsTheMeasuredFunctions(t *testing.T) {
 	filterTrace.Level = "sc1"
 
 	if got, want := CoverageOf(data, filterTrace, projects, "R1", "L1"),
-		(CodeCoverage{Measured: 2, Called: 1, Statements: 19, Run: 12}); got != want {
+		(CodeCoverage{Functions: 2, FunctionsCalled: 1, Statements: 19, StatementsRun: 12}); got != want {
 		t.Errorf("L1 counts %+v, want %+v", got, want)
 	}
 	if got := CoverageOf(data, filterTrace, projects, "R1", "L2"); got != (CodeCoverage{}) {

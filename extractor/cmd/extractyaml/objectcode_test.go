@@ -243,7 +243,7 @@ func Test_CoverageReportOf_TheCoverageAsNumbers(t *testing.T) {
 	}
 	got := map[string]string{}
 	for _, code := range found {
-		got[code.ObjectKey] = fmt.Sprintf("%q %v %d %d", code.Coverage, code.Called, code.Statements, code.Run)
+		got[code.ObjectKey] = fmt.Sprintf("%q %v %d %d", code.Coverage, code.CoverageCalled, code.CoverageStatements, code.CoverageStatementsRun)
 	}
 	want := map[string]string{
 		"check/check.go@Check":  `"called; 7/15" true 15 7`,

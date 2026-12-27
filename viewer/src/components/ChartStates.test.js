@@ -113,15 +113,15 @@ describe("ChartStates over libraries", () => {
 		expect(tooltip).toContain("unchanged: 4");
 	});
 
-	// the chart of the code tab over three libraries, two answered with the counts of their coverage and one without: it draws the function coverage, called of measured, and the statement coverage, run of statements, as two lines in percent on an axis to the right, with no point for the library without
-	// @implements TC_155@1.1.1
+	// the chart of the code tab over three libraries, two answered with the counts of their coverage and one without: it draws the function coverage, coverage_functions_called of coverage_functions, and the statement coverage, coverage_statements_run of coverage_statements, as two lines in percent on an axis to the right, with no point for the library without
+	// @implements TC_155@2.1.1
 	it("draws the coverage as two lines in percent on the right", () => {
 		const rows = [
 			{ name: "library-1.1", kind: "library", release: "release-1", new: 4, total: 4,
-				measured: 4, called: 2, statements: 40, run: 10 },
+				coverage_functions: 4, coverage_functions_called: 2, coverage_statements: 40, coverage_statements_run: 10 },
 			{ name: "library-1.2", kind: "library", release: "release-1", new: 1, unchanged: 3, total: 4 },
 			{ name: "library-1.3", kind: "library", release: "release-1", unchanged: 4, total: 4,
-				measured: 4, called: 4, statements: 40, run: 30 },
+				coverage_functions: 4, coverage_functions_called: 4, coverage_statements: 40, coverage_statements_run: 30 },
 		];
 		const { container } = render(<ChartStates rows={rows} tab="code" column={{ name: "SWE.4", kind: "implementation" }} />);
 
@@ -148,7 +148,8 @@ describe("ChartStates over libraries", () => {
 		expect(functions.map((p) => p.x)).toEqual([ticks[0].x, ticks[2].x]);
 		expect(statementsRun.map((p) => p.x)).toEqual([ticks[0].x, ticks[2].x]);
 
-		//	called of measured and run of statements, on the axis to the right
+		//	coverage_functions_called of coverage_functions and coverage_statements_run
+		//	of coverage_statements, on the axis to the right
 		expect(functions[0].y).toBeCloseTo(yOf(50), 6);
 		expect(functions[1].y).toBeCloseTo(yOf(100), 6);
 		expect(statementsRun[0].y).toBeCloseTo(yOf(25), 6);
@@ -161,7 +162,7 @@ describe("ChartStates over libraries", () => {
 	});
 
 	// a chart over libraries none of which is answered with counts of its coverage: no line and no axis to the right
-	// @implements TC_155@1.1.1
+	// @implements TC_155@2.1.1
 	it("draws no coverage where none is measured", () => {
 		const rows = [
 			{ name: "library-1.1", kind: "library", release: "release-1", new: 2, total: 2 },

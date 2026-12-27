@@ -41,9 +41,9 @@ func coverageOfClass(t *testing.T, in func(n int64) bool, want func(n int64) (ca
 			text = "called; "
 		}
 		text += strconv.FormatInt(run, 10) + "/" + strconv.FormatInt(statements, 10)
-		if c.Coverage != text || c.Called != called || c.Statements != statements || c.Run != run {
+		if c.Coverage != text || c.CoverageCalled != called || c.CoverageStatements != statements || c.CoverageStatementsRun != run {
 			t.Errorf("%s of %s: coverage %q, called %v, %d/%d, want %q, %v, %d/%d",
-				c.ObjectText, c.Library, c.Coverage, c.Called, c.Run, c.Statements, text, called, run, statements)
+				c.ObjectText, c.Library, c.Coverage, c.CoverageCalled, c.CoverageStatementsRun, c.CoverageStatements, text, called, run, statements)
 		}
 	}
 	for _, n := range examples {

@@ -60,8 +60,8 @@ function percentOf(part, whole) {
 function withCoverage(row) {
   return {
     ...row,
-    functionCoverage: percentOf(row.called, row.measured),
-    statementCoverage: percentOf(row.run, row.statements),
+    functionCoverage: percentOf(row.coverage_functions_called, row.coverage_functions),
+    statementCoverage: percentOf(row.coverage_statements_run, row.coverage_statements),
   };
 }
 
@@ -93,7 +93,7 @@ function CustomTooltip({ active, payload }) {
   );
 }
 
-/** @implements SR_10@2.1.1, SR_12@2.1.1, SR_17@1.2.1, SR_47@1.2.1, SR_59@1.2.1, SR_98@1.1.1 */
+/** @implements SR_10@2.1.1, SR_12@2.1.1, SR_17@1.2.1, SR_47@1.2.1, SR_59@1.2.1, SR_98@2.1.1 */
 export default function ChartStates({ rows, column, onSaver, tab = 'requirements',
   chosenFeature = '*', chosenPriority = '*', chosenSafety = '*' }) {
 
