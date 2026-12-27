@@ -154,7 +154,9 @@ func Test_Requirement_TheNumberOfProperties(t *testing.T) {
 	//	42 since 2026-12-03: mfeature, mfunction and msafety beside the
 	//	originals - the own value, or the parents' where there is none.
 	//	43 since 2026-12-20: object_title, as the extractor wrote it.
-	const expectedProperties = 43
+	//	49 since 2026-12-27: created_at, created_by, modified_at, modified_by,
+	//	approved_at and approved_by, as the source system records them.
+	const expectedProperties = 49
 	//	5 since 2026-11-11: implementedBy, to the code that implements it
 	const expectedLinks = 5
 

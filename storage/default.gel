@@ -1,6 +1,16 @@
 module default { 
 
 	type Requirement {
+		#
+		#	creation, modification and approval: when and by whom, as the source
+		#	system records them (attributes.md, All types); empty where nothing
+		#	writes them
+		required created_at: str { default := ''; };
+		required created_by: str { default := ''; };
+		required modified_at: str { default := ''; };
+		required modified_by: str { default := ''; };
+		required approved_at: str { default := ''; };
+		required approved_by: str { default := ''; };
 		required property organization: std::str;
 		required property project: std::str;
 		required property release: std::str;
@@ -138,6 +148,16 @@ module default {
 	#	implements (implements / implementedBy, on the two types below) and
 	#	result of (resultFor / resultOf, on Testresult and here).
 	abstract type Test {
+		#
+		#	creation, modification and approval: when and by whom, as the source
+		#	system records them (attributes.md, All types); empty where nothing
+		#	writes them
+		required created_at: str { default := ''; };
+		required created_by: str { default := ''; };
+		required modified_at: str { default := ''; };
+		required modified_by: str { default := ''; };
+		required approved_at: str { default := ''; };
+		required approved_by: str { default := ''; };
 		required organization: str;
 		required project: str;
 		required system: str;
@@ -230,6 +250,16 @@ module default {
 	}
 
 	type Testresult {
+		#
+		#	creation, modification and approval: when and by whom, as the source
+		#	system records them (attributes.md, All types); empty where nothing
+		#	writes them
+		required created_at: str { default := ''; };
+		required created_by: str { default := ''; };
+		required modified_at: str { default := ''; };
+		required modified_by: str { default := ''; };
+		required approved_at: str { default := ''; };
+		required approved_by: str { default := ''; };
 		required organization: str;
 		required project: str;
 		required release: str;
@@ -298,6 +328,16 @@ module default {
 	#	The safety is drawn here, on the hazard, and carried to its measures
 	#	and from there down every requirement they control - see carryDown.
 	type Hazard {
+		#
+		#	creation, modification and approval: when and by whom, as the source
+		#	system records them (attributes.md, All types); empty where nothing
+		#	writes them
+		required created_at: str { default := ''; };
+		required created_by: str { default := ''; };
+		required modified_at: str { default := ''; };
+		required modified_by: str { default := ''; };
+		required approved_at: str { default := ''; };
+		required approved_by: str { default := ''; };
 		required property organization: std::str;
 		required property project: std::str;
 		required property release: std::str;
@@ -360,6 +400,16 @@ module default {
 	#	the file is its module. No status of its own: mstatus is the change
 	#	against the library before - new, changed, unchanged.
 	type Code {
+		#
+		#	creation, modification and approval: when and by whom, as the source
+		#	system records them (attributes.md, All types); empty where nothing
+		#	writes them
+		required created_at: str { default := ''; };
+		required created_by: str { default := ''; };
+		required modified_at: str { default := ''; };
+		required modified_by: str { default := ''; };
+		required approved_at: str { default := ''; };
+		required approved_by: str { default := ''; };
 		required property organization: std::str;
 		required property project: std::str;
 		required property release: std::str;
@@ -451,6 +501,16 @@ module default {
 	#	compliance tab reads a clause as addressed where it names a
 	#	requirement, and as verified where each of them has a passed result.
 	type Normative {
+		#
+		#	creation, modification and approval: when and by whom, as the source
+		#	system records them (attributes.md, All types); empty where nothing
+		#	writes them
+		required created_at: str { default := ''; };
+		required created_by: str { default := ''; };
+		required modified_at: str { default := ''; };
+		required modified_by: str { default := ''; };
+		required approved_at: str { default := ''; };
+		required approved_by: str { default := ''; };
 		required property organization: std::str;
 		required property project: std::str;
 		required property release: std::str;
@@ -489,6 +549,16 @@ module default {
 	};
 
 	type Component {
+		#
+		#	creation, modification and approval: when and by whom, as the source
+		#	system records them (attributes.md, All types); empty where nothing
+		#	writes them
+		required created_at: str { default := ''; };
+		required created_by: str { default := ''; };
+		required modified_at: str { default := ''; };
+		required modified_by: str { default := ''; };
+		required approved_at: str { default := ''; };
+		required approved_by: str { default := ''; };
 		required organization: str;
 		required project: str;
 		required release: str;
@@ -526,6 +596,16 @@ module default {
 	}
 
 	type Artifact {
+		#
+		#	creation, modification and approval: when and by whom, as the source
+		#	system records them (attributes.md, All types); empty where nothing
+		#	writes them
+		required created_at: str { default := ''; };
+		required created_by: str { default := ''; };
+		required modified_at: str { default := ''; };
+		required modified_by: str { default := ''; };
+		required approved_at: str { default := ''; };
+		required approved_by: str { default := ''; };
 		required organization: str;
 		required project: str;
 		required baseline: str;
@@ -562,6 +642,16 @@ module default {
 	}
 
 	type Baseline {
+		#
+		#	creation, modification and approval: when and by whom, as the source
+		#	system records them (attributes.md, All types); empty where nothing
+		#	writes them
+		required created_at: str { default := ''; };
+		required created_by: str { default := ''; };
+		required modified_at: str { default := ''; };
+		required modified_by: str { default := ''; };
+		required approved_at: str { default := ''; };
+		required approved_by: str { default := ''; };
 		required organization: str;
 		required project: str;
 		required name: str;
@@ -608,6 +698,16 @@ module default {
 	}
 
 	type System {
+		#
+		#	creation, modification and approval: when and by whom, as the source
+		#	system records them (attributes.md, All types); empty where nothing
+		#	writes them
+		required created_at: str { default := ''; };
+		required created_by: str { default := ''; };
+		required modified_at: str { default := ''; };
+		required modified_by: str { default := ''; };
+		required approved_at: str { default := ''; };
+		required approved_by: str { default := ''; };
 		required name: str;
 		required organization: str;
 		constraint exclusive on ((.organization, .name));
@@ -633,6 +733,16 @@ module default {
 	}
 
 	type Project {
+		#
+		#	creation, modification and approval: when and by whom, as the source
+		#	system records them (attributes.md, All types); empty where nothing
+		#	writes them
+		required created_at: str { default := ''; };
+		required created_by: str { default := ''; };
+		required modified_at: str { default := ''; };
+		required modified_by: str { default := ''; };
+		required approved_at: str { default := ''; };
+		required approved_by: str { default := ''; };
 		required name: str;
 		required organization: str;
 		constraint exclusive on ((.organization, .name));
