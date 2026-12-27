@@ -126,3 +126,37 @@ func Test_TheRowOfAFeatureCarriesNoTitle(t *testing.T) {
 		}
 	}
 }
+
+// The row of a function of the source code and the row of a hazard carry
+// the title the extractor wrote, unchanged.
+//
+// @implements TC_90@1.1.1
+func Test_TheRowOfAFunctionAndOfAHazardCarriesItsTitle(t *testing.T) {
+
+	var code EdgedbTraceTable
+	code.Header = headerOf(t, "SYS.1,SWE.2,SWE.3,SC")
+	ProcessCode(false, &code, []*CodeInTrace{{Code: &EdgedbCode{ObjectKey: "SC 1", Level: "sc1",
+		MStatus: ChangeNew, ObjectTitle: longTitle}}}, FilterTrace{Status: "Status", Header: code.Header})
+	if got := titlesOf(code)["SC 1"]; got != longTitle {
+		t.Errorf("the row of the function carries the title %q, want %q", got, longTitle)
+	}
+
+	hazards, requirements := hazardsWithMeasures()
+	hazards[0].ObjectTitle = "title of HZ-1"
+	below := map[string]*EdgedbRequirement{}
+	for _, r := range requirements {
+		below[RequirementIdentity(r)] = r
+	}
+	filterTrace := filterForTests(t)
+	filterTrace.Header = headerOf(t, headerWithHazards)
+	var out EdgedbTraceTable
+	out.Header = filterTrace.Header
+	ProcessHazards(false, &out, hazards, "h1", below, false, filterTrace)
+	titles := titlesOf(out)
+	if got := titles["HZ-1"]; got != "title of HZ-1" {
+		t.Errorf("the row of HZ-1 carries the title %q, want title of HZ-1", got)
+	}
+	if got := titles["HZ-2"]; got != "" {
+		t.Errorf("the row of HZ-2, written without a title, carries %q", got)
+	}
+}
