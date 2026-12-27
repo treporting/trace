@@ -648,44 +648,44 @@ testcases:
   verification_method:
   - review
 - object_key: TC_66
-  object_version: '2.1.2'
+  object_version: '2.2.2'
   object_text: 'a baseline whose object code report lists a function of the source code in two build
     outputs: two pieces of object code, one per build output, each with the build output as its
     module, the key of the function and the hash of its code there'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_47@4.1.1
-  status: approved
+  - SR_47@5.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_67
-  object_version: '1.2.2'
+  object_version: '1.3.2'
   object_text: 'negative case: a function the report lists as not in its build output, and one whose
     source code the run does not hand: no object code for either'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_47@4.1.1
-  status: approved
+  - SR_47@5.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_68
-  object_version: '1.2.2'
+  object_version: '1.3.2'
   object_text: 'a function whose hash equals that of the label before, one whose hash differs and
     one the label before does not have: its object code unchanged, changed and new'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_47@4.1.1
-  status: approved
+  - SR_47@5.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_69
-  object_version: '1.2.2'
+  object_version: '1.3.2'
   object_text: 'negative case: a baseline whose label holds no object code report: the run hands no
     object code, and the rest as without it'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_47@4.1.1
-  status: approved
+  - SR_47@5.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_70
@@ -781,14 +781,14 @@ testcases:
   verification_method:
   - review
 - object_key: TC_229
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'an object code report whose row of a function holds yes and 7/15 in its columns of the
     coverage, and one whose row holds - and -: the first piece of object code has the coverage
     called; 7/15, the second none'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_47@4.1.1
-  status: approved
+  - SR_47@5.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_230
@@ -821,5 +821,16 @@ testcases:
   target_ids:
   - SR_54@1.1.1
   status: approved
+  verification_method:
+  - review
+- object_key: TC_233
+  object_version: '1.1.1'
+  object_text: 'object code reports in two folders of the repository, one listing a function of the
+    source code the run hands in one build output and the other listing it in another: two pieces of
+    object code, one per build output, each with the hash of its code in its report'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_47@5.1.1
+  status: draft
   verification_method:
   - review
