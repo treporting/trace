@@ -102,7 +102,9 @@ func Test_CloneTree_TheModelHasNotGrown(t *testing.T) {
 		//	49 since 2026-12-03: MFeature, MFunction, MSafety - strings the
 		//	value copy carries
 		//	50 since 2026-12-20: ObjectTitle, a string the value copy carries
-		{EdgedbRequirement{}, 50},
+		//	56 since 2026-12-27: created_at, created_by, modified_at, modified_by, approved_at,
+		//	approved_by - strings the value copy carries
+		{EdgedbRequirement{}, 56},
 		//	29 since 2026-10-12: AssignedTo, the link default.gel declares and
 		//	nothing writes - it was the last name in schema_test.go's
 		//	knownDrift, declared in the schema and read by nothing.
@@ -113,13 +115,17 @@ func Test_CloneTree_TheModelHasNotGrown(t *testing.T) {
 		//	36 since 2026-12-03: MFeature, MFunction, MSafety, strings.
 		//	37 since 2026-12-07: DesignTechnique, a string.
 		//	38 since 2026-12-20: ObjectTitle, a string.
-		{EdgedbTest{}, 38},
+		//	44 since 2026-12-27: created_at, created_by, modified_at, modified_by, approved_at,
+		//	approved_by - strings the value copy carries
+		{EdgedbTest{}, 44},
 		//	25 since 2026-10-13: feature, function, priority and mpriority,
 		//	propagated from the testcase this result came out of. Four strings,
 		//	so the value copy carries them and cloneTree has nothing to follow.
 		//	29 since 2026-12-03: MFeature, MFunction, MSafety, strings.
 		//	30 since 2026-12-20: ObjectTitle, a string.
-		{EdgedbTestresult{}, 30},
+		//	36 since 2026-12-27: created_at, created_by, modified_at, modified_by, approved_at,
+		//	approved_by - strings the value copy carries
+		{EdgedbTestresult{}, 36},
 	} {
 		typ := reflect.TypeOf(c.sample)
 		if got := typ.NumField(); got != c.fields {
