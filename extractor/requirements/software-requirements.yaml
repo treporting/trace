@@ -400,10 +400,10 @@ requirements:
   verification_method:
   - test
 - object_key: SR_34
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: configuration
   object_text: read of a repository of several subsystems only the files below the folder the
-    configuration gives the subsystem named
+    configuration gives the subsystem named, but for the object code reports
   source_ids:
   - ARC_79@5.1.1
   priority: 'medium'
@@ -656,6 +656,17 @@ requirements:
     that a library imported again is held once
   source_ids:
   - ARC_89@2.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
+- object_key: SR_55
+  object_version: '1.1.1'
+  component: code
+  object_text: read every file testreports/object-code.md of the repository
+  source_ids:
+  - ARC_334@3.1.1
   priority: 'medium'
   safety: ''
   status: approved
