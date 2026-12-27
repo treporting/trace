@@ -115,6 +115,16 @@ type EdgedbRequirement struct {
 	//	until now - InsertLinkComponentRequirement writes the link and no type
 	//	carried it back
 	AssignedTo []*EdgedbComponent `gel:"assignedTo" json:"assignedTo,omitempty"`
+
+	//	creation, modification and approval: when and by whom, as the source
+	//	system records them (attributes.md, All types); empty where nothing
+	//	writes them
+	CreatedAt  string `gel:"created_at" json:"created_at,omitempty"`
+	CreatedBy  string `gel:"created_by" json:"created_by,omitempty"`
+	ModifiedAt string `gel:"modified_at" json:"modified_at,omitempty"`
+	ModifiedBy string `gel:"modified_by" json:"modified_by,omitempty"`
+	ApprovedAt string `gel:"approved_at" json:"approved_at,omitempty"`
+	ApprovedBy string `gel:"approved_by" json:"approved_by,omitempty"`
 }
 
 // EdgedbHazard is a hazard (h1) or a measure that controls one (h2).
@@ -170,6 +180,16 @@ type EdgedbHazard struct {
 	//	json:"-": each of them carries its whole tree, and an answer about
 	//	hazards would carry every one of those again.
 	Controls []*EdgedbRequirement `gel:"controls" json:"-"`
+
+	//	creation, modification and approval: when and by whom, as the source
+	//	system records them (attributes.md, All types); empty where nothing
+	//	writes them
+	CreatedAt  string `gel:"created_at" json:"created_at,omitempty"`
+	CreatedBy  string `gel:"created_by" json:"created_by,omitempty"`
+	ModifiedAt string `gel:"modified_at" json:"modified_at,omitempty"`
+	ModifiedBy string `gel:"modified_by" json:"modified_by,omitempty"`
+	ApprovedAt string `gel:"approved_at" json:"approved_at,omitempty"`
+	ApprovedBy string `gel:"approved_by" json:"approved_by,omitempty"`
 }
 
 // EdgedbCode is what was built: a function of a source file (sc1), and the
@@ -253,6 +273,16 @@ type EdgedbCode struct {
 	//	cycle.
 	BuiltFrom []*EdgedbCode `gel:"builtFrom" json:"-"`
 	BuiltInto []*EdgedbCode `gel:"builtInto" json:"-"`
+
+	//	creation, modification and approval: when and by whom, as the source
+	//	system records them (attributes.md, All types); empty where nothing
+	//	writes them
+	CreatedAt  string `gel:"created_at" json:"created_at,omitempty"`
+	CreatedBy  string `gel:"created_by" json:"created_by,omitempty"`
+	ModifiedAt string `gel:"modified_at" json:"modified_at,omitempty"`
+	ModifiedBy string `gel:"modified_by" json:"modified_by,omitempty"`
+	ApprovedAt string `gel:"approved_at" json:"approved_at,omitempty"`
+	ApprovedBy string `gel:"approved_by" json:"approved_by,omitempty"`
 }
 
 // EdgedbNormative is a clause of a normative document (n1).
@@ -291,6 +321,16 @@ type EdgedbNormative struct {
 	//	clauses would carry every one of those again. The compliance route
 	//	answers what it reads off them.
 	Requirements []*EdgedbRequirement `gel:"addressedBy" json:"-"`
+
+	//	creation, modification and approval: when and by whom, as the source
+	//	system records them (attributes.md, All types); empty where nothing
+	//	writes them
+	CreatedAt  string `gel:"created_at" json:"created_at,omitempty"`
+	CreatedBy  string `gel:"created_by" json:"created_by,omitempty"`
+	ModifiedAt string `gel:"modified_at" json:"modified_at,omitempty"`
+	ModifiedBy string `gel:"modified_by" json:"modified_by,omitempty"`
+	ApprovedAt string `gel:"approved_at" json:"approved_at,omitempty"`
+	ApprovedBy string `gel:"approved_by" json:"approved_by,omitempty"`
 }
 
 // EdgedbTest is a test: a test case or a test procedure.
@@ -398,6 +438,16 @@ type EdgedbTest struct {
 	//	schema and read by nothing, so a reader asking for it got an empty
 	//	answer without being told the field was never filled.
 	AssignedTo []*EdgedbComponent `gel:"assignedTo" json:"-"`
+
+	//	creation, modification and approval: when and by whom, as the source
+	//	system records them (attributes.md, All types); empty where nothing
+	//	writes them
+	CreatedAt  string `gel:"created_at" json:"created_at,omitempty"`
+	CreatedBy  string `gel:"created_by" json:"created_by,omitempty"`
+	ModifiedAt string `gel:"modified_at" json:"modified_at,omitempty"`
+	ModifiedBy string `gel:"modified_by" json:"modified_by,omitempty"`
+	ApprovedAt string `gel:"approved_at" json:"approved_at,omitempty"`
+	ApprovedBy string `gel:"approved_by" json:"approved_by,omitempty"`
 }
 
 // @implements SR_50@1.1.1
@@ -451,6 +501,16 @@ type EdgedbTestresult struct {
 	SourceIDs string        `gel:"source_ids" json:"source_ids,omitempty"`
 	TargetIDs string        `gel:"target_ids" json:"target_ids,omitempty"`
 	ResultFor []*EdgedbTest `gel:"resultFor" json:"resultFor,omitempty"`
+
+	//	creation, modification and approval: when and by whom, as the source
+	//	system records them (attributes.md, All types); empty where nothing
+	//	writes them
+	CreatedAt  string `gel:"created_at" json:"created_at,omitempty"`
+	CreatedBy  string `gel:"created_by" json:"created_by,omitempty"`
+	ModifiedAt string `gel:"modified_at" json:"modified_at,omitempty"`
+	ModifiedBy string `gel:"modified_by" json:"modified_by,omitempty"`
+	ApprovedAt string `gel:"approved_at" json:"approved_at,omitempty"`
+	ApprovedBy string `gel:"approved_by" json:"approved_by,omitempty"`
 }
 type EdgedbComponent struct {
 	Type string `edgedb:"$type" value:"default::Component" json:"-"`
@@ -476,6 +536,16 @@ type EdgedbComponent struct {
 	//	same link said twice - and a json of the pair would not terminate.
 	ParentOf []*EdgedbComponent `gel:"parentOf" json:"parentOf,omitempty"`
 	ChildOf  []*EdgedbComponent `gel:"childOf" json:"-"`
+
+	//	creation, modification and approval: when and by whom, as the source
+	//	system records them (attributes.md, All types); empty where nothing
+	//	writes them
+	CreatedAt  string `gel:"created_at" json:"created_at,omitempty"`
+	CreatedBy  string `gel:"created_by" json:"created_by,omitempty"`
+	ModifiedAt string `gel:"modified_at" json:"modified_at,omitempty"`
+	ModifiedBy string `gel:"modified_by" json:"modified_by,omitempty"`
+	ApprovedAt string `gel:"approved_at" json:"approved_at,omitempty"`
+	ApprovedBy string `gel:"approved_by" json:"approved_by,omitempty"`
 }
 
 // swagger:model
@@ -520,6 +590,16 @@ type EdgedbArtifact struct {
 	//	ModuleID is the unit. This is the whole path to it,
 	//	"component-5/unit-5-9", beside the ModuleID itself.
 	ModulePath string `gel:"module_path" json:"module_path,omitempty"`
+
+	//	creation, modification and approval: when and by whom, as the source
+	//	system records them (attributes.md, All types); empty where nothing
+	//	writes them
+	CreatedAt  string `gel:"created_at" json:"created_at,omitempty"`
+	CreatedBy  string `gel:"created_by" json:"created_by,omitempty"`
+	ModifiedAt string `gel:"modified_at" json:"modified_at,omitempty"`
+	ModifiedBy string `gel:"modified_by" json:"modified_by,omitempty"`
+	ApprovedAt string `gel:"approved_at" json:"approved_at,omitempty"`
+	ApprovedBy string `gel:"approved_by" json:"approved_by,omitempty"`
 }
 type EdgedbBaseline struct {
 	Type string `edgedb:"$type" value:"default::Baseline" json:"-"`
@@ -591,6 +671,16 @@ type EdgedbBaseline struct {
 	//	find hands them; the REST API carries them as childOf, see
 	//	releasesOnTheWire
 	ChildOf []*EdgedbBaseline `gel:"childOf" json:"-"`
+
+	//	creation, modification and approval: when and by whom, as the source
+	//	system records them (attributes.md, All types); empty where nothing
+	//	writes them
+	CreatedAt  string `gel:"created_at" json:"created_at,omitempty"`
+	CreatedBy  string `gel:"created_by" json:"created_by,omitempty"`
+	ModifiedAt string `gel:"modified_at" json:"modified_at,omitempty"`
+	ModifiedBy string `gel:"modified_by" json:"modified_by,omitempty"`
+	ApprovedAt string `gel:"approved_at" json:"approved_at,omitempty"`
+	ApprovedBy string `gel:"approved_by" json:"approved_by,omitempty"`
 }
 type EdgedbSystem struct {
 	Type string `edgedb:"$type" value:"default::System" json:"-"`
@@ -606,6 +696,16 @@ type EdgedbSystem struct {
 	ConsistOf []*EdgedbArtifact `gel:"consistOf" json:"consistOf,omitempty"`
 	//	the back reference, not serialised - see EdgedbBaseline.AssignedTo
 	AssignedTo []*EdgedbProject `gel:"assignedTo" json:"-"`
+
+	//	creation, modification and approval: when and by whom, as the source
+	//	system records them (attributes.md, All types); empty where nothing
+	//	writes them
+	CreatedAt  string `gel:"created_at" json:"created_at,omitempty"`
+	CreatedBy  string `gel:"created_by" json:"created_by,omitempty"`
+	ModifiedAt string `gel:"modified_at" json:"modified_at,omitempty"`
+	ModifiedBy string `gel:"modified_by" json:"modified_by,omitempty"`
+	ApprovedAt string `gel:"approved_at" json:"approved_at,omitempty"`
+	ApprovedBy string `gel:"approved_by" json:"approved_by,omitempty"`
 }
 type EdgedbProject struct {
 	Type string `edgedb:"$type" value:"default::Project" json:"-"`
@@ -640,6 +740,16 @@ type EdgedbProject struct {
 	//	would not terminate.
 	ParentOf []*EdgedbProject `gel:"parentOf" json:"parentOf,omitempty"`
 	ChildOf  []*EdgedbProject `gel:"childOf" json:"-"`
+
+	//	creation, modification and approval: when and by whom, as the source
+	//	system records them (attributes.md, All types); empty where nothing
+	//	writes them
+	CreatedAt  string `gel:"created_at" json:"created_at,omitempty"`
+	CreatedBy  string `gel:"created_by" json:"created_by,omitempty"`
+	ModifiedAt string `gel:"modified_at" json:"modified_at,omitempty"`
+	ModifiedBy string `gel:"modified_by" json:"modified_by,omitempty"`
+	ApprovedAt string `gel:"approved_at" json:"approved_at,omitempty"`
+	ApprovedBy string `gel:"approved_by" json:"approved_by,omitempty"`
 }
 
 // EdgedbHeader is one column of the trace table's head of one rproject.
