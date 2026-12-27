@@ -1408,14 +1408,15 @@ requirements:
   verification_method:
   - test
 - object_key: SR_120
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: states
-  object_text: answer with the states of the code per library the counts of its coverage - measured,
-    called, statements and run - as the storage counts them; leave them out where none is measured
+  object_text: answer with the states of the code per library the counts of its coverage -
+    coverage_functions, coverage_functions_called, coverage_statements and coverage_statements_run -
+    as the storage counts them; leave them out where none is measured
   source_ids:
   - ARC_350@1.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
