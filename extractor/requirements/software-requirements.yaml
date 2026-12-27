@@ -558,14 +558,14 @@ requirements:
   verification_method:
   - test
 - object_key: SR_47
-  object_version: '4.1.1'
+  object_version: '5.1.1'
   component: code
-  object_text: read the object code report of a baseline, testreports/object-code.md in the folder of
-    its lproject at its label, and hand for each function of the source code it hands, per build
-    output that holds it, one piece of code at the level of object code - its module the build
-    output, its key that of the function, the hash of its code there its digest, its status its
-    change against the label before, its coverage that of its row in the report in the text of the
-    coverage of the source code, none where both columns of the coverage hold -
+  object_text: read the object code reports of a baseline, testreports/object-code.md in every folder
+    of its repository at its label, and hand for each function of the source code it hands, per
+    build output of any of them that holds it, one piece of code at the level of object code - its
+    module the build output, its key that of the function, the hash of its code there its digest,
+    its status its change against the label before, its coverage that of its row in the report in
+    the text of the coverage of the source code, none where both columns of the coverage hold -
   source_ids:
   - ARC_334@3.1.1
   priority: 'medium'
