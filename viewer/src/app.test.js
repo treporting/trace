@@ -737,7 +737,7 @@ describe("the csv of a table", () => {
 	it("names the columns of the baselines tab as the table does", async () => {
 		const baselines = [
 			{ name: "release-1.1.5", project: "rproject-1.1", category: "release", assignedTo: "rproject-1.1",
-				childOf: "", startAt: "2026-11-18", endAt: "2026-11-19", artifacts: 14,
+				childOf: "", start_at: "2026-11-18", end_at: "2026-11-19", artifacts: 14,
 				platforms: "platform-1=launch-1", safeties: "EMPTY", streams: "" },
 		];
 		const asked = reporter({ "/api/v1/configuration/baselines": baselines });

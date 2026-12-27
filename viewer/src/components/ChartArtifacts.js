@@ -81,7 +81,7 @@ export function artifactsPerLevel(data) {
     }
     row[store] = (row[store] || 0) + 1;
     row.total += 1;
-    row.modules.add(a.module);
+    row.modules.add(a.module_id);
     row.baselines.add(a.baseline);
 
     if (!stores.includes(store)) {

@@ -545,8 +545,8 @@ type Release struct {
 	Name string `json:"name"`
 
 	//	the span of time the release covers
-	StartAt string `json:"startAt"`
-	EndAt   string `json:"endAt"`
+	StartAt string `json:"start_at"`
+	EndAt   string `json:"end_at"`
 
 	// including parent-child-relation
 	Requirements []*EdgedbRequirement `json:"requirements"`
@@ -588,8 +588,8 @@ type Library struct {
 	//
 	//	The dates are what a report shows, and what a delivery list can be
 	//	held against.
-	StartAt string `json:"startAt"`
-	EndAt   string `json:"endAt"`
+	StartAt string `json:"start_at"`
+	EndAt   string `json:"end_at"`
 
 	// including parent-child-relation
 	Requirements []*EdgedbRequirement

@@ -121,16 +121,16 @@ func Test_TheArtifactCarriesThePrefix(t *testing.T) {
 
 	checked := 0
 	for _, a := range storage.SyntheticData.Artifacts {
-		if a.Prefix == "" {
+		if a.ModulePrefix == "" {
 			t.Fatalf("artifact %s of %s carries no prefix", a.ModuleID, a.Project)
 		}
 		prefixes := prefixesOf[a.Project+"|"+a.ModuleID]
 		if prefixes == nil {
 			continue //	a module whose objects hang under another project
 		}
-		if len(prefixes) != 1 || !prefixes[a.Prefix] {
+		if len(prefixes) != 1 || !prefixes[a.ModulePrefix] {
 			t.Fatalf("artifact %s of %s carries %s, its objects begin with %v",
-				a.ModuleID, a.Project, a.Prefix, prefixes)
+				a.ModuleID, a.Project, a.ModulePrefix, prefixes)
 		}
 		checked++
 	}

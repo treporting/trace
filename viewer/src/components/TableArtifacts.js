@@ -25,12 +25,9 @@ import ReactDataGrid from 'react-data-grid';
 //	omitempty, so an empty name is not an empty column but no key at all, and
 //	the grid draws nothing for a key a row does not have.
 //
-//	modulePath is where the artifact's module sits in the design tree. Only the
+//	module_path is where the artifact's module sits in the design tree. Only the
 //	SWE.3 artifacts have one: that level is written per unit, so its module is a
 //	unit, and the path names the component it belongs to as well.
-//
-//	The key behind moduleID is "module": that is the name the api answers with,
-//	since EdgedbArtifact.ModuleID is tagged json:"module".
 //
 //	organization, rproject and lproject are not columns
 //
@@ -42,9 +39,9 @@ const baseColumns = [
   { key: 'category', name: 'category', width: 130, resizable: true, sortable: true, filterable: true, },
   { key: 'platform', name: 'platform', width: 120, resizable: true, sortable: true, filterable: true, },
   { key: 'stream', name: 'stream', width: 120, resizable: true, sortable: true, filterable: true, },
-  { key: 'module', name: 'moduleID', width: 200, resizable: true, sortable: true, filterable: true, },
-  { key: 'prefix', name: 'prefix', width: 170, resizable: true, sortable: true, filterable: true, },
-  { key: 'module_path', name: 'modulePath', width: 300, resizable: true, sortable: true, filterable: true, },
+  { key: 'module_id', name: 'module_id', width: 200, resizable: true, sortable: true, filterable: true, },
+  { key: 'module_prefix', name: 'module_prefix', width: 170, resizable: true, sortable: true, filterable: true, },
+  { key: 'module_path', name: 'module_path', width: 300, resizable: true, sortable: true, filterable: true, },
   { key: 'revision', name: 'revision', width: 110, resizable: true, sortable: true, filterable: true, },
   { key: 'baseline', name: 'baseline', width: 190, resizable: true, sortable: true, filterable: true, },
   { key: 'name', name: 'name', width: 200, resizable: true, sortable: true, filterable: true, },
@@ -163,7 +160,7 @@ export default function TableArtifacts ({ initialRows, height, onShown }) {
 	function rowKeyGetter(row) {
 		return row.system + 
 			row.project + 
-			row.module +
+			row.module_id +
 			row.revision +
 			row.baseline +
 			row.name;

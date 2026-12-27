@@ -717,7 +717,7 @@ func addProjectSystemBaselineArtifactFromObjects(syntheticData *generated, organ
 			Organization: organizationID, Project: projectID, Baseline: baselineID,
 			System: systemID, ModuleID: moduleID, Revision: revisionID, Name: Name,
 			ModulePath: modulePath, Platform: platform, Stream: stream, Level: level, Category: artifactCategory,
-			Prefix: prefix,
+			ModulePrefix: prefix,
 		}
 		syntheticData.Artifacts = append(syntheticData.Artifacts, a)
 		syntheticData.artifactIndex[keyArtifact] = a

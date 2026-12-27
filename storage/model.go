@@ -26,9 +26,9 @@ type EdgedbRequirement struct {
 	Organization string        `gel:"organization" json:"organization,omitempty"`
 	Project      string        `gel:"project" json:"project,omitempty"`
 	System       string        `gel:"system" json:"system,omitempty"`
-	ModuleID     string        `gel:"module_id" json:"module,omitempty"`
+	ModuleID     string        `gel:"module_id" json:"module_id,omitempty"`
 	Revision     string        `gel:"revision" json:"revision,omitempty"`
-	ObjectID     int64         `gel:"object_id" json:"object,omitempty"`
+	ObjectID     int64         `gel:"object_id" json:"object_id,omitempty"`
 	ObjectKey    string        `gel:"object_key" json:"object_key,omitempty"`
 	Version      string        `gel:"version" json:"version,omitempty"`
 	Release      string        `gel:"release" json:"release,omitempty"`
@@ -131,9 +131,9 @@ type EdgedbHazard struct {
 	Organization string        `gel:"organization" json:"organization,omitempty"`
 	Project      string        `gel:"project" json:"project,omitempty"`
 	System       string        `gel:"system" json:"system,omitempty"`
-	ModuleID     string        `gel:"module_id" json:"module,omitempty"`
+	ModuleID     string        `gel:"module_id" json:"module_id,omitempty"`
 	Revision     string        `gel:"revision" json:"revision,omitempty"`
-	ObjectID     int64         `gel:"object_id" json:"object,omitempty"`
+	ObjectID     int64         `gel:"object_id" json:"object_id,omitempty"`
 	ObjectKey    string        `gel:"object_key" json:"object_key,omitempty"`
 	Version      string        `gel:"version" json:"version,omitempty"`
 	Release      string        `gel:"release" json:"release,omitempty"`
@@ -190,9 +190,9 @@ type EdgedbCode struct {
 	Organization string        `gel:"organization" json:"organization,omitempty"`
 	Project      string        `gel:"project" json:"project,omitempty"`
 	System       string        `gel:"system" json:"system,omitempty"`
-	ModuleID     string        `gel:"module_id" json:"module,omitempty"`
+	ModuleID     string        `gel:"module_id" json:"module_id,omitempty"`
 	Revision     string        `gel:"revision" json:"revision,omitempty"`
-	ObjectID     int64         `gel:"object_id" json:"object,omitempty"`
+	ObjectID     int64         `gel:"object_id" json:"object_id,omitempty"`
 	ObjectKey    string        `gel:"object_key" json:"object_key,omitempty"`
 	Version      string        `gel:"version" json:"version,omitempty"`
 	Release      string        `gel:"release" json:"release,omitempty"`
@@ -268,9 +268,9 @@ type EdgedbNormative struct {
 	Organization string        `gel:"organization" json:"organization,omitempty"`
 	Project      string        `gel:"project" json:"project,omitempty"`
 	System       string        `gel:"system" json:"system,omitempty"`
-	ModuleID     string        `gel:"module_id" json:"module,omitempty"`
+	ModuleID     string        `gel:"module_id" json:"module_id,omitempty"`
 	Revision     string        `gel:"revision" json:"revision,omitempty"`
-	ObjectID     int64         `gel:"object_id" json:"object,omitempty"`
+	ObjectID     int64         `gel:"object_id" json:"object_id,omitempty"`
 	ObjectKey    string        `gel:"object_key" json:"object_key,omitempty"`
 	Version      string        `gel:"version" json:"version,omitempty"`
 	Release      string        `gel:"release" json:"release,omitempty"`
@@ -308,9 +308,9 @@ type EdgedbTest struct {
 	Organization string        `gel:"organization" json:"organization,omitempty"`
 	Project      string        `gel:"project" json:"project,omitempty"`
 	System       string        `gel:"system" json:"system,omitempty"`
-	ModuleID     string        `gel:"module_id" json:"module,omitempty"`
+	ModuleID     string        `gel:"module_id" json:"module_id,omitempty"`
 	Revision     string        `gel:"revision" json:"revision,omitempty"`
-	ObjectID     int64         `gel:"object_id" json:"object,omitempty"`
+	ObjectID     int64         `gel:"object_id" json:"object_id,omitempty"`
 	ObjectKey    string        `gel:"object_key" json:"object_key,omitempty"`
 	Version      string        `gel:"version" json:"version,omitempty"`
 	Release      string        `gel:"release" json:"release,omitempty"`
@@ -408,9 +408,9 @@ type EdgedbTestresult struct {
 	Organization string        `gel:"organization" json:"organization,omitempty"`
 	Project      string        `gel:"project" json:"project,omitempty"`
 	System       string        `gel:"system" json:"system,omitempty"`
-	ModuleID     string        `gel:"module_id" json:"module,omitempty"`
+	ModuleID     string        `gel:"module_id" json:"module_id,omitempty"`
 	Revision     string        `gel:"revision" json:"revision,omitempty"`
-	ObjectID     int64         `gel:"object_id" json:"object,omitempty"`
+	ObjectID     int64         `gel:"object_id" json:"object_id,omitempty"`
 	ObjectKey    string        `gel:"object_key" json:"object_key,omitempty"`
 	Version      string        `gel:"version" json:"version,omitempty"`
 	Release      string        `gel:"release" json:"release,omitempty"`
@@ -487,7 +487,7 @@ type EdgedbArtifact struct {
 	Organization string        `gel:"organization" json:"organization,omitempty"`
 	Project      string        `gel:"project" json:"project,omitempty"`
 	System       string        `gel:"system" json:"system,omitempty"`
-	ModuleID     string        `gel:"module_id" json:"module,omitempty"`
+	ModuleID     string        `gel:"module_id" json:"module_id,omitempty"`
 	Revision     string        `gel:"revision" json:"revision,omitempty"`
 	Baseline     string        `gel:"baseline" json:"baseline,omitempty"`
 
@@ -512,7 +512,7 @@ type EdgedbArtifact struct {
 	//	one revision, so this is where it is written down: R1F2, R7U1.1.2.3,
 	//	R7TCU1.1.2.3STREAM1 out of the generator, the configured ModulePrefix out
 	//	of the converter - both in the one spelling ObjectKeyPrefix gives it.
-	Prefix string `gel:"prefix" json:"prefix,omitempty"`
+	ModulePrefix string `gel:"module_prefix" json:"module_prefix,omitempty"`
 
 	//	where the artifact's module sits in the design tree
 	//
@@ -536,8 +536,8 @@ type EdgedbBaseline struct {
 	//	product" - and both form baselines. This is where
 	//	that reaches the stored model: the spans were on the synthetic structs
 	//	only, which have no gel tags and never leave the file.
-	StartAt string `gel:"start_at" json:"startAt,omitempty"`
-	EndAt   string `gel:"end_at" json:"endAt,omitempty"`
+	StartAt string `gel:"start_at" json:"start_at,omitempty"`
+	EndAt   string `gel:"end_at" json:"end_at,omitempty"`
 
 	//	"release" or "library" - which of the two this baseline is
 	//

@@ -30,7 +30,7 @@ const insertArtifact = `insert Artifact {
 	module_path := <str>$12,
 	status := <str>$13,
 	mstatus := <str>$14,
-	prefix := <str>$15
+	module_prefix := <str>$15
 }`
 
 // insertArtifactArgs is the value of each placeholder of insertArtifact, in order.
@@ -51,7 +51,7 @@ func insertArtifactArgs(artifact EdgedbArtifact) []interface{} {
 		artifact.ModulePath,
 		artifact.Status,
 		artifact.MStatus,
-		artifact.Prefix,
+		artifact.ModulePrefix,
 	}
 }
 
@@ -78,7 +78,7 @@ const insertArtifactBatch = `select (
 			module_path := <str>row['module_path'],
 			status := <str>row['status'],
 			mstatus := <str>row['mstatus'],
-			prefix := <str>row['prefix']
+			module_prefix := <str>row['module_prefix']
 		}) { id, n := <int64>row['n'] }
 	)
 ) { id, n }`
@@ -86,27 +86,27 @@ const insertArtifactBatch = `select (
 // insertArtifactBatchRow is one element of the json array insertArtifactBatch reads.
 //
 //	Keyed on the names default.gel uses and not on the json tags of the
-//	struct: the two differ - module_id carries json:"module" - so marshalling
+//	struct: a tag may name a field the schema does not, so marshalling
 //	the struct would name properties the schema does not have.
 func insertArtifactBatchRow(at int, artifact EdgedbArtifact) map[string]interface{} {
 	return map[string]interface{}{
-		"n":            at,
-		"organization": artifact.Organization,
-		"project":      artifact.Project,
-		"baseline":     artifact.Baseline,
-		"system":       artifact.System,
-		"module_id":    artifact.ModuleID,
-		"revision":     artifact.Revision,
-		"name":         artifact.Name,
-		"level":        artifact.Level,
-		"category":     artifact.Category,
-		"stream":       artifact.Stream,
-		"platform":     artifact.Platform,
-		"text":         artifact.Text,
-		"module_path":  artifact.ModulePath,
-		"status":       artifact.Status,
-		"mstatus":      artifact.MStatus,
-		"prefix":       artifact.Prefix,
+		"n":             at,
+		"organization":  artifact.Organization,
+		"project":       artifact.Project,
+		"baseline":      artifact.Baseline,
+		"system":        artifact.System,
+		"module_id":     artifact.ModuleID,
+		"revision":      artifact.Revision,
+		"name":          artifact.Name,
+		"level":         artifact.Level,
+		"category":      artifact.Category,
+		"stream":        artifact.Stream,
+		"platform":      artifact.Platform,
+		"text":          artifact.Text,
+		"module_path":   artifact.ModulePath,
+		"status":        artifact.Status,
+		"mstatus":       artifact.MStatus,
+		"module_prefix": artifact.ModulePrefix,
 	}
 }
 
@@ -118,7 +118,7 @@ func insertArtifactBatchRow(at int, artifact EdgedbArtifact) map[string]interfac
 //	to follow it.
 const shapeArtifact = `organization, project, baseline, system, module_id, revision,
 	name, level, category, stream, platform, text,
-	module_path, status, mstatus, prefix`
+	module_path, status, mstatus, module_prefix`
 
 // insertBaseline is the statement for EdgedbBaseline.
 //
@@ -187,7 +187,7 @@ const insertBaselineBatch = `select (
 // insertBaselineBatchRow is one element of the json array insertBaselineBatch reads.
 //
 //	Keyed on the names default.gel uses and not on the json tags of the
-//	struct: the two differ - module_id carries json:"module" - so marshalling
+//	struct: a tag may name a field the schema does not, so marshalling
 //	the struct would name properties the schema does not have.
 func insertBaselineBatchRow(at int, baseline EdgedbBaseline) map[string]interface{} {
 	return map[string]interface{}{
@@ -345,7 +345,7 @@ const insertCodeBatch = `select (
 // insertCodeBatchRow is one element of the json array insertCodeBatch reads.
 //
 //	Keyed on the names default.gel uses and not on the json tags of the
-//	struct: the two differ - module_id carries json:"module" - so marshalling
+//	struct: a tag may name a field the schema does not, so marshalling
 //	the struct would name properties the schema does not have.
 func insertCodeBatchRow(at int, code EdgedbCode) map[string]interface{} {
 	return map[string]interface{}{
@@ -457,7 +457,7 @@ const insertComponentBatch = `select (
 // insertComponentBatchRow is one element of the json array insertComponentBatch reads.
 //
 //	Keyed on the names default.gel uses and not on the json tags of the
-//	struct: the two differ - module_id carries json:"module" - so marshalling
+//	struct: a tag may name a field the schema does not, so marshalling
 //	the struct would name properties the schema does not have.
 func insertComponentBatchRow(at int, component EdgedbComponent) map[string]interface{} {
 	return map[string]interface{}{
@@ -593,7 +593,7 @@ const insertHazardBatch = `select (
 // insertHazardBatchRow is one element of the json array insertHazardBatch reads.
 //
 //	Keyed on the names default.gel uses and not on the json tags of the
-//	struct: the two differ - module_id carries json:"module" - so marshalling
+//	struct: a tag may name a field the schema does not, so marshalling
 //	the struct would name properties the schema does not have.
 func insertHazardBatchRow(at int, hazard EdgedbHazard) map[string]interface{} {
 	return map[string]interface{}{
@@ -692,7 +692,7 @@ const insertHeaderBatch = `select (
 // insertHeaderBatchRow is one element of the json array insertHeaderBatch reads.
 //
 //	Keyed on the names default.gel uses and not on the json tags of the
-//	struct: the two differ - module_id carries json:"module" - so marshalling
+//	struct: a tag may name a field the schema does not, so marshalling
 //	the struct would name properties the schema does not have.
 func insertHeaderBatchRow(at int, header EdgedbHeader) map[string]interface{} {
 	return map[string]interface{}{
@@ -796,7 +796,7 @@ const insertNormativeBatch = `select (
 // insertNormativeBatchRow is one element of the json array insertNormativeBatch reads.
 //
 //	Keyed on the names default.gel uses and not on the json tags of the
-//	struct: the two differ - module_id carries json:"module" - so marshalling
+//	struct: a tag may name a field the schema does not, so marshalling
 //	the struct would name properties the schema does not have.
 func insertNormativeBatchRow(at int, normative EdgedbNormative) map[string]interface{} {
 	return map[string]interface{}{
@@ -883,7 +883,7 @@ const insertProjectBatch = `select (
 // insertProjectBatchRow is one element of the json array insertProjectBatch reads.
 //
 //	Keyed on the names default.gel uses and not on the json tags of the
-//	struct: the two differ - module_id carries json:"module" - so marshalling
+//	struct: a tag may name a field the schema does not, so marshalling
 //	the struct would name properties the schema does not have.
 func insertProjectBatchRow(at int, project EdgedbProject) map[string]interface{} {
 	return map[string]interface{}{
@@ -1065,7 +1065,7 @@ const insertRequirementBatch = `select (
 // insertRequirementBatchRow is one element of the json array insertRequirementBatch reads.
 //
 //	Keyed on the names default.gel uses and not on the json tags of the
-//	struct: the two differ - module_id carries json:"module" - so marshalling
+//	struct: a tag may name a field the schema does not, so marshalling
 //	the struct would name properties the schema does not have.
 func insertRequirementBatchRow(at int, requirement EdgedbRequirement) map[string]interface{} {
 	return map[string]interface{}{
@@ -1177,7 +1177,7 @@ const insertSystemBatch = `select (
 // insertSystemBatchRow is one element of the json array insertSystemBatch reads.
 //
 //	Keyed on the names default.gel uses and not on the json tags of the
-//	struct: the two differ - module_id carries json:"module" - so marshalling
+//	struct: a tag may name a field the schema does not, so marshalling
 //	the struct would name properties the schema does not have.
 func insertSystemBatchRow(at int, system EdgedbSystem) map[string]interface{} {
 	return map[string]interface{}{
@@ -1320,7 +1320,7 @@ const insertTestcaseBatch = `select (
 // insertTestcaseBatchRow is one element of the json array insertTestcaseBatch reads.
 //
 //	Keyed on the names default.gel uses and not on the json tags of the
-//	struct: the two differ - module_id carries json:"module" - so marshalling
+//	struct: a tag may name a field the schema does not, so marshalling
 //	the struct would name properties the schema does not have.
 func insertTestcaseBatchRow(at int, testcase EdgedbTest) map[string]interface{} {
 	return map[string]interface{}{
@@ -1493,7 +1493,7 @@ const insertTestprocedureBatch = `select (
 // insertTestprocedureBatchRow is one element of the json array insertTestprocedureBatch reads.
 //
 //	Keyed on the names default.gel uses and not on the json tags of the
-//	struct: the two differ - module_id carries json:"module" - so marshalling
+//	struct: a tag may name a field the schema does not, so marshalling
 //	the struct would name properties the schema does not have.
 func insertTestprocedureBatchRow(at int, testprocedure EdgedbTest) map[string]interface{} {
 	return map[string]interface{}{
@@ -1654,7 +1654,7 @@ const insertTestresultBatch = `select (
 // insertTestresultBatchRow is one element of the json array insertTestresultBatch reads.
 //
 //	Keyed on the names default.gel uses and not on the json tags of the
-//	struct: the two differ - module_id carries json:"module" - so marshalling
+//	struct: a tag may name a field the schema does not, so marshalling
 //	the struct would name properties the schema does not have.
 func insertTestresultBatchRow(at int, testresult EdgedbTestresult) map[string]interface{} {
 	return map[string]interface{}{

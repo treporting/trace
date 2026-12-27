@@ -39,11 +39,11 @@ function headerNamed(name) {
 //	a release of the rproject and two libraries of its subsystem, the newest first
 const baselines = [
 	{ project: "rproject-1.1", name: "release-1.1.2", category: "release",
-		startAt: "2026-03-01", endAt: "2026-06-30" },
+		start_at: "2026-03-01", end_at: "2026-06-30" },
 	{ project: "lproject-1.1.1", name: "library-1.1.1.2", category: "library", childOf: "release-1.1.2",
-		startAt: "2026-04-01", endAt: "2026-05-15" },
+		start_at: "2026-04-01", end_at: "2026-05-15" },
 	{ project: "lproject-1.1.1", name: "library-1.1.1.1", category: "library", childOf: "release-1.1.1",
-		startAt: "2026-01-10", endAt: "2026-02-20" },
+		start_at: "2026-01-10", end_at: "2026-02-20" },
 ];
 
 describe("the baselines table", () => {
