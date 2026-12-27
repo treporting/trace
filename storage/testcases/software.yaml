@@ -768,11 +768,11 @@ testcases:
   verification_method:
   - review
 - object_key: TC_78
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   object_text: 'a library whose source code holds a function called with 12 of 15 statements run, one
     not called with 0 of 4, and one without coverage, and a library none of whose functions has its
-    coverage measured: the first counts measured 2, called 1, statements 19 and run 12, the second
-    none'
+    coverage measured: the first counts 2 functions measured, 1 called, 19 statements and 12 run, the
+    second none'
   design_technique: equivalence partitioning
   target_ids:
   - SR_59@1.1.1
