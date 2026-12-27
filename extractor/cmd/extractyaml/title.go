@@ -10,7 +10,7 @@ const titleLength = 100
 //	whole and never cut in two. The title is written here once, and the
 //	storage, the reporter and the viewer hand it on as it is.
 //
-// @implements SR_50@1.1.1
+// @implements SR_50@2.1.1
 func titleOf(title, text string) string {
 
 	if title != "" {
