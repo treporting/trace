@@ -839,22 +839,23 @@ testcases:
   verification_method:
   - review
 - object_key: TC_87
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a reporter built with a revision and a time stamped: it answers that revision and
     that time'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_48@1.2.1
-  status: approved
+  - SR_48@2.2.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_88
-  object_version: '1.1.1'
-  object_text: 'a reporter built with no revision stamped: it answers unknown, not an empty value'
+  object_version: '2.2.1'
+  object_text: 'a reporter built with no revision and no time stamped: it answers unknown for each,
+    not an empty value'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_48@1.2.1
-  status: approved
+  - SR_48@2.2.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_89
@@ -876,13 +877,12 @@ testcases:
   verification_method:
   - review
 - object_key: TC_91
-  object_version: '2.1.1'
-  object_text: 'an object whose state the data set does not give: counted in no state, never as
-    passed'
+  object_version: '3.2.1'
+  object_text: 'an object whose state has no mapped value: counted in no state, never as passed'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_50@2.1.1
-  status: approved
+  - SR_50@3.2.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_92
@@ -895,12 +895,12 @@ testcases:
   verification_method:
   - review
 - object_key: TC_93
-  object_version: '2.1.1'
-  object_text: 'a count of objects of unknown state: none of them counted as passed'
+  object_version: '3.2.1'
+  object_text: 'a count of objects whose state has no mapped value: none of them counted as passed'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_50@2.1.1
-  status: approved
+  - SR_50@3.2.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_94
@@ -1935,12 +1935,12 @@ testcases:
   verification_method:
   - review
 - object_key: TC_202
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a reporter built without its revision: its version answers the revision as unknown'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_50@2.1.1
-  status: approved
+  - SR_50@3.2.1
+  status: obsolete
   verification_method:
   - review
 - object_key: TC_203
