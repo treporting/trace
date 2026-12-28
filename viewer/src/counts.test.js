@@ -21,7 +21,6 @@ describe("the objects the data holds", () => {
 	});
 
 	//	an older api, or data still pending: nothing, which the mark leaves out
-	// @implements TC_80@2.1.1
 	it("says nothing where the api said nothing", () => {
 		expect(countsLines(undefined)).toEqual([]);
 		expect(countsLines({})).toEqual([]);

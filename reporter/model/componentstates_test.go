@@ -202,9 +202,10 @@ func Test_UnitsOfRequirement_DerivedOrItsModule(t *testing.T) {
 
 // An obsolete requirement has a column and counts in the total, but not in the
 // state: it left ci in review at 19 approved of 20. A state the level shows no
-// column for counts nowhere.
+// column for counts nowhere, and so does one whose state has no mapped value:
+// none of them counts as passed.
 //
-// @implements TC_91@2.1.1, TC_93@2.1.1
+// @implements TC_91@3.2.1, TC_93@3.2.1
 func Test_CountedStates_ObsoleteIsShownNotJudged(t *testing.T) {
 
 	columns := countOfKind(model.LevelRequirement).states
@@ -228,5 +229,16 @@ func Test_CountedStates_ObsoleteIsShownNotJudged(t *testing.T) {
 	counted.add("cd", "rejected", columns)
 	if counted["cd"] != nil {
 		t.Errorf("a state without a column counts %v", counted["cd"])
+	}
+
+	for i := 0; i < 3; i++ {
+		counted.add("cb", "", columns)
+	}
+	if counted["cb"] != nil {
+		t.Errorf("objects with no mapped state count %v, want nothing", counted["cb"])
+	}
+	counted.add("cb", "approved", columns)
+	if cb := counted["cb"]; cb.total != 1 || cb.states["approved"] != 1 || cb.states["passed"] != 0 {
+		t.Errorf("cb counts %d, states %v, want 1 approved of 1 and none passed", cb.total, cb.states)
 	}
 }
