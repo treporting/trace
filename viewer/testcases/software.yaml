@@ -753,29 +753,30 @@ testcases:
   verification_method:
   - review
 - object_key: TC_78
-  object_version: '1.2.1'
+  object_version: '1.3.1'
   object_text: 'a viewer whose build stamped no version: its version shown as unknown'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_42@2.1.1
+  - SR_42@3.2.1
   status: approved
   verification_method:
   - review
 - object_key: TC_79
-  object_version: '2.1.1'
-  object_text: 'a reporter that answers no revision: the version shown without it'
+  object_version: '3.2.1'
+  object_text: 'a reporter that answers no revision: the version shown with the revision as unknown'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_42@2.1.1
+  - SR_42@3.2.1
   status: approved
   verification_method:
   - review
 - object_key: TC_80
-  object_version: '2.1.1'
-  object_text: 'a count the reporter does not answer: left out, not shown as zero'
+  object_version: '3.2.1'
+  object_text: 'a reporter that answers no time it was built: the time shown as unknown, not left
+    out'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_42@2.1.1
+  - SR_42@3.2.1
   status: approved
   verification_method:
   - review
