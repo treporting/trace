@@ -565,6 +565,97 @@ module default {
 		index on (.level);
 	};
 
+	#	ReviewCriteria and ReviewResult: the review of a work product - a
+	#	requirement, a test, a document or a piece of code - against the
+	#	criteria of its level (attributes.md, ReviewCriteria, ReviewResult).
+	#	Apart from the types of the tests, though of the same shape.
+	type ReviewCriteria {
+		#
+		#	creation, modification and approval: when and by whom, as the source
+		#	system records them (attributes.md, All types); empty where nothing
+		#	writes them
+		required created_at: str { default := ''; };
+		required created_by: str { default := ''; };
+		required modified_at: str { default := ''; };
+		required modified_by: str { default := ''; };
+		required approved_at: str { default := ''; };
+		required approved_by: str { default := ''; };
+		required property organization: std::str;
+		required property project: std::str;
+		required property release: std::str;
+		required property library: std::str;
+		required property system: std::str;
+		#	the file the criteria stand in
+		required property module_id: std::str;
+		required property object_id: std::int64;
+		required property object_key: std::str;
+		required property object_text: std::str;
+		required object_title: str { default := ''; };
+		#
+		#	the level the criteria are of, e.g. r5, r5tc, document
+		required property level: std::str;
+		#
+		#	the results reviewed against the criterion, each with passed or
+		#	failed for it
+		multi link resultOf: default::ReviewResult { property result: str; on target delete allow; on source delete allow; };
+		#
+		constraint std::exclusive on ((.organization, .project, .system, .module_id, .release, .library, .object_id));
+		#
+		index on ((.organization, .project, .release, .library));
+		index on (.level);
+	};
+
+	type ReviewResult {
+		#
+		#	creation, modification and approval: when and by whom, as the source
+		#	system records them (attributes.md, All types); created_by is the
+		#	reviewer
+		required created_at: str { default := ''; };
+		required created_by: str { default := ''; };
+		required modified_at: str { default := ''; };
+		required modified_by: str { default := ''; };
+		required approved_at: str { default := ''; };
+		required approved_by: str { default := ''; };
+		required property organization: std::str;
+		required property project: std::str;
+		required property release: std::str;
+		required property library: std::str;
+		required property system: std::str;
+		#	the file the result stands in
+		required property module_id: std::str;
+		required property object_id: std::int64;
+		required property object_key: std::str;
+		required property object_text: std::str;
+		required object_title: str { default := ''; };
+		required property level: std::str;
+		#
+		#	the revision of the work product reviewed, and of the criteria
+		required property revision: std::str;
+		required criteria_revision: str { default := ''; };
+		#
+		#	passed or failed; open or completed, and when it was decided
+		required verdict: str { default := ''; };
+		required status: str { default := ''; };
+		required completed_at: str { default := ''; };
+		#
+		#	the work product reviewed: a requirement or a test by its key and
+		#	version, a document by its path and revision, code by its key and
+		#	revision
+		link reviewOf: default::Requirement | default::Test | default::Artifact | default::Code { on target delete allow; };
+		#
+		#	the same, one link per kind, so that a store without links of
+		#	several kinds holds it as well
+		link reviewOfRequirement := .reviewOf[is default::Requirement];
+		link reviewOfTest := .reviewOf[is default::Test];
+		link reviewOfArtifact := .reviewOf[is default::Artifact];
+		link reviewOfCode := .reviewOf[is default::Code];
+		#
+		constraint std::exclusive on ((.organization, .project, .system, .module_id, .release, .library, .object_id));
+		#
+		index on ((.organization, .project, .release, .library));
+		index on (.level);
+	};
+
 	type Component {
 		#
 		#	creation, modification and approval: when and by whom, as the source

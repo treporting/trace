@@ -67,7 +67,9 @@ func tagsOf(v any) map[string]bool {
 
 	for i := 0; i < structType.NumField(); i++ {
 		tag := structType.Field(i).Tag.Get("gel")
-		if tag != "" {
+		//	a property of a link, @result, is declared on the link to the type
+		//	and not on the type: Test_ALinkPropertyIsDeclaredOnALinkToItsType
+		if tag != "" && !strings.HasPrefix(tag, "@") {
 			tags[tag] = true
 		}
 	}
@@ -497,5 +499,35 @@ func Test_ALevelNamesOneType(t *testing.T) {
 		if got := TypesOfKey(key); got != TypeNone {
 			t.Errorf("TypesOfKey(%q) = %d, want none", key, got)
 		}
+	}
+}
+
+// A property of a link a struct carries, gel:"@result", is declared on a link
+// to the type of that struct - ReviewCriteria.resultOf for ReviewResult.
+func Test_ALinkPropertyIsDeclaredOnALinkToItsType(t *testing.T) {
+
+	content, err := os.ReadFile("default.gel")
+	if err != nil {
+		t.Fatalf("default.gel: %v", err)
+	}
+	seen := 0
+	for _, typeUnderTest := range otherTypes {
+		structType := reflect.TypeOf(typeUnderTest.value)
+		for i := 0; i < structType.NumField(); i++ {
+			name, isProperty := strings.CutPrefix(structType.Field(i).Tag.Get("gel"), "@")
+			if !isProperty {
+				continue
+			}
+			seen++
+			declared := regexp.MustCompile(`(?m)^\s*(?:multi )?link \w+: default::` + typeUnderTest.name +
+				` \{[^\n]*\bproperty ` + name + `: str;`)
+			if !declared.Match(content) {
+				t.Errorf("%s carries gel:\"@%s\", and no link to %s in default.gel declares it",
+					structType.Name(), name, typeUnderTest.name)
+			}
+		}
+	}
+	if seen == 0 {
+		t.Error("no struct carries a property of a link; ReviewResult carries @result")
 	}
 }

@@ -326,3 +326,48 @@ func Test_TheHeadIsAnsweredInItsOrder(t *testing.T) {
 		t.Errorf("the head reads %q, want %q", names, want)
 	}
 }
+
+// the reviews have tables of their own, and the link from a criterion to its
+// results a column for passed or failed
+func Test_TheReviewsHaveTablesOfTheirOwn(t *testing.T) {
+
+	store, err := Open(sqlite.Open(filepath.Join(t.TempDir(), "trace.db")), false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = store.Close() })
+
+	for _, name := range []string{"review_criteria", "review_result", "review_criteria_result_of",
+		"review_result_review_of_requirement", "review_result_review_of_test",
+		"review_result_review_of_artifact", "review_result_review_of_code"} {
+		if !store.db.Migrator().HasTable(name) {
+			t.Errorf("no table %s", name)
+		}
+	}
+	columnsOf := func(table string) map[string]bool {
+		types, err := store.db.Migrator().ColumnTypes(table)
+		if err != nil {
+			t.Fatal(err)
+		}
+		names := map[string]bool{}
+		for _, each := range types {
+			names[each.Name()] = true
+		}
+		return names
+	}
+	for table, columns := range map[string][]string{
+		"review_criteria":           {"object_key", "object_text", "level", "created_by"},
+		"review_result":             {"object_key", "revision", "criteria_revision", "verdict", "status", "completed_at"},
+		"review_criteria_result_of": {"source", "position", "target", "result"},
+	} {
+		have := columnsOf(table)
+		for _, column := range columns {
+			if !have[column] {
+				t.Errorf("%s has no column %s", table, column)
+			}
+		}
+	}
+	if columnsOf("review_result")["result"] {
+		t.Error("review_result has a column result; passed or failed belongs to the link from the criterion")
+	}
+}

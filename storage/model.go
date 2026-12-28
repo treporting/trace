@@ -338,6 +338,97 @@ type EdgedbNormative struct {
 	ApprovedBy string `gel:"approved_by" json:"approved_by,omitempty"`
 }
 
+// EdgedbReviewCriteria is one criterion of a level that work products are
+// reviewed against (RC), e.g. necessary for a software requirement.
+//
+//	Apart from the types of the tests, though of the same shape: the criterion
+//	is to a review what a test case is to a test. See default.gel.
+//
+// swagger:model
+type EdgedbReviewCriteria struct {
+	Type string `edgedb:"$type" value:"default::ReviewCriteria" json:"-"`
+
+	ID           geltypes.UUID `gel:"id" json:"-"`
+	Organization string        `gel:"organization" json:"organization,omitempty"`
+	Project      string        `gel:"project" json:"project,omitempty"`
+	Release      string        `gel:"release" json:"release,omitempty"`
+	Library      string        `gel:"library" json:"library,omitempty"`
+	System       string        `gel:"system" json:"system,omitempty"`
+	ModuleID     string        `gel:"module_id" json:"module_id,omitempty"`
+	ObjectID     int64         `gel:"object_id" json:"object_id,omitempty"`
+	ObjectKey    string        `gel:"object_key" json:"object_key,omitempty"`
+	ObjectText   string        `gel:"object_text" json:"object_text,omitempty"`
+	ObjectTitle  string        `gel:"object_title" json:"object_title,omitempty"`
+	Level        string        `gel:"level" json:"level,omitempty"`
+
+	//	the results reviewed against the criterion; each carries in Result
+	//	whether it passed the criterion or failed it
+	Results []*EdgedbReviewResult `gel:"resultOf" json:"-"`
+
+	//	creation, modification and approval: when and by whom, as the source
+	//	system records them (attributes.md, All types); empty where nothing
+	//	writes them
+	CreatedAt  string `gel:"created_at" json:"created_at,omitempty"`
+	CreatedBy  string `gel:"created_by" json:"created_by,omitempty"`
+	ModifiedAt string `gel:"modified_at" json:"modified_at,omitempty"`
+	ModifiedBy string `gel:"modified_by" json:"modified_by,omitempty"`
+	ApprovedAt string `gel:"approved_at" json:"approved_at,omitempty"`
+	ApprovedBy string `gel:"approved_by" json:"approved_by,omitempty"`
+}
+
+// EdgedbReviewResult is one review of one work product (RR): per criterion
+// passed or failed, and its verdict.
+//
+// swagger:model
+type EdgedbReviewResult struct {
+	Type string `edgedb:"$type" value:"default::ReviewResult" json:"-"`
+
+	ID           geltypes.UUID `gel:"id" json:"-"`
+	Organization string        `gel:"organization" json:"organization,omitempty"`
+	Project      string        `gel:"project" json:"project,omitempty"`
+	Release      string        `gel:"release" json:"release,omitempty"`
+	Library      string        `gel:"library" json:"library,omitempty"`
+	System       string        `gel:"system" json:"system,omitempty"`
+	ModuleID     string        `gel:"module_id" json:"module_id,omitempty"`
+	ObjectID     int64         `gel:"object_id" json:"object_id,omitempty"`
+	ObjectKey    string        `gel:"object_key" json:"object_key,omitempty"`
+	ObjectText   string        `gel:"object_text" json:"object_text,omitempty"`
+	ObjectTitle  string        `gel:"object_title" json:"object_title,omitempty"`
+	Level        string        `gel:"level" json:"level,omitempty"`
+
+	//	the revision of the work product reviewed, and of the criteria
+	Revision         string `gel:"revision" json:"revision,omitempty"`
+	CriteriaRevision string `gel:"criteria_revision" json:"criteria_revision,omitempty"`
+
+	//	passed or failed; open or completed, and when it was decided
+	Verdict     string `gel:"verdict" json:"verdict,omitempty"`
+	Status      string `gel:"status" json:"status,omitempty"`
+	CompletedAt string `gel:"completed_at" json:"completed_at,omitempty"`
+
+	//	passed or failed for one criterion: the property of the link resultOf,
+	//	filled where the result is read over that link from its criterion
+	Result string `gel:"@result" json:"result,omitempty"`
+
+	//	the work product reviewed, one link per kind: reviewOf links one of
+	//	them, and a store without links of several kinds holds it so
+	//
+	//	json:"-": each carries its own tree, as the requirements of a clause do.
+	Requirements []*EdgedbRequirement `gel:"reviewOfRequirement" json:"-"`
+	Tests        []*EdgedbTest        `gel:"reviewOfTest" json:"-"`
+	Artifacts    []*EdgedbArtifact    `gel:"reviewOfArtifact" json:"-"`
+	Codes        []*EdgedbCode        `gel:"reviewOfCode" json:"-"`
+
+	//	creation, modification and approval: when and by whom, as the source
+	//	system records them (attributes.md, All types); created_by is the
+	//	reviewer
+	CreatedAt  string `gel:"created_at" json:"created_at,omitempty"`
+	CreatedBy  string `gel:"created_by" json:"created_by,omitempty"`
+	ModifiedAt string `gel:"modified_at" json:"modified_at,omitempty"`
+	ModifiedBy string `gel:"modified_by" json:"modified_by,omitempty"`
+	ApprovedAt string `gel:"approved_at" json:"approved_at,omitempty"`
+	ApprovedBy string `gel:"approved_by" json:"approved_by,omitempty"`
+}
+
 // EdgedbTest is a test: a test case or a test procedure.
 //
 //	The struct of the abstract gel type Test, and of the two types extending
