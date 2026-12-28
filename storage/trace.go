@@ -14,15 +14,20 @@ type FilterTrace struct {
 	Release      string `json:"release,omitempty"`
 	LProject     string `json:"lproject,omitempty"`
 	Library      string `json:"library,omitempty"`
-	//	the libraries a star stands for, since 2026-11-25: the newest each
-	//	lproject of the rproject delivered in the release
+	//	the libraries a star stands for, since 2026-11-25: each lproject of the
+	//	rproject with the newest library it delivered in the release
 	//
 	//	A star on the lproject or the library is a star on both - the user's
 	//	call of 2026-11-25. The lprojects of one rproject deliver libraries of
 	//	their own names, library-1.2.1.30 beside library-1.2.3.30, so one
 	//	library for all of them counted lproject-1.2.3 alone. The reporter fills this
 	//	where it resolves the star; empty under a star is every library.
-	Libraries []string `json:"libraries,omitempty"`
+	//
+	//	By lproject and not as a set of names: lprojects of one release also
+	//	deliver libraries of the same names, P053.0 beside P053.1, and a set of
+	//	names read an lproject in its older library where that is another
+	//	lproject's newest.
+	Libraries map[string]string `json:"libraries,omitempty"`
 	//	the column a trace starts at, by key
 	//
 	//	A key and not a name since 2026-10-15: a project calls its levels what
@@ -1429,23 +1434,89 @@ func hasName(names, name string) bool {
 	return strings.Contains(","+names, ","+name+",")
 }
 
-// LibrariesOf are the libraries a scope narrows to, none for every one.
+// LibrariesOf are the names of the libraries a scope narrows to, none for
+// every one.
 //
-//	One library where one is named, the ones a star stands for under a star,
-//	and none where nothing is named or the star stands for nothing resolved.
+//	One library where one is named, the names a star stands for under a star,
+//	sorted and each once, and none where nothing is named or the star stands
+//	for nothing resolved. Which lproject is read in which of them is
+//	HoldsLibraryOf.
 func (filterTrace FilterTrace) LibrariesOf() []string {
 	switch filterTrace.Library {
 	case "":
 		return nil
 	case "*":
-		return filterTrace.Libraries
+		return LibraryNames(filterTrace.Libraries)
 	}
 	return []string{filterTrace.Library}
 }
 
-// HoldsLibrary says whether an object delivered in this library is in the
-// scope - see LibrariesOf.
-func (filterTrace FilterTrace) HoldsLibrary(library string) bool {
-	libraries := filterTrace.LibrariesOf()
-	return len(libraries) == 0 || slices.Contains(libraries, library)
+// LibraryNames are the libraries of a star, sorted and each once.
+func LibraryNames(libraries map[string]string) []string {
+
+	var names []string
+	for _, name := range libraries {
+		if !slices.Contains(names, name) {
+			names = append(names, name)
+		}
+	}
+	slices.Sort(names)
+	return names
+}
+
+// LibraryOfLProjects is one library a star stands for, with the lprojects it
+// is the newest of.
+type LibraryOfLProjects struct {
+	Name      string
+	LProjects []string
+}
+
+// LProjectsByLibrary are the libraries of a star, each with the lprojects
+// read in it, both sorted - for a store that narrows in its own query.
+func LProjectsByLibrary(libraries map[string]string) []LibraryOfLProjects {
+
+	var out []LibraryOfLProjects
+	for _, name := range LibraryNames(libraries) {
+		var lprojects []string
+		for lproject, library := range libraries {
+			if library == name {
+				lprojects = append(lprojects, lproject)
+			}
+		}
+		slices.Sort(lprojects)
+		out = append(out, LibraryOfLProjects{Name: name, LProjects: lprojects})
+	}
+	return out
+}
+
+// NarrowsLibrary says whether the scope narrows by library at all: a library
+// named, or a star the reporter resolved.
+func (filterTrace FilterTrace) NarrowsLibrary() bool {
+	switch filterTrace.Library {
+	case "":
+		return false
+	case "*":
+		return len(filterTrace.Libraries) > 0
+	}
+	return true
+}
+
+// HoldsLibraryOf says whether an object of this project delivered in this
+// library is in the scope.
+//
+//	Every object where no library narrows the scope, the library named where
+//	one is, and under a star the newest library of the object's own lproject;
+//	an object of a project the star does not name is not held.
+func (filterTrace FilterTrace) HoldsLibraryOf(project, library string) bool {
+	switch filterTrace.Library {
+	case "":
+		return true
+	case "*":
+		if len(filterTrace.Libraries) == 0 {
+			return true
+		}
+		newest, found := filterTrace.Libraries[project]
+		return found && newest == library
+	}
+	return library == filterTrace.Library
 }

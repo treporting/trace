@@ -152,7 +152,7 @@ func Test_CloneTree_IsDeep(t *testing.T) {
 		}},
 	}}
 
-	clone, err := cloneTree(original, nil)
+	clone, err := cloneTree(original, FilterTrace{})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -184,7 +184,7 @@ func Test_CloneTree_SharesWhatTheDataShares(t *testing.T) {
 		{ObjectKey: "b", ParentOf: []*EdgedbRequirement{shared}},
 	}
 
-	clone, err := cloneTree(original, nil)
+	clone, err := cloneTree(original, FilterTrace{})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -209,7 +209,7 @@ func Test_CloneTree_TestForPointsIntoTheCopy(t *testing.T) {
 	testcase := &EdgedbTest{ObjectKey: "t", TestFor: []*EdgedbRequirement{parent}}
 	parent.TestedBy = []*EdgedbTest{testcase}
 
-	clone, err := cloneTree([]*EdgedbRequirement{parent}, nil)
+	clone, err := cloneTree([]*EdgedbRequirement{parent}, FilterTrace{})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -234,7 +234,7 @@ func Test_CloneTree_RefusesACycle(t *testing.T) {
 	cyclic[0] = &EdgedbRequirement{ObjectKey: "cycle"}
 	cyclic[0].ParentOf = cyclic
 
-	if _, err := cloneTree(cyclic, nil); err == nil {
+	if _, err := cloneTree(cyclic, FilterTrace{}); err == nil {
 		t.Fatal("cloneTree() error = nil, want an error for a cyclic requirement tree")
 	}
 }
@@ -314,7 +314,7 @@ func sameKeys(got, want []string) bool {
 //	the same answer.
 func Test_CloneTree_NarrowsToTheLibrary(t *testing.T) {
 
-	clone, err := cloneTree(narrowingTree(), []string{"l-1"})
+	clone, err := cloneTree(narrowingTree(), FilterTrace{Library: "l-1"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -348,12 +348,12 @@ func Test_CloneTree_NarrowsToTheLibrary(t *testing.T) {
 //
 //	"*" is what the gui sends for "every one". It used to reach the filter as a
 //	library nothing carries, and the gate against that was a condition at the
-//	call site; LibrariesOf answers it since 2026-11-25, where a star the
+//	call site; NarrowsLibrary answers it since 2026-11-25, where a star the
 //	reporter resolved names its libraries and one it did not names none.
 func Test_CloneTree_WithoutALibraryNothingIsNarrowed(t *testing.T) {
 
 	for _, library := range []string{"", "*"} {
-		clone, err := cloneTree(narrowingTree(), FilterTrace{Library: library}.LibrariesOf())
+		clone, err := cloneTree(narrowingTree(), FilterTrace{Library: library})
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -383,7 +383,7 @@ func Test_CloneTree_NarrowingLeavesTheDataAlone(t *testing.T) {
 
 	original := narrowingTree()
 
-	if _, err := cloneTree(original, []string{"l-1"}); err != nil {
+	if _, err := cloneTree(original, FilterTrace{Library: "l-1"}); err != nil {
 		t.Fatal(err)
 	}
 
@@ -423,50 +423,84 @@ func Test_CloneTree_DoesNotEnterWhatItNarrowsAway(t *testing.T) {
 	otherLibrary := original[0].ParentOf[1]
 	otherLibrary.ParentOf[0].ParentOf = []*EdgedbRequirement{otherLibrary.ParentOf[0]}
 
-	if _, err := cloneTree(original, []string{"l-1"}); err != nil {
+	if _, err := cloneTree(original, FilterTrace{Library: "l-1"}); err != nil {
 		t.Errorf("narrowing to l-1 walked into l-2 and found its cycle: %v", err)
 	}
 
-	if _, err := cloneTree(original, []string{"l-2"}); err == nil {
+	if _, err := cloneTree(original, FilterTrace{Library: "l-2"}); err == nil {
 		t.Error("narrowing to l-2 has to reach the cycle and refuse it")
 	}
 
-	if _, err := cloneTree(original, nil); err == nil {
+	if _, err := cloneTree(original, FilterTrace{}); err == nil {
 		t.Error("the whole tree has to reach the cycle and refuse it")
 	}
+}
+
+// twoLProjectsTree is a release whose two lprojects deliver libraries of the
+// same names: storage delivered S1 and then S2, viewer S1 alone.
+func twoLProjectsTree() []*EdgedbRequirement {
+
+	return []*EdgedbRequirement{{
+		ObjectKey: "above", Level: "SYS.1",
+		ParentOf: []*EdgedbRequirement{
+			{ObjectKey: "storage-S1", Level: "SWE.3", Project: "storage", Library: "S1"},
+			{ObjectKey: "storage-S2", Level: "SWE.3", Project: "storage", Library: "S2"},
+			{ObjectKey: "viewer-S1", Level: "SWE.3", Project: "viewer", Library: "S1"},
+		},
+		TestedBy: []*EdgedbTest{
+			{ObjectKey: "tc-storage-S1", Level: "SWE.4 TC", Project: "storage", Library: "S1",
+				ResultOf: []*EdgedbTestresult{
+					{ObjectKey: "tr-storage-S1", Level: "SWE.4 TR MiL", Project: "storage", Library: "S1"},
+					{ObjectKey: "tr-storage-S2", Level: "SWE.4 TR MiL", Project: "storage", Library: "S2"},
+				}},
+			{ObjectKey: "tc-storage-S2", Level: "SWE.4 TC", Project: "storage", Library: "S2"},
+			{ObjectKey: "tc-viewer-S1", Level: "SWE.4 TC", Project: "viewer", Library: "S1"},
+		},
+	}}
 }
 
 // a star keeps the newest library of each lproject, and no other
 //
 //	Since 2026-11-25: the lprojects of one rproject deliver libraries of
 //	their own names, so a star counts each in its own - see
-//	FilterTrace.Libraries.
+//	FilterTrace.Libraries. And by lproject: where they deliver libraries of
+//	the same names, S1 is the newest of viewer and an older one of storage,
+//	so storage is not read in it.
 func Test_CloneTree_AStarKeepsTheLibrariesItStandsFor(t *testing.T) {
 
-	both := FilterTrace{Library: "*", Libraries: []string{"l-1", "l-2"}}
-	clone, err := cloneTree(narrowingTree(), both.LibrariesOf())
+	star := FilterTrace{Library: "*", Libraries: map[string]string{"storage": "S2", "viewer": "S1"}}
+	clone, err := cloneTree(twoLProjectsTree(), star)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := keysOfRequirements(clone[0].ParentOf); !sameKeys(got, []string{"of-l-1", "of-l-2"}) {
-		t.Errorf("children are %v, want both", got)
+	if got := keysOfRequirements(clone[0].ParentOf); !sameKeys(got, []string{"storage-S2", "viewer-S1"}) {
+		t.Errorf("children are %v, want [storage-S2 viewer-S1]", got)
+	}
+	if got := keysOfTestcases(clone[0].TestedBy); !sameKeys(got, []string{"tc-storage-S2", "tc-viewer-S1"}) {
+		t.Errorf("tests are %v, want [tc-storage-S2 tc-viewer-S1]", got)
 	}
 
-	one := FilterTrace{Library: "*", Libraries: []string{"l-2"}}
-	if !one.HoldsLibrary("l-2") || one.HoldsLibrary("l-1") {
-		t.Errorf("a star for l-2 holds l-2 alone")
+	if !star.HoldsLibraryOf("storage", "S2") || !star.HoldsLibraryOf("viewer", "S1") ||
+		star.HoldsLibraryOf("storage", "S1") || star.HoldsLibraryOf("other", "S1") {
+		t.Errorf("a star holds each lproject in its own newest library alone")
 	}
-	if !(FilterTrace{Library: "*"}).HoldsLibrary("l-1") {
+	if !(FilterTrace{Library: "*"}).HoldsLibraryOf("storage", "S1") {
 		t.Errorf("a star that names no library holds every one")
+	}
+	if got := star.LibrariesOf(); !reflect.DeepEqual(got, []string{"S1", "S2"}) {
+		t.Errorf("LibrariesOf = %v, want [S1 S2], sorted and each once", got)
 	}
 }
 
-// the read narrows a star to the libraries it stands for
+// the read narrows a star to the libraries it stands for, each with its own
+// lprojects
 func Test_ReadScope_AStarIsTheLibrariesItStandsFor(t *testing.T) {
 
-	star := ReadScope{Library: "*", Libraries: []string{"v3", "v1"}}
-	if got := star.where(TypeTestcase); !strings.Contains(got, ".library in {"+quoted("v1")+", "+quoted("v3")+"}") {
-		t.Errorf("where = %s, want the two libraries", got)
+	star := ReadScope{Library: "*", Libraries: map[string]string{"storage": "S2", "viewer": "S1", "mcp": "S2"}}
+	want := "((.library = " + quoted("S1") + " and .project in {" + quoted("viewer") + "}) or " +
+		"(.library = " + quoted("S2") + " and .project in {" + quoted("mcp") + ", " + quoted("storage") + "}))"
+	if got := star.where(TypeTestcase); !strings.Contains(got, want) {
+		t.Errorf("where = %s, want %s", got, want)
 	}
 	if got := (ReadScope{Library: "*"}).where(TypeTestcase); got != "" {
 		t.Errorf("a star that names none narrows nothing, where = %s", got)
@@ -487,7 +521,7 @@ func Test_CloneTree_ARefusedReadLeavesTheDataAlone(t *testing.T) {
 	cyclic := original[0].ParentOf[0].ParentOf[0]
 	cyclic.ParentOf = []*EdgedbRequirement{cyclic}
 
-	_, err := cloneTree(original, nil)
+	_, err := cloneTree(original, FilterTrace{})
 	if err == nil {
 		t.Fatal("a cyclic tree is copied, want it refused")
 	}

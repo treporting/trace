@@ -185,17 +185,25 @@ func (s *Store) scoped(scope storage.ReadScope, of storage.ReadTypes) narrow {
 		if scope.Release != "" && scope.Release != "*" {
 			query = query.Where(s.quote("release")+" = ?", scope.Release)
 		}
-		libraries := storage.FilterTrace{Library: scope.Library, Libraries: scope.Libraries}.LibrariesOf()
-		if len(libraries) > 0 {
-			perLibrary := storage.PerLibraryLevels(of)
-			if len(perLibrary) == 0 {
-				query = query.Where("(library IN ? OR library = '')", libraries)
-			} else {
-				query = query.Where("(library IN ? OR (library = '' AND "+s.quote("level")+" NOT IN ?))",
-					libraries, perLibrary)
-			}
+		if !(storage.FilterTrace{Library: scope.Library, Libraries: scope.Libraries}).NarrowsLibrary() {
+			return query
 		}
-		return query
+		mine, values := "library = ?", []any{scope.Library}
+		if scope.Library == "*" {
+			var each []string
+			values = nil
+			for _, library := range storage.LProjectsByLibrary(scope.Libraries) {
+				each = append(each, "(library = ? AND project IN ?)")
+				values = append(values, library.Name, library.LProjects)
+			}
+			mine = "(" + strings.Join(each, " OR ") + ")"
+		}
+		perLibrary := storage.PerLibraryLevels(of)
+		if len(perLibrary) == 0 {
+			return query.Where("("+mine+" OR library = '')", values...)
+		}
+		return query.Where("("+mine+" OR (library = '' AND "+s.quote("level")+" NOT IN ?))",
+			append(values, perLibrary)...)
 	}
 }
 

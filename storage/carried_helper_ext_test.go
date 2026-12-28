@@ -108,6 +108,7 @@ func carriedScopes(t *testing.T, source storage.Source) []storage.FilterTrace {
 		t.Fatalf("Tree: %v", err)
 	}
 	var libraries []string
+	newest := map[string]string{}
 	var walk func(r *storage.EdgedbRequirement)
 	seen := map[*storage.EdgedbRequirement]bool{}
 	walk = func(r *storage.EdgedbRequirement) {
@@ -118,6 +119,9 @@ func carriedScopes(t *testing.T, source storage.Source) []storage.FilterTrace {
 		for _, tc := range r.TestedBy {
 			if tc.Library != "" && !slices.Contains(libraries, tc.Library) {
 				libraries = append(libraries, tc.Library)
+			}
+			if tc.Library != "" && tc.Library > newest[tc.Project] {
+				newest[tc.Project] = tc.Library
 			}
 		}
 		for _, below := range r.ParentOf {
@@ -134,7 +138,9 @@ func carriedScopes(t *testing.T, source storage.Source) []storage.FilterTrace {
 
 	one, star := scope, scope
 	one.Library = libraries[0]
-	star.Library, star.Libraries = "*", libraries[:2]
+	//	a star as the reporter resolves it, each lproject in one library of
+	//	its own - here the last by name, which is not the one above
+	star.Library, star.Libraries = "*", newest
 	return []storage.FilterTrace{one, star, scope}
 }
 

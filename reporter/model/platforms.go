@@ -37,14 +37,13 @@ func streamsOfScope(baselines []*model.EdgedbBaseline, filterTrace model.FilterT
 		return nil
 	}
 
-	libraries := filterTrace.LibrariesOf()
-	if len(libraries) == 0 {
+	if !filterTrace.NarrowsLibrary() {
 		return model.ListOf(release.Streams)
 	}
 
 	var streams []string
 	for _, library := range release.ParentOf {
-		if !slices.Contains(libraries, library.Name) {
+		if !filterTrace.HoldsLibraryOf(library.Project, library.Name) {
 			continue
 		}
 		for _, stream := range model.ListOf(library.Streams) {

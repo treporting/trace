@@ -371,3 +371,40 @@ func Test_TheReviewsHaveTablesOfTheirOwn(t *testing.T) {
 		t.Error("review_result has a column result; passed or failed belongs to the link from the criterion")
 	}
 }
+
+// a star reads each lproject in its own newest library: where two lprojects
+// deliver libraries of the same names, S1 is the newest of viewer and an older
+// one of storage, so storage is read in S2 alone
+func Test_ReadScoped_AStarReadsEachLProjectInItsOwnLibrary(t *testing.T) {
+
+	store, err := Open(sqlite.Open(filepath.Join(t.TempDir(), "trace.db")), false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = store.Close() })
+
+	requirement := func(project, library string) *storage.EdgedbRequirement {
+		return &storage.EdgedbRequirement{Organization: "o", Project: project, Release: "P1",
+			Library: library, Level: "SWE.3", ObjectKey: project + "-" + library, Version: "1.0.0"}
+	}
+	if _, err := store.Write(storage.SyntheticDataModel{Requirements: []*storage.EdgedbRequirement{
+		requirement("storage", "S1"), requirement("storage", "S2"), requirement("viewer", "S1"),
+	}}); err != nil {
+		t.Fatal(err)
+	}
+
+	got, err := store.ReadScopedOf(storage.ReadScope{Organization: "o", Projects: []string{"storage", "viewer"},
+		Release: "P1", Library: "*", Libraries: map[string]string{"storage": "S2", "viewer": "S1"}},
+		storage.TypeRequirement)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var keys []string
+	for _, r := range got.Requirements {
+		keys = append(keys, r.ObjectKey)
+	}
+	slices.Sort(keys)
+	if !slices.Equal(keys, []string{"storage-S2", "viewer-S1"}) {
+		t.Errorf("a star reads %v, want [storage-S2 viewer-S1]", keys)
+	}
+}

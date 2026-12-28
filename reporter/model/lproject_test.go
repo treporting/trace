@@ -3,6 +3,7 @@
 package model
 
 import (
+	"maps"
 	"sort"
 	"strings"
 	"testing"
@@ -77,7 +78,9 @@ func productTree() []*model.EdgedbRequirement {
 // A release that delivers two lprojects is offered with "*" in front of them,
 // and a star on the lproject or the library is a star on both: every lproject,
 // each in the newest library it delivered - the user's calls of 2026-11-25,
-// see allLProjects and ResolveLibraryStar.
+// see allLProjects and ResolveLibraryStar. Viewer delivers a library of the
+// name storage delivered first, so the newest is by lproject: S1 is viewer's
+// newest and not storage's.
 //
 // @implements TC_28@2.1.1, TC_196@2.1.1
 func Test_GetConfiguration_AStarForEveryLProject(t *testing.T) {
@@ -87,29 +90,34 @@ func Test_GetConfiguration_AStarForEveryLProject(t *testing.T) {
 			Name: "product", Header: headOfSeven, Releases: []model.Release{{Name: "P048"}},
 			LProjects: []model.LProject{
 				{Name: "storage", Libraries: []model.Library{{Name: "S1"}, {Name: "S2"}}},
-				{Name: "viewer", Libraries: []model.Library{{Name: "V1"}}},
+				{Name: "viewer", Libraries: []model.Library{{Name: "S1"}}},
 			}}, {
 			//	another rproject with a release of the same name, whose
 			//	lproject the star must not take in
 			Name: "other", Header: headOfSeven, Releases: []model.Release{{Name: "P048"}},
 			LProjects: []model.LProject{{Name: "elsewhere", Libraries: []model.Library{{Name: "E1"}}}},
 		}}}},
-		Baselines: []*model.EdgedbBaseline{{Organization: "organization-1", Category: "release", Name: "P048",
-			ParentOf: []*model.EdgedbBaseline{{Project: "storage", Name: "S1"}, {Project: "storage", Name: "S2"},
-				{Project: "viewer", Name: "V1"}, {Project: "elsewhere", Name: "E1"}}}},
+		Baselines: []*model.EdgedbBaseline{{Organization: "organization-1", Project: "product",
+			Category: "release", Name: "P048",
+			ParentOf: []*model.EdgedbBaseline{{Project: "storage", Name: "S1", Streams: "storage-old"},
+				{Project: "storage", Name: "S2", Streams: "storage-new"},
+				{Project: "viewer", Name: "S1", Streams: "viewer-new"}, {Project: "elsewhere", Name: "E1"}}}},
 	}
 	t.Cleanup(func() { model.SyntheticData = model.SyntheticDataModel{} })
 
 	for _, tt := range []struct {
 		lproject, library                 string
 		wantLProject, wantLibrary, wanted string
+		//	the streams of the libraries read: under a star storage's
+		//	newest beside viewer's, not storage's older S1
+		wantStreams string
 	}{
-		{"", "", "storage", "S2", "* S1 S2"},
-		{"storage", "S1", "storage", "S1", "* S1 S2"},
-		{"*", "", "*", "*", "*"},
-		{"*", "S1", "*", "*", "*"},
-		{"", "*", "*", "*", "*"},
-		{"viewer", "*", "*", "*", "*"},
+		{"", "", "storage", "S2", "* S1 S2", "storage-new"},
+		{"storage", "S1", "storage", "S1", "* S1 S2", "storage-old viewer-new"},
+		{"*", "", "*", "*", "*", "storage-new viewer-new"},
+		{"*", "S1", "*", "*", "*", "storage-new viewer-new"},
+		{"", "*", "*", "*", "*", "storage-new viewer-new"},
+		{"viewer", "*", "*", "*", "*", "storage-new viewer-new"},
 	} {
 		config, err := GetConfiguration(model.FilterTrace{Organization: "organization-1", RProject: "product",
 			Release: "P048", LProject: tt.lproject, Library: tt.library})
@@ -124,6 +132,10 @@ func Test_GetConfiguration_AStarForEveryLProject(t *testing.T) {
 			t.Errorf("lproject=%q library=%q answers %q %q of %v, want %q %q of %s", tt.lproject, tt.library,
 				config.LProject, config.Library, config.Libraries, tt.wantLProject, tt.wantLibrary, tt.wanted)
 		}
+		if got := strings.Join(config.Streams, " "); got != tt.wantStreams {
+			t.Errorf("lproject=%q library=%q answers the streams %q, want %q", tt.lproject, tt.library,
+				got, tt.wantStreams)
+		}
 	}
 
 	//	and what a route reads under the star: the newest of each lproject
@@ -134,12 +146,44 @@ func Test_GetConfiguration_AStarForEveryLProject(t *testing.T) {
 		if err != nil {
 			t.Fatalf("ResolveLibraryStar: %v", err)
 		}
-		if resolved.LProject != "*" || resolved.Library != "*" || strings.Join(resolved.Libraries, " ") != "S2 V1" {
-			t.Errorf("%s/%s resolves to %s/%s of %v, want */* of S2 V1", scope.LProject, scope.Library,
+		if resolved.LProject != "*" || resolved.Library != "*" ||
+			!maps.Equal(resolved.Libraries, map[string]string{"storage": "S2", "viewer": "S1"}) {
+			t.Errorf("%s/%s resolves to %s/%s of %v, want */* of storage S2, viewer S1", scope.LProject, scope.Library,
 				resolved.LProject, resolved.Library, resolved.Libraries)
 		}
 	}
 	if kept, _ := ResolveLibraryStar(model.FilterTrace{LProject: "storage", Library: "S1"}); kept.Libraries != nil {
 		t.Errorf("no star resolves to %v, want nothing", kept.Libraries)
+	}
+}
+
+// the code tab under a star: each lproject in its own newest library, where
+// two lprojects deliver libraries of the same names - S1 is viewer's newest
+// and an older one of storage, so storage's code of S1 is not shown
+//
+// @implements TC_28@2.1.1
+func Test_GetCodeTrace_AStarShowsEachLProjectInItsOwnLibrary(t *testing.T) {
+
+	code := func(project, library string) *model.EdgedbCode {
+		return &model.EdgedbCode{Organization: "organization-1", Project: project, Release: "P048",
+			Library: library, Level: "sc1", ObjectKey: project + "-" + library}
+	}
+	model.SyntheticData = model.SyntheticDataModel{
+		Codes: []*model.EdgedbCode{code("storage", "S1"), code("storage", "S2"), code("viewer", "S1")},
+	}
+	t.Cleanup(func() { model.SyntheticData = model.SyntheticDataModel{} })
+
+	codes, err := GetCodeTrace(model.FilterTrace{Organization: "organization-1", RProject: "product",
+		Release: "P048", LProject: "*", Library: "*", Level: "sc1", Header: model.SyntheticHead(),
+		Libraries: map[string]string{"storage": "S2", "viewer": "S1"}})
+	if err != nil {
+		t.Fatalf("GetCodeTrace: %v", err)
+	}
+	var keys []string
+	for _, c := range codes {
+		keys = append(keys, c.Code.ObjectKey)
+	}
+	if strings.Join(keys, " ") != "storage-S2 viewer-S1" {
+		t.Errorf("the code tab shows %v, want [storage-S2 viewer-S1]", keys)
 	}
 }

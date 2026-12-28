@@ -68,9 +68,10 @@ func GetConfiguration(filterTrace model.FilterTrace) (model.ConfigurationModel, 
 
 	//	a star on the lproject or the library is a star on both - the user's
 	//	call of 2026-11-25 - and these are the libraries it stands for: the
-	//	newest each lproject of the chosen rproject delivered in the release
+	//	newest each lproject of the chosen rproject delivered in the release,
+	//	by lproject
 	star := filterTrace.LProject == "*" || filterTrace.Library == "*"
-	var starLibraries []string
+	var starLibraries map[string]string
 
 	for o := 0; o < len(organizations); o++ {
 
@@ -238,9 +239,11 @@ func GetConfiguration(filterTrace model.FilterTrace) (model.ConfigurationModel, 
 							if config.Library == "" && !star {
 								config.Library = newest
 							}
-							if star && config.RProject == rp.Name && newest != "" &&
-								!slices.Contains(starLibraries, newest) {
-								starLibraries = append(starLibraries, newest)
+							if star && config.RProject == rp.Name && newest != "" {
+								if starLibraries == nil {
+									starLibraries = map[string]string{}
+								}
+								starLibraries[rp.LProjects[p].Name] = newest
 							}
 						}
 					}
@@ -518,7 +521,7 @@ func GetCodeTrace(filterTrace model.FilterTrace) ([]*model.CodeInTrace, error) {
 	}
 	var inScope []*model.EdgedbCode
 	for _, code := range data.Codes {
-		if code.Release != filterTrace.Release || !filterTrace.HoldsLibrary(code.Library) ||
+		if code.Release != filterTrace.Release || !filterTrace.HoldsLibraryOf(code.Project, code.Library) ||
 			filterTrace.LProject != "*" && code.Project != filterTrace.LProject {
 			continue
 		}
@@ -611,16 +614,16 @@ func ResolveLibraryStar(filterTrace model.FilterTrace) (model.FilterTrace, error
 }
 
 // newestLibraries is the newest library each lproject of one rproject
-// delivered in a release, each once.
+// delivered in a release, by lproject.
 //
 //	The libraries of an lproject stand in the order they started, as in
 //	GetConfiguration, so the last one delivered is the newest.
 //
 // @implements SR_20@2.1.1, SR_108@2.2.1
 func newestLibraries(organizations []model.Organization, baselines []*model.EdgedbBaseline,
-	organization, rproject, release string) []string {
+	organization, rproject, release string) map[string]string {
 
-	var newest []string
+	var newest map[string]string
 	for _, o := range organizations {
 		if o.Name != organization {
 			continue
@@ -637,8 +640,11 @@ func newestLibraries(organizations []model.Organization, baselines []*model.Edge
 						last = library.Name
 					}
 				}
-				if last != "" && !slices.Contains(newest, last) {
-					newest = append(newest, last)
+				if last != "" {
+					if newest == nil {
+						newest = map[string]string{}
+					}
+					newest[lp.Name] = last
 				}
 			}
 		}
@@ -1456,7 +1462,7 @@ func GetComponentStates(filterTrace model.FilterTrace) ([]*ComponentState, error
 		if baseline != "" && filterTrace.Release != "" && filterTrace.Release != "*" && baseline != filterTrace.Release {
 			return false
 		}
-		if library != "" && !filterTrace.HoldsLibrary(library) {
+		if library != "" && !filterTrace.HoldsLibraryOf(project, library) {
 			return false
 		}
 		return true

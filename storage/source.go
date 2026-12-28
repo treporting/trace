@@ -524,7 +524,7 @@ func (Memory) Tree(scope FilterTrace) ([]*EdgedbRequirement, error) {
 				if release.Name != scope.Release {
 					continue
 				}
-				return cloneTree(release.Requirements, scope.LibrariesOf())
+				return cloneTree(release.Requirements, scope)
 			}
 		}
 	}
