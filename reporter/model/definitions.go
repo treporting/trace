@@ -1321,7 +1321,7 @@ type countedStates map[string]*stateCount
 //	requirement of ci counted in its 20 and in none of its states, until
 //	obsolete got a column of its own - the user's call of 2026-11-14.
 //
-// @implements SR_50@2.1.1
+// @implements SR_50@3.2.1
 func (c countedStates) add(key, state string, columns []string) {
 
 	if !slices.Contains(columns, state) {
