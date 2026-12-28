@@ -490,12 +490,12 @@ requirements:
   verification_method:
   - test
 - object_key: SR_42
-  object_version: '2.1.1'
+  object_version: '3.2.1'
   component: provenance
-  object_text: show the version of the viewer as unknown where its build stamped none, and leave out
-    a value the reporter does not answer, never showing it as zero, empty or passed
+  object_text: show the version of the viewer as unknown where its build stamped none, and a value
+    the reporter does not answer as unknown
   source_ids:
-  - ARC_244@1.1.1
+  - ARC_241@1.1.1
   priority: 'medium'
   safety: ''
   status: approved

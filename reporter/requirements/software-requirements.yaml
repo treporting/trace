@@ -569,9 +569,10 @@ requirements:
   verification_method:
   - test
 - object_key: SR_48
-  object_version: '1.2.1'
+  object_version: '2.2.1'
   component: provenance
-  object_text: answer its revision and the time it was built
+  object_text: answer its revision and the time it was built, each as unknown where the build
+    stamped none
   source_ids:
   - ARC_177@2.1.1
   priority: 'medium'
@@ -591,12 +592,11 @@ requirements:
   verification_method:
   - test
 - object_key: SR_50
-  object_version: '2.1.1'
+  object_version: '3.2.1'
   component: provenance
-  object_text: give the revision and the build time it was not stamped with as unknown; count an
-    object whose state it does not know in no state, never as passed
+  object_text: count an object whose state has no mapped value in no state, never as passed
   source_ids:
-  - ARC_180@2.1.1
+  - ARC_180@3.1.1
   priority: 'medium'
   safety: ''
   status: approved
