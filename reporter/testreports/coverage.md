@@ -6,9 +6,9 @@ how many of its statements they run, and the total. It is written by the tool ob
 
 ## Build
 
-- Label: P0521.0
-- Commit: 3e24608
-- Date: 2026-12-24
+- Label: P053.0
+- Commit: 8ecc302
+- Date: 2026-12-28
 
 ## Go
 
@@ -51,7 +51,7 @@ how many of its statements they run, and the total. It is written by the tool ob
 | reporter/model/compliance.go@standardOf | yes | 2/3 |
 | reporter/model/definitions.go@GetArtifacts | yes | 34/38 |
 | reporter/model/definitions.go@GetBaselines | yes | 33/39 |
-| reporter/model/definitions.go@GetCodeTrace | yes | 24/26 |
+| reporter/model/definitions.go@GetCodeTrace | yes | 16/18 |
 | reporter/model/definitions.go@GetComponentList | yes | 27/31 |
 | reporter/model/definitions.go@GetComponentStates | yes | 123/132 |
 | reporter/model/definitions.go@GetConfiguration | yes | 90/94 |
@@ -100,63 +100,54 @@ how many of its statements they run, and the total. It is written by the tool ob
 | reporter/model/process.go@levelAs | yes | 5/6 |
 | reporter/model/rankings.go@rankingsOf | yes | 9/11 |
 | reporter/model/statestable.go@StatesPerLibrary.add | yes | 11/11 |
-| reporter/routers/compliance.go@GetCompliance | yes | 11/14 |
-| reporter/routers/compliance.go@GetComplianceStates | yes | 10/14 |
-| reporter/routers/configuration.go@GetArtefacts | yes | 16/18 |
-| reporter/routers/configuration.go@GetBaselines | yes | 15/16 |
-| reporter/routers/configuration.go@GetComponentList | yes | 15/16 |
+| reporter/routers/compliance.go@GetCompliance | yes | 9/12 |
+| reporter/routers/compliance.go@GetComplianceStates | yes | 8/12 |
+| reporter/routers/configuration.go@GetArtefacts | yes | 14/16 |
+| reporter/routers/configuration.go@GetBaselines | yes | 13/14 |
+| reporter/routers/configuration.go@GetComponentList | yes | 13/14 |
 | reporter/routers/configuration.go@GetConfiguration | yes | 12/14 |
-| reporter/routers/configuration.go@GetFeatures | yes | 22/26 |
-| reporter/routers/configuration.go@GetFunctions | yes | 20/26 |
-| reporter/routers/configuration.go@GetPriorities | yes | 21/25 |
-| reporter/routers/configuration.go@GetProjects | yes | 13/14 |
-| reporter/routers/configuration.go@GetSafety | yes | 17/19 |
-| reporter/routers/configuration.go@GetSystems | yes | 15/17 |
-| reporter/routers/csv.go@allScalar | yes | 4/4 |
-| reporter/routers/csv.go@answerCsv | yes | 3/4 |
-| reporter/routers/csv.go@answerTable | yes | 5/6 |
-| reporter/routers/csv.go@cellOf | yes | 12/14 |
-| reporter/routers/csv.go@csvOf | yes | 18/24 |
-| reporter/routers/csv.go@flattened | yes | 15/15 |
-| reporter/routers/csv.go@ordered.get | yes | 2/2 |
-| reporter/routers/csv.go@plain | yes | 10/10 |
-| reporter/routers/csv.go@readOrdered | yes | 4/5 |
-| reporter/routers/csv.go@sheetOf | yes | 18/20 |
-| reporter/routers/csv.go@tableCsv | yes | 22/25 |
-| reporter/routers/csv.go@valueOf | yes | 25/32 |
-| reporter/routers/features.go@GetRequirementsForFeature | yes | 26/28 |
+| reporter/routers/configuration.go@GetFeatures | yes | 20/24 |
+| reporter/routers/configuration.go@GetFunctions | yes | 18/24 |
+| reporter/routers/configuration.go@GetPriorities | yes | 19/23 |
+| reporter/routers/configuration.go@GetProjects | yes | 11/12 |
+| reporter/routers/configuration.go@GetSafety | yes | 15/17 |
+| reporter/routers/configuration.go@GetSystems | yes | 13/15 |
+| reporter/routers/features.go@GetRequirementsForFeature | yes | 24/26 |
 | reporter/routers/health.go@GetHealth | yes | 2/2 |
-| reporter/routers/import.go@RouteImport | yes | 52/52 |
+| reporter/routers/import.go@RouteImport | yes | 57/57 |
 | reporter/routers/import.go@SetImportStore | yes | 1/1 |
 | reporter/routers/import.go@counted | yes | 1/1 |
 | reporter/routers/import.go@eachOf | yes | 4/5 |
 | reporter/routers/import.go@filtersOf | yes | 2/4 |
 | reporter/routers/import.go@foundAll | yes | 4/5 |
-| reporter/routers/import.go@linked | yes | 10/12 |
+| reporter/routers/import.go@inOneTransaction | yes | 8/9 |
+| reporter/routers/import.go@linked | yes | 11/12 |
 | reporter/routers/import.go@projectsOf | yes | 6/6 |
 | reporter/routers/import.go@refusal.Error | no | 0/1 |
 | reporter/routers/import.go@testsOf | yes | 6/6 |
-| reporter/routers/import.go@withStore | yes | 13/15 |
+| reporter/routers/import.go@withStore | yes | 15/15 |
 | reporter/routers/import.go@writeHead | yes | 8/9 |
 | reporter/routers/import.go@written | yes | 7/7 |
-| reporter/routers/import_routes.go@DeleteImportArtifacts | no | 0/2 |
-| reporter/routers/import_routes.go@DeleteImportBaselines | no | 0/2 |
+| reporter/routers/import_routes.go@DeleteImportArtifacts | yes | 2/2 |
+| reporter/routers/import_routes.go@DeleteImportBaselines | yes | 2/2 |
 | reporter/routers/import_routes.go@DeleteImportCode | yes | 2/2 |
-| reporter/routers/import_routes.go@DeleteImportComponents | no | 0/2 |
+| reporter/routers/import_routes.go@DeleteImportComponents | yes | 2/2 |
 | reporter/routers/import_routes.go@DeleteImportHazards | yes | 2/2 |
-| reporter/routers/import_routes.go@DeleteImportHead | no | 0/2 |
-| reporter/routers/import_routes.go@DeleteImportProjects | no | 0/2 |
+| reporter/routers/import_routes.go@DeleteImportHead | yes | 2/2 |
+| reporter/routers/import_routes.go@DeleteImportNormatives | yes | 2/2 |
+| reporter/routers/import_routes.go@DeleteImportProjects | yes | 2/2 |
 | reporter/routers/import_routes.go@DeleteImportRequirements | yes | 2/2 |
-| reporter/routers/import_routes.go@DeleteImportSystems | no | 0/2 |
-| reporter/routers/import_routes.go@DeleteImportTestcases | no | 0/2 |
+| reporter/routers/import_routes.go@DeleteImportSystems | yes | 2/2 |
+| reporter/routers/import_routes.go@DeleteImportTestcases | yes | 2/2 |
 | reporter/routers/import_routes.go@DeleteImportTestprocedures | yes | 2/2 |
-| reporter/routers/import_routes.go@DeleteImportTestresults | no | 0/2 |
+| reporter/routers/import_routes.go@DeleteImportTestresults | yes | 2/2 |
 | reporter/routers/import_routes.go@FindImportArtifacts | yes | 3/3 |
 | reporter/routers/import_routes.go@FindImportBaselines | yes | 3/3 |
 | reporter/routers/import_routes.go@FindImportCode | yes | 6/6 |
 | reporter/routers/import_routes.go@FindImportComponents | yes | 3/3 |
 | reporter/routers/import_routes.go@FindImportHazards | yes | 6/6 |
 | reporter/routers/import_routes.go@FindImportHead | yes | 3/3 |
+| reporter/routers/import_routes.go@FindImportNormatives | yes | 6/6 |
 | reporter/routers/import_routes.go@FindImportProjects | yes | 2/2 |
 | reporter/routers/import_routes.go@FindImportRequirements | yes | 6/6 |
 | reporter/routers/import_routes.go@FindImportSystems | yes | 2/2 |
@@ -167,17 +158,19 @@ how many of its statements they run, and the total. It is written by the tool ob
 | reporter/routers/import_routes.go@WriteImportBaselineFilters | yes | 11/13 |
 | reporter/routers/import_routes.go@WriteImportBaselines | yes | 1/1 |
 | reporter/routers/import_routes.go@WriteImportCode | yes | 1/1 |
-| reporter/routers/import_routes.go@WriteImportComponents | no | 0/1 |
+| reporter/routers/import_routes.go@WriteImportComponents | yes | 1/1 |
 | reporter/routers/import_routes.go@WriteImportHazards | yes | 1/1 |
 | reporter/routers/import_routes.go@WriteImportHead | yes | 1/1 |
 | reporter/routers/import_routes.go@WriteImportLinksArtifactBaseline | yes | 1/1 |
 | reporter/routers/import_routes.go@WriteImportLinksArtifactSystem | yes | 1/1 |
 | reporter/routers/import_routes.go@WriteImportLinksBaselineBaseline | yes | 1/1 |
 | reporter/routers/import_routes.go@WriteImportLinksBaselineProject | yes | 1/1 |
-| reporter/routers/import_routes.go@WriteImportLinksComponentComponent | no | 0/1 |
+| reporter/routers/import_routes.go@WriteImportLinksComponentComponent | yes | 1/1 |
+| reporter/routers/import_routes.go@WriteImportLinksComponentRequirement | yes | 1/1 |
 | reporter/routers/import_routes.go@WriteImportLinksHazardHazard | yes | 1/1 |
 | reporter/routers/import_routes.go@WriteImportLinksHazardRequirement | yes | 1/1 |
-| reporter/routers/import_routes.go@WriteImportLinksObjectCodeSourceCode | no | 0/1 |
+| reporter/routers/import_routes.go@WriteImportLinksNormativeRequirement | yes | 1/1 |
+| reporter/routers/import_routes.go@WriteImportLinksObjectCodeSourceCode | yes | 1/1 |
 | reporter/routers/import_routes.go@WriteImportLinksProjectProject | yes | 1/1 |
 | reporter/routers/import_routes.go@WriteImportLinksRequirementCode | yes | 1/1 |
 | reporter/routers/import_routes.go@WriteImportLinksRequirementRequirement | yes | 1/1 |
@@ -185,6 +178,7 @@ how many of its statements they run, and the total. It is written by the tool ob
 | reporter/routers/import_routes.go@WriteImportLinksSystemProject | yes | 1/1 |
 | reporter/routers/import_routes.go@WriteImportLinksTestcaseTestresult | yes | 1/1 |
 | reporter/routers/import_routes.go@WriteImportLinksTestprocedureTestcase | yes | 1/1 |
+| reporter/routers/import_routes.go@WriteImportNormatives | yes | 1/1 |
 | reporter/routers/import_routes.go@WriteImportProjects | yes | 1/1 |
 | reporter/routers/import_routes.go@WriteImportRequirements | yes | 1/1 |
 | reporter/routers/import_routes.go@WriteImportSystems | yes | 1/1 |
@@ -192,9 +186,9 @@ how many of its statements they run, and the total. It is written by the tool ob
 | reporter/routers/import_routes.go@WriteImportTestprocedures | yes | 1/1 |
 | reporter/routers/import_routes.go@WriteImportTestresults | yes | 1/1 |
 | reporter/routers/log.go@AccessLogHandler | yes | 3/5 |
-| reporter/routers/maturity.go@GetComponentStates | yes | 32/36 |
+| reporter/routers/maturity.go@GetComponentStates | yes | 30/34 |
 | reporter/routers/maturity.go@GetMaturity | yes | 40/45 |
-| reporter/routers/maturity.go@GetStates | yes | 34/36 |
+| reporter/routers/maturity.go@GetStates | yes | 32/34 |
 | reporter/routers/maturity.go@componentColumn | yes | 10/10 |
 | reporter/routers/pending.go@RefuseWhileDataIsPending | yes | 5/5 |
 | reporter/routers/query.go@missingQuery | yes | 4/4 |
@@ -202,7 +196,7 @@ how many of its statements they run, and the total. It is written by the tool ob
 | reporter/routers/release.go@RefuseAStarRelease | yes | 3/3 |
 | reporter/routers/release.go@isStar | yes | 1/1 |
 | reporter/routers/requirements.go@GetRequirements | yes | 87/103 |
-| reporter/routers/requirements.go@answerLevel | yes | 3/3 |
+| reporter/routers/requirements.go@answerLevel | yes | 1/1 |
 | reporter/routers/requirements.go@answersLevel | yes | 6/6 |
 | reporter/routers/requirements.go@ofKey | yes | 5/5 |
 | reporter/routers/source.go@readFailed | yes | 4/5 |
@@ -213,10 +207,11 @@ how many of its statements they run, and the total. It is written by the tool ob
 | reporter/routers/version.go@GetVersion | yes | 6/6 |
 | reporter/routers/version.go@objectCounts | yes | 6/6 |
 | reporter/routers/version.go@stamped | yes | 3/3 |
-| Total | 180/199 | 2132/2545 |
+| Total | 185/193 | 2002/2371 |
 
 ## Change history
 
 | Version | Date | Change | Reason | By |
 |---|---|---|---|---|
 | 1.1.1 | 2026-12-24 | P0521.0 | #445 | objectcode c0f21d6 |
+| 2.1.1 | 2026-12-28 | P053.0 | #546 | objectcode c0f21d6 |

@@ -5,11 +5,11 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 
 ## Test environment
 
-- Label: P0521.0
-- Commit: 3e24608
-- Date: 2026-12-24
+- Label: P053.0
+- Commit: 8ecc302
+- Date: 2026-12-28
 - Operating system: linux/amd64
-- Runner: GitHub Actions 1000019831
+- Runner: GitHub Actions 1000021274
 - Go go1.25.0
 
 ## Original data
@@ -110,13 +110,13 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_47@1.1.2 | TC_84@1.1.1 | a request on the code narrowed to a component: the answer holds only the code of that component | obsolete |
 | SR_47@1.1.2 | TC_85@1.1.1 | a request on the code narrowed to a unit: the answer holds only the code of that unit | obsolete |
 | SR_47@1.1.2 | TC_86@2.1.1 | negative case: a request on the code narrowed to a component that does not exist: the answer is empty | obsolete |
-| SR_48@1.2.1 | TC_87@1.1.1 | a reporter built with a revision and a time stamped: it answers that revision and that time | approved |
-| SR_48@1.2.1 | TC_88@1.1.1 | a reporter built with no revision stamped: it answers unknown, not an empty value | approved |
+| SR_48@2.2.1 | TC_87@1.2.1 | a reporter built with a revision and a time stamped: it answers that revision and that time | approved |
+| SR_48@2.2.1 | TC_88@2.2.1 | a reporter built with no revision and no time stamped: it answers unknown for each, not an empty value | approved |
 | SR_49@1.2.1 | TC_89@1.1.1 | a reporter that answers from a data set: it answers the name of that data set | approved |
 | SR_49@1.2.1 | TC_90@1.1.1 | the same reporter in another mode: it answers the name of the data set of that mode | approved |
-| SR_50@2.1.1 | TC_91@2.1.1 | an object whose state the data set does not give: counted in no state, never as passed | approved |
+| SR_50@3.2.1 | TC_91@3.2.1 | an object whose state has no mapped value: counted in no state, never as passed | approved |
 | SR_50@1.2.1 | TC_92@1.1.1 | an object whose state is empty: it is answered as empty, not as unknown | obsolete |
-| SR_50@2.1.1 | TC_93@2.1.1 | a count of objects of unknown state: none of them counted as passed | approved |
+| SR_50@3.2.1 | TC_93@3.2.1 | a count of objects whose state has no mapped value: none of them counted as passed | approved |
 | SR_51@1.2.1 | TC_94@1.1.1 | the same request twice to the same data set, revision and build: both answers are equal byte for byte | obsolete |
 | SR_51@1.2.1 | TC_95@1.1.1 | the same request to a data set of another revision: the answer names the other revision | obsolete |
 | SR_52@3.1.1 | TC_96@1.3.1 | a storage that hands the rows in a different order on two reads: both answers list them in the same order | approved |
@@ -153,9 +153,9 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_67@1.2.1 | TC_127@2.1.1 | negative case: a request whose read of the data fails: the record holds the time, the request and the error the source gave | approved |
 | SR_67@1.2.1 | TC_128@1.1.1 | a warning at start: the record holds its time and its cause | approved |
 | SR_68@2.1.1 | TC_129@2.1.1 | a reporter started with only the options it takes: it starts and answers | approved |
-| SR_69@2.1.1 | TC_130@1.2.1 | a table asked for as JSON: the answer is JSON | approved |
-| SR_69@2.1.1 | TC_131@2.1.1 | the same table asked for as CSV: the answer is CSV with the same content as the JSON | approved |
-| SR_69@2.1.1 | TC_132@2.1.1 | negative case: a table asked for in a format other than JSON and CSV: the reporter refuses it with the reason | approved |
+| SR_69@3.2.1 | TC_130@1.3.1 | a table asked for as JSON: the answer is JSON | approved |
+| SR_69@2.1.1 | TC_131@2.1.1 | the same table asked for as CSV: the answer is CSV with the same content as the JSON | obsolete |
+| SR_69@3.2.1 | TC_132@3.2.1 | negative case: a table asked for in a format other than JSON, CSV among them: the reporter refuses it with the reason | approved |
 | SR_70@1.2.1 | TC_133@1.1.1 | the records of a scope asked for: every record of the scope is in the answer, each with its history | draft |
 | SR_70@1.2.1 | TC_134@1.1.1 | a record changed twice: the answer holds both changes in its history | draft |
 | SR_71@1.2.1 | TC_135@1.1.1 | two views chosen for a report: the document holds their tables and charts | approved |
@@ -225,7 +225,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_1@3.1.1 | TC_199@1.2.1 | a request for the trace from the code: one row per function, with the requirement it implements and the levels above it up to the top, each with its tests and test results | obsolete |
 | SR_3@3.1.1 | TC_200@2.1.1 | a requirement controlled by a measure: its row names the measure and its hazard where the request asks for the levels above, and neither where it does not | obsolete |
 | SR_42@2.1.1 | TC_201@1.1.1 | a work product no baseline holds: listed, without a baseline | approved |
-| SR_50@2.1.1 | TC_202@1.1.1 | a reporter built without its revision: its version answers the revision as unknown | approved |
+| SR_50@3.2.1 | TC_202@1.2.1 | a reporter built without its revision: its version answers the revision as unknown | obsolete |
 | SR_56@3.1.1 | TC_203@1.2.1 | a reporter started with generated data and a file: it writes the data into the file and answers from the generated data | approved |
 | SR_61@3.1.1 | TC_204@1.2.1 | a reporter reading a database: its configuration offers no processes, and a request that names a process is answered with the head of the project, as one that names none | approved |
 | SR_97@2.1.1 | TC_205@1.1.1 | a reporter built from a commit no library holds: its revision answers that commit | approved |
@@ -252,7 +252,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_119@1.1.1 | TC_226@1.1.1 | key ARC_346 and level r3: only the row of ARC_346, at r3 | approved |
 | SR_119@1.1.1 | TC_227@1.1.1 | key ARC_346 and level r5: no row, at r5 | approved |
 | SR_119@1.1.1 | TC_228@1.1.1 | negative case: a key the baseline holds at no level, and no level: refused with the reason that the baseline holds no requirement of that key | approved |
-| SR_120@1.1.1 | TC_229@1.1.1 | a request for the states of the source code over two libraries, one with its coverage measured and one without: the first is answered with measured, called, statements and run as the storage counts them, the second without them | approved |
+| SR_120@2.1.1 | TC_229@2.1.1 | a request for the states of the source code over two libraries, one with its coverage measured and one without: the first is answered with coverage_functions, coverage_functions_called, coverage_statements and coverage_statements_run as the storage counts them, the second without them | approved |
 
 ## Test implementation
 
@@ -282,8 +282,8 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_36@1.2.1 | TC_62@1.1.1 | Test_AClauseIsVerifiedByWhatTheReleaseHolds | reporter/model/compliance_clauses_test.go |
 | SR_35@1.2.1 | TC_58@1.1.1 | Test_AClauseNothingAddressesNamesNoRequirement | reporter/model/compliance_clauses_test.go |
 | SR_113@1.1.1 | TC_215@1.1.1 | Test_GetComponentStatesCountsWhatTheLevelAsksFor | reporter/model/componentstates_test.go |
-| SR_50@2.1.1 | TC_91@2.1.1 | Test_CountedStates_ObsoleteIsShownNotJudged | reporter/model/componentstates_test.go |
-| SR_50@2.1.1 | TC_93@2.1.1 | Test_CountedStates_ObsoleteIsShownNotJudged | reporter/model/componentstates_test.go |
+| SR_50@3.2.1 | TC_91@3.2.1 | Test_CountedStates_ObsoleteIsShownNotJudged | reporter/model/componentstates_test.go |
+| SR_50@3.2.1 | TC_93@3.2.1 | Test_CountedStates_ObsoleteIsShownNotJudged | reporter/model/componentstates_test.go |
 | SR_28@2.1.1 | TC_48@2.1.1 | Test_GetConfiguration | reporter/model/definitions_test.go |
 | SR_28@2.1.1 | TC_49@1.2.1 | Test_GetConfiguration | reporter/model/definitions_test.go |
 | SR_108@2.1.1 | TC_196@2.1.1 | Test_GetConfiguration | reporter/model/definitions_test.go |
@@ -295,7 +295,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_26@2.1.1 | TC_45@2.1.1 | Test_GetStatesWalksTheLibrariesInOrder | reporter/model/definitions_test.go |
 | SR_42@2.1.1 | TC_73@2.1.1 | Test_GetArtifactsAreThoseOfTheProjects | reporter/model/definitions_test.go |
 | SR_42@2.1.1 | TC_201@1.1.1 | Test_GetArtifactsAreThoseOfTheProjects | reporter/model/definitions_test.go |
-| SR_120@1.1.1 | TC_229@1.1.1 | Test_GetStatesAnswersTheCoverageWhereItIsMeasured | reporter/model/definitions_test.go |
+| SR_120@2.1.1 | TC_229@2.1.1 | Test_GetStatesAnswersTheCoverageWhereItIsMeasured | reporter/model/definitions_test.go |
 | SR_26@2.1.1 | TC_44@2.1.1 | Test_GetStatesTakesTheSpanOfTheLProjectsOwnLibrary | reporter/model/definitions_test.go |
 | SR_45@2.1.1 | TC_81@1.2.1 | Test_ALibraryOfNoReleaseIsListedWithoutOne | reporter/model/lists_test.go |
 | SR_46@1.2.1 | TC_83@1.1.1 | Test_ASubsystemWithNoComponentIsNamedWithNone | reporter/model/lists_test.go |
@@ -321,9 +321,8 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_37@1.2.1 | TC_63@1.1.1 | Test_GetComplianceStatesCountsEachRelease | reporter/routers/compliance_test.go |
 | SR_37@1.2.1 | TC_64@1.1.1 | Test_GetComplianceStatesCountsEachRelease | reporter/routers/compliance_test.go |
 | SR_46@1.2.1 | TC_82@1.1.1 | Test_GetComponentList | reporter/routers/configuration_test.go |
-| SR_69@2.1.1 | TC_132@2.1.1 | Test_GetConfiguration_CsvIsRejected | reporter/routers/configuration_test.go |
-| SR_69@2.1.1 | TC_130@1.2.1 | Test_GetProjects_AnswersJsonAndCsv | reporter/routers/configuration_test.go |
-| SR_69@2.1.1 | TC_131@2.1.1 | Test_TheCsvHoldsWhatTheJsonHolds | reporter/routers/csv_test.go |
+| SR_69@3.2.1 | TC_132@3.2.1 | Test_GetConfiguration_CsvIsRejected | reporter/routers/configuration_test.go |
+| SR_69@3.2.1 | TC_130@1.3.1 | Test_GetProjects_AnswersJson | reporter/routers/configuration_test.go |
 | SR_61@3.1.1 | TC_204@1.2.1 | Test_ADatabaseOffersNoProcessAndAnswersWithItsHead | reporter/routers/database_process_test.go |
 | SR_56@3.1.1 | TC_105@1.3.1 | Test_EveryRouteAnswersTheSameFromTheFile | reporter/routers/file_test.go |
 | SR_66@1.2.1 | TC_125@1.1.1 | Test_GetHealth | reporter/routers/health_test.go |
@@ -348,7 +347,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_62@1.1.2 | TC_117@2.1.1 | Test_AMissingRequiredKeyIs422 | reporter/routers/query_test.go |
 | SR_62@1.1.2 | TC_118@1.1.1 | Test_AMissingRequiredKeyIs422 | reporter/routers/query_test.go |
 | SR_63@2.1.1 | TC_120@3.1.1 | Test_EveryRouteRefusesAnUnknownFormat | reporter/routers/refusals_test.go |
-| SR_69@2.1.1 | TC_132@2.1.1 | Test_EveryRouteRefusesAnUnknownFormat | reporter/routers/refusals_test.go |
+| SR_69@3.2.1 | TC_132@3.2.1 | Test_EveryRouteRefusesAnUnknownFormat | reporter/routers/refusals_test.go |
 | SR_62@1.1.2 | TC_117@2.1.1 | Test_EveryRouteNamesTheKeyItIsMissing | reporter/routers/refusals_test.go |
 | SR_63@2.1.1 | TC_120@3.1.1 | Test_GetRequirementsRefusesALevelItCannotAnswer | reporter/routers/refusals_test.go |
 | SR_63@2.1.1 | TC_120@3.1.1 | Test_AValueItCannotAnswerIsRefusedBeforeAnyRead | reporter/routers/refusals_test.go |
@@ -364,9 +363,8 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_52@3.1.1 | TC_97@1.3.1 | Test_GetRequirements_TheCodeTabIsSortedByName | reporter/routers/unimplemented_test.go |
 | SR_1@4.1.1 | TC_4@1.4.1 | Test_GetRequirements_TheCodeTabHasTheRowsOfItsColumn | reporter/routers/unimplemented_test.go |
 | SR_63@2.1.1 | TC_119@3.1.1 | Test_RefuseAnUnknownKey | reporter/routers/unknownkeys_test.go |
-| SR_48@1.2.1 | TC_87@1.1.1 | Test_GetVersion | reporter/routers/version_test.go |
-| SR_50@2.1.1 | TC_202@1.1.1 | Test_AnEmptyStampIsAnsweredAsUnknown | reporter/routers/version_test.go |
-| SR_48@1.2.1 | TC_88@1.1.1 | Test_AnEmptyStampIsAnsweredAsUnknown | reporter/routers/version_test.go |
+| SR_48@2.2.1 | TC_87@1.2.1 | Test_GetVersion | reporter/routers/version_test.go |
+| SR_48@2.2.1 | TC_88@2.2.1 | Test_AnEmptyStampIsAnsweredAsUnknown | reporter/routers/version_test.go |
 | SR_49@1.2.1 | TC_89@1.1.1 | Test_GetVersion_SaysWhichDataItAnswersFrom | reporter/routers/version_test.go |
 | SR_49@1.2.1 | TC_90@1.1.1 | Test_GetVersion_SaysWhichDataItAnswersFrom | reporter/routers/version_test.go |
 | SR_112@1.1.1 |  | Test_Wire_EveryFieldAStoreKeeps | reporter/routers/wire_test.go |
@@ -399,8 +397,8 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_36@1.2.1 | TC_62@1.1.1 | Test_AClauseIsVerifiedByWhatTheReleaseHolds | passed |
 | SR_35@1.2.1 | TC_58@1.1.1 | Test_AClauseNothingAddressesNamesNoRequirement | passed |
 | SR_113@1.1.1 | TC_215@1.1.1 | Test_GetComponentStatesCountsWhatTheLevelAsksFor | passed |
-| SR_50@2.1.1 | TC_91@2.1.1 | Test_CountedStates_ObsoleteIsShownNotJudged | passed |
-| SR_50@2.1.1 | TC_93@2.1.1 | Test_CountedStates_ObsoleteIsShownNotJudged | passed |
+| SR_50@3.2.1 | TC_91@3.2.1 | Test_CountedStates_ObsoleteIsShownNotJudged | passed |
+| SR_50@3.2.1 | TC_93@3.2.1 | Test_CountedStates_ObsoleteIsShownNotJudged | passed |
 | SR_28@2.1.1 | TC_48@2.1.1 | Test_GetConfiguration | passed |
 | SR_28@2.1.1 | TC_49@1.2.1 | Test_GetConfiguration | passed |
 | SR_108@2.1.1 | TC_196@2.1.1 | Test_GetConfiguration | passed |
@@ -412,7 +410,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_26@2.1.1 | TC_45@2.1.1 | Test_GetStatesWalksTheLibrariesInOrder | passed |
 | SR_42@2.1.1 | TC_73@2.1.1 | Test_GetArtifactsAreThoseOfTheProjects | passed |
 | SR_42@2.1.1 | TC_201@1.1.1 | Test_GetArtifactsAreThoseOfTheProjects | passed |
-| SR_120@1.1.1 | TC_229@1.1.1 | Test_GetStatesAnswersTheCoverageWhereItIsMeasured | passed |
+| SR_120@2.1.1 | TC_229@2.1.1 | Test_GetStatesAnswersTheCoverageWhereItIsMeasured | passed |
 | SR_26@2.1.1 | TC_44@2.1.1 | Test_GetStatesTakesTheSpanOfTheLProjectsOwnLibrary | passed |
 | SR_45@2.1.1 | TC_81@1.2.1 | Test_ALibraryOfNoReleaseIsListedWithoutOne | passed |
 | SR_46@1.2.1 | TC_83@1.1.1 | Test_ASubsystemWithNoComponentIsNamedWithNone | passed |
@@ -438,9 +436,8 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_37@1.2.1 | TC_63@1.1.1 | Test_GetComplianceStatesCountsEachRelease | passed |
 | SR_37@1.2.1 | TC_64@1.1.1 | Test_GetComplianceStatesCountsEachRelease | passed |
 | SR_46@1.2.1 | TC_82@1.1.1 | Test_GetComponentList | passed |
-| SR_69@2.1.1 | TC_132@2.1.1 | Test_GetConfiguration_CsvIsRejected | passed |
-| SR_69@2.1.1 | TC_130@1.2.1 | Test_GetProjects_AnswersJsonAndCsv | passed |
-| SR_69@2.1.1 | TC_131@2.1.1 | Test_TheCsvHoldsWhatTheJsonHolds | passed |
+| SR_69@3.2.1 | TC_132@3.2.1 | Test_GetConfiguration_CsvIsRejected | passed |
+| SR_69@3.2.1 | TC_130@1.3.1 | Test_GetProjects_AnswersJson | passed |
 | SR_61@3.1.1 | TC_204@1.2.1 | Test_ADatabaseOffersNoProcessAndAnswersWithItsHead | passed |
 | SR_56@3.1.1 | TC_105@1.3.1 | Test_EveryRouteAnswersTheSameFromTheFile | passed |
 | SR_66@1.2.1 | TC_125@1.1.1 | Test_GetHealth | passed |
@@ -464,7 +461,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_62@1.1.2 | TC_117@2.1.1 | Test_AMissingRequiredKeyIs422 | passed |
 | SR_62@1.1.2 | TC_118@1.1.1 | Test_AMissingRequiredKeyIs422 | passed |
 | SR_63@2.1.1 | TC_120@3.1.1 | Test_EveryRouteRefusesAnUnknownFormat | passed |
-| SR_69@2.1.1 | TC_132@2.1.1 | Test_EveryRouteRefusesAnUnknownFormat | passed |
+| SR_69@3.2.1 | TC_132@3.2.1 | Test_EveryRouteRefusesAnUnknownFormat | passed |
 | SR_62@1.1.2 | TC_117@2.1.1 | Test_EveryRouteNamesTheKeyItIsMissing | passed |
 | SR_63@2.1.1 | TC_120@3.1.1 | Test_GetRequirementsRefusesALevelItCannotAnswer | passed |
 | SR_63@2.1.1 | TC_120@3.1.1 | Test_AValueItCannotAnswerIsRefusedBeforeAnyRead | passed |
@@ -479,9 +476,8 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_52@3.1.1 | TC_97@1.3.1 | Test_GetRequirements_TheCodeTabIsSortedByName | passed |
 | SR_1@4.1.1 | TC_4@1.4.1 | Test_GetRequirements_TheCodeTabHasTheRowsOfItsColumn | passed |
 | SR_63@2.1.1 | TC_119@3.1.1 | Test_RefuseAnUnknownKey | passed |
-| SR_48@1.2.1 | TC_87@1.1.1 | Test_GetVersion | passed |
-| SR_50@2.1.1 | TC_202@1.1.1 | Test_AnEmptyStampIsAnsweredAsUnknown | passed |
-| SR_48@1.2.1 | TC_88@1.1.1 | Test_AnEmptyStampIsAnsweredAsUnknown | passed |
+| SR_48@2.2.1 | TC_87@1.2.1 | Test_GetVersion | passed |
+| SR_48@2.2.1 | TC_88@2.2.1 | Test_AnEmptyStampIsAnsweredAsUnknown | passed |
 | SR_49@1.2.1 | TC_89@1.1.1 | Test_GetVersion_SaysWhichDataItAnswersFrom | passed |
 | SR_49@1.2.1 | TC_90@1.1.1 | Test_GetVersion_SaysWhichDataItAnswersFrom | passed |
 | SR_112@1.1.1 |  | Test_Wire_EveryFieldAStoreKeeps | passed |
@@ -568,6 +564,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_60@2.1.1 | TC_114@1.2.1 | obsolete | - | - |
 | SR_61@2.1.1 | TC_115@1.2.1 | obsolete | - | - |
 | SR_61@2.1.1 | TC_116@1.2.1 | obsolete | - | - |
+| SR_69@2.1.1 | TC_131@2.1.1 | obsolete | - | - |
 | SR_70@1.2.1 | TC_133@1.1.1 | draft | - | - |
 | SR_70@1.2.1 | TC_134@1.1.1 | draft | - | - |
 | SR_71@1.2.1 | TC_135@1.1.1 | approved | - | - |
@@ -629,6 +626,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_106@1.2.1 | TC_195@1.1.1 | approved | - | - |
 | SR_1@3.1.1 | TC_199@1.2.1 | obsolete | - | - |
 | SR_3@3.1.1 | TC_200@2.1.1 | obsolete | - | - |
+| SR_50@3.2.1 | TC_202@1.2.1 | obsolete | - | - |
 | SR_3@3.1.1 | TC_208@1.1.1 | obsolete | - | - |
 | SR_1@3.1.1 | TC_209@1.1.1 | obsolete | - | - |
 | SR_1@3.1.1 | TC_210@1.1.1 | obsolete | - | - |
@@ -645,3 +643,4 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | 3.1.1 | 2026-12-19 | P0511.0 | #336 | testreport 0a6ca7c |
 | 4.1.1 | 2026-12-21 | P052.0 | #380 | testreport f7d0f1c |
 | 5.1.1 | 2026-12-24 | P0521.0 | #445 | testreport c0f21d6 |
+| 6.1.1 | 2026-12-28 | P053.0 | #546 | testreport c0f21d6 |

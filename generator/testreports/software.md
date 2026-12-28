@@ -5,11 +5,11 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 
 ## Test environment
 
-- Label: P0521.0
-- Commit: 3e24608
-- Date: 2026-12-24
+- Label: P053.0
+- Commit: 8ecc302
+- Date: 2026-12-28
 - Operating system: linux/amd64
-- Runner: GitHub Actions 1000019831
+- Runner: GitHub Actions 1000021274
 - Go go1.25.0
 
 ## Original data
@@ -143,6 +143,9 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_48@3.1.1, SR_7@3.1.1 | TC_117@1.1.1 | a SWE.3 that does not stand in a library: the function it shares implements the other one alone there | approved |
 | SR_19@5.1.1 | TC_118@1.1.1 | every artifact: as its level the key of the level that made it, e.g. r2 for SYS.2 | approved |
 | SR_19@5.1.1 | TC_119@1.1.1 | an artifact of a SYS level run per platform: its platform and no stream; of a SWE level run per stream: its stream and no platform; of a level of neither, e.g. a requirement level: neither | approved |
+| SR_57@1.1.1 | TC_120@1.1.1 | a function n of a unit with n divisible by 3, e.g. function 3 and function 6: at sc1 not called, none of its 4 + n statements run, e.g. not called; 0/7 and not called; 0/10, as text and as numbers | approved |
+| SR_57@1.1.1 | TC_121@1.1.1 | a function n of a unit with n odd and not divisible by 3, e.g. function 1: at sc1 called, all of its 4 + n statements run but one, e.g. called; 4/5, as text and as numbers | approved |
+| SR_57@1.1.1 | TC_122@1.1.1 | a function n of a unit with n even and not divisible by 3, e.g. function 2: at sc1 called, all of its 4 + n statements run, e.g. called; 6/6, as text and as numbers | approved |
 
 ## Test implementation
 
@@ -182,6 +185,9 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_27@3.1.1 | TC_65@1.1.1 | Test_TheUnitTestsOutnumberTheIntegrationTests | generator/components_test.go |
 | SR_19@5.1.1 | TC_41@2.2.1 | Test_AResultFileNamesItsStreamOnce | generator/components_test.go |
 | SR_40@4.1.1 | TC_102@1.1.1 | Test_Read | generator/configuration/configuration_test.go |
+| SR_57@1.1.1 | TC_120@1.1.1 | Test_AFunctionDivisibleByThreeIsNotCalled | generator/coverage_test.go |
+| SR_57@1.1.1 | TC_121@1.1.1 | Test_AnOddFunctionRunsAllButOne | generator/coverage_test.go |
+| SR_57@1.1.1 | TC_122@1.1.1 | Test_AnEvenFunctionRunsInFull | generator/coverage_test.go |
 | SR_3@3.2.1 | TC_14@1.1.1 | Test_AMissingObject | generator/faults_test.go |
 | SR_6@2.2.1 | TC_18@1.1.1 | Test_ASpellingThatDiffers | generator/faults_test.go |
 | SR_53@1.2.1 | TC_20@1.1.1 | Test_AKeyGivenTwice | generator/faults_test.go |
@@ -336,6 +342,9 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_27@3.1.1 | TC_65@1.1.1 | Test_TheUnitTestsOutnumberTheIntegrationTests | passed |
 | SR_19@5.1.1 | TC_41@2.2.1 | Test_AResultFileNamesItsStreamOnce | passed |
 | SR_40@4.1.1 | TC_102@1.1.1 | Test_Read | passed |
+| SR_57@1.1.1 | TC_120@1.1.1 | Test_AFunctionDivisibleByThreeIsNotCalled | passed |
+| SR_57@1.1.1 | TC_121@1.1.1 | Test_AnOddFunctionRunsAllButOne | passed |
+| SR_57@1.1.1 | TC_122@1.1.1 | Test_AnEvenFunctionRunsInFull | passed |
 | SR_3@3.2.1 | TC_14@1.1.1 | Test_AMissingObject | passed |
 | SR_6@2.2.1 | TC_18@1.1.1 | Test_ASpellingThatDiffers | passed |
 | SR_53@1.2.1 | TC_20@1.1.1 | Test_AKeyGivenTwice | passed |
@@ -469,3 +478,4 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | 3.1.1 | 2026-12-19 | P0511.0 | #336 | testreport 0a6ca7c |
 | 4.1.1 | 2026-12-21 | P052.0 | #380 | testreport f7d0f1c |
 | 5.1.1 | 2026-12-24 | P0521.0 | #445 | testreport c0f21d6 |
+| 6.1.1 | 2026-12-28 | P053.0 | #546 | testreport c0f21d6 |

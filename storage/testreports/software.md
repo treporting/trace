@@ -5,11 +5,11 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 
 ## Test environment
 
-- Label: P0521.0
-- Commit: 3e24608
-- Date: 2026-12-24
+- Label: P053.0
+- Commit: 8ecc302
+- Date: 2026-12-28
 - Operating system: linux/amd64
-- Runner: GitHub Actions 1000019831
+- Runner: GitHub Actions 1000021274
 - Go go1.25.0
 
 ## Original data
@@ -101,7 +101,19 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_56@1.1.1 | TC_75@1.1.1 | a release found in the storage: it is handed with no release it is delivered into | approved |
 | SR_57@1.2.1 | TC_76@1.2.1 | a request for the trace from the level of source code, of functions whose coverage the extractor wrote and of one without: the row of each function carries its coverage unchanged, the row of the one without carries none | approved |
 | SR_58@1.1.1 | TC_77@1.1.1 | a function the tests call with 7 of its 15 statements run, and one without coverage, each found in the storage of every mode - gel, sql with sqlite and a running reporter: the first is handed with called, 15 and 7, the second with none, the same in every mode | approved |
-| SR_59@1.1.1 | TC_78@1.1.1 | a library whose source code holds a function called with 12 of 15 statements run, one not called with 0 of 4, and one without coverage, and a library none of whose functions has its coverage measured: the first counts measured 2, called 1, statements 19 and run 12, the second none | approved |
+| SR_59@1.1.1 | TC_78@2.1.1 | a library whose source code holds a function called with 12 of 15 statements run, one not called with 0 of 4, and one without coverage, and a library none of whose functions has its coverage measured: the first counts 2 functions measured, 1 called, 19 statements and 12 run, the second none | approved |
+| SR_60@1.1.1 | TC_79@1.1.1 | a data set of each size, e.g. small, medium, large, written into an empty sqlite file: the file hands back every object and every link of it, the same as the data set in memory | approved |
+| SR_60@1.1.1 | TC_80@1.1.1 | a data set written into a sqlite file that holds a data set already: the write is refused, and the file hands back the first data set unchanged | approved |
+| SR_61@1.1.1 | TC_81@1.1.1 | a data set of each size, e.g. small, medium, large, written into an empty branch of gel: the branch hands back every object and every link of it, the same as the data set in memory | approved |
+| SR_61@1.1.1 | TC_82@1.1.1 | a data set written into a branch of gel that holds a data set already: the write is refused, and the branch hands back the first data set unchanged | approved |
+| SR_62@1.1.1 | TC_83@1.1.1 | a data set of each size, e.g. small, medium, large, handed to a running reporter-trace over the REST API: its storage hands back every object and every link of it, the same as the data set in memory | approved |
+| SR_63@1.1.1 | TC_84@1.1.1 | the trace at SR with lproject `*` over two lprojects, and at SYS: each row at SR carries the lproject of its object, each row at SYS and each row of a feature carries none | approved |
+| SR_20@3.1.1 | TC_85@1.1.1 | a request for the trace from the object code of a library with two build outputs, of a function in both that implements a requirement and of one in both that implements none: one row per piece of object code, two for each function; both rows of the first with the requirement and the levels above it, both of the second with none | approved |
+| SR_64@1.1.1 | TC_86@1.1.1 | a request to remove one library of a subsystem: the library and what it holds, with their links, are gone, and the releases it is delivered into, every other library and every other project are kept | approved |
+| SR_64@1.1.1 | TC_87@1.1.1 | a library of the same name in another subsystem of the same release: it and what it holds are kept | approved |
+| SR_64@1.1.1 | TC_88@1.1.1 | negative case: a request to remove a library the storage does not hold: nothing is removed | approved |
+| SR_65@1.1.1 | TC_89@1.1.1 | the trace from the object code of a function in two build outputs, and from the source code: each row from the object code carries the build output of its piece of object code, its module; each row from the source code and the summary carry none | approved |
+| SR_55@1.1.1 | TC_90@1.1.1 | a request for the trace from the source code and from a level of hazards, of a function and a hazard whose titles the extractor wrote: the row of each carries its title unchanged | approved |
 
 ## Test implementation
 
@@ -112,6 +124,11 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_48@3.1.1 | TC_53@2.1.1 | Test_AProcessChainHasALevelForSourceAndObjectCode | storage/chain_longest_test.go |
 | SR_40@1.1.1 | TC_40@1.1.1 | Test_CloneTree_NarrowingLeavesTheDataAlone | storage/clone_test.go |
 | SR_40@1.1.1 | TC_41@1.1.1 | Test_CloneTree_ARefusedReadLeavesTheDataAlone | storage/clone_test.go |
+| SR_61@1.1.1 | TC_81@1.1.1 | Test_WritesEachSizeIntoAnEmptyGelBranch | storage/cmd/writesynthetic/gel_perf_test.go |
+| SR_61@1.1.1 | TC_82@1.1.1 | Test_RefusesAGelBranchThatHoldsData | storage/cmd/writesynthetic/gel_perf_test.go |
+| SR_62@1.1.1 | TC_83@1.1.1 | Test_HandsEachSizeToARunningReporter | storage/cmd/writesynthetic/rest_perf_test.go |
+| SR_60@1.1.1 | TC_79@1.1.1 | Test_WritesEachSizeIntoAnEmptySqliteFile | storage/cmd/writesynthetic/sqlite_perf_test.go |
+| SR_60@1.1.1 | TC_80@1.1.1 | Test_RefusesASqliteFileThatHoldsData | storage/cmd/writesynthetic/sqlite_perf_test.go |
 | SR_41@1.1.1 | TC_42@1.1.1 | Test_TheCountsAreTheObjectsEachOnce | storage/counts_test.go |
 | SR_41@1.1.1 | TC_43@1.1.1 | Test_NoHazardsAreCountedAsZero | storage/counts_test.go |
 | SR_58@1.1.1 | TC_77@1.1.1 | Test_CoverageAsNumbers_Gel | storage/coverage_roundtrip_test.go |
@@ -123,8 +140,16 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_51@1.1.1 | TC_59@1.1.1 | Test_ARequirementRowCarriesItsVerificationMethod | storage/filterstate_test.go |
 | SR_22@1.1.1 | TC_61@1.1.1 | Test_ARequirementsRowNamesWhatStandsAboveWhereAsked | storage/hazards_above_test.go |
 | SR_22@1.1.1 | TC_62@1.1.1 | Test_AMeasuresRowNamesItsHazardWhereAsked | storage/hazards_above_test.go |
+| SR_10@1.2.1 |  | Test_ProcessHazards_AMissingMeasureAndAMissingControlAreMissingLinks | storage/hazards_missing_test.go |
 | SR_36@1.3.1 | TC_33@1.2.1 | Test_BranchAnswersTheHeadPerProject | storage/header_roundtrip_test.go |
 | SR_36@1.3.1 | TC_34@1.2.1 | Test_BranchAnswersTheHeadPerProject | storage/header_roundtrip_test.go |
+| SR_19@1.1.2 |  | Test_InsertsGenerated_TheValuesFitTheirStatement | storage/inserts_fit_test.go |
+| SR_64@1.1.1 | TC_86@1.1.1 | Test_DeleteLibrary_Sqlite | storage/library_ext_test.go |
+| SR_64@1.1.1 | TC_87@1.1.1 | Test_DeleteLibrary_Sqlite | storage/library_ext_test.go |
+| SR_64@1.1.1 | TC_88@1.1.1 | Test_DeleteLibrary_Sqlite | storage/library_ext_test.go |
+| SR_64@1.1.1 | TC_86@1.1.1 | Test_DeleteLibrary_Gel | storage/library_roundtrip_test.go |
+| SR_64@1.1.1 | TC_87@1.1.1 | Test_DeleteLibrary_Gel | storage/library_roundtrip_test.go |
+| SR_64@1.1.1 | TC_88@1.1.1 | Test_DeleteLibrary_Gel | storage/library_roundtrip_test.go |
 | SR_50@1.1.1 | TC_56@1.1.1 | Test_AnObjectHandsItsValueAsReadUnderItsName | storage/mapped_values_ext_test.go |
 | SR_50@1.1.1 | TC_57@1.1.1 | Test_AnObjectHandsItsMappedValueBesideIt | storage/mapped_values_ext_test.go |
 | SR_44@1.1.1 | TC_48@1.1.1 | Test_MemoryGeneratedTwiceWithOneSizeHandsTheSameData | storage/memory_mode_ext_test.go |
@@ -151,6 +176,12 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_56@1.1.1 | TC_74@1.1.1 | Test_FindBaseline_GelALibraryWithItsReleases | storage/releases_roundtrip_test.go |
 | SR_56@1.1.1 | TC_75@1.1.1 | Test_FindBaseline_GelALibraryWithItsReleases | storage/releases_roundtrip_test.go |
 | SR_58@1.1.1 | TC_77@1.1.1 | Test_WriteCodeBatch_TheCoverageAsNumbers | storage/rest/coverage_test.go |
+| SR_19@1.1.2 |  | Test_Component_WrittenFoundAndItsUnitLinked | storage/rest/import_test.go |
+| SR_19@1.1.2 |  | Test_ObjectCode_LinkedToItsSourceCode | storage/rest/import_test.go |
+| SR_19@1.1.2 |  | Test_ClauseAndComponent_LinkedToTheirRequirement | storage/rest/import_test.go |
+| SR_19@1.1.2 |  | Test_Delete_EachKindLeavesNothingOfIt | storage/rest/import_test.go |
+| SR_19@1.1.2 |  | Test_DeleteRelease_ThroughAReporterRemovesNothing | storage/rest/import_test.go |
+| SR_19@1.1.2 |  | Test_DeleteLibrary_ThroughAReporterRemovesNothing | storage/rest/import_test.go |
 | SR_56@1.1.1 | TC_74@1.1.1 | Test_FindBaseline_ALibraryWithItsReleases | storage/rest/releases_test.go |
 | SR_56@1.1.1 | TC_75@1.1.1 | Test_FindBaseline_AReleaseWithNone | storage/rest/releases_test.go |
 | SR_42@1.1.1 | TC_44@1.1.1 | Test_RoundTrip | storage/roundtrip_test.go |
@@ -160,10 +191,11 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_38@1.1.1 | TC_38@1.1.1 | Test_TheSameRequestGetsTheSameAnswer | storage/same_answer_ext_test.go |
 | SR_46@1.1.1 |  | Test_Source_TreeOfAnUnknownScopeIsEmpty | storage/source_test.go |
 | SR_20@3.1.1 | TC_60@2.1.1 | Test_ThroughSourceCode_ObjectCodeTakesTheRequirementsOfItsSourceCode | storage/sourcecode_test.go |
+| SR_46@1.1.1 |  | Test_Source_AFailedReadIsAReadErrorNamingTheFile | storage/sqlstore/source_test.go |
 | SR_19@1.1.1 |  | Test_ALinkWrittenTwiceIsKeptOnce | storage/sqlstore/sqlstore_test.go |
 | SR_36@1.3.1 | TC_33@1.2.1 | Test_TheHeadIsAnsweredInItsOrder | storage/sqlstore/sqlstore_test.go |
 | SR_9@1.2.1 | TC_70@1.1.1 | Test_SourceAndObjectCodeAreCountedApart | storage/states_code_test.go |
-| SR_59@1.1.1 | TC_78@1.1.1 | Test_CoverageOf_CountsTheMeasuredFunctions | storage/states_code_test.go |
+| SR_59@1.1.1 | TC_78@2.1.1 | Test_CoverageOf_CountsTheMeasuredFunctions | storage/states_code_test.go |
 | SR_26@1.1.1 | TC_16@1.1.1 | Test_TheStatesCountWhatTheTraceAnswers | storage/states_trace_test.go |
 | SR_26@1.1.1 | TC_17@1.1.1 | Test_TheStatesLeaveOutWhatTheNarrowingLeavesOut | storage/states_trace_test.go |
 | SR_28@1.1.1 | TC_22@1.1.1 | Test_Filter_Requirements__VernetzungAndAnlaufMatch | storage/testFilter_test.go |
@@ -171,6 +203,8 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_29@1.1.1 | TC_25@1.1.1 | Test_Filter_Requirements_AStarIsEveryPlatformAndLaunch | storage/testFilter_test.go |
 | SR_22@1.1.1 | TC_7@1.1.1 | Test_ARowEnteredAtSwe1NamesTheChainAboveIt | storage/trace_chain_test.go |
 | SR_22@1.1.1 | TC_8@1.1.1 | Test_NoChainWritesNothingAbove | storage/trace_chain_test.go |
+| SR_20@3.1.1 | TC_85@1.1.1 | Test_EachPieceOfObjectCodeIsARow | storage/trace_code_outputs_test.go |
+| SR_65@1.1.1 | TC_89@1.1.1 | Test_ARowFromTheObjectCodeHandsItsBuildOutput | storage/trace_code_outputs_test.go |
 | SR_20@3.1.1 | TC_60@2.1.1 | Test_ARowOfTheCodeTabIsAFunctionAndItsChain | storage/trace_code_test.go |
 | SR_37@1.1.1 | TC_35@1.1.1 | Test_TheCodeTabFiltersOnTheFunction | storage/trace_code_test.go |
 | SR_37@1.1.1 | TC_36@1.1.1 | Test_TheCodeTabFiltersOnTheFunction | storage/trace_code_test.go |
@@ -179,6 +213,8 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_20@3.1.1 | TC_71@1.2.1 | Test_ARowOfTheCodeTabCarriesBothLevelsOfCode | storage/trace_code_test.go |
 | SR_20@3.1.1 | TC_72@1.2.1 | Test_ARowOfTheCodeTabCarriesBothLevelsOfCode | storage/trace_code_test.go |
 | SR_57@1.2.1 | TC_76@1.2.1 | Test_TheRowOfAFunctionCarriesItsCoverage | storage/trace_coverage_test.go |
+| SR_63@1.1.1 | TC_84@1.1.1 | Test_EachRowCarriesTheLProjectOfItsObject | storage/trace_lproject_test.go |
+| SR_63@1.1.1 | TC_84@1.1.1 | Test_TheRowOfAFeatureCarriesNoLProject | storage/trace_lproject_test.go |
 | SR_28@1.1.1 | TC_23@1.1.1 | Test_ATestcaseOfAnotherPlatformIsFilteredAway | storage/trace_test.go |
 | SR_28@1.1.1 | TC_23@1.1.1 | Test_AResultIsOnItsTestcasesPlatform | storage/trace_test.go |
 | SR_25@1.1.1 | TC_14@1.1.1 | Test_ARequirementWithTwoFeaturesIsFoundUnderBoth | storage/trace_test.go |
@@ -189,6 +225,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_24@1.1.1 | TC_11@1.1.1 | Test_SWE3MissesItsImplementationAndNeverALink | storage/trace_test.go |
 | SR_55@1.1.1 | TC_73@1.1.1 | Test_TheRowOfAnObjectCarriesItsTitle | storage/trace_title_test.go |
 | SR_55@1.1.1 | TC_73@1.1.1 | Test_TheRowOfAFeatureCarriesNoTitle | storage/trace_title_test.go |
+| SR_55@1.1.1 | TC_90@1.1.1 | Test_TheRowOfAFunctionAndOfAHazardCarriesItsTitle | storage/trace_title_test.go |
 | SR_20@3.1.1 | TC_3@1.2.1 | Test_ModeTestcases_OneRowPerTestcase | storage/tracemode_test.go |
 | SR_20@3.1.1 | TC_3@1.2.1 | Test_ModeTestcases_TheOtherLevelsStay | storage/tracemode_test.go |
 | SR_20@3.1.1 | TC_3@1.2.1 | Test_ModeTestcases_TheResultFollowsItsTestcase | storage/tracemode_test.go |
@@ -222,6 +259,11 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_51@1.1.1 | TC_59@1.1.1 | Test_ARequirementRowCarriesItsVerificationMethod | passed |
 | SR_22@1.1.1 | TC_61@1.1.1 | Test_ARequirementsRowNamesWhatStandsAboveWhereAsked | passed |
 | SR_22@1.1.1 | TC_62@1.1.1 | Test_AMeasuresRowNamesItsHazardWhereAsked | passed |
+| SR_10@1.2.1 |  | Test_ProcessHazards_AMissingMeasureAndAMissingControlAreMissingLinks | passed |
+| SR_19@1.1.2 |  | Test_InsertsGenerated_TheValuesFitTheirStatement | passed |
+| SR_64@1.1.1 | TC_86@1.1.1 | Test_DeleteLibrary_Sqlite | passed |
+| SR_64@1.1.1 | TC_87@1.1.1 | Test_DeleteLibrary_Sqlite | passed |
+| SR_64@1.1.1 | TC_88@1.1.1 | Test_DeleteLibrary_Sqlite | passed |
 | SR_50@1.1.1 | TC_56@1.1.1 | Test_AnObjectHandsItsValueAsReadUnderItsName | passed |
 | SR_50@1.1.1 | TC_57@1.1.1 | Test_AnObjectHandsItsMappedValueBesideIt | passed |
 | SR_44@1.1.1 | TC_48@1.1.1 | Test_MemoryGeneratedTwiceWithOneSizeHandsTheSameData | passed |
@@ -243,6 +285,12 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_54@1.1.1 | TC_68@1.1.1 | Test_DeleteRelease_Sqlite | passed |
 | SR_54@1.1.1 | TC_69@1.1.1 | Test_DeleteRelease_Sqlite | passed |
 | SR_58@1.1.1 | TC_77@1.1.1 | Test_WriteCodeBatch_TheCoverageAsNumbers | passed |
+| SR_19@1.1.2 |  | Test_Component_WrittenFoundAndItsUnitLinked | passed |
+| SR_19@1.1.2 |  | Test_ObjectCode_LinkedToItsSourceCode | passed |
+| SR_19@1.1.2 |  | Test_ClauseAndComponent_LinkedToTheirRequirement | passed |
+| SR_19@1.1.2 |  | Test_Delete_EachKindLeavesNothingOfIt | passed |
+| SR_19@1.1.2 |  | Test_DeleteRelease_ThroughAReporterRemovesNothing | passed |
+| SR_19@1.1.2 |  | Test_DeleteLibrary_ThroughAReporterRemovesNothing | passed |
 | SR_56@1.1.1 | TC_74@1.1.1 | Test_FindBaseline_ALibraryWithItsReleases | passed |
 | SR_56@1.1.1 | TC_75@1.1.1 | Test_FindBaseline_AReleaseWithNone | passed |
 | SR_30@1.1.1 | TC_26@1.1.1 | Test_TheSafetyReachesEveryLevel | passed |
@@ -251,10 +299,11 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_38@1.1.1 | TC_38@1.1.1 | Test_TheSameRequestGetsTheSameAnswer | passed |
 | SR_46@1.1.1 |  | Test_Source_TreeOfAnUnknownScopeIsEmpty | passed |
 | SR_20@3.1.1 | TC_60@2.1.1 | Test_ThroughSourceCode_ObjectCodeTakesTheRequirementsOfItsSourceCode | passed |
+| SR_46@1.1.1 |  | Test_Source_AFailedReadIsAReadErrorNamingTheFile | passed |
 | SR_19@1.1.1 |  | Test_ALinkWrittenTwiceIsKeptOnce | passed |
 | SR_36@1.3.1 | TC_33@1.2.1 | Test_TheHeadIsAnsweredInItsOrder | passed |
 | SR_9@1.2.1 | TC_70@1.1.1 | Test_SourceAndObjectCodeAreCountedApart | passed |
-| SR_59@1.1.1 | TC_78@1.1.1 | Test_CoverageOf_CountsTheMeasuredFunctions | passed |
+| SR_59@1.1.1 | TC_78@2.1.1 | Test_CoverageOf_CountsTheMeasuredFunctions | passed |
 | SR_26@1.1.1 | TC_16@1.1.1 | Test_TheStatesCountWhatTheTraceAnswers | passed |
 | SR_26@1.1.1 | TC_17@1.1.1 | Test_TheStatesLeaveOutWhatTheNarrowingLeavesOut | passed |
 | SR_28@1.1.1 | TC_22@1.1.1 | Test_Filter_Requirements__VernetzungAndAnlaufMatch | passed |
@@ -262,6 +311,8 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_29@1.1.1 | TC_25@1.1.1 | Test_Filter_Requirements_AStarIsEveryPlatformAndLaunch | passed |
 | SR_22@1.1.1 | TC_7@1.1.1 | Test_ARowEnteredAtSwe1NamesTheChainAboveIt | passed |
 | SR_22@1.1.1 | TC_8@1.1.1 | Test_NoChainWritesNothingAbove | passed |
+| SR_20@3.1.1 | TC_85@1.1.1 | Test_EachPieceOfObjectCodeIsARow | passed |
+| SR_65@1.1.1 | TC_89@1.1.1 | Test_ARowFromTheObjectCodeHandsItsBuildOutput | passed |
 | SR_20@3.1.1 | TC_60@2.1.1 | Test_ARowOfTheCodeTabIsAFunctionAndItsChain | passed |
 | SR_37@1.1.1 | TC_35@1.1.1 | Test_TheCodeTabFiltersOnTheFunction | passed |
 | SR_37@1.1.1 | TC_36@1.1.1 | Test_TheCodeTabFiltersOnTheFunction | passed |
@@ -270,6 +321,8 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_20@3.1.1 | TC_71@1.2.1 | Test_ARowOfTheCodeTabCarriesBothLevelsOfCode | passed |
 | SR_20@3.1.1 | TC_72@1.2.1 | Test_ARowOfTheCodeTabCarriesBothLevelsOfCode | passed |
 | SR_57@1.2.1 | TC_76@1.2.1 | Test_TheRowOfAFunctionCarriesItsCoverage | passed |
+| SR_63@1.1.1 | TC_84@1.1.1 | Test_EachRowCarriesTheLProjectOfItsObject | passed |
+| SR_63@1.1.1 | TC_84@1.1.1 | Test_TheRowOfAFeatureCarriesNoLProject | passed |
 | SR_28@1.1.1 | TC_23@1.1.1 | Test_ATestcaseOfAnotherPlatformIsFilteredAway | passed |
 | SR_28@1.1.1 | TC_23@1.1.1 | Test_AResultIsOnItsTestcasesPlatform | passed |
 | SR_25@1.1.1 | TC_14@1.1.1 | Test_ARequirementWithTwoFeaturesIsFoundUnderBoth | passed |
@@ -280,6 +333,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_24@1.1.1 | TC_11@1.1.1 | Test_SWE3MissesItsImplementationAndNeverALink | passed |
 | SR_55@1.1.1 | TC_73@1.1.1 | Test_TheRowOfAnObjectCarriesItsTitle | passed |
 | SR_55@1.1.1 | TC_73@1.1.1 | Test_TheRowOfAFeatureCarriesNoTitle | passed |
+| SR_55@1.1.1 | TC_90@1.1.1 | Test_TheRowOfAFunctionAndOfAHazardCarriesItsTitle | passed |
 | SR_20@3.1.1 | TC_3@1.2.1 | Test_ModeTestcases_OneRowPerTestcase | passed |
 | SR_20@3.1.1 | TC_3@1.2.1 | Test_ModeTestcases_TheOtherLevelsStay | passed |
 | SR_20@3.1.1 | TC_3@1.2.1 | Test_ModeTestcases_TheResultFollowsItsTestcase | passed |
@@ -310,9 +364,17 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_38@1.1.1 | TC_39@1.1.1 | obsolete | - | - |
 | SR_53@1.1.1 | TC_66@1.1.1 | approved | - | - |
 | SR_20@3.1.1 | TC_60@2.1.1 | approved | Test_BuiltFrom_Gel | no test result |
+| SR_61@1.1.1 | TC_81@1.1.1 | approved | Test_WritesEachSizeIntoAnEmptyGelBranch | no test result |
+| SR_61@1.1.1 | TC_82@1.1.1 | approved | Test_RefusesAGelBranchThatHoldsData | no test result |
+| SR_62@1.1.1 | TC_83@1.1.1 | approved | Test_HandsEachSizeToARunningReporter | no test result |
+| SR_60@1.1.1 | TC_79@1.1.1 | approved | Test_WritesEachSizeIntoAnEmptySqliteFile | no test result |
+| SR_60@1.1.1 | TC_80@1.1.1 | approved | Test_RefusesASqliteFileThatHoldsData | no test result |
 | SR_58@1.1.1 | TC_77@1.1.1 | approved | Test_CoverageAsNumbers_Gel | no test result |
 | SR_36@1.3.1 | TC_33@1.2.1 | approved | Test_BranchAnswersTheHeadPerProject | no test result |
 | SR_36@1.3.1 | TC_34@1.2.1 | approved | Test_BranchAnswersTheHeadPerProject | no test result |
+| SR_64@1.1.1 | TC_86@1.1.1 | approved | Test_DeleteLibrary_Gel | no test result |
+| SR_64@1.1.1 | TC_87@1.1.1 | approved | Test_DeleteLibrary_Gel | no test result |
+| SR_64@1.1.1 | TC_88@1.1.1 | approved | Test_DeleteLibrary_Gel | no test result |
 | SR_54@1.1.1 | TC_67@1.1.1 | approved | Test_DeleteRelease_Gel | no test result |
 | SR_54@1.1.1 | TC_68@1.1.1 | approved | Test_DeleteRelease_Gel | no test result |
 | SR_54@1.1.1 | TC_69@1.1.1 | approved | Test_DeleteRelease_Gel | no test result |
@@ -329,3 +391,4 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | 3.1.1 | 2026-12-19 | P0511.0 | #336 | testreport 0a6ca7c |
 | 4.1.1 | 2026-12-21 | P052.0 | #380 | testreport f7d0f1c |
 | 5.1.1 | 2026-12-24 | P0521.0 | #445 | testreport c0f21d6 |
+| 6.1.1 | 2026-12-28 | P053.0 | #546 | testreport c0f21d6 |

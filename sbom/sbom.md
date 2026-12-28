@@ -27,7 +27,7 @@ licence and its PURL. It is written by the tool sbom (TOOL_21) and not edited by
 
 | PURL | Name | Version | Licence |
 |---|---|---|---|
-| pkg:github/treporting/trace@P0521.0 | trace | P0521.0 | Apache-2.0 |
+| pkg:github/treporting/trace@P053.0 | trace | P053.0 | Apache-2.0 |
 | pkg:golang/github.com/Azure/go-ntlmssp@v0.0.0-20221128193559-754e69321358 | github.com/Azure/go-ntlmssp | v0.0.0-20221128193559-754e69321358 | MIT |
 | pkg:golang/github.com/andybalholm/brotli@v1.1.0 | github.com/andybalholm/brotli | v1.1.0 | MIT |
 | pkg:golang/github.com/geldata/gel-go@v1.4.3 | github.com/geldata/gel-go | v1.4.3 | Apache-2.0 |
@@ -208,3 +208,4 @@ licence and its PURL. It is written by the tool sbom (TOOL_21) and not edited by
 | 5.1.1 | 2026-12-19 | P0511.0 | #336 | sbom 0a6ca7c |
 | 6.1.1 | 2026-12-21 | P052.0 | #380 | sbom f7d0f1c |
 | 7.1.1 | 2026-12-24 | P0521.0 | #445 | sbom c0f21d6 |
+| 8.1.1 | 2026-12-28 | P053.0 | #546 | sbom c0f21d6 |

@@ -6,9 +6,9 @@ how many of its statements they run, and the total. It is written by the tool ob
 
 ## Build
 
-- Label: P0521.0
-- Commit: 3e24608
-- Date: 2026-12-24
+- Label: P053.0
+- Commit: 8ecc302
+- Date: 2026-12-28
 
 ## Go
 
@@ -23,7 +23,6 @@ how many of its statements they run, and the total. It is written by the tool ob
 | generator/configuration/configuration.go@checkLanguages | yes | 9/9 |
 | generator/configuration/configuration.go@checkLevels | yes | 15/20 |
 | generator/levels.go@Header | yes | 4/4 |
-| generator/levels.go@Kind.String | no | 0/5 |
 | generator/levels.go@Level.Category | yes | 1/1 |
 | generator/levels.go@Level.GovernedByUnits | yes | 1/1 |
 | generator/levels.go@Level.Key | yes | 1/1 |
@@ -93,7 +92,6 @@ how many of its statements they run, and the total. It is written by the tool ob
 | generator/synthetic_hazards.go@takeFromHazards | yes | 4/4 |
 | generator/synthetic_levels.go@BuildFromLevels | yes | 1/1 |
 | generator/synthetic_levels.go@MappedVerdict | yes | 5/5 |
-| generator/synthetic_levels.go@NewLevelBuilder | no | 0/1 |
 | generator/synthetic_levels.go@componentFor | yes | 10/11 |
 | generator/synthetic_levels.go@componentNameFor | yes | 1/1 |
 | generator/synthetic_levels.go@countOfFeatureTrees | yes | 3/4 |
@@ -158,14 +156,16 @@ how many of its statements they run, and the total. It is written by the tool ob
 | generator/synthetic_procedures.go@implementCases | yes | 52/52 |
 | generator/synthetic_procedures.go@numberAfterDot | yes | 2/2 |
 | generator/synthetic_procedures.go@testsOf | yes | 8/8 |
+| generator/synthetic_sourcecode.go@coverageOf | yes | 8/8 |
 | generator/synthetic_sourcecode.go@levelBuilder.BuildSourceCode | yes | 55/56 |
 | generator/synthetic_sourcecode.go@levelBuilder.changeOf | yes | 14/14 |
-| generator/synthetic_sourcecode.go@levelBuilder.function | yes | 17/17 |
+| generator/synthetic_sourcecode.go@levelBuilder.function | yes | 18/18 |
 | generator/synthetic_sourcecode.go@levelBuilder.libraryBefore | yes | 13/13 |
-| Total | 146/148 | 1486/1571 |
+| Total | 147/147 | 1495/1574 |
 
 ## Change history
 
 | Version | Date | Change | Reason | By |
 |---|---|---|---|---|
 | 1.1.1 | 2026-12-24 | P0521.0 | #445 | objectcode c0f21d6 |
+| 2.1.1 | 2026-12-28 | P053.0 | #546 | objectcode c0f21d6 |

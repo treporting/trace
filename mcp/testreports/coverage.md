@@ -6,9 +6,9 @@ how many of its statements they run, and the total. It is written by the tool ob
 
 ## Build
 
-- Label: P0521.0
-- Commit: 3e24608
-- Date: 2026-12-24
+- Label: P053.0
+- Commit: 8ecc302
+- Date: 2026-12-28
 
 ## Go
 
@@ -39,17 +39,17 @@ how many of its statements they run, and the total. It is written by the tool ob
 | mcp/cmd/mcp-trace/tools.go@columnsOf | yes | 8/8 |
 | mcp/cmd/mcp-trace/tools.go@compliance | yes | 27/34 |
 | mcp/cmd/mcp-trace/tools.go@components | yes | 23/27 |
+| mcp/cmd/mcp-trace/tools.go@every | yes | 1/1 |
 | mcp/cmd/mcp-trace/tools.go@instructionsFor | yes | 3/3 |
 | mcp/cmd/mcp-trace/tools.go@levelOf | yes | 11/12 |
 | mcp/cmd/mcp-trace/tools.go@maturity | yes | 10/11 |
 | mcp/cmd/mcp-trace/tools.go@newAnswer | yes | 1/1 |
 | mcp/cmd/mcp-trace/tools.go@nonEmpty | yes | 5/5 |
-| mcp/cmd/mcp-trace/tools.go@pick | yes | 4/4 |
 | mcp/cmd/mcp-trace/tools.go@projects | yes | 7/9 |
 | mcp/cmd/mcp-trace/tools.go@requirements | yes | 37/39 |
 | mcp/cmd/mcp-trace/tools.go@requirementsInput.maturityInput | yes | 1/1 |
 | mcp/cmd/mcp-trace/tools.go@resolve | yes | 9/10 |
-| mcp/cmd/mcp-trace/tools.go@runOf | yes | 15/15 |
+| mcp/cmd/mcp-trace/tools.go@runOf | yes | 22/22 |
 | mcp/cmd/mcp-trace/tools.go@systems | yes | 14/15 |
 | mcp/cmd/mcp-trace/tools.go@testColumnOf | yes | 24/31 |
 | mcp/cmd/mcp-trace/tools.go@tests | yes | 28/30 |
@@ -57,10 +57,11 @@ how many of its statements they run, and the total. It is written by the tool ob
 | mcp/cmd/mcp-trace/tools.go@traceAt | yes | 31/34 |
 | mcp/cmd/mcp-trace/tools.go@traceOf | yes | 3/3 |
 | mcp/cmd/mcp-trace/tools.go@viewOf | yes | 3/4 |
-| Total | 42/43 | 466/521 |
+| Total | 42/43 | 470/525 |
 
 ## Change history
 
 | Version | Date | Change | Reason | By |
 |---|---|---|---|---|
 | 1.1.1 | 2026-12-24 | P0521.0 | #445 | objectcode c0f21d6 |
+| 2.1.1 | 2026-12-28 | P053.0 | #546 | objectcode c0f21d6 |
