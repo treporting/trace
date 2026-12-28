@@ -37,7 +37,7 @@ var (
 //	value - a REVISION= or a --build-arg REVISION= - stamps the empty string
 //	over them, and the version answered "" until 2026-12-09.
 //
-// @implements SR_50@2.1.1
+// @implements SR_48@2.2.1
 func stamped(value string) string {
 	if value == "" {
 		return "unknown"
@@ -122,7 +122,7 @@ func BuildLine() string {
 //	  schema:
 //	    "$ref": "#/definitions/buildInfo"
 //
-// @implements SR_48@1.2.1, SR_49@1.2.1, SR_50@2.1.1, SR_97@2.1.1
+// @implements SR_48@2.2.1, SR_49@1.2.1, SR_97@2.1.1
 func GetVersion(c *fiber.Ctx) error {
 
 	//	"pending" rather than what the source would say

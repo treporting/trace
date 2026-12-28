@@ -37,7 +37,7 @@ import { FilterAll, FilterAllLabel, keptOrAll, keptOrFirst, standsInView, platfo
 	launchAfter, platformAfter, choicesOf } from './filters';
 import { countsLines } from './counts';
 import { isConfiguration, awayReason, refusalReason } from './configuration';
-import { versionOf } from './version';
+import { versionOf, answered } from './version';
 import { logError, logWarning } from './log';
 import { csvOfTable } from './csv';
 import { apiBase, maturityUrl, requirementsUrl, statesUrl, featureTreeUrl, versionUrl,
@@ -153,15 +153,14 @@ const backendAwayStyle = {
 //	no counter of its own - a second counter would be a second thing to keep,
 //	and the pair v86.c5fdbfe already says which build this is.
 //
-//	The api reports none yet, so the dot and the revision are left off rather
-//	than filled with a placeholder. One line here completes it when
-//	/api/v1/version answers.
+//	Where the api answers no revision, it is shown as unknown, as a value of
+//	the reporter it does not answer is.
 //
 //	When it was built is not part of the identification and hangs under the
 //	mark instead, for the same reason: the foot carries what one reads at a
 //	glance, the mark what one goes looking for.
 //
-// @implements SR_41@2.1.1, SR_42@2.1.1, SR_69@1.2.1
+// @implements SR_41@2.1.1, SR_42@3.2.1, SR_69@1.2.1
 function buildVersion(apiRevision) {
   return versionOf(viewerBuild, apiRevision);
 }
@@ -3021,8 +3020,8 @@ export default class App extends Component {
 						label={buildVersion(this.state.apiRevision)}
 						entries={[
 							{ name: 'version', value: buildVersion(this.state.apiRevision) },
-							{ name: 'built', value: this.state.builtAt },
-							{ name: 'data', value: this.state.apiData },
+							{ name: 'built', value: answered(this.state.builtAt) },
+							{ name: 'data', value: answered(this.state.apiData) },
 							{ name: 'objects', value: countsLines(this.state.apiCounts) },
 						]} />}
 					//	the process the data is read as - a choice where the

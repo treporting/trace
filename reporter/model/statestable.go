@@ -9,7 +9,7 @@ import (
 
 // add counts one object of this state.
 //
-// @implements SR_50@2.1.1, SR_99@2.1.1
+// @implements SR_50@3.2.1, SR_99@2.1.1
 func (e *StatesPerLibrary) add(mstate string) {
 
 	e.Total++

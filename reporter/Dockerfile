@@ -13,7 +13,7 @@
 #	startup (-synthetic), the json file they were written to (-fd), a sqlite
 #	file (-sqlite) or a gel branch (-fo).
 #
-# @implements SR_48@1.2.1, SR_97@2.1.1
+# @implements SR_48@2.2.1, SR_97@2.1.1
 #
 
 #

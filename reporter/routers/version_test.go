@@ -24,7 +24,7 @@ import (
 //
 //	And a build stamped with a revision and a time answers those two.
 //
-// @implements TC_87@1.1.1
+// @implements TC_87@1.2.1
 func Test_GetVersion(t *testing.T) {
 
 	router := fiber.New()
@@ -104,7 +104,7 @@ func Test_GetVersion_KeysTheViewerReads(t *testing.T) {
 //	-X with an empty value stamps "" over the defaults, so the defaults alone
 //	do not hold it; Test_GetVersion above sees only the defaults.
 //
-// @implements TC_202@1.1.1, TC_88@1.1.1
+// @implements TC_88@2.2.1
 func Test_AnEmptyStampIsAnsweredAsUnknown(t *testing.T) {
 
 	savedRevision, savedBuilt := revision, built
