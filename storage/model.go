@@ -315,6 +315,11 @@ type EdgedbNormative struct {
 	Status      string `gel:"status" json:"status,omitempty"`
 	MStatus     string `gel:"mstatus" json:"mstatus,omitempty"`
 
+	//	the domain the clause applies to, and why the product does not
+	//	realize it where it does not; empty where the source holds none
+	AppliesTo   string `gel:"applies_to" json:"applies_to,omitempty"`
+	NotRealized string `gel:"not_realized" json:"not_realized,omitempty"`
+
 	//	the requirements of any level that address the clause
 	//
 	//	json:"-": each of them carries its own tree, and an answer about

@@ -545,6 +545,11 @@ module default {
 		required property status: std::str;
 		required property mstatus: std::str;
 		#
+		#	the domain the clause applies to, and why the product does not
+		#	realize it where it does not; empty where the source holds none
+		required applies_to: str { default := ''; };
+		required not_realized: str { default := ''; };
+		#
 		#	the requirements that address the clause
 		#
 		#	allow and not delete target: removing a clause must not take
