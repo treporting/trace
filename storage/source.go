@@ -114,6 +114,19 @@ type Source interface {
 	//	testcase and every testresult of a branch. 4.638 s against 101 ms.
 	Roots(scope FilterTrace) ([]*EdgedbRequirement, error)
 
+	//	Carried is the function, feature and priority the objects of some
+	//	levels carry in one scope, each combination once, in no order.
+	//
+	//	The objects Tree hands over and not one more or less: the lists of
+	//	the filters offer what the tabs show. The levels are the names the
+	//	objects store the level under, and of the type that carries it -
+	//	see TypesOfKey; no level is the roots of the scope.
+	//
+	//	A method of its own and not a walk of Tree because of what that
+	//	cost: Tree reads the links and builds the tree for three fields of it,
+	//	3.4 s per list on large.
+	Carried(scope FilterTrace, levels []string, of ReadTypes) ([]Carried, error)
+
 	//	Hazards is the hazards of the release this scope names, h1, each
 	//	with its measures (h2) in ParentOf.
 	//
