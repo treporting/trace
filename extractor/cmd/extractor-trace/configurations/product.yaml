@@ -89,6 +89,17 @@
 #   -config product.yaml -repo connector -lproject connector/reporter -t P053.0
 #   -config product.yaml -repo connector -lproject connector/svn -t P053.0
 #   -config product.yaml -repo connector -lproject connector/viewer -t P053.0
+#   -config product.yaml -repo connector -lproject connector/bitbucket -t P053.1
+#   -config product.yaml -repo connector -lproject connector/configuration -t P053.1
+#   -config product.yaml -repo connector -lproject connector/confluence -t P053.1
+#   -config product.yaml -repo connector -lproject connector/file -t P053.1
+#   -config product.yaml -repo connector -lproject connector/github -t P053.1
+#   -config product.yaml -repo connector -lproject connector/jfrog -t P053.1
+#   -config product.yaml -repo connector -lproject connector/jira -t P053.1
+#   -config product.yaml -repo connector -lproject connector/process -t P053.1
+#   -config product.yaml -repo connector -lproject connector/reporter -t P053.1
+#   -config product.yaml -repo connector -lproject connector/svn -t P053.1
+#   -config product.yaml -repo connector -lproject connector/viewer -t P053.1
 #
 # Format: connector/configuration.
 
@@ -419,14 +430,14 @@ releases:
     trace/reporter: [P053.0]
     trace/viewer: [P053.0]
     trace/mcp: [P053.0]
-    connector/bitbucket: [P053.0]
-    connector/configuration: [P053.0]
-    connector/confluence: [P053.0]
-    connector/file: [P053.0]
-    connector/github: [P053.0]
-    connector/jfrog: [P053.0]
-    connector/jira: [P053.0]
-    connector/process: [P053.0]
-    connector/reporter: [P053.0]
-    connector/svn: [P053.0]
-    connector/viewer: [P053.0]
+    connector/bitbucket: [P053.0, P053.1]
+    connector/configuration: [P053.0, P053.1]
+    connector/confluence: [P053.0, P053.1]
+    connector/file: [P053.0, P053.1]
+    connector/github: [P053.0, P053.1]
+    connector/jfrog: [P053.0, P053.1]
+    connector/jira: [P053.0, P053.1]
+    connector/process: [P053.0, P053.1]
+    connector/reporter: [P053.0, P053.1]
+    connector/svn: [P053.0, P053.1]
+    connector/viewer: [P053.0, P053.1]
