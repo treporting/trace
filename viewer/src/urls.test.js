@@ -137,7 +137,7 @@ describe("the maturity url", () => {
 describe("the requirements url", () => {
 
 	// @implements TC_33@2.1.1
-	it("carries every key the route reads", () => {
+	it("carries every key the requirements route reads", () => {
 		const url = requirementsUrl("https://host", complete);
 		for (const key of requirementsReads) {
 			expect(keysOf(url), key + " is missing").toContain(key);
@@ -181,7 +181,7 @@ describe("the keys in the cells", () => {
 
 	//	the reporter writes them instead of the counts where keys=true asks
 	// @implements TC_12@1.1.1, TC_13@1.1.1
-	it("are sent only when switched on", () => {
+	it("are sent only when the keys are switched on", () => {
 		expect(paramsOf(requirementsUrl("https://host", { ...complete, keys: "true" })).get("keys")).toBe("true");
 		expect(paramsOf(requirementsUrl("https://host", complete)).has("keys")).toBe(false);
 	});
@@ -325,7 +325,7 @@ describe("the states url", () => {
 	});
 
 	// @implements TC_42@1.1.1
-	it("sends the star through untouched", () => {
+	it("sends the star through untouched to the states route", () => {
 		const params = paramsOf(statesUrl("https://host", { ...complete, priority: "*" }));
 		expect(params.get("priority")).toBe("*");
 	});
@@ -362,7 +362,7 @@ describe("the feature tree url", () => {
 	//	beside it honoured them - and since those three may not be empty, the
 	//	route would answer 422 now.
 	// @implements TC_33@2.1.1
-	it("carries every key the route reads", () => {
+	it("carries every key the feature tree route reads", () => {
 		const url = featureTreeUrl("https://host", complete);
 		for (const key of featureTreeReads) {
 			expect(keysOf(url), key + " is missing").toContain(key);
@@ -419,7 +419,7 @@ describe("the artifacts url", () => {
 describe("the baselines url", () => {
 
 	// @implements TC_33@2.1.1
-	it("sends the organization and the two projects, and no release or library", () => {
+	it("sends for the baselines the organization and the two projects, and no release or library", () => {
 		const keys = keysOf(baselinesUrl("https://host", complete));
 		expect(keys).toEqual(["format", "organization", "rproject", "lproject"]);
 	});
