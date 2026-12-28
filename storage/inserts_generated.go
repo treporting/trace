@@ -1340,6 +1340,255 @@ const shapeRequirement = `created_at, created_by, modified_at, modified_by, appr
 	source_ids, target_ids, test_ids, signal_ids, parameter_ids, issue_ids,
 	is_root`
 
+// insertReviewCriteria is the statement for EdgedbReviewCriteria.
+//
+//	17 properties, in the order default.gel declares them, and one
+//	placeholder each. insertReviewCriteriaArgs returns the values in that order.
+const insertReviewCriteria = `insert ReviewCriteria {
+	created_at := <str>$0,
+	created_by := <str>$1,
+	modified_at := <str>$2,
+	modified_by := <str>$3,
+	approved_at := <str>$4,
+	approved_by := <str>$5,
+	organization := <str>$6,
+	project := <str>$7,
+	release := <str>$8,
+	library := <str>$9,
+	system := <str>$10,
+	module_id := <str>$11,
+	object_id := <int64>$12,
+	object_key := <str>$13,
+	object_text := <str>$14,
+	object_title := <str>$15,
+	level := <str>$16
+}`
+
+// insertReviewCriteriaArgs is the value of each placeholder of insertReviewCriteria, in order.
+func insertReviewCriteriaArgs(reviewCriteria EdgedbReviewCriteria) []interface{} {
+	return []interface{}{
+		reviewCriteria.CreatedAt,
+		reviewCriteria.CreatedBy,
+		reviewCriteria.ModifiedAt,
+		reviewCriteria.ModifiedBy,
+		reviewCriteria.ApprovedAt,
+		reviewCriteria.ApprovedBy,
+		reviewCriteria.Organization,
+		reviewCriteria.Project,
+		reviewCriteria.Release,
+		reviewCriteria.Library,
+		reviewCriteria.System,
+		reviewCriteria.ModuleID,
+		reviewCriteria.ObjectID,
+		reviewCriteria.ObjectKey,
+		reviewCriteria.ObjectText,
+		reviewCriteria.ObjectTitle,
+		reviewCriteria.Level,
+	}
+}
+
+// insertReviewCriteriaBatch writes many ReviewCriteria in one round trip.
+//
+//	The same 17 properties insertReviewCriteria sets, read out of a json array, with
+//	the row's index carried through so each new id can be put back on the
+//	object it belongs to. insertReviewCriteriaBatchRow builds one element of that array.
+const insertReviewCriteriaBatch = `select (
+	for row in json_array_unpack(<json>$0) union (
+		select (insert ReviewCriteria {
+			created_at := <str>row['created_at'],
+			created_by := <str>row['created_by'],
+			modified_at := <str>row['modified_at'],
+			modified_by := <str>row['modified_by'],
+			approved_at := <str>row['approved_at'],
+			approved_by := <str>row['approved_by'],
+			organization := <str>row['organization'],
+			project := <str>row['project'],
+			release := <str>row['release'],
+			library := <str>row['library'],
+			system := <str>row['system'],
+			module_id := <str>row['module_id'],
+			object_id := <int64>row['object_id'],
+			object_key := <str>row['object_key'],
+			object_text := <str>row['object_text'],
+			object_title := <str>row['object_title'],
+			level := <str>row['level']
+		}) { id, n := <int64>row['n'] }
+	)
+) { id, n }`
+
+// insertReviewCriteriaBatchRow is one element of the json array insertReviewCriteriaBatch reads.
+//
+//	Keyed on the names default.gel uses and not on the json tags of the
+//	struct: a tag may name a field the schema does not, so marshalling
+//	the struct would name properties the schema does not have.
+func insertReviewCriteriaBatchRow(at int, reviewCriteria EdgedbReviewCriteria) map[string]interface{} {
+	return map[string]interface{}{
+		"n":            at,
+		"created_at":   reviewCriteria.CreatedAt,
+		"created_by":   reviewCriteria.CreatedBy,
+		"modified_at":  reviewCriteria.ModifiedAt,
+		"modified_by":  reviewCriteria.ModifiedBy,
+		"approved_at":  reviewCriteria.ApprovedAt,
+		"approved_by":  reviewCriteria.ApprovedBy,
+		"organization": reviewCriteria.Organization,
+		"project":      reviewCriteria.Project,
+		"release":      reviewCriteria.Release,
+		"library":      reviewCriteria.Library,
+		"system":       reviewCriteria.System,
+		"module_id":    reviewCriteria.ModuleID,
+		"object_id":    reviewCriteria.ObjectID,
+		"object_key":   reviewCriteria.ObjectKey,
+		"object_text":  reviewCriteria.ObjectText,
+		"object_title": reviewCriteria.ObjectTitle,
+		"level":        reviewCriteria.Level,
+	}
+}
+
+// shapeReviewCriteria is the properties of ReviewCriteria to read, for
+// "select ReviewCriteria { " + shapeReviewCriteria + " } filter ...".
+//
+//	The same 17 the insert sets, so a round trip loses nothing. Links are
+//	not in it: each one is a shape of its own and the caller says how deep
+//	to follow it.
+const shapeReviewCriteria = `created_at, created_by, modified_at, modified_by, approved_at, approved_by,
+	organization, project, release, library, system, module_id,
+	object_id, object_key, object_text, object_title, level`
+
+// insertReviewResult is the statement for EdgedbReviewResult.
+//
+//	22 properties, in the order default.gel declares them, and one
+//	placeholder each. insertReviewResultArgs returns the values in that order.
+const insertReviewResult = `insert ReviewResult {
+	created_at := <str>$0,
+	created_by := <str>$1,
+	modified_at := <str>$2,
+	modified_by := <str>$3,
+	approved_at := <str>$4,
+	approved_by := <str>$5,
+	organization := <str>$6,
+	project := <str>$7,
+	release := <str>$8,
+	library := <str>$9,
+	system := <str>$10,
+	module_id := <str>$11,
+	object_id := <int64>$12,
+	object_key := <str>$13,
+	object_text := <str>$14,
+	object_title := <str>$15,
+	level := <str>$16,
+	revision := <str>$17,
+	criteria_revision := <str>$18,
+	verdict := <str>$19,
+	status := <str>$20,
+	completed_at := <str>$21
+}`
+
+// insertReviewResultArgs is the value of each placeholder of insertReviewResult, in order.
+func insertReviewResultArgs(reviewResult EdgedbReviewResult) []interface{} {
+	return []interface{}{
+		reviewResult.CreatedAt,
+		reviewResult.CreatedBy,
+		reviewResult.ModifiedAt,
+		reviewResult.ModifiedBy,
+		reviewResult.ApprovedAt,
+		reviewResult.ApprovedBy,
+		reviewResult.Organization,
+		reviewResult.Project,
+		reviewResult.Release,
+		reviewResult.Library,
+		reviewResult.System,
+		reviewResult.ModuleID,
+		reviewResult.ObjectID,
+		reviewResult.ObjectKey,
+		reviewResult.ObjectText,
+		reviewResult.ObjectTitle,
+		reviewResult.Level,
+		reviewResult.Revision,
+		reviewResult.CriteriaRevision,
+		reviewResult.Verdict,
+		reviewResult.Status,
+		reviewResult.CompletedAt,
+	}
+}
+
+// insertReviewResultBatch writes many ReviewResult in one round trip.
+//
+//	The same 22 properties insertReviewResult sets, read out of a json array, with
+//	the row's index carried through so each new id can be put back on the
+//	object it belongs to. insertReviewResultBatchRow builds one element of that array.
+const insertReviewResultBatch = `select (
+	for row in json_array_unpack(<json>$0) union (
+		select (insert ReviewResult {
+			created_at := <str>row['created_at'],
+			created_by := <str>row['created_by'],
+			modified_at := <str>row['modified_at'],
+			modified_by := <str>row['modified_by'],
+			approved_at := <str>row['approved_at'],
+			approved_by := <str>row['approved_by'],
+			organization := <str>row['organization'],
+			project := <str>row['project'],
+			release := <str>row['release'],
+			library := <str>row['library'],
+			system := <str>row['system'],
+			module_id := <str>row['module_id'],
+			object_id := <int64>row['object_id'],
+			object_key := <str>row['object_key'],
+			object_text := <str>row['object_text'],
+			object_title := <str>row['object_title'],
+			level := <str>row['level'],
+			revision := <str>row['revision'],
+			criteria_revision := <str>row['criteria_revision'],
+			verdict := <str>row['verdict'],
+			status := <str>row['status'],
+			completed_at := <str>row['completed_at']
+		}) { id, n := <int64>row['n'] }
+	)
+) { id, n }`
+
+// insertReviewResultBatchRow is one element of the json array insertReviewResultBatch reads.
+//
+//	Keyed on the names default.gel uses and not on the json tags of the
+//	struct: a tag may name a field the schema does not, so marshalling
+//	the struct would name properties the schema does not have.
+func insertReviewResultBatchRow(at int, reviewResult EdgedbReviewResult) map[string]interface{} {
+	return map[string]interface{}{
+		"n":                 at,
+		"created_at":        reviewResult.CreatedAt,
+		"created_by":        reviewResult.CreatedBy,
+		"modified_at":       reviewResult.ModifiedAt,
+		"modified_by":       reviewResult.ModifiedBy,
+		"approved_at":       reviewResult.ApprovedAt,
+		"approved_by":       reviewResult.ApprovedBy,
+		"organization":      reviewResult.Organization,
+		"project":           reviewResult.Project,
+		"release":           reviewResult.Release,
+		"library":           reviewResult.Library,
+		"system":            reviewResult.System,
+		"module_id":         reviewResult.ModuleID,
+		"object_id":         reviewResult.ObjectID,
+		"object_key":        reviewResult.ObjectKey,
+		"object_text":       reviewResult.ObjectText,
+		"object_title":      reviewResult.ObjectTitle,
+		"level":             reviewResult.Level,
+		"revision":          reviewResult.Revision,
+		"criteria_revision": reviewResult.CriteriaRevision,
+		"verdict":           reviewResult.Verdict,
+		"status":            reviewResult.Status,
+		"completed_at":      reviewResult.CompletedAt,
+	}
+}
+
+// shapeReviewResult is the properties of ReviewResult to read, for
+// "select ReviewResult { " + shapeReviewResult + " } filter ...".
+//
+//	The same 22 the insert sets, so a round trip loses nothing. Links are
+//	not in it: each one is a shape of its own and the caller says how deep
+//	to follow it.
+const shapeReviewResult = `created_at, created_by, modified_at, modified_by, approved_at, approved_by,
+	organization, project, release, library, system, module_id,
+	object_id, object_key, object_text, object_title, level, revision,
+	criteria_revision, verdict, status, completed_at`
+
 // insertSystem is the statement for EdgedbSystem.
 //
 //	12 properties, in the order default.gel declares them, and one

@@ -34,6 +34,8 @@ func Test_InsertsGenerated_TheValuesFitTheirStatement(t *testing.T) {
 		{"Hazard", insertHazard, insertHazardArgs(EdgedbHazard{}), insertHazardBatch, insertHazardBatchRow(7, EdgedbHazard{})},
 		{"Header", insertHeader, insertHeaderArgs(EdgedbHeader{}), insertHeaderBatch, insertHeaderBatchRow(7, EdgedbHeader{})},
 		{"Normative", insertNormative, insertNormativeArgs(EdgedbNormative{}), insertNormativeBatch, insertNormativeBatchRow(7, EdgedbNormative{})},
+		{"ReviewCriteria", insertReviewCriteria, insertReviewCriteriaArgs(EdgedbReviewCriteria{}), insertReviewCriteriaBatch, insertReviewCriteriaBatchRow(7, EdgedbReviewCriteria{})},
+		{"ReviewResult", insertReviewResult, insertReviewResultArgs(EdgedbReviewResult{}), insertReviewResultBatch, insertReviewResultBatchRow(7, EdgedbReviewResult{})},
 		{"Project", insertProject, insertProjectArgs(EdgedbProject{}), insertProjectBatch, insertProjectBatchRow(7, EdgedbProject{})},
 		{"Requirement", insertRequirement, insertRequirementArgs(EdgedbRequirement{}), insertRequirementBatch, insertRequirementBatchRow(7, EdgedbRequirement{})},
 		{"System", insertSystem, insertSystemArgs(EdgedbSystem{}), insertSystemBatch, insertSystemBatchRow(7, EdgedbSystem{})},

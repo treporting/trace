@@ -41,6 +41,13 @@ func schemaOf(t *testing.T, typeName string) (properties, links map[string]bool)
 			continue
 		}
 
+		//	a computed link, "link x := .y[is T]": ReviewResult reads the one
+		//	work product it links, of four kinds, through one of these per kind
+		if m := regexp.MustCompile(`^link (\w+)\s*:=`).FindStringSubmatch(line); m != nil {
+			links[m[1]] = true
+			continue
+		}
+
 		//	"required property x: std::str;", "required x: str;", "x: str;"
 		if m := regexp.MustCompile(`^(?:required )?(?:single )?(?:property )?(\w+)\s*:\s*\S`).FindStringSubmatch(line); m != nil {
 			properties[m[1]] = true
@@ -88,6 +95,8 @@ var otherTypes = []struct {
 	{"Header", EdgedbHeader{}},
 	{"Hazard", EdgedbHazard{}},
 	{"Normative", EdgedbNormative{}},
+	{"ReviewCriteria", EdgedbReviewCriteria{}},
+	{"ReviewResult", EdgedbReviewResult{}},
 }
 
 // the declaration of one type in default.gel, with what it inherits

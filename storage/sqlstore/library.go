@@ -31,7 +31,7 @@ func (s *Store) DeleteLibrary(organization, lproject, library string) (int, erro
 
 	removed := 0
 	for _, t := range []*table{tableRequirement, tableTest, tableTestresult, tableHazard, tableCode,
-		tableNormative} {
+		tableNormative, tableReviewCriteria, tableReviewResult} {
 		n, err := s.remove(t, func(query *gorm.DB) *gorm.DB {
 			return query.Where(s.quote("organization")+" = ? AND "+s.quote("project")+" = ? AND "+
 				s.quote("library")+" = ?", organization, lproject, library)

@@ -130,6 +130,10 @@ type link struct {
 	source *table
 	field  int
 	target *table
+
+	//	the properties of the link: the fields of the target whose gel tag
+	//	starts with @, e.g. @result of resultOf; a column each in the link table
+	properties []column
 }
 
 // the tables, in the order they are written
@@ -149,9 +153,14 @@ var (
 	//	the head of an rproject, one row per column - no links
 	tableHeader = newTable("header", storage.EdgedbHeader{})
 
+	//	the reviews, after the head so the places of the tables before stay
+	//	what they were, and with them the uuids
+	tableReviewCriteria = newTable("review_criteria", storage.EdgedbReviewCriteria{})
+	tableReviewResult   = newTable("review_result", storage.EdgedbReviewResult{})
+
 	tables = []*table{tableRequirement, tableTest, tableTestresult, tableHazard, tableCode,
 		tableNormative, tableComponent, tableArtifact, tableBaseline, tableSystem, tableProject,
-		tableHeader}
+		tableHeader, tableReviewCriteria, tableReviewResult}
 
 	tableOf = map[reflect.Type]*table{}
 )
@@ -173,7 +182,7 @@ func init() {
 				continue
 			}
 			t.links = append(t.links, &link{name: t.name + "_" + snake(field.Tag.Get("gel")),
-				source: t, field: i, target: target})
+				source: t, field: i, target: target, properties: propertiesOf(target.typ)})
 		}
 	}
 }
@@ -203,18 +212,19 @@ func snake(name string) string {
 }
 
 // columnsOf are the fields a table of this struct holds: every field with a
-// gel tag that is a string, an integer or a bool, and not the id.
+// gel tag that is a string, an integer or a bool, and not the id nor a
+// property of a link.
 //
 //	The id is gel's own uuid, which another store does not have; a row here
 //	gets an integer instead, see Write. The links are slices and become link
-//	tables.
+//	tables, and the properties of a link columns of those, see propertiesOf.
 func columnsOf(of reflect.Type) []column {
 
 	var columns []column
 	for i := 0; i < of.NumField(); i++ {
 		field := of.Field(i)
 		name := field.Tag.Get("gel")
-		if name == "" || name == "id" {
+		if name == "" || name == "id" || strings.HasPrefix(name, "@") {
 			continue
 		}
 		switch field.Type.Kind() {
@@ -223,6 +233,21 @@ func columnsOf(of reflect.Type) []column {
 		}
 	}
 	return columns
+}
+
+// propertiesOf are the properties a link to this struct carries: every string
+// field whose gel tag starts with @, under its name without the @.
+func propertiesOf(of reflect.Type) []column {
+
+	var properties []column
+	for i := 0; i < of.NumField(); i++ {
+		field := of.Field(i)
+		name, isProperty := strings.CutPrefix(field.Tag.Get("gel"), "@")
+		if isProperty && field.Type.Kind() == reflect.String {
+			properties = append(properties, column{name: name, field: i, kind: reflect.String})
+		}
+	}
+	return properties
 }
 
 // scopeColumns are the columns every read filters on, so they are indexed and
@@ -273,8 +298,12 @@ func (s *Store) createTables() error {
 		}
 
 		for _, l := range t.links {
-			if err := s.db.Exec("CREATE TABLE IF NOT EXISTS " + l.name +
-				" (source BIGINT NOT NULL, position INTEGER NOT NULL, target BIGINT NOT NULL)").Error; err != nil {
+			create := "CREATE TABLE IF NOT EXISTS " + l.name +
+				" (source BIGINT NOT NULL, position INTEGER NOT NULL, target BIGINT NOT NULL"
+			for _, p := range l.properties {
+				create += ", " + s.quote(p.name) + " VARCHAR(255) NOT NULL DEFAULT ''"
+			}
+			if err := s.db.Exec(create + ")").Error; err != nil {
 				return fmt.Errorf("creating %s: %w", l.name, err)
 			}
 			//	source, position and target, so a read answers from the index
@@ -399,8 +428,12 @@ func (s *Store) Write(data storage.SyntheticDataModel) (Written, error) {
 					if target.IsNil() || throughProcedure(v, target) {
 						continue
 					}
-					rows[l.name] = append(rows[l.name], map[string]any{"source": int64(i + 1),
-						"position": position, "target": ids[l.target][target.Pointer()]})
+					row := map[string]any{"source": int64(i + 1),
+						"position": position, "target": ids[l.target][target.Pointer()]}
+					for _, p := range l.properties {
+						row[p.name] = target.Elem().Field(p.field).String()
+					}
+					rows[l.name] = append(rows[l.name], row)
 					position++
 				}
 			}
