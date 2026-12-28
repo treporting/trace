@@ -2214,3 +2214,23 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_230
+  object_version: '1.1.1'
+  object_text: 'a test procedure that carries out a test case of a requirement of the scope and is
+    tested by no requirement itself: its function, feature and priority are answered at its level'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_30@3.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_231
+  object_version: '1.1.1'
+  object_text: 'object code built from source code that implements a requirement of the scope: its
+    function, feature and priority are answered at its level'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_30@3.1.1
+  status: approved
+  verification_method:
+  - review
