@@ -737,7 +737,7 @@ func keptBy(requirements []*model.EdgedbRequirement,
 //
 //	The functions of the objects the tab shows - see entriesOfScope.
 func GetFunctions(filterTrace model.FilterTrace) ([]string, error) {
-	return entriesOfScope(filterTrace, func(o carried) []string { return model.EntriesOf(o.function) })
+	return entriesOfScope(filterTrace, func(o model.Carried) []string { return model.EntriesOf(o.Function) })
 }
 
 // GetSafetyClasses is the safety classes the hazards of the release carry.
@@ -781,7 +781,7 @@ func GetSafetyClasses(filterTrace model.FilterTrace) ([]string, error) {
 // GetFeatures is the features a select can offer for one scope, see
 // GetFunctions.
 func GetFeatures(filterTrace model.FilterTrace) ([]string, error) {
-	return entriesOfScope(filterTrace, func(o carried) []string { return model.EntriesOf(o.feature) })
+	return entriesOfScope(filterTrace, func(o model.Carried) []string { return model.EntriesOf(o.Feature) })
 }
 
 // GetPriorities is the priorities a select can offer for one scope, see
@@ -797,7 +797,7 @@ func GetFeatures(filterTrace model.FilterTrace) ([]string, error) {
 //
 // @implements SR_52@3.1.1
 func GetPriorities(filterTrace model.FilterTrace) ([]string, error) {
-	priorities, err := entriesOfScope(filterTrace, func(o carried) []string { return model.ListOf(o.priority) })
+	priorities, err := entriesOfScope(filterTrace, func(o model.Carried) []string { return model.ListOf(o.Priority) })
 	if err != nil {
 		return nil, err
 	}
@@ -808,14 +808,8 @@ func GetPriorities(filterTrace model.FilterTrace) ([]string, error) {
 	return model.InRanking(priorities, ranking), nil
 }
 
-// carried is what an object carries that a select offers
-type carried struct {
-	function, feature, priority string
-}
-
 // entriesOfScope is the entries of one field - the function, the feature or
-// the priority - over the objects a tab shows, each once, in the order they
-// are met.
+// the priority - over the objects a tab shows, each once, sorted.
 //
 //	Without a level, the roots of the release narrowed to the library: the
 //	feature tab filters on the first level it lists. With a level, every
@@ -825,8 +819,15 @@ type carried struct {
 //	offered entries the requirements, tests and code tabs found nothing for.
 //	Decided 2026-11-12.
 //
-//	Off Tree and not off Roots since then: Roots reads the release alone, so
-//	the list did not follow a change of library.
+//	The objects Tree holds and not Roots: Roots reads the release alone, so
+//	the list did not follow a change of library. Read by Carried since
+//	2026-12-28, which reads what they carry and not the tree - see Source.
+//	A level the head does not name, or one whose objects hang on no
+//	requirement, a result, lists nothing, as the walk of the tree found none.
+//
+//	Sorted, because a store answers Carried in no order: they were in the
+//	order the walk met them, and the routes sort the functions and the
+//	features and rank the priorities.
 //
 //	One entry per name, by equality: the field holds one per line, and
 //	Contains over the joined names drops whichever of function-1 and
@@ -834,62 +835,32 @@ type carried struct {
 //	carries none, or the select cannot pick it.
 //
 // @implements SR_25@1.2.1, SR_30@3.1.1
-func entriesOfScope(filterTrace model.FilterTrace, field func(carried) []string) ([]string, error) {
+func entriesOfScope(filterTrace model.FilterTrace, field func(model.Carried) []string) ([]string, error) {
 
-	roots, err := model.Data.Tree(filterTrace)
+	var levels []string
+	of := model.TypeNone
+	if filterTrace.Level != "" {
+		levels = filterTrace.Header.NamesOf(filterTrace.Level)
+		of = model.TypesOfKey(filterTrace.Level)
+		if len(levels) == 0 {
+			return []string{}, nil
+		}
+	}
+
+	carried, err := model.Data.Carried(filterTrace, levels, of)
 	if err != nil {
 		return nil, err
 	}
 
 	entries := []string{}
-	add := func(o carried) {
-		for _, name := range field(o) {
+	for _, one := range carried {
+		for _, name := range field(one) {
 			if !slices.Contains(entries, name) {
 				entries = append(entries, name)
 			}
 		}
 	}
-
-	if filterTrace.Level == "" {
-		for _, root := range roots {
-			add(carried{root.MFunction, root.MFeature, root.MPriority})
-		}
-		return entries, nil
-	}
-
-	head := filterTrace.Header
-	at := func(level string) bool { return head.KeyOf(level) == filterTrace.Level }
-
-	//	each requirement once, though a shared one is met under each parent
-	seen := map[*model.EdgedbRequirement]bool{}
-	var walk func(r *model.EdgedbRequirement)
-	walk = func(r *model.EdgedbRequirement) {
-		if seen[r] {
-			return
-		}
-		seen[r] = true
-
-		if at(r.Level) {
-			add(carried{r.MFunction, r.MFeature, r.MPriority})
-		}
-		for _, tc := range r.TestedBy {
-			if at(tc.Level) {
-				add(carried{tc.MFunction, tc.MFeature, tc.MPriority})
-			}
-		}
-		for _, code := range r.ImplementedBy {
-			if at(code.Level) {
-				add(carried{code.MFunction, code.MFeature, code.MPriority})
-			}
-		}
-		for _, below := range r.ParentOf {
-			walk(below)
-		}
-	}
-	for _, root := range roots {
-		walk(root)
-	}
-
+	slices.Sort(entries)
 	return entries, nil
 }
 

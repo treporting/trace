@@ -14,6 +14,7 @@ package storage
 
 import (
 	"errors"
+	"slices"
 	"sort"
 	"strings"
 )
@@ -171,6 +172,27 @@ func (head Head) KeyOf(level string) string {
 		}
 	}
 	return ""
+}
+
+// NamesOf is every level an object may store that this head resolves to
+// the column with this key - its key and its name - each once.
+//
+//	Through KeyOf, so a level is named here exactly where KeyOf answers the
+//	key for it.
+func (head Head) NamesOf(key string) []string {
+
+	var names []string
+	for _, column := range head {
+		if column.Key != key {
+			continue
+		}
+		for _, name := range []string{column.Key, column.Name} {
+			if head.KeyOf(name) == key && !slices.Contains(names, name) {
+				names = append(names, name)
+			}
+		}
+	}
+	return names
 }
 
 // Has says whether this head has the column with this key.
