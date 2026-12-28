@@ -158,6 +158,10 @@ module default {
 		required modified_by: str { default := ''; };
 		required approved_at: str { default := ''; };
 		required approved_by: str { default := ''; };
+		#
+		#	the abbreviation of the document the object stands in, which its
+		#	object_key begins with (attributes.md, object_id and module_prefix)
+		required module_prefix: str { default := ''; };
 		required organization: str;
 		required project: str;
 		required system: str;
@@ -260,6 +264,14 @@ module default {
 		required modified_by: str { default := ''; };
 		required approved_at: str { default := ''; };
 		required approved_by: str { default := ''; };
+		#
+		#	the abbreviation of the document the object stands in, which its
+		#	object_key begins with (attributes.md, object_id and module_prefix)
+		required module_prefix: str { default := ''; };
+		#
+		#	the component of the test case the result came out of (attributes.md,
+		#	Testresult, component)
+		required component: str { default := ''; };
 		required organization: str;
 		required project: str;
 		required release: str;

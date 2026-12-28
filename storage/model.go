@@ -439,6 +439,10 @@ type EdgedbTest struct {
 	//	answer without being told the field was never filled.
 	AssignedTo []*EdgedbComponent `gel:"assignedTo" json:"-"`
 
+	//	the abbreviation of the document the object stands in, which its
+	//	ObjectKey begins with
+	ModulePrefix string `gel:"module_prefix" json:"module_prefix,omitempty"`
+
 	//	creation, modification and approval: when and by whom, as the source
 	//	system records them (attributes.md, All types); empty where nothing
 	//	writes them
@@ -501,6 +505,13 @@ type EdgedbTestresult struct {
 	SourceIDs string        `gel:"source_ids" json:"source_ids,omitempty"`
 	TargetIDs string        `gel:"target_ids" json:"target_ids,omitempty"`
 	ResultFor []*EdgedbTest `gel:"resultFor" json:"resultFor,omitempty"`
+
+	//	the abbreviation of the document the object stands in, which its
+	//	ObjectKey begins with
+	ModulePrefix string `gel:"module_prefix" json:"module_prefix,omitempty"`
+
+	//	the component of the test case the result came out of
+	Component string `gel:"component" json:"component,omitempty"`
 
 	//	creation, modification and approval: when and by whom, as the source
 	//	system records them (attributes.md, All types); empty where nothing

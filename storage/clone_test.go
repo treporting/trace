@@ -117,7 +117,8 @@ func Test_CloneTree_TheModelHasNotGrown(t *testing.T) {
 		//	38 since 2026-12-20: ObjectTitle, a string.
 		//	44 since 2026-12-27: created_at, created_by, modified_at, modified_by, approved_at,
 		//	approved_by - strings the value copy carries
-		{EdgedbTest{}, 44},
+		//	45 since 2026-12-28: ModulePrefix, a string.
+		{EdgedbTest{}, 45},
 		//	25 since 2026-10-13: feature, function, priority and mpriority,
 		//	propagated from the testcase this result came out of. Four strings,
 		//	so the value copy carries them and cloneTree has nothing to follow.
@@ -125,7 +126,8 @@ func Test_CloneTree_TheModelHasNotGrown(t *testing.T) {
 		//	30 since 2026-12-20: ObjectTitle, a string.
 		//	36 since 2026-12-27: created_at, created_by, modified_at, modified_by, approved_at,
 		//	approved_by - strings the value copy carries
-		{EdgedbTestresult{}, 36},
+		//	38 since 2026-12-28: ModulePrefix and Component, strings.
+		{EdgedbTestresult{}, 38},
 	} {
 		typ := reflect.TypeOf(c.sample)
 		if got := typ.NumField(); got != c.fields {
