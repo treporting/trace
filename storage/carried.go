@@ -79,7 +79,7 @@ func (Memory) Carried(scope FilterTrace, levels []string, of ReadTypes) ([]Carri
 	if release == nil {
 		return nil, nil
 	}
-	want := &cloner{libraries: scope.LibrariesOf()}
+	want := &cloner{scope: scope}
 	var set carriedSet
 
 	if len(levels) == 0 {

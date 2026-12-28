@@ -2,7 +2,6 @@ package storage
 
 import (
 	"fmt"
-	"slices"
 )
 
 // cloneTree copies a release's requirement tree without going through json.
@@ -44,8 +43,9 @@ type cloner struct {
 	//	cycle.
 	onPath map[*EdgedbRequirement]bool
 
-	//	the libraries the copy is narrowed to, none for the whole tree - one,
-	//	or the newest of each lproject under a star since 2026-11-25
+	//	the library the copy is narrowed to, none for the whole tree - one, or
+	//	under a star the newest of each lproject, each object by its own
+	//	project: see FilterTrace.HoldsLibraryOf
 	//
 	//	inLibrary did this after the copy was finished, by writing over
 	//	ParentOf, TestedBy and ResultOf of every node it kept. So the whole
@@ -53,7 +53,7 @@ type cloner struct {
 	//	another library was allocated, its results were allocated, and the
 	//	slice holding them was replaced. Asking before copying allocates
 	//	what the answer carries and nothing else.
-	libraries []string
+	scope FilterTrace
 }
 
 // wantRequirement says whether a requirement belongs to the chosen library.
@@ -68,7 +68,7 @@ type cloner struct {
 //	measured on 2026-10-13 - so this keeps a row that cannot occur. The read
 //	path states the rule in full: libraryFilter in read_narrow.go.
 func (c *cloner) wantRequirement(in *EdgedbRequirement) bool {
-	return len(c.libraries) == 0 || in.Library == "" || slices.Contains(c.libraries, in.Library)
+	return !c.scope.NarrowsLibrary() || in.Library == "" || c.scope.HoldsLibraryOf(in.Project, in.Library)
 }
 
 // wantTestcase says whether a test belongs to the chosen library.
@@ -78,10 +78,10 @@ func (c *cloner) wantRequirement(in *EdgedbRequirement) bool {
 //	Both used to be kept, so the earlier run of every testcase showed up under
 //	every library there is.
 func (c *cloner) wantTestcase(in *EdgedbTest) bool {
-	if len(c.libraries) == 0 {
+	if !c.scope.NarrowsLibrary() {
 		return true
 	}
-	if in.Library != "" && !slices.Contains(c.libraries, in.Library) {
+	if in.Library != "" && !c.scope.HoldsLibraryOf(in.Project, in.Library) {
 		return false
 	}
 
@@ -90,25 +90,25 @@ func (c *cloner) wantTestcase(in *EdgedbTest) bool {
 
 // wantTestresult says whether a run was delivered in the chosen library.
 func (c *cloner) wantTestresult(in *EdgedbTestresult) bool {
-	if len(c.libraries) == 0 {
+	if !c.scope.NarrowsLibrary() {
 		return true
 	}
 	if InNoBaseline(in.Level, in.Library) {
 		return false
 	}
 
-	return in.Library == "" || slices.Contains(c.libraries, in.Library)
+	return in.Library == "" || c.scope.HoldsLibraryOf(in.Project, in.Library)
 }
 
 // @implements SR_40@1.1.1
-func cloneTree(requirements []*EdgedbRequirement, libraries []string) ([]*EdgedbRequirement, error) {
+func cloneTree(requirements []*EdgedbRequirement, scope FilterTrace) ([]*EdgedbRequirement, error) {
 
 	c := &cloner{
 		requirements: map[*EdgedbRequirement]*EdgedbRequirement{},
 		testcases:    map[*EdgedbTest]*EdgedbTest{},
 		testresults:  map[*EdgedbTestresult]*EdgedbTestresult{},
 		onPath:       map[*EdgedbRequirement]bool{},
-		libraries:    libraries,
+		scope:        scope,
 	}
 
 	return c.childList(requirements)

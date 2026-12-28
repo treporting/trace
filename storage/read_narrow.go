@@ -70,9 +70,9 @@ type ReadScope struct {
 	//	generated branch holds one - measured, 0 of 15,600 - so the two agree
 	//	on this data and would differ on a branch that had one.
 	Library string
-	//	the libraries a star stands for - see FilterTrace.Libraries; read
-	//	only where Library is the star
-	Libraries []string
+	//	the libraries a star stands for, each lproject with its own - see
+	//	FilterTrace.Libraries; read only where Library is the star
+	Libraries map[string]string
 }
 
 // where is the scope as an EdgeQL filter, or "" where it narrows nothing.
@@ -119,12 +119,16 @@ func (scope ReadScope) libraryFilter(of ReadTypes) string {
 
 	mine := ".library = " + quoted(scope.Library)
 	if scope.Library == "*" {
-		var names []string
-		for _, name := range scope.Libraries {
-			names = append(names, quoted(name))
+		var each []string
+		for _, library := range LProjectsByLibrary(scope.Libraries) {
+			var projects []string
+			for _, project := range library.LProjects {
+				projects = append(projects, quoted(project))
+			}
+			each = append(each, "(.library = "+quoted(library.Name)+
+				" and .project in {"+strings.Join(projects, ", ")+"})")
 		}
-		sort.Strings(names)
-		mine = ".library in {" + strings.Join(names, ", ") + "}"
+		mine = "(" + strings.Join(each, " or ") + ")"
 	}
 
 	perLibrary := perLibraryLevels(of)
