@@ -5,11 +5,11 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 
 ## Test environment
 
-- Label: P0521.0
-- Commit: 3e24608
-- Date: 2026-12-24
+- Label: P053.0
+- Commit: 8ecc302
+- Date: 2026-12-28
 - Operating system: linux/amd64
-- Runner: GitHub Actions 1000019831
+- Runner: GitHub Actions 1000021274
 - Go go1.25.0
 
 ## Original data
@@ -41,7 +41,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_4@1.2.1 | TC_15@1.1.1 | the answer of each tool: it names the view of the viewer that shows the same, and table or chart where the view has both | approved |
 | SR_4@1.2.1 | TC_16@1.1.1 | the answer of version, which no view shows: it says that no view shows it | approved |
 | SR_5@1.2.1 | TC_17@1.1.1 | a call that names project, subsystem, release and library: the answer names each as the filter of the view that shows the same | approved |
-| SR_5@1.2.1 | TC_18@1.1.1 | a call that leaves the baseline, the subsystem, the level, the platform, the launch or the stream open: the answer names the value chosen for each, and that it was chosen | approved |
+| SR_5@1.2.1 | TC_18@2.1.1 | a call that leaves the baseline, the subsystem or the level open: the answer names the value chosen for each, and that it was chosen; one that leaves the platform, the launch or the stream open: the answer names each as every one, `*` | approved |
 | SR_5@1.2.1 | TC_19@1.1.1 | a call that names a function, a feature, a priority or a safety class: the answer names it among its filters | approved |
 | SR_6@1.3.1 | TC_20@1.2.1 | a call that names the project only: the request carries the organization, the project, no subsystem - the reporter's choice - and the newest release with the newest library it delivered | approved |
 | SR_6@1.3.1 | TC_21@1.2.1 | a call that names project, subsystem, release and library: the request carries each as named | approved |
@@ -87,6 +87,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_21@1.1.1 | TC_61@1.1.1 | requirement ARC_346 without a level: answered with the one row, at the level the reporter names, r3, in its scope | approved |
 | SR_21@1.1.1 | TC_62@1.1.1 | requirement ARC_346 without a level, with above and keys asked for: the row carries the requirements above it and the keys in its cells | approved |
 | SR_21@1.1.1 | TC_63@1.1.1 | negative case: a key the baseline holds at no level: the answer says so, with the reason of the reporter | approved |
+| SR_8@1.3.1 | TC_64@1.1.1 | a call that names no platform, launch or stream: every request carries each as `*`, as viewer-trace shows them with nothing chosen | approved |
 
 ## Test implementation
 
@@ -104,9 +105,9 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_17@1.1.1 | TC_54@1.1.1 | Test_version | mcp/cmd/mcp-trace/server_test.go |
 | SR_6@1.3.1 | TC_24@2.1.1 | Test_baselines_refusesAnUnknownProject | mcp/cmd/mcp-trace/server_test.go |
 | SR_2@1.3.1 | TC_6@1.2.1 | Test_artifacts_answersTheLatestBaselineByDefault | mcp/cmd/mcp-trace/server_test.go |
-| SR_5@1.2.1 | TC_18@1.1.1 | Test_artifacts_answersTheLatestBaselineByDefault | mcp/cmd/mcp-trace/server_test.go |
+| SR_5@1.2.1 | TC_18@2.1.1 | Test_artifacts_answersTheLatestBaselineByDefault | mcp/cmd/mcp-trace/server_test.go |
 | SR_7@1.3.1 | TC_27@1.2.1 | Test_artifacts_sendTheProcess | mcp/cmd/mcp-trace/server_test.go |
-| SR_5@1.2.1 | TC_18@1.1.1 | Test_artifacts_namesTheSubsystemTheReporterChose | mcp/cmd/mcp-trace/server_test.go |
+| SR_5@1.2.1 | TC_18@2.1.1 | Test_artifacts_namesTheSubsystemTheReporterChose | mcp/cmd/mcp-trace/server_test.go |
 | SR_3@1.2.1 | TC_10@1.2.1 | Test_artifacts_namedBaselineAndLimit | mcp/cmd/mcp-trace/server_test.go |
 | SR_15@1.2.1 | TC_13@1.2.1 | Test_artifacts_namedBaselineAndLimit | mcp/cmd/mcp-trace/server_test.go |
 | SR_2@1.3.1 | TC_7@1.2.1 | Test_artifacts_saysWhenNoArtifactCarriesTheBaseline | mcp/cmd/mcp-trace/server_test.go |
@@ -116,11 +117,14 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_14@2.1.1 | TC_50@3.1.1 | Test_parseOptions | mcp/cmd/mcp-trace/server_test.go |
 | SR_18@1.1.1 | TC_55@1.1.1 | Test_http_answersLikeStdio | mcp/cmd/mcp-trace/server_test.go |
 | SR_2@1.3.1 | TC_5@1.2.1 | Test_maturity_choosesAsTheViewerDoes | mcp/cmd/mcp-trace/server_test.go |
-| SR_5@1.2.1 | TC_18@1.1.1 | Test_maturity_choosesAsTheViewerDoes | mcp/cmd/mcp-trace/server_test.go |
+| SR_5@1.2.1 | TC_18@2.1.1 | Test_maturity_choosesAsTheViewerDoes | mcp/cmd/mcp-trace/server_test.go |
 | SR_6@1.3.1 | TC_20@1.2.1 | Test_maturity_choosesAsTheViewerDoes | mcp/cmd/mcp-trace/server_test.go |
 | SR_8@1.3.1 | TC_30@1.2.1 | Test_maturity_choosesAsTheViewerDoes | mcp/cmd/mcp-trace/server_test.go |
 | SR_8@1.3.1 | TC_32@1.2.1 | Test_maturity_choosesAsTheViewerDoes | mcp/cmd/mcp-trace/server_test.go |
 | SR_9@1.3.1 | TC_35@1.2.1 | Test_maturity_choosesAsTheViewerDoes | mcp/cmd/mcp-trace/server_test.go |
+| SR_8@1.3.1 | TC_64@1.1.1 | Test_maturity_choosesAsTheViewerDoes | mcp/cmd/mcp-trace/server_test.go |
+| SR_8@1.3.1 | TC_32@1.2.1 | Test_maturity_aLaunchOfEveryPlatform | mcp/cmd/mcp-trace/server_test.go |
+| SR_8@1.3.1 | TC_64@1.1.1 | Test_maturity_aLaunchOfEveryPlatform | mcp/cmd/mcp-trace/server_test.go |
 | SR_9@1.3.1 | TC_33@1.2.1 | Test_maturity_namedLevelPlatformAndFilters | mcp/cmd/mcp-trace/server_test.go |
 | SR_6@1.3.1 | TC_24@2.1.1 | Test_maturity_refusesWhatTheProjectDoesNotHave | mcp/cmd/mcp-trace/server_test.go |
 | SR_9@1.3.1 | TC_36@2.1.1 | Test_maturity_refusesWhatTheProjectDoesNotHave | mcp/cmd/mcp-trace/server_test.go |
@@ -158,9 +162,9 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_17@1.1.1 | TC_54@1.1.1 | Test_version | passed |
 | SR_6@1.3.1 | TC_24@2.1.1 | Test_baselines_refusesAnUnknownProject | passed |
 | SR_2@1.3.1 | TC_6@1.2.1 | Test_artifacts_answersTheLatestBaselineByDefault | passed |
-| SR_5@1.2.1 | TC_18@1.1.1 | Test_artifacts_answersTheLatestBaselineByDefault | passed |
+| SR_5@1.2.1 | TC_18@2.1.1 | Test_artifacts_answersTheLatestBaselineByDefault | passed |
 | SR_7@1.3.1 | TC_27@1.2.1 | Test_artifacts_sendTheProcess | passed |
-| SR_5@1.2.1 | TC_18@1.1.1 | Test_artifacts_namesTheSubsystemTheReporterChose | passed |
+| SR_5@1.2.1 | TC_18@2.1.1 | Test_artifacts_namesTheSubsystemTheReporterChose | passed |
 | SR_3@1.2.1 | TC_10@1.2.1 | Test_artifacts_namedBaselineAndLimit | passed |
 | SR_15@1.2.1 | TC_13@1.2.1 | Test_artifacts_namedBaselineAndLimit | passed |
 | SR_2@1.3.1 | TC_7@1.2.1 | Test_artifacts_saysWhenNoArtifactCarriesTheBaseline | passed |
@@ -170,11 +174,14 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_14@2.1.1 | TC_50@3.1.1 | Test_parseOptions | passed |
 | SR_18@1.1.1 | TC_55@1.1.1 | Test_http_answersLikeStdio | passed |
 | SR_2@1.3.1 | TC_5@1.2.1 | Test_maturity_choosesAsTheViewerDoes | passed |
-| SR_5@1.2.1 | TC_18@1.1.1 | Test_maturity_choosesAsTheViewerDoes | passed |
+| SR_5@1.2.1 | TC_18@2.1.1 | Test_maturity_choosesAsTheViewerDoes | passed |
 | SR_6@1.3.1 | TC_20@1.2.1 | Test_maturity_choosesAsTheViewerDoes | passed |
 | SR_8@1.3.1 | TC_30@1.2.1 | Test_maturity_choosesAsTheViewerDoes | passed |
 | SR_8@1.3.1 | TC_32@1.2.1 | Test_maturity_choosesAsTheViewerDoes | passed |
 | SR_9@1.3.1 | TC_35@1.2.1 | Test_maturity_choosesAsTheViewerDoes | passed |
+| SR_8@1.3.1 | TC_64@1.1.1 | Test_maturity_choosesAsTheViewerDoes | passed |
+| SR_8@1.3.1 | TC_32@1.2.1 | Test_maturity_aLaunchOfEveryPlatform | passed |
+| SR_8@1.3.1 | TC_64@1.1.1 | Test_maturity_aLaunchOfEveryPlatform | passed |
 | SR_9@1.3.1 | TC_33@1.2.1 | Test_maturity_namedLevelPlatformAndFilters | passed |
 | SR_6@1.3.1 | TC_24@2.1.1 | Test_maturity_refusesWhatTheProjectDoesNotHave | passed |
 | SR_9@1.3.1 | TC_36@2.1.1 | Test_maturity_refusesWhatTheProjectDoesNotHave | passed |
@@ -239,3 +246,4 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | 3.1.1 | 2026-12-19 | P0511.0 | #336 | testreport 0a6ca7c |
 | 4.1.1 | 2026-12-21 | P052.0 | #380 | testreport f7d0f1c |
 | 5.1.1 | 2026-12-24 | P0521.0 | #445 | testreport c0f21d6 |
+| 6.1.1 | 2026-12-28 | P053.0 | #546 | testreport c0f21d6 |

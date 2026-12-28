@@ -5,11 +5,11 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 
 ## Test environment
 
-- Label: P0521.0
-- Commit: 3e24608
-- Date: 2026-12-24
+- Label: P053.0
+- Commit: 8ecc302
+- Date: 2026-12-28
 - Operating system: linux/amd64
-- Runner: GitHub Actions 1000019831
+- Runner: GitHub Actions 1000021274
 - Go go1.25.0
 
 ## Original data
@@ -37,7 +37,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_30@1.1.1 | TC_11@1.1.1 | the same files extracted once with gel and once with sql with sqlite configured: the same information kept in both | approved |
 | SR_33@2.1.1 | TC_12@1.2.1 | three libraries in the configuration, the name `*`: all three read, oldest first by their date | approved |
 | SR_33@2.1.1 | TC_13@1.2.1 | three libraries in the configuration, one named: only that one read | approved |
-| SR_34@1.1.1 | TC_14@1.1.1 | a repository of two subsystems, one named: only the files below its folder read | approved |
+| SR_34@2.1.1 | TC_14@2.2.1 | a repository of two subsystems, one named, the folder of the other holding a file of requirements and an object code report: of that folder only the object code report read | approved |
 | SR_35@2.1.1 | TC_15@2.2.1 | negative case: a repository the configuration names no project for: an error before any file is read | approved |
 | SR_35@2.1.1 | TC_16@2.2.1 | negative case: a subsystem the configuration does not name in its repository: an error before any file is read | approved |
 | SR_36@2.1.1 | TC_17@1.2.1 | a library delivered into a release: its name, its identity and its date and the release named before its first file | approved |
@@ -50,7 +50,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_40@1.1.1 | TC_24@1.1.1 | negative case: a repository whose system the extractor has no connector for: an error before any file is read | approved |
 | SR_30@1.2.1 | TC_25@1.1.1 | negative case: a mode the extractor does not know, named in the configuration: an error before any file is read | approved |
 | SR_33@2.1.1 | TC_26@1.2.1 | negative case: a library named that the repository does not hold: an error naming the library, and no file of it read | approved |
-| SR_34@1.1.1 | TC_27@1.1.1 | negative case: a subsystem whose folder the repository does not hold: an error naming the folder, and no file read | approved |
+| SR_34@2.1.1 | TC_27@1.2.1 | negative case: a subsystem whose folder the repository does not hold: an error naming the folder, and no file read | approved |
 | SR_33@2.1.1 | TC_28@1.1.1 | a library named with `trunk@1234` on the command line: the folder trunk below the url of the repository read, at revision 1234 | approved |
 | SR_35@2.1.1 | TC_29@1.1.1 | negative case: a library of a subsystem neither the configuration nor the command line names a release for: an error before any file is read | approved |
 | SR_36@2.1.1 | TC_30@1.1.1 | a library the configuration names in no release, the command line naming the release T050: the library and the release T050 named before its first file | approved |
@@ -89,21 +89,28 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_46@1.1.1 | TC_63@1.1.1 | a Go file with a function and with a method Lines on two types, one with a pointer receiver and one with type parameters: keyed file@function, file@Binary.Lines and file@Bundle.Lines, three pieces of code | approved |
 | SR_46@1.1.1 | TC_64@1.1.1 | a JavaScript and a TypeScript file, each with a function and a class with a method: keyed file@function and file@Class.method | approved |
 | SR_46@1.1.1 | TC_65@1.1.1 | negative case: a method of a class without a name, e.g. export default class: keyed file@method, the class left out | approved |
-| SR_47@4.1.1 | TC_66@2.1.2 | a baseline whose object code report lists a function of the source code in two build outputs: two pieces of object code, one per build output, each with the build output as its module, the key of the function and the hash of its code there | approved |
-| SR_47@4.1.1 | TC_67@1.2.2 | negative case: a function the report lists as not in its build output, and one whose source code the run does not hand: no object code for either | approved |
-| SR_47@4.1.1 | TC_68@1.2.2 | a function whose hash equals that of the label before, one whose hash differs and one the label before does not have: its object code unchanged, changed and new | approved |
-| SR_47@4.1.1 | TC_69@1.2.2 | negative case: a baseline whose label holds no object code report: the run hands no object code, and the rest as without it | approved |
+| SR_47@5.1.1 | TC_66@2.2.2 | a baseline whose object code report lists a function of the source code in two build outputs: two pieces of object code, one per build output, each with the build output as its module, the key of the function and the hash of its code there | approved |
+| SR_47@5.1.1 | TC_67@1.3.2 | negative case: a function the report lists as not in its build output, and one whose source code the run does not hand: no object code for either | approved |
+| SR_47@5.1.1 | TC_68@1.3.2 | a function whose hash equals that of the label before, one whose hash differs and one the label before does not have: its object code unchanged, changed and new | approved |
+| SR_47@5.1.1 | TC_69@1.3.2 | negative case: a baseline whose label holds no object code report: the run hands no object code, and the rest as without it | approved |
 | SR_48@3.1.1 | TC_70@3.1.1 | a coverage report that lists a function the tests call that runs 7 of its 15 statements, and one they do not call with 3: their source code has the coverage called; 7/15 and not called; 0/3 | approved |
 | SR_49@2.1.2 | TC_71@2.1.2 | a function of the source code that implements a requirement, in a build output: its object code is built from that function of the source code and implements no requirement itself | approved |
-| SR_50@1.1.1 | TC_72@1.1.1 | a requirement whose file holds a title, and one whose file holds none: the first is handed with that title, the second with the first 100 characters of its text | approved |
-| SR_50@1.1.1 | TC_73@1.1.1 | a test case, a test procedure and a test result whose files hold no title: each is handed with the first 100 characters of its text as its title | approved |
-| SR_50@1.1.1 | TC_74@1.1.1 | requirements with no title and texts of 100 and of 101 characters, the second with umlauts: the first is handed with its whole text as its title, the second with its first 100 characters, no character cut in two | approved |
+| SR_50@2.1.1 | TC_72@1.2.1 | a requirement whose file holds a title, and one whose file holds none: the first is handed with that title, the second with the first 100 characters of its text | approved |
+| SR_50@2.1.1 | TC_73@1.2.1 | a test case, a test procedure and a test result whose files hold no title: each is handed with the first 100 characters of its text as its title | approved |
+| SR_50@2.1.1 | TC_74@1.2.1 | requirements with no title and texts of 100 and of 101 characters, the second with umlauts: the first is handed with its whole text as its title, the second with its first 100 characters, no character cut in two | approved |
 | SR_51@1.1.1 | TC_75@1.1.1 | two libraries of one lproject delivered into one release, the first kept in the storage already: the first is not read and is named as skipped with its lproject and its release, the second is read and named as skipped nowhere | approved |
 | SR_51@1.1.1 | TC_76@1.1.1 | a library the storage keeps of the same name, but of another lproject, or delivered into another release: it is read | approved |
 | SR_52@1.1.1 | TC_77@1.1.1 | two releases of one rproject, the first kept in the storage already: the first is not read and is named as skipped with its rproject, the second is read and named as skipped nowhere | approved |
 | SR_52@1.1.1 | TC_78@1.1.1 | a release the storage keeps of the same name, but of another rproject: it is read | approved |
-| SR_47@4.1.1 | TC_229@1.1.1 | an object code report whose row of a function holds yes and 7/15 in its columns of the coverage, and one whose row holds - and -: the first piece of object code has the coverage called; 7/15, the second none | approved |
+| SR_47@5.1.1 | TC_229@1.2.1 | an object code report whose row of a function holds yes and 7/15 in its columns of the coverage, and one whose row holds - and -: the first piece of object code has the coverage called; 7/15, the second none | approved |
 | SR_53@1.1.1 | TC_230@1.1.1 | a coverage report that lists a function the tests call that runs 7 of its 15 statements, one they do not call with 3, and a function it does not list: the first has called, 15 statements and 7 run beside the text of its coverage, the second not called, 3 and 0, the third none | approved |
+| SR_54@1.1.1 | TC_231@1.1.1 | a library named on the command line by its lproject and its name whose data the storage holds already: its data is removed before the first library is handed, and after the run the library is held once | approved |
+| SR_54@1.1.1 | TC_232@1.1.1 | no library named on the command line: nothing is removed from the storage | approved |
+| SR_47@5.1.1 | TC_233@1.1.1 | object code reports in two folders of the repository, one listing a function of the source code the run hands in one build output and the other listing it in another: two pieces of object code, one per build output, each with the hash of its code in its report | approved |
+| SR_55@1.1.1 | TC_234@1.1.1 | a repository with an object code report testreports/object-code.md at its root, in the folder of the subsystem named and in the folder of another: all three read | approved |
+| SR_55@1.1.1 | TC_235@1.1.1 | negative case: a file object-code.md in the folder of another subsystem outside testreports: not read | approved |
+| SR_50@2.1.1 | TC_236@1.1.1 | a hazard and a measure whose file holds no title: each is handed with the first 100 characters of its text as its title | approved |
+| SR_50@2.1.1 | TC_237@1.1.1 | a function of the code with a comment above it, and one without: the first is handed with the first 100 characters of its comment, without the comment marks and annotations, as its title, the second with its name | approved |
 
 ## Test implementation
 
@@ -112,8 +119,10 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_33@2.1.1 | TC_12@1.2.1 | Test_Run_EveryLibraryOldestFirst | extractor/cmd/extractor-trace/run_test.go |
 | SR_33@2.1.1 | TC_13@1.2.1 | Test_Run_TheLibraryNamed | extractor/cmd/extractor-trace/run_test.go |
 | SR_33@2.1.1 | TC_26@1.2.1 | Test_Run_TheLibraryNamed | extractor/cmd/extractor-trace/run_test.go |
-| SR_34@1.1.1 | TC_14@1.1.1 | Test_Run_TheFolderOfTheSubsystemNamed | extractor/cmd/extractor-trace/run_test.go |
+| SR_34@2.1.1 | TC_14@2.2.1 | Test_Run_TheFolderOfTheSubsystemNamed | extractor/cmd/extractor-trace/run_test.go |
 | SR_36@2.1.1 | TC_17@1.2.1 | Test_Run_TheFolderOfTheSubsystemNamed | extractor/cmd/extractor-trace/run_test.go |
+| SR_55@1.1.1 | TC_234@1.1.1 | Test_Run_EveryObjectCodeReportOfTheRepository | extractor/cmd/extractor-trace/run_test.go |
+| SR_55@1.1.1 | TC_235@1.1.1 | Test_Run_NoObjectCodeReportOutsideTestreports | extractor/cmd/extractor-trace/run_test.go |
 | SR_35@2.1.1 | TC_15@2.2.1 | Test_Prepare_WhatTheConfigurationDoesNotName | extractor/cmd/extractor-trace/run_test.go |
 | SR_35@2.1.1 | TC_16@2.2.1 | Test_Prepare_WhatTheConfigurationDoesNotName | extractor/cmd/extractor-trace/run_test.go |
 | SR_37@1.1.1 | TC_18@1.1.1 | Test_Run_AFileHandedWithItsPathKindContentAndRevision | extractor/cmd/extractor-trace/run_test.go |
@@ -145,17 +154,20 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_28@1.2.1 | TC_7@1.2.1 | Test_CarryPlatformLaunch | extractor/cmd/extractyaml/launch_test.go |
 | SR_27@2.1.1 | TC_4@1.2.1 | Test_CarryFeatureFunctionPrioritySafety | extractor/cmd/extractyaml/launch_test.go |
 | SR_24@1.3.1 | TC_48@1.1.1 | Test_CarryFeatureFunctionPrioritySafety | extractor/cmd/extractyaml/launch_test.go |
+| SR_54@1.1.1 | TC_231@1.1.1 | Test_Library_ImportedAgainIsHeldOnce | extractor/cmd/extractyaml/library_test.go |
+| SR_54@1.1.1 | TC_232@1.1.1 | Test_Library_NoneNamedRemovesNothing | extractor/cmd/extractyaml/library_test.go |
 | SR_12@3.1.1 | TC_31@1.1.2 | Test_Links_AnUplinkReadIsHanded | extractor/cmd/extractyaml/missing_test.go |
 | SR_12@3.1.1 | TC_32@2.1.1 | Test_Links_AnUplinkNotReadIsSaid | extractor/cmd/extractyaml/missing_test.go |
 | SR_12@3.1.1 | TC_58@1.1.1 | Test_Links_AnUplinkReadWithAnotherXIsSaid | extractor/cmd/extractyaml/missing_test.go |
-| SR_47@4.1.1 | TC_66@2.1.2 | Test_ObjectCodeOf_PerBuildOutputAndLevel | extractor/cmd/extractyaml/objectcode_test.go |
-| SR_47@4.1.1 | TC_67@1.2.2 | Test_ObjectCodeOf_NotInTheOutputOrNotHanded | extractor/cmd/extractyaml/objectcode_test.go |
-| SR_47@4.1.1 | TC_68@1.2.2 | Test_ObjectCodeOf_TheChangeAgainstTheLabelBefore | extractor/cmd/extractyaml/objectcode_test.go |
+| SR_47@5.1.1 | TC_66@2.2.2 | Test_ObjectCodeOf_PerBuildOutputAndLevel | extractor/cmd/extractyaml/objectcode_test.go |
+| SR_47@5.1.1 | TC_67@1.3.2 | Test_ObjectCodeOf_NotInTheOutputOrNotHanded | extractor/cmd/extractyaml/objectcode_test.go |
+| SR_47@5.1.1 | TC_68@1.3.2 | Test_ObjectCodeOf_TheChangeAgainstTheLabelBefore | extractor/cmd/extractyaml/objectcode_test.go |
 | SR_48@3.1.1 | TC_70@3.1.1 | Test_CoverageReportOf_OnTheSourceCode | extractor/cmd/extractyaml/objectcode_test.go |
-| SR_47@4.1.1 | TC_229@1.1.1 | Test_ObjectCodeOf_TheCoverageOfItsRow | extractor/cmd/extractyaml/objectcode_test.go |
+| SR_47@5.1.1 | TC_229@1.2.1 | Test_ObjectCodeOf_TheCoverageOfItsRow | extractor/cmd/extractyaml/objectcode_test.go |
 | SR_53@1.1.1 | TC_230@1.1.1 | Test_CoverageReportOf_TheCoverageAsNumbers | extractor/cmd/extractyaml/objectcode_test.go |
 | SR_49@2.1.2 | TC_71@2.1.2 | Test_Write_TheObjectCodeIsBuiltFromItsSourceCode | extractor/cmd/extractyaml/objectcode_test.go |
-| SR_47@4.1.1 | TC_69@1.2.2 | Test_Write_NoObjectCodeWithoutTheReport | extractor/cmd/extractyaml/objectcode_test.go |
+| SR_47@5.1.1 | TC_69@1.3.2 | Test_Write_NoObjectCodeWithoutTheReport | extractor/cmd/extractyaml/objectcode_test.go |
+| SR_47@5.1.1 | TC_233@1.1.1 | Test_Write_TheObjectCodeOfTheReportsOfEveryFolder | extractor/cmd/extractyaml/objectcode_test.go |
 | SR_29@1.1.1 | TC_8@1.1.1 | Test_AProjectTakesTheDefaultRankings | extractor/cmd/extractyaml/rankings_test.go |
 | SR_29@1.1.1 | TC_9@1.1.1 | Test_AProjectTakesTheRankingsOfItsConfiguration | extractor/cmd/extractyaml/rankings_test.go |
 | SR_26@2.1.1 | TC_1@1.2.1 | Test_TheHighestComesDownInTheOrderOfTheConfiguration | extractor/cmd/extractyaml/rankings_test.go |
@@ -174,10 +186,12 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_46@1.1.1 | TC_63@1.1.1 | Test_CodesOf_AMethodOfGoByTheTypeOfItsReceiver | extractor/cmd/extractyaml/tests_test.go |
 | SR_46@1.1.1 | TC_64@1.1.1 | Test_CodesOf_AMethodOfAScriptByItsClass | extractor/cmd/extractyaml/tests_test.go |
 | SR_46@1.1.1 | TC_65@1.1.1 | Test_CodesOf_AMethodOfAClassWithoutAName | extractor/cmd/extractyaml/tests_test.go |
-| SR_50@1.1.1 | TC_72@1.1.1 | Test_RequirementsOf_TheTitleAsHeldOrFromTheText | extractor/cmd/extractyaml/title_test.go |
-| SR_50@1.1.1 | TC_73@1.1.1 | Test_TestcasesOf_TheTitleFromTheText | extractor/cmd/extractyaml/title_test.go |
-| SR_50@1.1.1 | TC_73@1.1.1 | Test_Storage_TheTitleOfAProcedureAndAResult | extractor/cmd/extractyaml/title_test.go |
-| SR_50@1.1.1 | TC_74@1.1.1 | Test_TitleOf_HundredCharactersNotBytes | extractor/cmd/extractyaml/title_test.go |
+| SR_50@2.1.1 | TC_72@1.2.1 | Test_RequirementsOf_TheTitleAsHeldOrFromTheText | extractor/cmd/extractyaml/title_test.go |
+| SR_50@2.1.1 | TC_73@1.2.1 | Test_TestcasesOf_TheTitleFromTheText | extractor/cmd/extractyaml/title_test.go |
+| SR_50@2.1.1 | TC_73@1.2.1 | Test_Storage_TheTitleOfAProcedureAndAResult | extractor/cmd/extractyaml/title_test.go |
+| SR_50@2.1.1 | TC_74@1.2.1 | Test_TitleOf_HundredCharactersNotBytes | extractor/cmd/extractyaml/title_test.go |
+| SR_50@2.1.1 | TC_236@1.1.1 | Test_HazardsOf_TheTitleFromTheText | extractor/cmd/extractyaml/title_test.go |
+| SR_50@2.1.1 | TC_237@1.1.1 | Test_CodesOf_TheTitleFromTheCommentAbove | extractor/cmd/extractyaml/title_test.go |
 
 ## Test execution
 
@@ -186,8 +200,10 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_33@2.1.1 | TC_12@1.2.1 | Test_Run_EveryLibraryOldestFirst | passed |
 | SR_33@2.1.1 | TC_13@1.2.1 | Test_Run_TheLibraryNamed | passed |
 | SR_33@2.1.1 | TC_26@1.2.1 | Test_Run_TheLibraryNamed | passed |
-| SR_34@1.1.1 | TC_14@1.1.1 | Test_Run_TheFolderOfTheSubsystemNamed | passed |
+| SR_34@2.1.1 | TC_14@2.2.1 | Test_Run_TheFolderOfTheSubsystemNamed | passed |
 | SR_36@2.1.1 | TC_17@1.2.1 | Test_Run_TheFolderOfTheSubsystemNamed | passed |
+| SR_55@1.1.1 | TC_234@1.1.1 | Test_Run_EveryObjectCodeReportOfTheRepository | passed |
+| SR_55@1.1.1 | TC_235@1.1.1 | Test_Run_NoObjectCodeReportOutsideTestreports | passed |
 | SR_35@2.1.1 | TC_15@2.2.1 | Test_Prepare_WhatTheConfigurationDoesNotName | passed |
 | SR_35@2.1.1 | TC_16@2.2.1 | Test_Prepare_WhatTheConfigurationDoesNotName | passed |
 | SR_37@1.1.1 | TC_18@1.1.1 | Test_Run_AFileHandedWithItsPathKindContentAndRevision | passed |
@@ -219,17 +235,20 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_28@1.2.1 | TC_7@1.2.1 | Test_CarryPlatformLaunch | passed |
 | SR_27@2.1.1 | TC_4@1.2.1 | Test_CarryFeatureFunctionPrioritySafety | passed |
 | SR_24@1.3.1 | TC_48@1.1.1 | Test_CarryFeatureFunctionPrioritySafety | passed |
+| SR_54@1.1.1 | TC_231@1.1.1 | Test_Library_ImportedAgainIsHeldOnce | passed |
+| SR_54@1.1.1 | TC_232@1.1.1 | Test_Library_NoneNamedRemovesNothing | passed |
 | SR_12@3.1.1 | TC_31@1.1.2 | Test_Links_AnUplinkReadIsHanded | passed |
 | SR_12@3.1.1 | TC_32@2.1.1 | Test_Links_AnUplinkNotReadIsSaid | passed |
 | SR_12@3.1.1 | TC_58@1.1.1 | Test_Links_AnUplinkReadWithAnotherXIsSaid | passed |
-| SR_47@4.1.1 | TC_66@2.1.2 | Test_ObjectCodeOf_PerBuildOutputAndLevel | passed |
-| SR_47@4.1.1 | TC_67@1.2.2 | Test_ObjectCodeOf_NotInTheOutputOrNotHanded | passed |
-| SR_47@4.1.1 | TC_68@1.2.2 | Test_ObjectCodeOf_TheChangeAgainstTheLabelBefore | passed |
+| SR_47@5.1.1 | TC_66@2.2.2 | Test_ObjectCodeOf_PerBuildOutputAndLevel | passed |
+| SR_47@5.1.1 | TC_67@1.3.2 | Test_ObjectCodeOf_NotInTheOutputOrNotHanded | passed |
+| SR_47@5.1.1 | TC_68@1.3.2 | Test_ObjectCodeOf_TheChangeAgainstTheLabelBefore | passed |
 | SR_48@3.1.1 | TC_70@3.1.1 | Test_CoverageReportOf_OnTheSourceCode | passed |
-| SR_47@4.1.1 | TC_229@1.1.1 | Test_ObjectCodeOf_TheCoverageOfItsRow | passed |
+| SR_47@5.1.1 | TC_229@1.2.1 | Test_ObjectCodeOf_TheCoverageOfItsRow | passed |
 | SR_53@1.1.1 | TC_230@1.1.1 | Test_CoverageReportOf_TheCoverageAsNumbers | passed |
 | SR_49@2.1.2 | TC_71@2.1.2 | Test_Write_TheObjectCodeIsBuiltFromItsSourceCode | passed |
-| SR_47@4.1.1 | TC_69@1.2.2 | Test_Write_NoObjectCodeWithoutTheReport | passed |
+| SR_47@5.1.1 | TC_69@1.3.2 | Test_Write_NoObjectCodeWithoutTheReport | passed |
+| SR_47@5.1.1 | TC_233@1.1.1 | Test_Write_TheObjectCodeOfTheReportsOfEveryFolder | passed |
 | SR_29@1.1.1 | TC_8@1.1.1 | Test_AProjectTakesTheDefaultRankings | passed |
 | SR_29@1.1.1 | TC_9@1.1.1 | Test_AProjectTakesTheRankingsOfItsConfiguration | passed |
 | SR_26@2.1.1 | TC_1@1.2.1 | Test_TheHighestComesDownInTheOrderOfTheConfiguration | passed |
@@ -246,10 +265,12 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | SR_46@1.1.1 | TC_63@1.1.1 | Test_CodesOf_AMethodOfGoByTheTypeOfItsReceiver | passed |
 | SR_46@1.1.1 | TC_64@1.1.1 | Test_CodesOf_AMethodOfAScriptByItsClass | passed |
 | SR_46@1.1.1 | TC_65@1.1.1 | Test_CodesOf_AMethodOfAClassWithoutAName | passed |
-| SR_50@1.1.1 | TC_72@1.1.1 | Test_RequirementsOf_TheTitleAsHeldOrFromTheText | passed |
-| SR_50@1.1.1 | TC_73@1.1.1 | Test_TestcasesOf_TheTitleFromTheText | passed |
-| SR_50@1.1.1 | TC_73@1.1.1 | Test_Storage_TheTitleOfAProcedureAndAResult | passed |
-| SR_50@1.1.1 | TC_74@1.1.1 | Test_TitleOf_HundredCharactersNotBytes | passed |
+| SR_50@2.1.1 | TC_72@1.2.1 | Test_RequirementsOf_TheTitleAsHeldOrFromTheText | passed |
+| SR_50@2.1.1 | TC_73@1.2.1 | Test_TestcasesOf_TheTitleFromTheText | passed |
+| SR_50@2.1.1 | TC_73@1.2.1 | Test_Storage_TheTitleOfAProcedureAndAResult | passed |
+| SR_50@2.1.1 | TC_74@1.2.1 | Test_TitleOf_HundredCharactersNotBytes | passed |
+| SR_50@2.1.1 | TC_236@1.1.1 | Test_HazardsOf_TheTitleFromTheText | passed |
+| SR_50@2.1.1 | TC_237@1.1.1 | Test_CodesOf_TheTitleFromTheCommentAbove | passed |
 
 ## Deviations
 
@@ -262,7 +283,7 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | Requirement | Test case | Test case status | Test procedure | Test procedure status |
 |---|---|---|---|---|
 | SR_27@2.1.1 | TC_5@1.2.1 | approved | - | - |
-| SR_34@1.1.1 | TC_27@1.1.1 | approved | - | - |
+| SR_34@2.1.1 | TC_27@1.2.1 | approved | - | - |
 | SR_8@1.6.1 | TC_33@1.1.1 | approved | - | - |
 | SR_1@3.1.1 | TC_34@1.1.1 | approved | - | - |
 | SR_1@3.1.1 | TC_35@1.1.1 | approved | - | - |
@@ -290,3 +311,4 @@ written by the tool testreport (TOOL_34) and not edited by hand.
 | 3.1.1 | 2026-12-19 | P0511.0 | #336 | testreport 0a6ca7c |
 | 4.1.1 | 2026-12-21 | P052.0 | #380 | testreport f7d0f1c |
 | 5.1.1 | 2026-12-24 | P0521.0 | #445 | testreport c0f21d6 |
+| 6.1.1 | 2026-12-28 | P053.0 | #546 | testreport c0f21d6 |

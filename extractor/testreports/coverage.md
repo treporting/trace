@@ -6,9 +6,9 @@ how many of its statements they run, and the total. It is written by the tool ob
 
 ## Build
 
-- Label: P0521.0
-- Commit: 3e24608
-- Date: 2026-12-24
+- Label: P053.0
+- Commit: 8ecc302
+- Date: 2026-12-28
 
 ## Go
 
@@ -17,11 +17,12 @@ how many of its statements they run, and the total. It is written by the tool ob
 | extractor/cmd/extractor-trace/main.go@accessOf | no | 0/1 |
 | extractor/cmd/extractor-trace/main.go@connectorOf | yes | 6/6 |
 | extractor/cmd/extractor-trace/main.go@extract | no | 0/24 |
+| extractor/cmd/extractor-trace/main.go@isObjectCodeReport | yes | 1/1 |
 | extractor/cmd/extractor-trace/main.go@librariesOf | yes | 7/15 |
 | extractor/cmd/extractor-trace/main.go@main | no | 0/20 |
 | extractor/cmd/extractor-trace/main.go@plugins.Set | no | 0/2 |
 | extractor/cmd/extractor-trace/main.go@plugins.String | no | 0/1 |
-| extractor/cmd/extractor-trace/main.go@prepare | yes | 26/26 |
+| extractor/cmd/extractor-trace/main.go@prepare | yes | 27/27 |
 | extractor/cmd/extractor-trace/main.go@releasesNamed | yes | 8/9 |
 | extractor/cmd/extractor-trace/messages.go@sayError | yes | 1/1 |
 | extractor/cmd/extractor-trace/messages.go@stamp | yes | 1/1 |
@@ -36,11 +37,14 @@ how many of its statements they run, and the total. It is written by the tool ob
 | extractor/cmd/extractor-trace/run.go@run | yes | 44/51 |
 | extractor/cmd/extractyaml/code.go@added | yes | 7/7 |
 | extractor/cmd/extractyaml/code.go@bracesOf | yes | 12/15 |
-| extractor/cmd/extractyaml/code.go@codesOf | yes | 47/48 |
+| extractor/cmd/extractyaml/code.go@code.titled | yes | 2/2 |
+| extractor/cmd/extractyaml/code.go@codesOf | yes | 55/56 |
 | extractor/cmd/extractyaml/code.go@declarationsOf | yes | 11/11 |
 | extractor/cmd/extractyaml/code.go@isCodeFile | yes | 5/6 |
+| extractor/cmd/extractyaml/code.go@nameOfCode | yes | 2/3 |
 | extractor/cmd/extractyaml/code.go@receiverType | yes | 5/6 |
 | extractor/cmd/extractyaml/code.go@scriptClasses.declaration | yes | 19/19 |
+| extractor/cmd/extractyaml/code.go@titleOfComment | yes | 8/8 |
 | extractor/cmd/extractyaml/code.go@unitsOfRequirements | yes | 9/9 |
 | extractor/cmd/extractyaml/design.go@componentOfUnit | yes | 7/7 |
 | extractor/cmd/extractyaml/design.go@designTreeOf | yes | 14/14 |
@@ -48,6 +52,10 @@ how many of its statements they run, and the total. It is written by the tool ob
 | extractor/cmd/extractyaml/design.go@writeDesignTree | yes | 4/12 |
 | extractor/cmd/extractyaml/filters.go@extractor.summarize | yes | 13/17 |
 | extractor/cmd/extractyaml/filters.go@extractor.summarizeOver | yes | 7/8 |
+| extractor/cmd/extractyaml/library.go@extractor.removeLibrary | yes | 6/7 |
+| extractor/cmd/extractyaml/library.go@libraryNamed | yes | 4/4 |
+| extractor/cmd/extractyaml/library.go@namedLibrary.String | yes | 1/1 |
+| extractor/cmd/extractyaml/library.go@namedLibrary.is | yes | 1/1 |
 | extractor/cmd/extractyaml/main.go@baselineOf | yes | 3/3 |
 | extractor/cmd/extractyaml/main.go@bodyOf | yes | 5/5 |
 | extractor/cmd/extractyaml/main.go@changeOf | yes | 5/5 |
@@ -62,8 +70,8 @@ how many of its statements they run, and the total. It is written by the tool ob
 | extractor/cmd/extractyaml/main.go@extractor.codeBefore | yes | 9/9 |
 | extractor/cmd/extractyaml/main.go@extractor.codeOf | yes | 6/7 |
 | extractor/cmd/extractyaml/main.go@extractor.columnOf | yes | 1/1 |
-| extractor/cmd/extractyaml/main.go@extractor.extract | yes | 46/56 |
-| extractor/cmd/extractyaml/main.go@extractor.finish | yes | 9/14 |
+| extractor/cmd/extractyaml/main.go@extractor.extract | yes | 48/58 |
+| extractor/cmd/extractyaml/main.go@extractor.finish | yes | 10/16 |
 | extractor/cmd/extractyaml/main.go@extractor.handle | yes | 53/56 |
 | extractor/cmd/extractyaml/main.go@extractor.hazardsOf | yes | 20/22 |
 | extractor/cmd/extractyaml/main.go@extractor.keepTheRepositorysLevels | yes | 29/33 |
@@ -89,7 +97,7 @@ how many of its statements they run, and the total. It is written by the tool ob
 | extractor/cmd/extractyaml/main.go@keysOf | yes | 4/4 |
 | extractor/cmd/extractyaml/main.go@labelOf | yes | 3/3 |
 | extractor/cmd/extractyaml/main.go@labelled | yes | 3/3 |
-| extractor/cmd/extractyaml/main.go@main | no | 0/34 |
+| extractor/cmd/extractyaml/main.go@main | no | 0/40 |
 | extractor/cmd/extractyaml/main.go@mapped.add | yes | 6/6 |
 | extractor/cmd/extractyaml/main.go@modulePathOf | yes | 3/4 |
 | extractor/cmd/extractyaml/main.go@numberTaken | yes | 5/5 |
@@ -99,7 +107,7 @@ how many of its statements they run, and the total. It is written by the tool ob
 | extractor/cmd/extractyaml/main.go@open | yes | 13/20 |
 | extractor/cmd/extractyaml/main.go@prefix | yes | 2/3 |
 | extractor/cmd/extractyaml/main.go@rankingsOf | yes | 6/6 |
-| extractor/cmd/extractyaml/main.go@removable | yes | 7/8 |
+| extractor/cmd/extractyaml/main.go@removable | yes | 9/10 |
 | extractor/cmd/extractyaml/main.go@takenNumber.Error | yes | 1/1 |
 | extractor/cmd/extractyaml/main.go@trimmed | yes | 4/4 |
 | extractor/cmd/extractyaml/main.go@wanted | yes | 3/3 |
@@ -127,10 +135,11 @@ how many of its statements they run, and the total. It is written by the tool ob
 | extractor/cmd/extractyaml/tests.go@sharesAKey | yes | 5/5 |
 | extractor/cmd/extractyaml/tests.go@verdictsOf | yes | 24/24 |
 | extractor/cmd/extractyaml/title.go@titleOf | yes | 6/6 |
-| Total | 99/113 | 1172/1474 |
+| Total | 107/121 | 1211/1522 |
 
 ## Change history
 
 | Version | Date | Change | Reason | By |
 |---|---|---|---|---|
 | 1.1.1 | 2026-12-24 | P0521.0 | #445 | objectcode c0f21d6 |
+| 2.1.1 | 2026-12-28 | P053.0 | #546 | objectcode c0f21d6 |
