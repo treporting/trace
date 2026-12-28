@@ -844,7 +844,7 @@ const shapeHeader = `organization, project, at, name, key, views,
 
 // insertNormative is the statement for EdgedbNormative.
 //
-//	23 properties, in the order default.gel declares them, and one
+//	25 properties, in the order default.gel declares them, and one
 //	placeholder each. insertNormativeArgs returns the values in that order.
 const insertNormative = `insert Normative {
 	created_at := <str>$0,
@@ -869,7 +869,9 @@ const insertNormative = `insert Normative {
 	level := <str>$19,
 	category := <str>$20,
 	status := <str>$21,
-	mstatus := <str>$22
+	mstatus := <str>$22,
+	applies_to := <str>$23,
+	not_realized := <str>$24
 }`
 
 // insertNormativeArgs is the value of each placeholder of insertNormative, in order.
@@ -898,12 +900,14 @@ func insertNormativeArgs(normative EdgedbNormative) []interface{} {
 		normative.Category,
 		normative.Status,
 		normative.MStatus,
+		normative.AppliesTo,
+		normative.NotRealized,
 	}
 }
 
 // insertNormativeBatch writes many Normative in one round trip.
 //
-//	The same 23 properties insertNormative sets, read out of a json array, with
+//	The same 25 properties insertNormative sets, read out of a json array, with
 //	the row's index carried through so each new id can be put back on the
 //	object it belongs to. insertNormativeBatchRow builds one element of that array.
 const insertNormativeBatch = `select (
@@ -931,7 +935,9 @@ const insertNormativeBatch = `select (
 			level := <str>row['level'],
 			category := <str>row['category'],
 			status := <str>row['status'],
-			mstatus := <str>row['mstatus']
+			mstatus := <str>row['mstatus'],
+			applies_to := <str>row['applies_to'],
+			not_realized := <str>row['not_realized']
 		}) { id, n := <int64>row['n'] }
 	)
 ) { id, n }`
@@ -967,19 +973,22 @@ func insertNormativeBatchRow(at int, normative EdgedbNormative) map[string]inter
 		"category":      normative.Category,
 		"status":        normative.Status,
 		"mstatus":       normative.MStatus,
+		"applies_to":    normative.AppliesTo,
+		"not_realized":  normative.NotRealized,
 	}
 }
 
 // shapeNormative is the properties of Normative to read, for
 // "select Normative { " + shapeNormative + " } filter ...".
 //
-//	The same 23 the insert sets, so a round trip loses nothing. Links are
+//	The same 25 the insert sets, so a round trip loses nothing. Links are
 //	not in it: each one is a shape of its own and the caller says how deep
 //	to follow it.
 const shapeNormative = `created_at, created_by, modified_at, modified_by, approved_at, approved_by,
 	organization, project, release, library, system, module_id,
 	revision, module_prefix, object_id, object_key, version, object_text,
-	object_title, level, category, status, mstatus`
+	object_title, level, category, status, mstatus, applies_to,
+	not_realized`
 
 // insertProject is the statement for EdgedbProject.
 //
