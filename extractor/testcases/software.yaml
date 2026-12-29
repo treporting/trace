@@ -916,3 +916,73 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_242
+  object_version: '1.1.1'
+  object_text: 'a file whose path from the folder of the lproject is a path a level names,
+    testcases/software.yaml of r5tc: its artifact is at r5tc'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_56@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_243
+  object_version: '1.1.1'
+  object_text: 'a level naming the path testcases/software.yaml: a file x/testcases/software.yaml
+    is not of that level'
+  design_technique: boundary value analysis
+  target_ids:
+  - SR_56@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_244
+  object_version: '1.1.1'
+  object_text: 'a level naming the pattern *_test.go, without /: a file model/carried_test.go is of
+    that level'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_56@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_245
+  object_version: '1.1.1'
+  object_text: 'a level naming the pattern *!(_test).go: a file model/carried.go is of that level,
+    and model/carried_test.go is not'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_56@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_246
+  object_version: '1.1.1'
+  object_text: 'a test report whose table "Test execution" is empty, at a path of r5tr: its artifact
+    is at r5tr'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_56@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_247
+  object_version: '1.1.1'
+  object_text: 'testreports/object-code.md at a path of oc1 and testreports/coverage.md at a path of
+    r5tr: each is an artifact at its level'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_56@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_248
+  object_version: '1.1.1'
+  object_text: 'a file whose path no level of the configuration names: no artifact and no object of
+    it is written, and the run says a warning naming the file and the label'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_56@1.1.1
+  status: approved
+  verification_method:
+  - review
