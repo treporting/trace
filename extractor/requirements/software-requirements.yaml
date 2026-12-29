@@ -671,3 +671,16 @@ requirements:
   status: approved
   verification_method:
   - test
+- object_key: SR_56
+  object_version: '1.1.1'
+  component: configuration
+  object_text: take the level of each file from the paths each level of the head names in the
+    configuration; process no file whose path no level of the configuration names, and say it as a
+    warning, with the file and the label
+  source_ids:
+  - ARC_353@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: draft
+  verification_method:
+  - test
