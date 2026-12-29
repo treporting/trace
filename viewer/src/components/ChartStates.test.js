@@ -31,7 +31,7 @@ describe("ChartStates over releases", () => {
 	];
 
 	// a level with requirements in three releases: the chart has one point per release, with its counted states stacked
-	// @implements TC_22@2.1.1
+	// @implements TC_22@2.2.1
 	it("draws a point per release with the states stacked", () => {
 		const { container } = render(<ChartStates rows={rows} column={{ name: "SYS.2", kind: "requirement" }} />);
 
@@ -60,10 +60,34 @@ describe("ChartStates over releases", () => {
 	});
 });
 
+describe("ChartStates over days", () => {
+
+	const rows = [
+		{ name: "2026-12-01", kind: "day", start_at: "2026-12-01", end_at: "2026-12-01", release: "", draft: 3, approved: 1, total: 4 },
+		{ name: "2026-12-02", kind: "day", start_at: "2026-12-02", end_at: "2026-12-02", release: "", draft: 1, approved: 4, total: 5 },
+		{ name: "2026-12-05", kind: "day", start_at: "2026-12-05", end_at: "2026-12-05", release: "", draft: 0, approved: 6, total: 6 },
+	];
+
+	// a view over days: the chart has one point per day, each labelled with its day as yy-mm-dd
+	// @implements TC_161@1.1.1
+	it("draws a point per day, labelled yy-mm-dd", () => {
+		const { container } = render(<ChartStates rows={rows} column={{ name: "SR", kind: "requirement" }} />);
+
+		const ticks = ticksOf(container, "xAxis");
+		expect(ticks.map((t) => t.text)).toEqual(["26-12-01", "26-12-02", "26-12-05"]);
+		expect(container.textContent).toContain("over days");
+
+		//	a point of every band at each day
+		for (const band of stackOf(container, ["draft", "approved"]).bands) {
+			expect(band.top.map((p) => p.x)).toEqual(ticks.map((t) => t.x));
+		}
+	});
+});
+
 describe("ChartStates without states", () => {
 
 	// a level whose requirements carry no state: the chart says that nothing of that level carries a state
-	// @implements TC_23@1.2.1
+	// @implements TC_23@1.3.1
 	it("says that nothing of the level carries a state", () => {
 		const rows = [
 			{ name: "release-1", kind: "release", draft: 0, review: 0, approved: 0, total: 0 },

@@ -2,6 +2,7 @@
 package model
 
 import (
+	"maps"
 	"slices"
 	"sort"
 	"strconv"
@@ -911,14 +912,18 @@ func librariesOfRelease(baselines []*model.EdgedbBaseline, organization, lprojec
 //
 // swagger:model
 //
-// @implements SR_26@2.1.1
+// @implements SR_26@3.2.1
 type StatesPerLibrary struct {
 	//	what the x axis reads: the library where the level is delivered in
-	//	one, the release where it is not
+	//	one, the release where it is not, and the day under every subsystem
 	//
 	//	Only SWE.3 and the levels below it belong to a library. The
 	//	architecture and everything above it is the release's work, and asking
 	//	for its states over libraries answered with nothing at all.
+	//
+	//	A day as yyyy-mm-dd, of kind "day", since 2026-12-29: under every
+	//	subsystem an entry was a library name, and the subsystems that had
+	//	not delivered one of that name were not counted in it.
 	Name string `json:"name"`
 	Kind string `json:"kind"`
 
@@ -971,7 +976,7 @@ func counts(counted map[string]bool, project string) bool {
 //	of the picture is the whole way through, which is what the viewers for
 //	requirements and tests show over time.
 //
-// @implements SR_18@2.1.1, SR_24@1.3.1, SR_26@2.1.1, SR_120@2.1.1
+// @implements SR_18@2.1.1, SR_24@1.3.1, SR_26@3.2.1, SR_120@2.1.1
 func GetStates(filterTrace model.FilterTrace) ([]*StatesPerLibrary, error) {
 
 	//	the types the table of this level is made of, flat and once
@@ -1010,6 +1015,8 @@ func GetStates(filterTrace model.FilterTrace) ([]*StatesPerLibrary, error) {
 
 	var states []*StatesPerLibrary
 	per := map[string]*StatesPerLibrary{}
+	//	the libraries that hold anything of the level, by project and name
+	delivered := map[[2]string]bool{}
 	//	the hierarchy once, for both lookups below
 	organizations, err := model.Data.Hierarchy()
 	if err != nil {
@@ -1070,6 +1077,9 @@ func GetStates(filterTrace model.FilterTrace) ([]*StatesPerLibrary, error) {
 		}
 		if name == "" {
 			return
+		}
+		if kind == "library" {
+			delivered[[2]string{project, library}] = true
 		}
 
 		//	which bars there are, and nothing more
@@ -1156,6 +1166,11 @@ func GetStates(filterTrace model.FilterTrace) ([]*StatesPerLibrary, error) {
 		}
 	}
 
+	//	every subsystem: a day where a bar was a library
+	if filterTrace.LProject == "*" && len(delivered) > 0 {
+		return statesByDay(data, filterTrace, baselines, counted, delivered, releaseOf), nil
+	}
+
 	//	each bar is what the table of its release and library is made of
 	//
 	//	A release bar is a level not delivered per library, so no library
@@ -1190,6 +1205,62 @@ func GetStates(filterTrace model.FilterTrace) ([]*StatesPerLibrary, error) {
 	})
 
 	return states, nil
+}
+
+// statesByDay is the view over time under every subsystem: one entry per day
+// on which a library that holds the level ended, in the order of the days,
+// each counting every subsystem in the newest library it had ended by the end
+// of that day.
+//
+//	A library name was the entry until 2026-12-29, and it counted only the
+//	subsystems that delivered a library of that name: connector delivered
+//	P053.1 and trace did not, so the entry P053.1 held 206 requirements where
+//	the table under every subsystem held 623 (#561). A name is no point in
+//	time either - two subsystems end libraries of one name on days of their
+//	own.
+//
+//	A day is the date of the end as the baseline holds it. A library not
+//	ended yet ends no day.
+//
+// @implements SR_26@3.2.1
+func statesByDay(data model.SyntheticDataModel, filterTrace model.FilterTrace, baselines []*model.EdgedbBaseline,
+	counted map[string]bool, delivered map[[2]string]bool, releaseOf map[[2]string]string) []*StatesPerLibrary {
+
+	var libraries []*model.EdgedbBaseline
+	days := map[string]bool{}
+	for _, b := range baselines {
+		if b.Category != "library" || !counts(counted, b.Project) || !delivered[[2]string{b.Project, b.Name}] ||
+			len(b.EndAt) < len("yyyy-mm-dd") {
+			continue
+		}
+		libraries = append(libraries, b)
+		days[b.EndAt[:len("yyyy-mm-dd")]] = true
+	}
+	//	by their end, so the last one a subsystem ended by a day is its newest
+	sort.SliceStable(libraries, func(i, j int) bool { return libraries[i].EndAt < libraries[j].EndAt })
+
+	var states []*StatesPerLibrary
+	for _, day := range slices.Sorted(maps.Keys(days)) {
+		newest := map[string]model.Delivered{}
+		for _, b := range libraries {
+			if b.EndAt[:len(day)] > day {
+				break
+			}
+			newest[b.Project] = model.Delivered{Release: releaseOf[[2]string{b.Project, b.Name}], Library: b.Name}
+		}
+		e := &StatesPerLibrary{Name: day, Kind: "day", StartAt: day, EndAt: day}
+		for state, n := range model.StatesOfNewest(data, filterTrace, newest) {
+			for range n {
+				e.add(state)
+			}
+		}
+		if coverage := model.CoverageOfNewest(data, filterTrace, newest); coverage.Functions > 0 {
+			e.CoverageFunctions, e.CoverageFunctionsCalled = &coverage.Functions, &coverage.FunctionsCalled
+			e.CoverageStatements, e.CoverageStatementsRun = &coverage.Statements, &coverage.StatementsRun
+		}
+		states = append(states, e)
+	}
+	return states
 }
 
 // what was written or run for one component, and how far along it is
