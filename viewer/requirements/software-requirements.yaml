@@ -1168,3 +1168,16 @@ requirements:
   status: approved
   verification_method:
   - test
+- object_key: SR_100
+  object_version: '1.1.1'
+  component: filters
+  object_text: let the user choose whether the narrowing applies to the requirements the trace starts
+    at only or to every object below them as well, and send the choice with every request the
+    reporter narrows by it
+  source_ids:
+  - ARC_270@1.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
