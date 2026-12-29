@@ -25,14 +25,14 @@ rproject:
   repositories:
     - name: specs-and-deploy-product
       head:
-        - {key: h1, name: HAZ/THR}
+        - {key: h1, name: HAZ/THR, paths: [safety/hazards.yaml]}
         - {key: h2, name: HAZC/THRC}
-        - {key: r1, name: UN, prefix: UN}
+        - {key: r1, name: UN, prefix: UN, paths: [requirements/user-needs.yaml]}
 lproject:
   - name: tools
     repository: tools
     head:
-      - {key: r5, name: SR, prefix: SR}
+      - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml]}
 releases:
   P1:
     tools: [P1.0]

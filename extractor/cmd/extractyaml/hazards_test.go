@@ -17,10 +17,10 @@ rproject:
   repositories:
     - name: specs-and-deploy-product
       head:
-        - {key: h1, name: HAZ/THR}
+        - {key: h1, name: HAZ/THR, paths: [safety/hazards.yaml]}
         - {key: h2, name: HAZC/THRC}
         - {key: r2, name: SYS, prefix: SYS}
-        - {key: r3, name: ARC, prefix: ARC}
+        - {key: r3, name: ARC, prefix: ARC, paths: [architecture/system-architecture.yaml]}
 `
 
 // greetedForProduct is an extractor greeted for the product's repository,

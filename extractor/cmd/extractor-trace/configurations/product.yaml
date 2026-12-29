@@ -115,17 +115,17 @@ rproject:
       system: GITHUB
       url: https://api.github.com/repos/treporting/specs-and-deploy-product
       head:
-        - {key: h1, name: HAZ/THR}
+        - {key: h1, name: HAZ/THR, paths: [safety/hazards.yaml]}
         - {key: h2, name: HAZC/THRC}
-        - {key: r1, name: UN, prefix: UN}
-        - {key: r2, name: SYS, prefix: SYS}
-        - {key: r3, name: ARC, prefix: [ARC, ARCR, ARCD]}
-        - {key: r5, name: SR, prefix: SR}
-        - {key: sc1, name: SC}
-        - {key: oc1, name: OC}
-        - {key: r5tc, name: SwVal, prefix: TC}
-        - {key: r5tp, name: SwVal TP}
-        - {key: r5tr, name: SwVal TR}
+        - {key: r1, name: UN, prefix: UN, paths: ['requirements/user-needs/*.yaml']}
+        - {key: r2, name: SYS, prefix: SYS, paths: [requirements/system-requirements.yaml]}
+        - {key: r3, name: ARC, prefix: [ARC, ARCR, ARCD], paths: [architecture/system-architecture.yaml]}
+        - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml]}
+        - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile]}
+        - {key: oc1, name: OC, paths: [object-code.md]}
+        - {key: r5tc, name: SwVal, prefix: TC, paths: [testcases/software.yaml]}
+        - {key: r5tp, name: SwVal TP, paths: ['*_test.go', '*.test.js']}
+        - {key: r5tr, name: SwVal TR, paths: [testreports/software.md, testreports/coverage.md]}
         - {key: r3tc, name: SysIT}
         - {key: r3tp, name: SysIT TP}
         - {key: r3tr, name: SysIT TR}
@@ -151,72 +151,72 @@ lproject:
     url: https://api.github.com/repos/treporting/trace
     path: extractor
     head:
-      - {key: r5, name: SR, prefix: SR}
-      - {key: sc1, name: SC}
-      - {key: oc1, name: OC}
-      - {key: r5tc, name: SwVal, prefix: TC}
-      - {key: r5tp, name: SwVal TP}
-      - {key: r5tr, name: SwVal TR}
+      - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml]}
+      - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile]}
+      - {key: oc1, name: OC, paths: [object-code.md]}
+      - {key: r5tc, name: SwVal, prefix: TC, paths: [testcases/software.yaml]}
+      - {key: r5tp, name: SwVal TP, paths: ['*_test.go', '*.test.js']}
+      - {key: r5tr, name: SwVal TR, paths: [testreports/software.md, testreports/coverage.md]}
   - name: trace/generator
     repository: trace
     system: GITHUB
     url: https://api.github.com/repos/treporting/trace
     path: generator
     head:
-      - {key: r5, name: SR, prefix: SR}
-      - {key: sc1, name: SC}
-      - {key: oc1, name: OC}
-      - {key: r5tc, name: SwVal, prefix: TC}
-      - {key: r5tp, name: SwVal TP}
-      - {key: r5tr, name: SwVal TR}
+      - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml]}
+      - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile]}
+      - {key: oc1, name: OC, paths: [object-code.md]}
+      - {key: r5tc, name: SwVal, prefix: TC, paths: [testcases/software.yaml]}
+      - {key: r5tp, name: SwVal TP, paths: ['*_test.go', '*.test.js']}
+      - {key: r5tr, name: SwVal TR, paths: [testreports/software.md, testreports/coverage.md]}
   - name: trace/storage
     repository: trace
     system: GITHUB
     url: https://api.github.com/repos/treporting/trace
     path: storage
     head:
-      - {key: r5, name: SR, prefix: SR}
-      - {key: sc1, name: SC}
-      - {key: oc1, name: OC}
-      - {key: r5tc, name: SwVal, prefix: TC}
-      - {key: r5tp, name: SwVal TP}
-      - {key: r5tr, name: SwVal TR}
+      - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml]}
+      - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile]}
+      - {key: oc1, name: OC, paths: [object-code.md]}
+      - {key: r5tc, name: SwVal, prefix: TC, paths: [testcases/software.yaml]}
+      - {key: r5tp, name: SwVal TP, paths: ['*_test.go', '*.test.js']}
+      - {key: r5tr, name: SwVal TR, paths: [testreports/software.md, testreports/coverage.md]}
   - name: trace/reporter
     repository: trace
     system: GITHUB
     url: https://api.github.com/repos/treporting/trace
     path: reporter
     head:
-      - {key: r5, name: SR, prefix: SR}
-      - {key: sc1, name: SC}
-      - {key: oc1, name: OC}
-      - {key: r5tc, name: SwVal, prefix: TC}
-      - {key: r5tp, name: SwVal TP}
-      - {key: r5tr, name: SwVal TR}
+      - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml]}
+      - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile]}
+      - {key: oc1, name: OC, paths: [object-code.md]}
+      - {key: r5tc, name: SwVal, prefix: TC, paths: [testcases/software.yaml]}
+      - {key: r5tp, name: SwVal TP, paths: ['*_test.go', '*.test.js']}
+      - {key: r5tr, name: SwVal TR, paths: [testreports/software.md, testreports/coverage.md]}
   - name: trace/viewer
     repository: trace
     system: GITHUB
     url: https://api.github.com/repos/treporting/trace
     path: viewer
     head:
-      - {key: r5, name: SR, prefix: SR}
-      - {key: sc1, name: SC}
-      - {key: oc1, name: OC}
-      - {key: r5tc, name: SwVal, prefix: TC}
-      - {key: r5tp, name: SwVal TP}
-      - {key: r5tr, name: SwVal TR}
+      - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml]}
+      - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile]}
+      - {key: oc1, name: OC, paths: [object-code.md]}
+      - {key: r5tc, name: SwVal, prefix: TC, paths: [testcases/software.yaml]}
+      - {key: r5tp, name: SwVal TP, paths: ['*_test.go', '*.test.js']}
+      - {key: r5tr, name: SwVal TR, paths: [testreports/software.md, testreports/coverage.md]}
   - name: trace/mcp
     repository: trace
     system: GITHUB
     url: https://api.github.com/repos/treporting/trace
     path: mcp
     head:
-      - {key: r5, name: SR, prefix: SR}
-      - {key: sc1, name: SC}
-      - {key: oc1, name: OC}
-      - {key: r5tc, name: SwVal, prefix: TC}
-      - {key: r5tp, name: SwVal TP}
-      - {key: r5tr, name: SwVal TR}
+      - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml]}
+      - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile]}
+      - {key: oc1, name: OC, paths: [object-code.md]}
+      - {key: r5tc, name: SwVal, prefix: TC, paths: [testcases/software.yaml]}
+      - {key: r5tp, name: SwVal TP, paths: ['*_test.go', '*.test.js']}
+      - {key: r5tr, name: SwVal TR, paths: [testreports/software.md, testreports/coverage.md]}
 # the subsystems in the repo connector, each in a folder of it (ARC_6,
 # ARC_294, ARC_295, ARC_326, ARC_327): connector/system of the ARC is one
 # connector per system, each named after its system.
@@ -226,132 +226,132 @@ lproject:
     url: https://api.github.com/repos/treporting/connector
     path: bitbucket
     head:
-      - {key: r5, name: SR, prefix: SR}
-      - {key: sc1, name: SC}
-      - {key: oc1, name: OC}
-      - {key: r5tc, name: SwVal, prefix: TC}
-      - {key: r5tp, name: SwVal TP}
-      - {key: r5tr, name: SwVal TR}
+      - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml]}
+      - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile]}
+      - {key: oc1, name: OC, paths: [object-code.md]}
+      - {key: r5tc, name: SwVal, prefix: TC, paths: [testcases/software.yaml]}
+      - {key: r5tp, name: SwVal TP, paths: ['*_test.go', '*.test.js']}
+      - {key: r5tr, name: SwVal TR, paths: [testreports/software.md, testreports/coverage.md]}
   - name: connector/configuration
     repository: connector
     system: GITHUB
     url: https://api.github.com/repos/treporting/connector
     path: configuration
     head:
-      - {key: r5, name: SR, prefix: SR}
-      - {key: sc1, name: SC}
-      - {key: oc1, name: OC}
-      - {key: r5tc, name: SwVal, prefix: TC}
-      - {key: r5tp, name: SwVal TP}
-      - {key: r5tr, name: SwVal TR}
+      - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml]}
+      - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile]}
+      - {key: oc1, name: OC, paths: [object-code.md]}
+      - {key: r5tc, name: SwVal, prefix: TC, paths: [testcases/software.yaml]}
+      - {key: r5tp, name: SwVal TP, paths: ['*_test.go', '*.test.js']}
+      - {key: r5tr, name: SwVal TR, paths: [testreports/software.md, testreports/coverage.md]}
   - name: connector/confluence
     repository: connector
     system: GITHUB
     url: https://api.github.com/repos/treporting/connector
     path: confluence
     head:
-      - {key: r5, name: SR, prefix: SR}
-      - {key: sc1, name: SC}
-      - {key: oc1, name: OC}
-      - {key: r5tc, name: SwVal, prefix: TC}
-      - {key: r5tp, name: SwVal TP}
-      - {key: r5tr, name: SwVal TR}
+      - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml]}
+      - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile]}
+      - {key: oc1, name: OC, paths: [object-code.md]}
+      - {key: r5tc, name: SwVal, prefix: TC, paths: [testcases/software.yaml]}
+      - {key: r5tp, name: SwVal TP, paths: ['*_test.go', '*.test.js']}
+      - {key: r5tr, name: SwVal TR, paths: [testreports/software.md, testreports/coverage.md]}
   - name: connector/file
     repository: connector
     system: GITHUB
     url: https://api.github.com/repos/treporting/connector
     path: file
     head:
-      - {key: r5, name: SR, prefix: SR}
-      - {key: sc1, name: SC}
-      - {key: oc1, name: OC}
-      - {key: r5tc, name: SwVal, prefix: TC}
-      - {key: r5tp, name: SwVal TP}
-      - {key: r5tr, name: SwVal TR}
+      - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml]}
+      - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile]}
+      - {key: oc1, name: OC, paths: [object-code.md]}
+      - {key: r5tc, name: SwVal, prefix: TC, paths: [testcases/software.yaml]}
+      - {key: r5tp, name: SwVal TP, paths: ['*_test.go', '*.test.js']}
+      - {key: r5tr, name: SwVal TR, paths: [testreports/software.md, testreports/coverage.md]}
   - name: connector/github
     repository: connector
     system: GITHUB
     url: https://api.github.com/repos/treporting/connector
     path: github
     head:
-      - {key: r5, name: SR, prefix: SR}
-      - {key: sc1, name: SC}
-      - {key: oc1, name: OC}
-      - {key: r5tc, name: SwVal, prefix: TC}
-      - {key: r5tp, name: SwVal TP}
-      - {key: r5tr, name: SwVal TR}
+      - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml]}
+      - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile]}
+      - {key: oc1, name: OC, paths: [object-code.md]}
+      - {key: r5tc, name: SwVal, prefix: TC, paths: [testcases/software.yaml]}
+      - {key: r5tp, name: SwVal TP, paths: ['*_test.go', '*.test.js']}
+      - {key: r5tr, name: SwVal TR, paths: [testreports/software.md, testreports/coverage.md]}
   - name: connector/jfrog
     repository: connector
     system: GITHUB
     url: https://api.github.com/repos/treporting/connector
     path: jfrog
     head:
-      - {key: r5, name: SR, prefix: SR}
-      - {key: sc1, name: SC}
-      - {key: oc1, name: OC}
-      - {key: r5tc, name: SwVal, prefix: TC}
-      - {key: r5tp, name: SwVal TP}
-      - {key: r5tr, name: SwVal TR}
+      - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml]}
+      - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile]}
+      - {key: oc1, name: OC, paths: [object-code.md]}
+      - {key: r5tc, name: SwVal, prefix: TC, paths: [testcases/software.yaml]}
+      - {key: r5tp, name: SwVal TP, paths: ['*_test.go', '*.test.js']}
+      - {key: r5tr, name: SwVal TR, paths: [testreports/software.md, testreports/coverage.md]}
   - name: connector/jira
     repository: connector
     system: GITHUB
     url: https://api.github.com/repos/treporting/connector
     path: jira
     head:
-      - {key: r5, name: SR, prefix: SR}
-      - {key: sc1, name: SC}
-      - {key: oc1, name: OC}
-      - {key: r5tc, name: SwVal, prefix: TC}
-      - {key: r5tp, name: SwVal TP}
-      - {key: r5tr, name: SwVal TR}
+      - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml]}
+      - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile]}
+      - {key: oc1, name: OC, paths: [object-code.md]}
+      - {key: r5tc, name: SwVal, prefix: TC, paths: [testcases/software.yaml]}
+      - {key: r5tp, name: SwVal TP, paths: ['*_test.go', '*.test.js']}
+      - {key: r5tr, name: SwVal TR, paths: [testreports/software.md, testreports/coverage.md]}
   - name: connector/process
     repository: connector
     system: GITHUB
     url: https://api.github.com/repos/treporting/connector
     path: process
     head:
-      - {key: r5, name: SR, prefix: SR}
-      - {key: sc1, name: SC}
-      - {key: oc1, name: OC}
-      - {key: r5tc, name: SwVal, prefix: TC}
-      - {key: r5tp, name: SwVal TP}
-      - {key: r5tr, name: SwVal TR}
+      - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml]}
+      - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile]}
+      - {key: oc1, name: OC, paths: [object-code.md]}
+      - {key: r5tc, name: SwVal, prefix: TC, paths: [testcases/software.yaml]}
+      - {key: r5tp, name: SwVal TP, paths: ['*_test.go', '*.test.js']}
+      - {key: r5tr, name: SwVal TR, paths: [testreports/software.md, testreports/coverage.md]}
   - name: connector/reporter
     repository: connector
     system: GITHUB
     url: https://api.github.com/repos/treporting/connector
     path: reporter
     head:
-      - {key: r5, name: SR, prefix: SR}
-      - {key: sc1, name: SC}
-      - {key: oc1, name: OC}
-      - {key: r5tc, name: SwVal, prefix: TC}
-      - {key: r5tp, name: SwVal TP}
-      - {key: r5tr, name: SwVal TR}
+      - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml]}
+      - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile]}
+      - {key: oc1, name: OC, paths: [object-code.md]}
+      - {key: r5tc, name: SwVal, prefix: TC, paths: [testcases/software.yaml]}
+      - {key: r5tp, name: SwVal TP, paths: ['*_test.go', '*.test.js']}
+      - {key: r5tr, name: SwVal TR, paths: [testreports/software.md, testreports/coverage.md]}
   - name: connector/svn
     repository: connector
     system: GITHUB
     url: https://api.github.com/repos/treporting/connector
     path: svn
     head:
-      - {key: r5, name: SR, prefix: SR}
-      - {key: sc1, name: SC}
-      - {key: oc1, name: OC}
-      - {key: r5tc, name: SwVal, prefix: TC}
-      - {key: r5tp, name: SwVal TP}
-      - {key: r5tr, name: SwVal TR}
+      - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml]}
+      - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile]}
+      - {key: oc1, name: OC, paths: [object-code.md]}
+      - {key: r5tc, name: SwVal, prefix: TC, paths: [testcases/software.yaml]}
+      - {key: r5tp, name: SwVal TP, paths: ['*_test.go', '*.test.js']}
+      - {key: r5tr, name: SwVal TR, paths: [testreports/software.md, testreports/coverage.md]}
   - name: connector/viewer
     repository: connector
     system: GITHUB
     url: https://api.github.com/repos/treporting/connector
     path: viewer
     head:
-      - {key: r5, name: SR, prefix: SR}
-      - {key: sc1, name: SC}
-      - {key: oc1, name: OC}
-      - {key: r5tc, name: SwVal, prefix: TC}
-      - {key: r5tp, name: SwVal TP}
-      - {key: r5tr, name: SwVal TR}
+      - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml]}
+      - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile]}
+      - {key: oc1, name: OC, paths: [object-code.md]}
+      - {key: r5tc, name: SwVal, prefix: TC, paths: [testcases/software.yaml]}
+      - {key: r5tp, name: SwVal TP, paths: ['*_test.go', '*.test.js']}
+      - {key: r5tr, name: SwVal TR, paths: [testreports/software.md, testreports/coverage.md]}
 # the libraries each release delivers, by subsystem; in the order in time
 releases:
   P0471:
