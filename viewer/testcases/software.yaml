@@ -818,11 +818,11 @@ testcases:
   verification_method:
   - review
 - object_key: TC_85
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'each chart handed out as a picture: the picture shows the chart'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_47@1.2.1
+  - SR_47@2.2.1
   status: approved
   verification_method:
   - review
@@ -1579,6 +1579,26 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_75@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_163
+  object_version: '1.1.1'
+  object_text: 'a chart handed out as a picture: its heading names the organization, rproject,
+    release, lproject, library, platform, launch and stream the chart was drawn for'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_47@2.2.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_164
+  object_version: '1.1.1'
+  object_text: 'a chart with a zoom bar handed out as a picture: the picture has no zoom bar, and
+    the chart on the screen keeps its zoom bar and shows no such heading'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_47@2.2.1
   status: approved
   verification_method:
   - review
