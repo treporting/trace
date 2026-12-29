@@ -431,7 +431,7 @@ testcases:
   design_technique: boundary value analysis
   target_ids:
   - SR_26@3.2.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_45
@@ -441,7 +441,7 @@ testcases:
   design_technique: boundary value analysis
   target_ids:
   - SR_26@3.2.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_46
@@ -2241,7 +2241,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_26@3.2.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_233
@@ -2251,7 +2251,7 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_26@3.2.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_234
@@ -2261,7 +2261,7 @@ testcases:
   design_technique: boundary value analysis
   target_ids:
   - SR_26@3.2.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_235
@@ -2271,7 +2271,7 @@ testcases:
   design_technique: boundary value analysis
   target_ids:
   - SR_26@3.2.1
-  status: draft
+  status: approved
   verification_method:
   - review
 - object_key: TC_236
@@ -2281,6 +2281,6 @@ testcases:
   design_technique: boundary value analysis
   target_ids:
   - SR_26@3.2.1
-  status: draft
+  status: approved
   verification_method:
   - review
