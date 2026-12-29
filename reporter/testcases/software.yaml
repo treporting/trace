@@ -425,22 +425,22 @@ testcases:
   verification_method:
   - review
 - object_key: TC_44
-  object_version: '2.1.1'
+  object_version: '2.2.1'
   object_text: 'a project of three releases: the view over time answers all three, each with its
     start, its end and its release, in the order they started'
   design_technique: boundary value analysis
   target_ids:
-  - SR_26@2.1.1
+  - SR_26@3.2.1
   status: approved
   verification_method:
   - review
 - object_key: TC_45
-  object_version: '2.1.1'
+  object_version: '2.2.1'
   object_text: 'a level delivered per library: the view over time answers one entry per library of
     the project'
   design_technique: boundary value analysis
   target_ids:
-  - SR_26@2.1.1
+  - SR_26@3.2.1
   status: approved
   verification_method:
   - review
@@ -2231,6 +2231,56 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_30@3.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_232
+  object_version: '1.1.1'
+  object_text: 'every subsystem, libraries of two subsystems that ended on two days: the view over time
+    answers one entry per day, in the order of the days'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_26@3.2.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_233
+  object_version: '1.1.1'
+  object_text: 'every subsystem, a day on which one subsystem delivered a library and the other none: the
+    entry of that day counts the other in the newest library it had delivered before'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_26@3.2.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_234
+  object_version: '1.1.1'
+  object_text: 'every subsystem, two libraries of one subsystem that ended on the same day: one entry for
+    that day, counting that subsystem in the later of them'
+  design_technique: boundary value analysis
+  target_ids:
+  - SR_26@3.2.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_235
+  object_version: '1.1.1'
+  object_text: 'every subsystem, a library that ended in the last minute of a day and one in the first
+    minute of the next: two entries'
+  design_technique: boundary value analysis
+  target_ids:
+  - SR_26@3.2.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_236
+  object_version: '1.1.1'
+  object_text: 'one subsystem named, two of its libraries that ended on the same day: one entry per
+    library'
+  design_technique: boundary value analysis
+  target_ids:
+  - SR_26@3.2.1
   status: approved
   verification_method:
   - review
