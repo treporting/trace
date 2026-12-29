@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { SunburstChart, Tooltip } from 'recharts';
-import usePicture, { PictureHeading } from './usePicture';
+import usePicture, { PictureHeading, Pictured } from './usePicture';
 import FileSaver from 'file-saver';
 import ChartTitle from './ChartTitle';
 import { logError } from '../log';
@@ -127,7 +127,8 @@ export default function ChartComponents({ rows, counted, level, onSaver, scope }
 
   //	the chart as a png - our own div, since useCurrentPng wants
   //	ref.current.parentElement and a recharts ref is not a DOM node
-  const { ref: chartRef, picturing, take: getPng } = usePicture();
+  const pictured = usePicture();
+  const getPng = pictured.take;
   const save = useCallback(async () => {
     const png = await getPng();
     if (!png) {
@@ -229,9 +230,9 @@ export default function ChartComponents({ rows, counted, level, onSaver, scope }
   //	height as numbers and draws into a div of its own
   const size = 720;
 
-  return (
-    <div style={{ width: '100%' }} ref={chartRef}>
-      {picturing && <PictureHeading scope={scope} />}
+  const drawing = (picture) => (
+    <>
+      {picture && <PictureHeading scope={scope} />}
       <ChartTitle>{level ? level + ' - ' : ''}the detailed design: subsystem, its components, their units - {count.noun}</ChartTitle>
 
       {/*	where we are, and the way back */}
@@ -274,6 +275,8 @@ export default function ChartComponents({ rows, counted, level, onSaver, scope }
         <span><span style={{ background: subsystemColor, padding: '0 0.8rem', marginRight: '0.4rem' }} />subsystem (inner ring)</span>
       </div>
 
-    </div>
+    </>
   );
+
+  return <Pictured picture={pictured} drawing={drawing} />;
 }

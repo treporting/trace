@@ -3,7 +3,7 @@ import {
   ResponsiveContainer, BarChart, Bar, XAxis, YAxis, LineChart,
   CartesianGrid, Tooltip, Legend, ReferenceLine, Brush,
 } from 'recharts';
-import usePicture, { PictureHeading } from './usePicture';
+import usePicture, { PictureHeading, Pictured, animation } from './usePicture';
 import FileSaver from 'file-saver';
 import ChartTitle from './ChartTitle';
 import { logError } from '../log';
@@ -84,7 +84,8 @@ export default function ChartBaselines({ rows, onSaver, scope }) {
   const chooseSpan = useCallback(({ startIndex, endIndex }) => setSpan({
     from: releases[startIndex].name, to: releases[endIndex].name }), [releases]);
 
-  const { ref: chartRef, picturing, take: getPng } = usePicture();
+  const pictured = usePicture();
+  const getPng = pictured.take;
   const save = useCallback(async () => {
     const png = await getPng();
     if (!png) {
@@ -149,8 +150,9 @@ export default function ChartBaselines({ rows, onSaver, scope }) {
     : (i + 1 < releases.length ? dayOf(releases[i + 1].start_at) - 1 : last);
   const fromIndex = span ? releases.findIndex((r) => r.name === span.from) : -1;
   const toIndex = span ? releases.findIndex((r) => r.name === span.to) : -1;
-  //	the picture shows every release, as it has no zoom bar to say a span
-  const narrowed = !picturing && fromIndex >= 0 && toIndex >= fromIndex
+  //	the picture shows the span chosen, as the screen does: its copy is drawn
+  //	from the same span, only without the bar that chose it
+  const narrowed = fromIndex >= 0 && toIndex >= fromIndex
     && (fromIndex > 0 || toIndex < releases.length - 1);
   const spanFrom = narrowed ? dayOf(releases[fromIndex].start_at) : first;
   const spanTo = narrowed ? endOf(toIndex) : last;
@@ -171,9 +173,9 @@ export default function ChartBaselines({ rows, onSaver, scope }) {
   //	squeezing two hundred libraries into six hundred pixels
   const height = Math.max(420, 80 + chartData.length * 18);
 
-  return (
-    <div style={{ width: '100%' }} ref={chartRef}>
-      {picturing && <PictureHeading scope={scope} />}
+  const drawing = (picture) => (
+    <>
+      {picture && <PictureHeading scope={scope} />}
       <ChartTitle>libraries over time, against the releases they fall in</ChartTitle>
 
       {/*	the zoom bar over the releases, above the chart and not below it,
@@ -190,8 +192,8 @@ export default function ChartBaselines({ rows, onSaver, scope }) {
           Below the chart it moved: a narrower span has fewer libraries, the
           chart grows shorter with them, and the bar rose under the mouse in
           the middle of a drag. Above it, it stays where the title leaves it. */}
-      {releases.length > 1 && !picturing ? (
-        <ResponsiveContainer width="100%" height={40}>
+      {releases.length > 1 && !picture ? (
+        <ResponsiveContainer width="100%" height={40} initialDimension={pictured.initial(picture)}>
           <LineChart key={releases.map((r) => r.name).join('|')} data={releases}
             margin={{ top: 5, right: 40, bottom: 5, left: 90 }}>
             <Brush dataKey="name" y={5} height={22} stroke="#8884d8"
@@ -202,7 +204,7 @@ export default function ChartBaselines({ rows, onSaver, scope }) {
         </ResponsiveContainer>
       ) : null}
 
-      <ResponsiveContainer width="100%" height={height}>
+      <ResponsiveContainer width="100%" height={height} initialDimension={pictured.initial(picture)}>
         {/*	the top margin is no longer for a heading - that is html above the
             chart now - but for the release names on the reference lines, which
             recharts draws at position "top" and which would otherwise be cut
@@ -230,8 +232,8 @@ export default function ChartBaselines({ rows, onSaver, scope }) {
 
           {/*	the run-up, drawn in nothing, so the bar begins where the span
               does */}
-          <Bar dataKey="before" stackId="span" fill="transparent" legendType="none" />
-          <Bar dataKey="spanLibrary" stackId="span" name="library" fill={colors.library} />
+          <Bar isAnimationActive={animation(picture)} dataKey="before" stackId="span" fill="transparent" legendType="none" />
+          <Bar isAnimationActive={animation(picture)} dataKey="spanLibrary" stackId="span" name="library" fill={colors.library} />
 
           {/*	where a release begins, with its name along the top */}
           {releases.map((r) => (
@@ -242,6 +244,8 @@ export default function ChartBaselines({ rows, onSaver, scope }) {
 
         </BarChart>
       </ResponsiveContainer>
-    </div>
+    </>
   );
+
+  return <Pictured picture={pictured} drawing={drawing} />;
 }
