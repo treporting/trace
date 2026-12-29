@@ -3,7 +3,7 @@ import {
   ResponsiveContainer, BarChart, Bar, XAxis, YAxis,
   CartesianGrid, Tooltip, Legend, LabelList,
 } from 'recharts';
-import usePicture, { PictureHeading } from './usePicture';
+import usePicture, { PictureHeading, Pictured, animation } from './usePicture';
 import FileSaver from 'file-saver';
 import ChartTitle from './ChartTitle';
 import { logCountDomain } from './logAxis';
@@ -59,7 +59,8 @@ function CustomTooltip({ active, payload, label }) {
 /** @implements SR_47@2.2.1, SR_59@1.2.1, SR_84@1.1.1 */
 export default function ChartSystems({ rows, onSaver, scope }) {
 
-  const { ref: chartRef, picturing, animate, take: getPng } = usePicture();
+  const pictured = usePicture();
+  const getPng = pictured.take;
   const save = useCallback(async () => {
     const png = await getPng();
     if (!png) {
@@ -98,11 +99,11 @@ export default function ChartSystems({ rows, onSaver, scope }) {
     return <EmptyChart text="the stores hold nothing" />;
   }
 
-  return (
-    <div style={{ width: '100%' }} ref={chartRef}>
-      {picturing && <PictureHeading scope={scope} />}
+  const drawing = (picture) => (
+    <>
+      {picture && <PictureHeading scope={scope} />}
       <ChartTitle>artifacts per store, by the level that made them</ChartTitle>
-      <ResponsiveContainer width="100%" height={620}>
+      <ResponsiveContainer width="100%" height={620} initialDimension={pictured.initial(picture)}>
         {/*	top 30 for the label above the tallest bar
 
             The store name sits at position="top" on the stack, which draws it
@@ -131,18 +132,20 @@ export default function ChartSystems({ rows, onSaver, scope }) {
           <Legend />
 
           {levels.map((level, i) => (
-            <Bar isAnimationActive={animate} key={level} stackId="store" dataKey={level} name={level}
+            <Bar isAnimationActive={animation(picture)} key={level} stackId="store" dataKey={level} name={level}
               fill={palette[i % palette.length]} />
           ))}
 
           {/*	the tool on top of the bar, so the store is named twice: what it
               is called below and what it is above */}
-          <Bar isAnimationActive={animate} dataKey="__none" stackId="store" fill="none" legendType="none">
+          <Bar isAnimationActive={animation(picture)} dataKey="__none" stackId="store" fill="none" legendType="none">
             <LabelList dataKey="category" position="top" fill="#6c757d" fontSize={12} />
           </Bar>
 
         </BarChart>
       </ResponsiveContainer>
-    </div>
+    </>
   );
+
+  return <Pictured picture={pictured} drawing={drawing} />;
 }

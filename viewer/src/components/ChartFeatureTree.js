@@ -117,26 +117,32 @@ export default function ChartFeatureTree({ tree, feature, onSaver, scope }) {
       return;
     }
 
+    //	a copy of the svg, off the screen, headed by its scope as every chart
+    //	picture is: the tree on the screen shows no such heading and does not
+    //	change while it is saved - see usePicture. The heading at the top left
+    //	of the svg itself, outside the group the tree is moved and zoomed in.
+    const copy = found[0].cloneNode(true);
     //	the svg has no background of its own, and a png without one is
     //	transparent - which reads as black in most viewers
-    found[0].style.backgroundColor = 'white';
-
-    //	headed by its scope, as every chart picture is - in the svg, which is
-    //	what is saved, and taken out again: the screen shows no such heading.
-    //	At the top left of the svg itself, outside the group the tree is moved
-    //	and zoomed in.
+    copy.style.backgroundColor = 'white';
     const heading = document.createElementNS('http://www.w3.org/2000/svg', 'text');
     heading.setAttribute('x', '10');
     heading.setAttribute('y', '20');
     heading.setAttribute('font-size', '15');
     heading.setAttribute('data-testid', 'picture-heading');
     heading.textContent = headingOf(scope);
-    found[0].insertBefore(heading, found[0].firstChild);
+    copy.insertBefore(heading, copy.firstChild);
+    const offScreen = document.createElement('div');
+    offScreen.style.position = 'fixed';
+    offScreen.style.left = '-100000px';
+    offScreen.style.top = '0';
+    offScreen.appendChild(copy);
+    document.body.appendChild(offScreen);
     try {
       // @implements SR_94@3.1.1
-      await print.saveSvgAsPng(found[0], fileName('features', feature || 'all', 'png'));
+      await print.saveSvgAsPng(copy, fileName('features', feature || 'all', 'png'));
     } finally {
-      heading.remove();
+      offScreen.remove();
     }
   }, [feature, scope]);
 

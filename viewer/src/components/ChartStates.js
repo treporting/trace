@@ -3,7 +3,7 @@ import {
   ResponsiveContainer, ComposedChart, Area, Line, XAxis, YAxis,
   CartesianGrid, Tooltip, Legend, Brush, ReferenceLine,
 } from 'recharts';
-import usePicture, { PictureHeading } from './usePicture';
+import usePicture, { PictureHeading, Pictured, animation } from './usePicture';
 import FileSaver from 'file-saver';
 import ChartTitle from './ChartTitle';
 import { FilterAllLabel, filterChosen } from '../filters';
@@ -126,7 +126,8 @@ export default function ChartStates({ rows, column, onSaver, scope, tab = 'requi
   const level = column ? column.name : '';
   const kind = column ? column.kind : '';
 
-  const { ref: chartRef, picturing, animate, take: getPng } = usePicture();
+  const pictured = usePicture();
+  const getPng = pictured.take;
   const save = useCallback(async () => {
     const png = await getPng();
     if (!png) {
@@ -210,9 +211,9 @@ export default function ChartStates({ rows, column, onSaver, scope, tab = 'requi
   //	asking it here keeps the one answer in the one place.
   const reads = (value) => (filterChosen(value) ? value : FilterAllLabel);
 
-  return (
-    <div style={{ width: '100%' }} ref={chartRef}>
-      {picturing && <PictureHeading scope={scope} />}
+  const drawing = (picture) => (
+    <>
+      {picture && <PictureHeading scope={scope} />}
       <ChartTitle>
         status for {subject} level=<b>'{level}'</b>{' '}
         over {data[0].kind === 'library' ? 'libraries' : data[0].kind === 'day' ? 'days' : 'releases'}{' '}
@@ -228,7 +229,7 @@ export default function ChartStates({ rows, column, onSaver, scope, tab = 'requi
         for feature=<b>'{reads(chosenFeature)}'</b>,{' '}
         priority=<b>'{reads(chosenPriority)}'</b> and safety=<b>'{reads(chosenSafety)}'</b>
       </ChartTitle>
-      <ResponsiveContainer width="100%" height={660}>
+      <ResponsiveContainer width="100%" height={660} initialDimension={pictured.initial(picture)}>
         <ComposedChart data={data} margin={{ top: 30, right: 40, bottom: 80, left: 20 }}>
 
           <CartesianGrid strokeDasharray="3 3" />
@@ -261,7 +262,7 @@ export default function ChartStates({ rows, column, onSaver, scope, tab = 'requi
             recharts puts a Brush at the foot of the drawing area, which is
             where the label of the x axis sits. The bottom margin makes room
             for both and y puts the bar underneath. */}
-          {!picturing && <Brush dataKey="name" y={595} height={22} stroke="#8884d8" />}
+          {!picture && <Brush dataKey="name" y={595} height={22} stroke="#8884d8" />}
 
               {releaseStarts.map((row) => (
                 <ReferenceLine key={row.name} x={row.name} stroke="blue" strokeWidth={1}
@@ -269,17 +270,19 @@ export default function ChartStates({ rows, column, onSaver, scope, tab = 'requi
               ))}
 
           {shown.map((b) => (
-            <Area isAnimationActive={animate} key={b.key} stackId="state" dataKey={b.key} name={b.name}
+            <Area isAnimationActive={animation(picture)} key={b.key} stackId="state" dataKey={b.key} name={b.name}
               stroke={b.color} fill={b.color} />
           ))}
 
           {covered && coverageLines.map((l) => (
-            <Line isAnimationActive={animate} key={l.key} yAxisId="percent" dataKey={l.key} name={l.name} unit="%"
+            <Line isAnimationActive={animation(picture)} key={l.key} yAxisId="percent" dataKey={l.key} name={l.name} unit="%"
               stroke={l.color} strokeWidth={2} dot={{ r: 3 }} connectNulls={false} />
           ))}
 
         </ComposedChart>
       </ResponsiveContainer>
-    </div>
+    </>
   );
+
+  return <Pictured picture={pictured} drawing={drawing} />;
 }

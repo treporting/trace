@@ -3,7 +3,7 @@ import {
   ResponsiveContainer, BarChart, Bar, XAxis, YAxis,
   CartesianGrid, Tooltip, Legend,
 } from 'recharts';
-import usePicture, { PictureHeading } from './usePicture';
+import usePicture, { PictureHeading, Pictured, animation } from './usePicture';
 import FileSaver from 'file-saver';
 import ChartTitle from './ChartTitle';
 import { logCountDomain } from './logAxis';
@@ -109,7 +109,8 @@ export function artifactsPerLevel(data) {
 /** @implements SR_36@2.1.1, SR_47@2.2.1, SR_59@1.2.1 */
 export default function ChartArtifacts({ rows, onSaver, scope }) {
 
-  const { ref: chartRef, picturing, animate, take: getPng } = usePicture();
+  const pictured = usePicture();
+  const getPng = pictured.take;
   const save = useCallback(async () => {
     const png = await getPng();
     if (!png) {
@@ -133,11 +134,11 @@ export default function ChartArtifacts({ rows, onSaver, scope }) {
 
   const { chartData, stores } = artifactsPerLevel(data);
 
-  return (
-    <div style={{ width: '100%' }} ref={chartRef}>
-      {picturing && <PictureHeading scope={scope} />}
+  const drawing = (picture) => (
+    <>
+      {picture && <PictureHeading scope={scope} />}
       <ChartTitle>artifacts per level, by the store they are kept in</ChartTitle>
-      <ResponsiveContainer width="100%" height={620}>
+      <ResponsiveContainer width="100%" height={620} initialDimension={pictured.initial(picture)}>
         <BarChart data={chartData} margin={{ top: 10, right: 40, bottom: 110, left: 40 }}>
 
           <CartesianGrid strokeDasharray="3 3" />
@@ -154,12 +155,14 @@ export default function ChartArtifacts({ rows, onSaver, scope }) {
           <Legend verticalAlign="top" />
 
           {stores.map((store) => (
-            <Bar isAnimationActive={animate} key={store} stackId="level" dataKey={store} name={store}
+            <Bar isAnimationActive={animation(picture)} key={store} stackId="level" dataKey={store} name={store}
               fill={palette[store] || fallback} />
           ))}
 
         </BarChart>
       </ResponsiveContainer>
-    </div>
+    </>
   );
+
+  return <Pictured picture={pictured} drawing={drawing} />;
 }

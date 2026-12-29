@@ -11,19 +11,26 @@ vi.mock("recharts", async (importOriginal) => {
 	return sizedRecharts(await importOriginal());
 });
 
-//	the page as recharts-to-png would take it: jsdom draws no canvas, so the
-//	image is the heading on the page and whether a zoom bar is on it, read at
-//	the moment the picture is taken
+//	the picture as recharts-to-png would take it, and the screen beside it: jsdom
+//	draws no canvas, so the image is the heading in the element the ref sits on
+//	and whether a zoom bar is in it, and the screen is the page outside that
+//	element - both read at the moment the picture is taken
 const taken = vi.hoisted(() => []);
+const pictureNode = vi.hoisted(() => ({ current: null }));
 vi.mock("recharts-to-png", () => ({
 	useGenerateImage: () => [async () => {
-		const heading = document.querySelector("[data-testid='picture-heading']");
+		const picture = pictureNode.current;
+		const outside = (selector) => [...document.querySelectorAll(selector)]
+			.filter((e) => !picture || !picture.contains(e)).length;
+		const heading = picture && picture.querySelector("[data-testid='picture-heading']");
 		taken.push({
 			heading: heading ? heading.textContent : null,
-			zoomBar: document.querySelectorAll(".recharts-brush").length > 0,
+			zoomBar: picture ? picture.querySelectorAll(".recharts-brush").length > 0 : null,
+			screenZoomBar: outside(".recharts-brush") > 0,
+			screenHeading: outside("[data-testid='picture-heading']") > 0,
 		});
 		return "data:image/png;base64,";
-	}, { ref: () => {} }],
+	}, { ref: (node) => { if (node) { pictureNode.current = node; } } }],
 }));
 vi.mock("file-saver", () => ({ default: { saveAs: () => {} } }));
 
@@ -56,6 +63,7 @@ const baselines = [
 async function pictureOf(chart) {
 	//	one chart on the page at a time: the picture reads the page
 	cleanup();
+	pictureNode.current = null;
 	let save;
 	const drawn = render(chart((fn) => { save = fn; }));
 	taken.length = 0;
@@ -89,8 +97,12 @@ describe("a chart handed out as a picture", () => {
 		]) {
 			const { picture, page } = await pictureOf(chart);
 			expect(picture.zoomBar).toBe(false);
+			//	the screen while the picture was taken, and after
+			expect(picture.screenZoomBar).toBe(true);
+			expect(picture.screenHeading).toBe(false);
 			expect(page.querySelectorAll(".recharts-brush").length).toBeGreaterThan(0);
 			expect(page.querySelector("[data-testid='picture-heading']")).toBeNull();
+			expect(page.querySelector("[data-testid='picture']")).toBeNull();
 		}
 	});
 });
