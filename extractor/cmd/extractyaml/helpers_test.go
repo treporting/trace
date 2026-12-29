@@ -146,17 +146,17 @@ rproject:
   repositories:
     - name: specs-and-deploy-process
       head:
-        - {key: r1, name: PROC, prefix: PROC, level: rules}
-        - {key: r2, name: TOOL, prefix: TOOL}
+        - {key: r1, name: PROC, prefix: PROC, level: rules, paths: ['rules/*.yaml']}
+        - {key: r2, name: TOOL, prefix: TOOL, paths: ['tools/*.yaml']}
 lproject:
   - name: tools
     repository: tools
     head:
-      - {key: r5, name: SR, prefix: SR}
-      - {key: r5tc, name: SwVal, prefix: TC}
-      - {key: r5tp, name: SwVal TP}
-      - {key: r5tr, name: SwVal TR}
-      - {key: sc1, name: SC}
+      - {key: r5, name: SR, prefix: SR, paths: ['requirements/*.yaml']}
+      - {key: r5tc, name: SwVal, prefix: TC, paths: [testcases/software.yaml]}
+      - {key: r5tp, name: SwVal TP, paths: ['*_test.go', '*.test.js', '*.test.jsx']}
+      - {key: r5tr, name: SwVal TR, paths: [reports/software.md, testreports/software.md, coverage.md]}
+      - {key: sc1, name: SC, paths: ['*!(_test).go']}
 releases:
   T046:
     tools: [T046.0]
@@ -216,8 +216,8 @@ func coverageReportFor(rows ...string) []byte {
 // the configuration of the runs with object code in the head of tools: oc1,
 // the one level of it the storage holds
 func withObjectCode(file string) string {
-	return strings.Replace(sqliteOf(file), "      - {key: sc1, name: SC}\n",
-		"      - {key: sc1, name: SC}\n      - {key: oc1, name: OC}\n", 1)
+	sc1 := "      - {key: sc1, name: SC, paths: ['*!(_test).go']}\n"
+	return strings.Replace(sqliteOf(file), sc1, sc1+"      - {key: oc1, name: OC, paths: [object-code.md]}\n", 1)
 }
 
 // runsWith is the two runs, the code of tools with a function that implements
@@ -234,7 +234,15 @@ func runsWith(more ...process.Request) []run {
 		}
 		tools.requests = append(tools.requests, request)
 	}
-	tools.requests = append(tools.requests, more...)
+	//	each file given with its revision, as the connector hands one kept:
+	//	the reports too are artifacts
+	for _, request := range more {
+		tools.requests = append(tools.requests, request)
+		if request.Op == "content" {
+			tools.requests = append(tools.requests,
+				process.Request{Op: "revision", Path: request.Path, Revision: "r-" + filepath.Base(request.Path)})
+		}
+	}
 	withHelper[1] = tools
 	return withHelper
 }

@@ -36,8 +36,8 @@ rproject:
       url: https://api.github.com/repos/treporting/specs-and-deploy-process
       head:
         - {key: n1, name: REG, prefix: REG}
-        - {key: r1, name: PROC, prefix: PROC, level: rules, verification_method: false}
-        - {key: r2, name: TOOL, prefix: TOOL}
+        - {key: r1, name: PROC, prefix: PROC, level: rules, verification_method: false, paths: [rules.yaml]}
+        - {key: r2, name: TOOL, prefix: TOOL, paths: [requirements/tool-requirements.yaml]}
 # the subsystems, each in a repository of its own
 lproject:
   - name: tools
@@ -45,12 +45,12 @@ lproject:
     system: GITHUB
     url: https://api.github.com/repos/treporting/tools
     head:
-      - {key: r5, name: SR, prefix: SR}
-      - {key: sc1, name: SC}
-      - {key: oc1, name: OC}
-      - {key: r5tc, name: SwVal, prefix: TC}
-      - {key: r5tp, name: SwVal TP}
-      - {key: r5tr, name: SwVal TR}
+      - {key: r5, name: SR, prefix: SR, paths: [software-requirements.yaml]}
+      - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', '*.yml']}
+      - {key: oc1, name: OC, paths: [object-code.md]}
+      - {key: r5tc, name: SwVal, prefix: TC, paths: [testcases/software.yaml]}
+      - {key: r5tp, name: SwVal TP, paths: ['*_test.go', '*.test.js']}
+      - {key: r5tr, name: SwVal TR, paths: [testreports/software.md, testreports/coverage.md]}
 # the libraries each release delivers, by subsystem; in the order in time
 releases:
   T044:

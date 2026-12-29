@@ -257,7 +257,8 @@ func Test_Hello_TheConfigurationNamesTheProjects(t *testing.T) {
 // specs-and-deploy-process still holds the SRs of tools and the UN of the
 // product, the UN at level r1 and the TOOLs at level tool. The column is the
 // one of the key's prefix; what has none is counted as not read, the links
-// of an SR go with it, and a file with nothing left is no artifact.
+// of an SR go with it, and a file with nothing left is no artifact. The
+// level of the file stays the one of its path.
 func Test_KeepTheRepositorysLevels_AnOldTagHoldsWhatMovedElsewhere(t *testing.T) {
 
 	e := &extractor{kept: map[string]*document{}}
@@ -283,7 +284,7 @@ func Test_KeepTheRepositorysLevels_AnOldTagHoldsWhatMovedElsewhere(t *testing.T)
 	if len(current.files) != 1 || current.files[0] != tools {
 		t.Fatalf("%d files kept, want the TOOL file alone", len(current.files))
 	}
-	if tools.requirements[0].Level != "r2" || tools.level != "r2" {
+	if tools.requirements[0].Level != "r2" {
 		t.Errorf("TOOL_01 of a file at level tool is in %q, want r2 by its prefix", tools.requirements[0].Level)
 	}
 	if len(srs.sources) != 0 || len(tools.sources) != 1 {

@@ -25,7 +25,7 @@
 // in the storage it answers from (SR_32@1.1.1). By the same calls each way,
 // storages.Import. With them it
 // writes what the viewer reads them under - the project, the system, a baseline per tag and an artifact per
-// file and tag - and links each requirement to the ones its source_ids name,
+// file and tag, at the level its path has in the configuration - and links each requirement to the ones its source_ids name,
 // within its release. The tests follow the three ways of testing:
 // automated with a test case, automated without one, and by hand.
 //
@@ -222,6 +222,10 @@ type extractor struct {
 	// what is read of it; and the column of each prefix that head names
 	reads          map[string]map[string]bool
 	columnOfPrefix map[string]map[string]string
+	// the head of the repository of each system greeted, whose paths give
+	// the level of a file, and the folder of its lproject they start at
+	heads   map[string][]configuration.Column
+	folders map[string]string
 	// the requirements an earlier run wrote, as this one looked them up:
 	// nil where there is none
 	found map[string]*storages.EdgedbRequirement
@@ -571,6 +575,10 @@ func (e *extractor) handle(request process.Request) (answer process.Response) {
 			e.reads, e.columnOfPrefix = map[string]map[string]bool{}, map[string]map[string]string{}
 		}
 		e.reads[request.System], e.columnOfPrefix[request.System] = map[string]bool{}, map[string]string{}
+		if e.heads == nil {
+			e.heads, e.folders = map[string][]configuration.Column{}, map[string]string{}
+		}
+		e.heads[request.System], e.folders[request.System] = head, config.PathOf(request.Project)
 		//	a column of one prefix or of several: an object whose key begins
 		//	with any of them stands in it
 		for _, column := range head {
@@ -656,12 +664,16 @@ func wanted(name string) bool {
 	return isTestFile(name) || isCodeFile(name)
 }
 
-// extract keeps what one file holds, if it holds anything read here
+// extract keeps what one file holds, if it holds anything read here and
+// its path has a level
 //
-//	Its content says so, not its name or folder: a yaml file by its type -
-//	tools/software-requirements.yaml is one as much as
+//	What it holds its content says, not its name or folder: a yaml file by
+//	its type - tools/software-requirements.yaml is one as much as
 //	requirements/user-needs.yaml - a file of tests by its annotations, a test
-//	report by its table Test execution.
+//	report by its table Test execution. Its level is the one of the paths of
+//	the configuration that match its path; a file of none is not read.
+//
+// @implements SR_56@1.1.1
 func (e *extractor) extract(request process.Request) (bool, error) {
 
 	if e.current == nil {
@@ -679,6 +691,14 @@ func (e *extractor) extract(request process.Request) (bool, error) {
 	}
 	document := &document{modulePath: modulePathOf(request.Path, walkedUnder), system: e.system, project: e.project,
 		library: current.library}
+	//	the level of the file is the one its path has in the configuration;
+	//	a file whose path no level names is not read, and where it holds
+	//	what is read here, that is said
+	level, placed := levelOfPath(e.heads[e.system], fromFolder(document.modulePath, e.folders[e.system]))
+	unplaced := func() (bool, error) {
+		sayWarning("%s in %s: no level of the configuration names its path, not read", document.modulePath, walkedUnder)
+		return false, nil
+	}
 
 	switch {
 	case isTestFile(request.Path):
@@ -686,35 +706,49 @@ func (e *extractor) extract(request process.Request) (bool, error) {
 		if len(document.procedures) == 0 {
 			return false, nil
 		}
+		if !placed {
+			return unplaced()
+		}
 		document.category = "Testprocedure"
 		fmt.Printf("%s: %s %s, %d test procedures\n",
 			name, current.name, document.modulePath, len(document.procedures))
 
 	case strings.HasSuffix(request.Path, ".md"):
-		//	the object code report and the coverage report are no
-		//	artifacts: what they hold is written beside the source code,
-		//	once the label is whole
+		//	what the object code report and the coverage report hold is
+		//	written beside the source code, once the label is whole; each is
+		//	an artifact of its own, at the level of its path
 		if report, ok := objectReportOf(request.Content); ok {
+			if !placed {
+				return unplaced()
+			}
 			if current.report == nil {
 				current.report = &objectReport{}
 			}
 			current.report.functions = append(current.report.functions, report.functions...)
 			fmt.Printf("%s: %s %s, an object code report of %d functions\n",
 				name, current.name, document.modulePath, len(report.functions))
-			return false, nil
+			document.category = "Testreport"
+			break
 		}
 		if measured, ok := coverageReportOf(request.Content); ok {
+			if !placed {
+				return unplaced()
+			}
 			if current.coverage == nil {
 				current.coverage = map[string]coverage{}
 			}
 			maps.Copy(current.coverage, measured)
 			fmt.Printf("%s: %s %s, a coverage report of %d functions\n",
 				name, current.name, document.modulePath, len(measured))
-			return false, nil
+			document.category = "Testreport"
+			break
 		}
 		verdicts, isReport := verdictsOf(request.Content)
 		if !isReport {
 			return false, nil
+		}
+		if !placed {
+			return unplaced()
 		}
 		document.verdicts = verdicts
 		document.category = "Testreport"
@@ -722,8 +756,11 @@ func (e *extractor) extract(request process.Request) (bool, error) {
 			name, current.name, document.modulePath, len(verdicts))
 
 	case !strings.HasSuffix(request.Path, ".yaml") && !strings.HasSuffix(request.Path, ".yml"):
-		if !e.codeOf(document, request.Content, current.name) {
+		if !e.codeOf(document, request.Content, current.name, placed) {
 			return false, nil
+		}
+		if !placed {
+			return unplaced()
 		}
 
 	default:
@@ -736,12 +773,20 @@ func (e *extractor) extract(request process.Request) (bool, error) {
 		}
 		if file.Type == "" {
 			//	a yaml of no type of ours - a workflow, say - is code
-			if !e.codeOf(document, request.Content, current.name) {
+			if !e.codeOf(document, request.Content, current.name, placed) {
 				return false, nil
+			}
+			if !placed {
+				return unplaced()
 			}
 			break
 		}
-		document.level = file.Level
+		if !slices.Contains([]string{"requirements", "architecture", "hazards", "rules", "testcases"}, file.Type) {
+			return false, nil
+		}
+		if !placed {
+			return unplaced()
+		}
 		var err error
 		switch file.Type {
 		case "requirements":
@@ -763,20 +808,24 @@ func (e *extractor) extract(request process.Request) (bool, error) {
 		}
 	}
 
+	document.level = level
 	current.files = append(current.files, document)
 	e.kept[request.Path] = document
 	return true, nil
 }
 
-// codeOf keeps the code of a file, and says whether it has any
-func (e *extractor) codeOf(document *document, content []byte, baseline string) bool {
+// codeOf keeps the code of a file, and says whether it has any; the line
+// that says what it holds only for a file whose path has a level
+func (e *extractor) codeOf(document *document, content []byte, baseline string, placed bool) bool {
 
 	document.codes = codesOf(document.modulePath, content)
 	if len(document.codes) == 0 {
 		return false
 	}
 	document.category = "Sourcecode"
-	document.level = "sc1"
+	if !placed {
+		return true
+	}
 	fmt.Printf("%s: %s %s, %d pieces of code\n", name, baseline, document.modulePath, len(document.codes))
 	return true
 }
@@ -1334,12 +1383,6 @@ func (e *extractor) keepTheRepositorysLevels(current *label) (skipped map[string
 			delete(document.targets, tc.ObjectKey)
 		}
 		document.requirements, document.testcases = requirements, testcases
-		switch {
-		case len(requirements) > 0:
-			document.level = requirements[0].Level
-		case len(testcases) > 0:
-			document.level = testcases[0].Level
-		}
 		if len(document.codes) > 0 && !reads[document.level] {
 			skipped[document.level] += len(document.codes)
 			document.codes = nil
@@ -1370,7 +1413,6 @@ func (e *extractor) writeBaseline(storage storages.Import, current *label,
 			return written, fmt.Errorf("%s in %s came without its revision", document.modulePath, current.name)
 		}
 		//	the level as the head has it: r1 for rules
-		document.level = e.columnOf(document.level)
 		for _, requirement := range document.requirements {
 			requirement.Level = e.columnOf(requirement.Level)
 			requirement.Library = document.library
@@ -1641,9 +1683,6 @@ func (e *extractor) writeBaseline(storage storages.Import, current *label,
 			taken[tp.ObjectKey] = true
 			procedures[p.name] = append(procedures[p.name], carried{tp, p.implements, p.verifies})
 			written.procedures++
-			if document.level == "" {
-				document.level = tp.Level
-			}
 			for _, tc := range cases {
 				if err := storage.InsertLinkTestprocedureTestcase(*tp, *tc); err != nil {
 					return written, err
@@ -1707,9 +1746,6 @@ func (e *extractor) writeBaseline(storage storages.Import, current *label,
 				return written, err
 			}
 			written.results++
-			if document.level == "" {
-				document.level = tr.Level
-			}
 		}
 	}
 
