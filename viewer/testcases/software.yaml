@@ -1603,12 +1603,12 @@ testcases:
   verification_method:
   - review
 - object_key: TC_165
-  object_version: '1.1.1'
-  object_text: 'the narrowing chosen for the first level only, then below as well: every request the
-    reporter narrows by it carries the choice made at the time'
+  object_version: '2.2.1'
+  object_text: 'the filter chosen for the rows only, then below as well: every request the reporter
+    filters carries the choice made at the time'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_100@1.1.1
+  - SR_100@2.1.1
   status: approved
   verification_method:
   - review
