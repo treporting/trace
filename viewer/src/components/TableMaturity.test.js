@@ -141,6 +141,9 @@ describe("the maturity table", () => {
 		expect(frozen).toEqual([true, true, true]);
 	});
 
+	//	a test case in the table is shown with its design technique, beside the
+	//	key and the title
+	// @implements TC_162@1.1.1
 	it("puts the design technique beside the key and the title for the test cases", () => {
 		renderTable({ mode: "test cases", initialRows: [{ id: 1, object_key: "TC_1", method: "boundary values", r5tc: "draft" }] });
 		expect(headerCells().slice(0, 3)).toEqual(["key", "title", "design_technique"]);

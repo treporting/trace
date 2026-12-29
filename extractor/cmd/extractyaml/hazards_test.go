@@ -41,7 +41,7 @@ func greetedForProduct(t *testing.T) *extractor {
 // for. The hazards keep the number of their key, the measures are numbered
 // by their key, so HAZ_1 and HAZC_1 do not share an object_id.
 //
-// @verifies SR_42@1.1.1
+// @implements TC_241@1.1.1
 func Test_HazardsOf_HazardsAndTheirMeasures(t *testing.T) {
 
 	e := greetedForProduct(t)

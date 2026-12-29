@@ -13,7 +13,7 @@ import (
 // keeps the key's where it does not. Since 2026-12-03. It keeps every prefix
 // the configuration names for it.
 //
-// @verifies SR_41@1.1.1
+// @implements TC_238@1.1.1, TC_239@1.1.1
 func Test_ColumnsOfHeadTakeTheViewsOfTheConfiguration(t *testing.T) {
 
 	columns, err := columnsOfHead([]configuration.Column{
@@ -40,7 +40,7 @@ func Test_ColumnsOfHeadTakeTheViewsOfTheConfiguration(t *testing.T) {
 // A column of several prefixes holds every object whose key begins with one
 // of them: ARC, ARCR and ARCD of r3, as the hello of a run reads the head.
 //
-// @verifies SR_41@1.1.1
+// @implements TC_240@1.1.1
 func Test_ColumnOfPrefix_EveryPrefixOfAColumn(t *testing.T) {
 
 	config := `organization: treporting

@@ -519,6 +519,8 @@ func Test_SWE3MissesItsImplementationAndNeverALink(t *testing.T) {
 //	The tools' head ends its requirements at r5, and an r5 without code
 //	counted nothing until 2026-11-25 - see gapBelow. An r5 above an r7
 //	misses a link instead.
+//
+// @implements TC_96@1.1.1
 func Test_TheLastRequirementLevelMissesItsImplementation(t *testing.T) {
 
 	for _, test := range []struct {
@@ -564,6 +566,8 @@ func Test_TheLastRequirementLevelMissesItsImplementation(t *testing.T) {
 //
 //	The tools' head ends its requirements at r5; every SR counted a
 //	missingLink there - see gapBelow.
+//
+// @implements TC_91@1.1.1, TC_92@1.1.1
 func Test_NoMissingLinkWithoutALevelBelowInTheHead(t *testing.T) {
 
 	for _, test := range []struct {
@@ -605,6 +609,8 @@ func Test_NoMissingLinkWithoutALevelBelowInTheHead(t *testing.T) {
 //
 //	See needsATest: test or nothing named counts, demonstration or
 //	inspection alone does not.
+//
+// @implements TC_93@1.1.1, TC_94@1.1.1, TC_95@1.1.1
 func Test_MissingTestcaseFollowsTheVerificationMethod(t *testing.T) {
 
 	for _, test := range []struct {
@@ -683,6 +689,49 @@ func Test_NoMissingTestcaseInAColumnThatIsNotVerified(t *testing.T) {
 			}
 			if found != verified {
 				t.Errorf("missingTestcase at %s counted %v, want %v", key, found, verified)
+			}
+		})
+	}
+}
+
+// a test case without a test result is marked as a missing test result, and
+// one with a result is not
+//
+// @implements TC_97@1.1.1
+func Test_ATestcaseWithoutAResultMissesItsResult(t *testing.T) {
+
+	for _, test := range []struct {
+		named   string
+		results []*storage.EdgedbTestresult
+		want    bool
+	}{
+		{"with a result", []*storage.EdgedbTestresult{{ObjectKey: "SWE 4.1 R", Level: "SWE.4 TR MiL",
+			MStatus: "passed", Stream: "stream-1"}}, false},
+		{"without a result", nil, true},
+	} {
+		t.Run(test.named, func(t *testing.T) {
+
+			requirement := &storage.EdgedbRequirement{ObjectKey: "SWE 3.1", Level: "SWE.3", MStatus: "approved",
+				TestedBy: []*storage.EdgedbTest{{ObjectKey: "SWE 4.1", Level: "SWE.4 TC", MStatus: "approved",
+					Stream: "stream-1", ResultOf: test.results}}}
+
+			var out storage.EdgedbTraceTable
+			out.Header = storage.HeaderOf(t, "SWE.3,SWE.4 TC,SWE.4 TR MiL")
+			var filterTrace storage.FilterTrace
+			filterTrace.Status = "Status"
+			filterTrace.Header = out.Header
+			filterTrace.Platform = "platform-1"
+			filterTrace.Stream = "stream-1"
+
+			storage.ProcessRequirements(false, &out, []*storage.EdgedbRequirement{requirement}, filterTrace, "feature")
+
+			key := storage.ColumnKey("SWE.4 TC")
+			found := false
+			for _, row := range out.Rows {
+				found = found || strings.Contains(row.States[key], "missingTestresult")
+			}
+			if found != test.want {
+				t.Errorf("missingTestresult at %s counted %v, want %v", key, found, test.want)
 			}
 		})
 	}

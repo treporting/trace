@@ -27,7 +27,7 @@ const headerWithHazards = "HARA,Safety Goal,SYS.1"
 // hazard where the request asks for the levels above, and neither where it
 // does not
 //
-// @implements TC_61@1.1.1
+// @implements TC_61@1.1.1, TC_105@1.1.1
 func Test_ARequirementsRowNamesWhatStandsAboveWhereAsked(t *testing.T) {
 
 	hazards, requirements := hazardsWithMeasures()

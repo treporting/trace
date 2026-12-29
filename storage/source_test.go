@@ -338,7 +338,7 @@ func Test_Source_TreeIsTheReleaseTheScopeNames(t *testing.T) {
 //	be read as a failed read and answered 503, which would make a typo in a
 //	release name look like an instance that went away.
 //
-// @verifies SR_46@1.1.1
+// @implements TC_115@1.1.1
 func Test_Source_TreeOfAnUnknownScopeIsEmpty(t *testing.T) {
 
 	freshData(t, "tiny")

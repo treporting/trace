@@ -37,7 +37,7 @@ func holders(t *testing.T) map[string][2]storage.Import {
 // written, both after, and the component holds the unit, the same in every
 // mode.
 //
-// @verifies SR_19@1.1.2
+// @implements TC_106@1.1.1
 func Test_Component_WrittenFoundAndItsUnitLinked(t *testing.T) {
 
 	for mode, both := range holders(t) {
@@ -83,7 +83,7 @@ func Test_Component_WrittenFoundAndItsUnitLinked(t *testing.T) {
 // in the storage of each mode: the object code holds the source code, the
 // same in every mode.
 //
-// @verifies SR_19@1.1.2
+// @implements TC_106@1.1.1
 func Test_ObjectCode_LinkedToItsSourceCode(t *testing.T) {
 
 	for mode, both := range holders(t) {
@@ -125,7 +125,7 @@ func Test_ObjectCode_LinkedToItsSourceCode(t *testing.T) {
 //	from a component to a requirement, and none of a clause without the scope
 //	of a release.
 //
-// @verifies SR_19@1.1.2
+// @implements TC_106@1.1.1
 func Test_ClauseAndComponent_LinkedToTheirRequirement(t *testing.T) {
 
 	direct := filepath.Join(t.TempDir(), "direct.db")
@@ -192,7 +192,7 @@ func rowsOf(t *testing.T, file, table string) int64 {
 // each mode: each delete answers that it removed one, and nothing of the kind
 // is found after it, the same in every mode.
 //
-// @verifies SR_19@1.1.2
+// @implements TC_109@1.1.1
 func Test_Delete_EachKindLeavesNothingOfIt(t *testing.T) {
 
 	for mode, both := range holders(t) {
@@ -283,7 +283,7 @@ func lengthOf(found any) int {
 // A release removed through a running reporter: nothing is removed, and the
 // answer says that the REST API names no such operation.
 //
-// @verifies SR_19@1.1.2
+// @implements TC_118@1.1.1
 func Test_DeleteRelease_ThroughAReporterRemovesNothing(t *testing.T) {
 
 	removed, err := rest.NewReporter("http://127.0.0.1:0").DeleteRelease("o", "rp", "R1")
@@ -295,7 +295,7 @@ func Test_DeleteRelease_ThroughAReporterRemovesNothing(t *testing.T) {
 // A library removed through a running reporter: nothing is removed, and the
 // answer says that the REST API names no such operation.
 //
-// @verifies SR_19@1.1.2
+// @implements TC_119@1.1.1
 func Test_DeleteLibrary_ThroughAReporterRemovesNothing(t *testing.T) {
 
 	removed, err := rest.NewReporter("http://127.0.0.1:0").DeleteLibrary("o", "s", "L1")

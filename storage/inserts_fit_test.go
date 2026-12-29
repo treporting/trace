@@ -14,7 +14,7 @@ import (
 // reads out of the row, and its index, each once - so no value lands in the
 // wrong property and none is left out.
 //
-// @verifies SR_19@1.1.2
+// @implements TC_108@1.1.1
 func Test_InsertsGenerated_TheValuesFitTheirStatement(t *testing.T) {
 
 	placeholder := regexp.MustCompile(`\$[0-9]+`)

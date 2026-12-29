@@ -15,7 +15,7 @@ import (
 //	HZ-2 -> SG-2                  controls nothing
 //	HZ-3 -> SG-3 controls KF-3
 //
-// @verifies SR_10@1.2.1
+// @implements TC_103@1.1.1, TC_104@1.1.1
 func Test_ProcessHazards_AMissingMeasureAndAMissingControlAreMissingLinks(t *testing.T) {
 
 	kf3 := &EdgedbRequirement{ObjectKey: "KF-3", ModuleID: "module-SYS.1", ObjectID: 3, Level: "SYS.1", MStatus: "approved"}
