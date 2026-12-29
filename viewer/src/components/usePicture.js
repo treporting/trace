@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useGenerateImage } from 'recharts-to-png';
 import { FilterAllLabel, filterChosen } from '../filters';
