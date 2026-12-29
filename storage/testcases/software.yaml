@@ -1196,3 +1196,25 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_121
+  object_version: '1.1.1'
+  object_text: 'the narrowing asked for the first level only: the requirements the trace starts at
+    are narrowed, and every object below them is in the trace whatever function, feature, priority,
+    safety class, platform, launch or stream it carries'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_66@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_122
+  object_version: '1.1.1'
+  object_text: 'the narrowing asked for below as well: every object below the requirements the trace
+    starts at is narrowed by the function, feature, priority, safety class, platform, launch and
+    stream it carries'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_66@1.1.1
+  status: draft
+  verification_method:
+  - review
