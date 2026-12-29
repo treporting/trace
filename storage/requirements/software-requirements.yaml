@@ -787,10 +787,11 @@ requirements:
   verification_method:
   - test
 - object_key: SR_66
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: narrowing
-  object_text: narrow by function, feature, priority, safety class, platform, launch and stream the
-    requirements the trace starts at only, or every object below them as well, as the request asks
+  object_text: The filter is function, feature, priority, safety class, platform, launch and stream.
+    Narrow the rows of a table by the filter. Narrow the objects linked below them by the filter
+    only where the request asks for it.
   source_ids:
   - ARC_43@3.1.1
   priority: 'medium'
