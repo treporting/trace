@@ -57,6 +57,18 @@ function percentOf(part, whole) {
     ? (100 * part) / whole : null;
 }
 
+//	a day as yy-mm-dd, which is what the axis reads
+//
+//	The reporter answers a day of the view over time under every lproject as
+//	yyyy-mm-dd, of kind "day", since 2026-12-29; the century says nothing on
+//	an axis of days that lie weeks apart.
+//
+// @implements SR_10@3.1.1
+function labelled(row) {
+  return row.kind === 'day' && typeof row.name === 'string' && row.name.length === 'yyyy-mm-dd'.length
+    ? { ...row, name: row.name.slice('yy'.length) } : row;
+}
+
 function withCoverage(row) {
   return {
     ...row,
@@ -93,7 +105,7 @@ function CustomTooltip({ active, payload }) {
   );
 }
 
-/** @implements SR_10@2.1.1, SR_12@2.1.1, SR_17@1.2.1, SR_47@1.2.1, SR_59@1.2.1, SR_98@2.1.1 */
+/** @implements SR_10@3.1.1, SR_12@2.1.1, SR_17@1.2.1, SR_47@1.2.1, SR_59@1.2.1, SR_98@2.1.1 */
 export default function ChartStates({ rows, column, onSaver, tab = 'requirements',
   chosenFeature = '*', chosenPriority = '*', chosenSafety = '*' }) {
 
@@ -138,7 +150,7 @@ export default function ChartStates({ rows, column, onSaver, tab = 'requirements
     }
   }, [onSaver, save]);
 
-  const data = (Array.isArray(rows) ? rows : []).map(withCoverage);
+  const data = (Array.isArray(rows) ? rows : []).map(withCoverage).map(labelled);
   if (data.length === 0) {
     return <EmptyChart text="no data to show - press the magnifier" />;
   }
@@ -201,7 +213,7 @@ export default function ChartStates({ rows, column, onSaver, tab = 'requirements
     <div style={{ width: '100%' }} ref={chartRef}>
       <ChartTitle>
         status for {subject} level=<b>'{level}'</b>{' '}
-        over {data[0].kind === 'library' ? 'libraries' : 'releases'}{' '}
+        over {data[0].kind === 'library' ? 'libraries' : data[0].kind === 'day' ? 'days' : 'releases'}{' '}
         {/*	and the three selects of the band, which narrowed what is drawn
 
           function left on 2026-11-29 with its select: the three tabs this

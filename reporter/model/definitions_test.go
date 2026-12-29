@@ -716,7 +716,7 @@ func Test_GetConfigurationKeepsTheChosenLibrary(t *testing.T) {
 // entry per library, in the order the libraries were made, and the work
 // maturing over them.
 //
-// @implements TC_44@2.1.1, TC_45@2.1.1
+// @implements TC_44@2.2.1, TC_45@2.2.1
 func Test_GetStatesWalksTheLibrariesInOrder(t *testing.T) {
 
 	//	small, for the reason given at GetConfigurationKeepsTheChosenLibrary:
@@ -1039,7 +1039,7 @@ func (withTwinLibraries) Baselines() ([]*model.EdgedbBaseline, error) {
 //	lproject in their name, library-1.1.1.1, so two lprojects never deliver
 //	one of the same name - which every subsystem of product does.
 //
-// @implements TC_44@2.1.1
+// @implements TC_44@2.2.1
 func Test_GetStatesTakesTheSpanOfTheLProjectsOwnLibrary(t *testing.T) {
 
 	readOnlyData(t, "tiny")

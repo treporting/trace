@@ -97,6 +97,29 @@ func RequirementKey(r *EdgedbRequirement) string {
 //
 // @implements SR_6@1.2.1, SR_8@1.2.1, SR_9@1.2.1, SR_26@1.1.1
 func StatesOf(data SyntheticDataModel, filterTrace FilterTrace, projects map[string]bool, release, library string) map[string]int {
+	return statesIn(data, filterTrace, inRelease{projects: projects, release: release, library: library})
+}
+
+// Delivered is the release and the library one project is counted in.
+type Delivered struct {
+	Release string
+	Library string
+}
+
+// StatesOfNewest is StatesOf with each project in a release and library of
+// its own: the release and library newest names for it, and no project newest
+// leaves out.
+//
+//	What a day of the view over time under every subsystem is made of: the
+//	subsystems ended their libraries on days of their own, and a day counts
+//	each in the newest it had ended by then - a name such as P053.1 counted
+//	only the subsystems that delivered a library of that name.
+func StatesOfNewest(data SyntheticDataModel, filterTrace FilterTrace, newest map[string]Delivered) map[string]int {
+	return statesIn(data, filterTrace, inRelease{newest: newest})
+}
+
+// statesIn is StatesOf for the objects in says belong to the table.
+func statesIn(data SyntheticDataModel, filterTrace FilterTrace, in inRelease) map[string]int {
 
 	level := filterTrace.Level
 	kind := KindOfColumn(level)
@@ -113,15 +136,13 @@ func StatesOf(data SyntheticDataModel, filterTrace FilterTrace, projects map[str
 	first := filterTrace
 	first.Level = ""
 
-	in := inRelease{projects: projects, release: release, library: library}
-
 	//	a hazard column counts the hazards or measures the table opens rows
 	//	for - ProcessHazards asks OpensHazard of each, so this does too
 	if kind == LevelHazard {
 		counted := map[string]int{}
 		for _, hazard := range data.Hazards {
-			if filterTrace.Header.KeyOf(hazard.Level) != level || !in.of(hazard.Project) ||
-				hazard.Release != release || !OpensHazard(hazard, first) {
+			if filterTrace.Header.KeyOf(hazard.Level) != level || !in.hazard(hazard) ||
+				!OpensHazard(hazard, first) {
 				continue
 			}
 			counted[hazard.MStatus]++
@@ -248,12 +269,22 @@ type CodeCoverage struct {
 //
 // @implements SR_59@1.1.1
 func CoverageOf(data SyntheticDataModel, filterTrace FilterTrace, projects map[string]bool, release, library string) CodeCoverage {
+	return coverageIn(data, filterTrace, inRelease{projects: projects, release: release, library: library})
+}
+
+// CoverageOfNewest is CoverageOf with each project in the release and library
+// newest names for it, as StatesOfNewest counts them.
+func CoverageOfNewest(data SyntheticDataModel, filterTrace FilterTrace, newest map[string]Delivered) CodeCoverage {
+	return coverageIn(data, filterTrace, inRelease{newest: newest})
+}
+
+// coverageIn is CoverageOf for the functions in says belong to the bar.
+func coverageIn(data SyntheticDataModel, filterTrace FilterTrace, in inRelease) CodeCoverage {
 
 	var counted CodeCoverage
 	if KindOfColumn(filterTrace.Level) != LevelImplementation {
 		return counted
 	}
-	in := inRelease{projects: projects, release: release, library: library}
 	for _, code := range codesCounted(data, filterTrace, in) {
 		if code.Coverage == "" {
 			continue
@@ -285,51 +316,75 @@ type inRelease struct {
 	projects map[string]bool
 	release  string
 	library  string
+
+	//	each project in a release and library of its own, where it is set:
+	//	a project it does not name belongs to none - see StatesOfNewest
+	newest map[string]Delivered
 }
 
-// of says whether a project is one of the rproject's.
+// of says whether a project's objects are counted at all.
 func (in inRelease) of(project string) bool {
-	return in.projects == nil || in.projects[project]
+	_, _, counted := in.at(project)
+	return counted
+}
+
+// at is the release and library a project's objects are held against, and
+// whether they are counted at all.
+func (in inRelease) at(project string) (release, library string, counted bool) {
+	if in.newest != nil {
+		delivered, found := in.newest[project]
+		return delivered.Release, delivered.Library, found
+	}
+	return in.release, in.library, in.projects == nil || in.projects[project]
+}
+
+func (in inRelease) hazard(h *EdgedbHazard) bool {
+	release, _, counted := in.at(h.Project)
+	return counted && h.Release == release
 }
 
 func (in inRelease) requirement(r *EdgedbRequirement) bool {
-	if r.Release != in.release || !in.of(r.Project) {
+	release, library, counted := in.at(r.Project)
+	if !counted || r.Release != release {
 		return false
 	}
-	return in.library == "" || r.Library == "" || r.Library == in.library
+	return library == "" || r.Library == "" || r.Library == library
 }
 
 func (in inRelease) code(c *EdgedbCode) bool {
-	if c.Release != in.release || !in.of(c.Project) {
+	release, library, counted := in.at(c.Project)
+	if !counted || c.Release != release {
 		return false
 	}
-	return in.library == "" || c.Library == in.library
+	return library == "" || c.Library == library
 }
 
 func (in inRelease) testcase(tc *EdgedbTest) bool {
-	if tc.Release != in.release || !in.of(tc.Project) {
+	release, library, counted := in.at(tc.Project)
+	if !counted || tc.Release != release {
 		return false
 	}
-	if in.library == "" {
+	if library == "" {
 		return true
 	}
-	if tc.Library != "" && tc.Library != in.library {
+	if tc.Library != "" && tc.Library != library {
 		return false
 	}
 	return !InNoBaseline(tc.Level, tc.Library)
 }
 
 func (in inRelease) testresult(tr *EdgedbTestresult) bool {
-	if tr.Release != in.release || !in.of(tr.Project) {
+	release, library, counted := in.at(tr.Project)
+	if !counted || tr.Release != release {
 		return false
 	}
-	if in.library == "" {
+	if library == "" {
 		return true
 	}
 	if InNoBaseline(tr.Level, tr.Library) {
 		return false
 	}
-	return tr.Library == "" || tr.Library == in.library
+	return tr.Library == "" || tr.Library == library
 }
 
 // testcaseColumnOf is the testcase column of the head whose results a result

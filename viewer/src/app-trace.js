@@ -1594,7 +1594,7 @@ export default class App extends Component {
 	//	No release and no library: the picture is the whole way through, which
 	//	is what the viewers for requirements and tests show over time.
 	//
-	// @implements SR_10@2.1.1, SR_25@1.2.1, SR_26@1.2.1
+	// @implements SR_10@3.1.1, SR_25@1.2.1, SR_26@1.2.1
 	async loadStates() {
 
 		const baseUrl = apiBase(window.location);
