@@ -3,7 +3,7 @@ import {
   ResponsiveContainer, BarChart, Bar, XAxis, YAxis,
   CartesianGrid, Tooltip, Legend, LabelList,
 } from 'recharts';
-import { useGenerateImage } from 'recharts-to-png';
+import usePicture, { PictureHeading } from './usePicture';
 import FileSaver from 'file-saver';
 import ChartTitle from './ChartTitle';
 import { logCountDomain } from './logAxis';
@@ -56,10 +56,10 @@ function CustomTooltip({ active, payload, label }) {
   );
 }
 
-/** @implements SR_47@1.2.1, SR_59@1.2.1, SR_84@1.1.1 */
-export default function ChartSystems({ rows, onSaver }) {
+/** @implements SR_47@2.2.1, SR_59@1.2.1, SR_84@1.1.1 */
+export default function ChartSystems({ rows, onSaver, scope }) {
 
-  const [getPng, { ref: chartRef }] = useGenerateImage({ type: 'image/png' });
+  const { ref: chartRef, picturing, take: getPng } = usePicture();
   const save = useCallback(async () => {
     const png = await getPng();
     if (!png) {
@@ -100,6 +100,7 @@ export default function ChartSystems({ rows, onSaver }) {
 
   return (
     <div style={{ width: '100%' }} ref={chartRef}>
+      {picturing && <PictureHeading scope={scope} />}
       <ChartTitle>artifacts per store, by the level that made them</ChartTitle>
       <ResponsiveContainer width="100%" height={620}>
         {/*	top 30 for the label above the tallest bar

@@ -2,6 +2,7 @@ import { useCallback, useEffect } from 'react';
 import { OverlayTrigger, Tooltip } from 'react-bootstrap';
 import Tree from 'react-d3-tree';
 import * as print from 'save-svg-as-png';
+import { headingOf } from './usePicture';
 import ChartTitle from './ChartTitle';
 import { logWarning } from '../log';
 import { fileName } from '../tabs';
@@ -101,8 +102,8 @@ function EmptyChart({ text }) {
   return <div style={{ padding: '2rem', color: '#6c757d' }}>{text}</div>;
 }
 
-/** @implements SR_47@1.2.1, SR_59@1.2.1 */
-export default function ChartFeatureTree({ tree, feature, onSaver }) {
+/** @implements SR_47@2.2.1, SR_59@1.2.1 */
+export default function ChartFeatureTree({ tree, feature, onSaver, scope }) {
 
   //	the tree as a png
   //
@@ -120,9 +121,24 @@ export default function ChartFeatureTree({ tree, feature, onSaver }) {
     //	transparent - which reads as black in most viewers
     found[0].style.backgroundColor = 'white';
 
-    // @implements SR_94@3.1.1
-    await print.saveSvgAsPng(found[0], fileName('features', feature || 'all', 'png'));
-  }, [feature]);
+    //	headed by its scope, as every chart picture is - in the svg, which is
+    //	what is saved, and taken out again: the screen shows no such heading.
+    //	At the top left of the svg itself, outside the group the tree is moved
+    //	and zoomed in.
+    const heading = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    heading.setAttribute('x', '10');
+    heading.setAttribute('y', '20');
+    heading.setAttribute('font-size', '13');
+    heading.setAttribute('data-testid', 'picture-heading');
+    heading.textContent = headingOf(scope);
+    found[0].insertBefore(heading, found[0].firstChild);
+    try {
+      // @implements SR_94@3.1.1
+      await print.saveSvgAsPng(found[0], fileName('features', feature || 'all', 'png'));
+    } finally {
+      heading.remove();
+    }
+  }, [feature, scope]);
 
   useEffect(() => {
     if (onSaver) {

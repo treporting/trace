@@ -3,7 +3,7 @@ import {
   ResponsiveContainer, BarChart, Bar, XAxis, YAxis, LineChart,
   CartesianGrid, Tooltip, Legend, ReferenceLine, Brush,
 } from 'recharts';
-import { useGenerateImage } from 'recharts-to-png';
+import usePicture, { PictureHeading } from './usePicture';
 import FileSaver from 'file-saver';
 import ChartTitle from './ChartTitle';
 import { logError } from '../log';
@@ -64,8 +64,8 @@ function CustomTooltip({ active, payload }) {
   );
 }
 
-/** @implements SR_17@1.2.1, SR_39@1.2.1, SR_47@1.2.1, SR_59@1.2.1 */
-export default function ChartBaselines({ rows, onSaver }) {
+/** @implements SR_17@1.2.1, SR_39@1.2.1, SR_47@2.2.1, SR_59@1.2.1 */
+export default function ChartBaselines({ rows, onSaver, scope }) {
 
   //	the first and the last release of the span chosen, by name - null for
   //	all of them; a hook, so before any return
@@ -84,7 +84,7 @@ export default function ChartBaselines({ rows, onSaver }) {
   const chooseSpan = useCallback(({ startIndex, endIndex }) => setSpan({
     from: releases[startIndex].name, to: releases[endIndex].name }), [releases]);
 
-  const [getPng, { ref: chartRef }] = useGenerateImage({ type: 'image/png' });
+  const { ref: chartRef, picturing, take: getPng } = usePicture();
   const save = useCallback(async () => {
     const png = await getPng();
     if (!png) {
@@ -149,7 +149,8 @@ export default function ChartBaselines({ rows, onSaver }) {
     : (i + 1 < releases.length ? dayOf(releases[i + 1].start_at) - 1 : last);
   const fromIndex = span ? releases.findIndex((r) => r.name === span.from) : -1;
   const toIndex = span ? releases.findIndex((r) => r.name === span.to) : -1;
-  const narrowed = fromIndex >= 0 && toIndex >= fromIndex
+  //	the picture shows every release, as it has no zoom bar to say a span
+  const narrowed = !picturing && fromIndex >= 0 && toIndex >= fromIndex
     && (fromIndex > 0 || toIndex < releases.length - 1);
   const spanFrom = narrowed ? dayOf(releases[fromIndex].start_at) : first;
   const spanTo = narrowed ? endOf(toIndex) : last;
@@ -172,6 +173,7 @@ export default function ChartBaselines({ rows, onSaver }) {
 
   return (
     <div style={{ width: '100%' }} ref={chartRef}>
+      {picturing && <PictureHeading scope={scope} />}
       <ChartTitle>libraries over time, against the releases they fall in</ChartTitle>
 
       {/*	the zoom bar over the releases, above the chart and not below it,
@@ -188,7 +190,7 @@ export default function ChartBaselines({ rows, onSaver }) {
           Below the chart it moved: a narrower span has fewer libraries, the
           chart grows shorter with them, and the bar rose under the mouse in
           the middle of a drag. Above it, it stays where the title leaves it. */}
-      {releases.length > 1 ? (
+      {releases.length > 1 && !picturing ? (
         <ResponsiveContainer width="100%" height={40}>
           <LineChart key={releases.map((r) => r.name).join('|')} data={releases}
             margin={{ top: 5, right: 40, bottom: 5, left: 90 }}>

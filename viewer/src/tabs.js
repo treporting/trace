@@ -136,7 +136,7 @@ export function fileName(mode, shown, extension) {
 //	picture to hand out. The saver of the chart drawn before it would be, which
 //	is the fault this question was written to avoid.
 //
-// @implements SR_46@3.1.1, SR_47@1.2.1
+// @implements SR_46@3.1.1, SR_47@2.2.1
 export function downloadable(mode, view, feature) {
 	const tab = navTabs.find((item) => item.mode === mode);
 	if (!tab) {
