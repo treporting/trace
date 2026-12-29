@@ -213,23 +213,23 @@ testcases:
   verification_method:
   - review
 - object_key: TC_22
-  object_version: '2.1.1'
+  object_version: '2.2.1'
   object_text: 'a level with requirements in three releases: the chart has one point per release,
     with its counted states stacked'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_10@2.1.1
-  status: approved
+  - SR_10@3.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_23
-  object_version: '1.2.1'
+  object_version: '1.3.1'
   object_text: 'a level whose requirements carry no state: the chart says that nothing of that level
     carries a state'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_10@2.1.1
-  status: approved
+  - SR_10@3.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_24
@@ -1561,5 +1561,15 @@ testcases:
   target_ids:
   - SR_99@1.1.1
   status: approved
+  verification_method:
+  - review
+- object_key: TC_161
+  object_version: '1.1.1'
+  object_text: 'a view over days: the chart has one point per day, each labelled with its day as
+    yy-mm-dd'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_10@3.1.1
+  status: draft
   verification_method:
   - review
