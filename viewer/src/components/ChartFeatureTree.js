@@ -128,7 +128,7 @@ export default function ChartFeatureTree({ tree, feature, onSaver, scope }) {
     const heading = document.createElementNS('http://www.w3.org/2000/svg', 'text');
     heading.setAttribute('x', '10');
     heading.setAttribute('y', '20');
-    heading.setAttribute('font-size', '13');
+    heading.setAttribute('font-size', '15');
     heading.setAttribute('data-testid', 'picture-heading');
     heading.textContent = headingOf(scope);
     found[0].insertBefore(heading, found[0].firstChild);

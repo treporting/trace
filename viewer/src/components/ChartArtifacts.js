@@ -109,7 +109,7 @@ export function artifactsPerLevel(data) {
 /** @implements SR_36@2.1.1, SR_47@2.2.1, SR_59@1.2.1 */
 export default function ChartArtifacts({ rows, onSaver, scope }) {
 
-  const { ref: chartRef, picturing, take: getPng } = usePicture();
+  const { ref: chartRef, picturing, animate, take: getPng } = usePicture();
   const save = useCallback(async () => {
     const png = await getPng();
     if (!png) {
@@ -154,7 +154,7 @@ export default function ChartArtifacts({ rows, onSaver, scope }) {
           <Legend verticalAlign="top" />
 
           {stores.map((store) => (
-            <Bar key={store} stackId="level" dataKey={store} name={store}
+            <Bar isAnimationActive={animate} key={store} stackId="level" dataKey={store} name={store}
               fill={palette[store] || fallback} />
           ))}
 

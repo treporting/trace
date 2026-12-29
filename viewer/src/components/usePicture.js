@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useGenerateImage } from 'recharts-to-png';
 import { FilterAllLabel, filterChosen } from '../filters';
+import ChartTitle from './ChartTitle';
 
 //	the picture of a chart, as the download button hands it out
 //
@@ -18,6 +19,12 @@ import { FilterAllLabel, filterChosen } from '../filters';
 //	the image - and not by waiting for an effect, which a test inside act
 //	would only run after take had returned.
 //
+//	A chart draws its series without animation while picturing is true, by
+//	animate: drawn
+//	once more without its zoom bar, recharts would start the areas of the
+//	states and the compliance chart from nothing again, and the picture was
+//	taken before they had grown - an empty chart under the right heading.
+//
 // @implements SR_47@2.2.1
 export default function usePicture() {
 
@@ -32,7 +39,11 @@ export default function usePicture() {
     }
   }, [getPng]);
 
-  return { ref, picturing, take };
+  //	the isAnimationActive of a series: off while the picture is drawn, and
+  //	otherwise not given, so recharts keeps its own default
+  const animate = picturing ? false : undefined;
+
+  return { ref, picturing, animate, take };
 }
 
 //	headingOf is the line that heads a picture: each entry of the scope with its
@@ -46,12 +57,13 @@ export function headingOf(scope) {
     .join(', ');
 }
 
-//	PictureHeading heads a picture with its scope, see headingOf
+//	PictureHeading heads a picture with its scope, see headingOf - as the title
+//	of the chart is written, so the two lines read alike
 export function PictureHeading({ scope }) {
 
   return (
-    <div data-testid="picture-heading" style={{ padding: '0 0 6px 80px', fontSize: 13 }}>
-      {headingOf(scope)}
+    <div data-testid="picture-heading">
+      <ChartTitle>{headingOf(scope)}</ChartTitle>
     </div>
   );
 }

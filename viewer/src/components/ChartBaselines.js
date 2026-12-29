@@ -84,7 +84,7 @@ export default function ChartBaselines({ rows, onSaver, scope }) {
   const chooseSpan = useCallback(({ startIndex, endIndex }) => setSpan({
     from: releases[startIndex].name, to: releases[endIndex].name }), [releases]);
 
-  const { ref: chartRef, picturing, take: getPng } = usePicture();
+  const { ref: chartRef, picturing, animate, take: getPng } = usePicture();
   const save = useCallback(async () => {
     const png = await getPng();
     if (!png) {
@@ -230,8 +230,8 @@ export default function ChartBaselines({ rows, onSaver, scope }) {
 
           {/*	the run-up, drawn in nothing, so the bar begins where the span
               does */}
-          <Bar dataKey="before" stackId="span" fill="transparent" legendType="none" />
-          <Bar dataKey="spanLibrary" stackId="span" name="library" fill={colors.library} />
+          <Bar isAnimationActive={animate} dataKey="before" stackId="span" fill="transparent" legendType="none" />
+          <Bar isAnimationActive={animate} dataKey="spanLibrary" stackId="span" name="library" fill={colors.library} />
 
           {/*	where a release begins, with its name along the top */}
           {releases.map((r) => (

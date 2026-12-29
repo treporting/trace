@@ -59,7 +59,7 @@ function CustomTooltip({ active, payload, label }) {
 /** @implements SR_47@2.2.1, SR_59@1.2.1, SR_84@1.1.1 */
 export default function ChartSystems({ rows, onSaver, scope }) {
 
-  const { ref: chartRef, picturing, take: getPng } = usePicture();
+  const { ref: chartRef, picturing, animate, take: getPng } = usePicture();
   const save = useCallback(async () => {
     const png = await getPng();
     if (!png) {
@@ -131,13 +131,13 @@ export default function ChartSystems({ rows, onSaver, scope }) {
           <Legend />
 
           {levels.map((level, i) => (
-            <Bar key={level} stackId="store" dataKey={level} name={level}
+            <Bar isAnimationActive={animate} key={level} stackId="store" dataKey={level} name={level}
               fill={palette[i % palette.length]} />
           ))}
 
           {/*	the tool on top of the bar, so the store is named twice: what it
               is called below and what it is above */}
-          <Bar dataKey="__none" stackId="store" fill="none" legendType="none">
+          <Bar isAnimationActive={animate} dataKey="__none" stackId="store" fill="none" legendType="none">
             <LabelList dataKey="category" position="top" fill="#6c757d" fontSize={12} />
           </Bar>
 

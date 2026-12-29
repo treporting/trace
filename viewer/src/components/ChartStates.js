@@ -126,7 +126,7 @@ export default function ChartStates({ rows, column, onSaver, scope, tab = 'requi
   const level = column ? column.name : '';
   const kind = column ? column.kind : '';
 
-  const { ref: chartRef, picturing, take: getPng } = usePicture();
+  const { ref: chartRef, picturing, animate, take: getPng } = usePicture();
   const save = useCallback(async () => {
     const png = await getPng();
     if (!png) {
@@ -269,12 +269,12 @@ export default function ChartStates({ rows, column, onSaver, scope, tab = 'requi
               ))}
 
           {shown.map((b) => (
-            <Area key={b.key} stackId="state" dataKey={b.key} name={b.name}
+            <Area isAnimationActive={animate} key={b.key} stackId="state" dataKey={b.key} name={b.name}
               stroke={b.color} fill={b.color} />
           ))}
 
           {covered && coverageLines.map((l) => (
-            <Line key={l.key} yAxisId="percent" dataKey={l.key} name={l.name} unit="%"
+            <Line isAnimationActive={animate} key={l.key} yAxisId="percent" dataKey={l.key} name={l.name} unit="%"
               stroke={l.color} strokeWidth={2} dot={{ r: 3 }} connectNulls={false} />
           ))}
 
