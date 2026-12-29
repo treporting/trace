@@ -547,14 +547,15 @@ requirements:
   verification_method:
   - test
 - object_key: SR_47
-  object_version: '1.2.1'
+  object_version: '2.2.1'
   component: export
-  object_text: hand out every chart as a picture
+  object_text: hand out every chart as a picture, headed by the organization, rproject, release, lproject,
+    library, platform, launch and stream it was drawn for, and without its zoom bar
   source_ids:
   - ARC_247@1.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_48
