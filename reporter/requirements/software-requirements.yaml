@@ -224,24 +224,24 @@ requirements:
   verification_method:
   - test
 - object_key: SR_19
-  object_version: '1.1.2'
+  object_version: '1.2.2'
   component: filters
   object_text: answer a request from the organization, the project, the subsystem and the baseline it
     names, and from no other
   source_ids:
-  - ARC_29@3.1.1
+  - ARC_29@4.1.1
   priority: 'medium'
   safety: ''
   status: approved
   verification_method:
   - test
 - object_key: SR_20
-  object_version: '2.1.1'
+  object_version: '2.2.1'
   component: filters
   object_text: answer a request that names every subsystem (`*`) with every subsystem in the newest
     library it delivered in the release, as one that names library `*`
   source_ids:
-  - ARC_29@3.1.1
+  - ARC_29@4.1.1
   priority: 'medium'
   safety: ''
   status: approved
@@ -295,26 +295,28 @@ requirements:
   verification_method:
   - test
 - object_key: SR_25
-  object_version: '1.2.1'
+  object_version: '1.3.1'
   component: filters
   object_text: answer for a scope the organizations, projects, subsystems, releases and libraries to choose
     from, and the functions, features, priorities, safety classes, platforms, launches and streams its
     objects carry, each once
   source_ids:
-  - ARC_29@3.1.1
+  - ARC_29@4.1.1
   priority: 'medium'
   safety: ''
   status: approved
   verification_method:
   - test
 - object_key: SR_26
-  object_version: '2.1.1'
+  object_version: '3.2.1'
   component: filters
   object_text: answer a view over time of a level as one entry per release of the project, per
     library where the level is delivered per library, each with its start, its end and its release,
-    in the order they started
+    in the order they started; for every subsystem (`*`) one entry per day on which a library ended
+    instead of one per library, each counting every subsystem in the newest library it had delivered
+    by the end of that day
   source_ids:
-  - ARC_29@3.1.1
+  - ARC_29@4.1.1
   priority: 'medium'
   safety: ''
   status: approved
@@ -1298,12 +1300,12 @@ requirements:
   verification_method:
   - test
 - object_key: SR_111
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   component: filters
   object_text: refuse a request that names every release (`*`) on a route that answers one release,
     with the reason
   source_ids:
-  - ARC_29@3.1.1
+  - ARC_29@4.1.1
   priority: 'medium'
   safety: ''
   status: approved
