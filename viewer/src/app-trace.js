@@ -344,6 +344,10 @@ export default class App extends Component {
 			//	the levels above each row on the requirements and the tests
 			//	tab, off until switched on - see aboveFilter in urls.js
 			showAbove: false,
+			//	the filter below the rows as well, on the four tables that
+			//	send it: off by default, the user's call of 2026-12-29 - see
+			//	belowFilter in urls.js
+			narrowBelow: false,
 			//	the keys in the cells instead of their count, on the
 			//	requirements, the tests and the code tab - see keysFilter
 			showKeys: false,
@@ -489,6 +493,7 @@ export default class App extends Component {
 		this.handleChangeSelectedPriority = this.handleChangeSelectedPriority.bind(this);
 		this.handleChangeSelectedSafety = this.handleChangeSelectedSafety.bind(this);
 		this.handleChangeShowAbove = this.handleChangeShowAbove.bind(this);
+		this.handleChangeNarrowBelow = this.handleChangeNarrowBelow.bind(this);
 		this.handleChangeShowKeys = this.handleChangeShowKeys.bind(this);
 		this.handleChangeSelectedFunction = this.handleChangeSelectedFunction.bind(this);
 		this.handleChangeSelectedFeature = this.handleChangeSelectedFeature.bind(this);
@@ -1034,6 +1039,16 @@ export default class App extends Component {
 	// @implements SR_4@1.2.1
 	aboveQuery() {
 		return this.state.showAbove ? "true" : undefined;
+	}
+	/** @implements SR_100@2.1.1 */
+	handleChangeNarrowBelow(e) {
+		this.setState({narrowBelow: e.target.checked});
+	}
+	//	what the four tables send for the filter below the rows
+	//
+	// @implements SR_100@2.1.1
+	belowQuery() {
+		return this.state.narrowBelow ? "true" : undefined;
 	}
 	/** @implements SR_5@1.2.1 */
 	handleChangeShowKeys(e) {
@@ -1857,6 +1872,7 @@ export default class App extends Component {
 			//	the process, as the band says it applies - it did not go
 			//	with this table and its csv until 2026-12-11 (SR_24, SR_33)
 			process: this.state.selectedProcess,
+			below: this.belowQuery(),
 		});
 		
 		const response = await this.ask(reqUrl);
@@ -1904,6 +1920,7 @@ export default class App extends Component {
 			priority: this.state.selectedPriority,
 			safety: this.state.selectedSafety,
 			above: this.aboveQuery(),
+			below: this.belowQuery(),
 			keys: this.keysQuery(),
 			process: this.state.selectedProcess,
 		});
@@ -1960,6 +1977,7 @@ export default class App extends Component {
 			priority: this.state.selectedPriority,
 			safety: this.state.selectedSafety,
 			above: this.aboveQuery(),
+			below: this.belowQuery(),
 			keys: this.keysQuery(),
 			process: this.state.selectedProcess,
 		});
@@ -2043,7 +2061,10 @@ export default class App extends Component {
 	// @implements SR_89@1.1.1
 	async loadCode() {
 
-		const response = await this.ask(requirementsUrl(apiBase(window.location), this.codeQuery()));
+		//	the filter below the rows goes with the table alone: the states
+		//	count the rows
+		const response = await this.ask(requirementsUrl(apiBase(window.location),
+			{ ...this.codeQuery(), below: this.belowQuery() }));
 		const json = await response.json();
 
 		if (json != null) {
@@ -2476,6 +2497,16 @@ export default class App extends Component {
 									<Form.Check type="switch" id="show-above" style={switchStyle}>
 										<Form.Check.Input style={switchInputStyle}
 											checked={this.state.showAbove} onChange={this.handleChangeShowAbove} />
+									</Form.Check>
+								</>)}
+								{/*	the filter below the rows as well: off by default, and only
+									where the four tables that send it are */}
+								{["features", "requirements", "code", "testcases"].includes(this.state.selectedMode) && (<>
+									<label htmlFor="narrow-below" style={{...filterLabelStyle, cursor: 'pointer'}}
+										title="the filter narrows the objects linked below the rows as well, not the rows alone">filter below</label>
+									<Form.Check type="switch" id="narrow-below" style={switchStyle}>
+										<Form.Check.Input style={switchInputStyle}
+											checked={this.state.narrowBelow} onChange={this.handleChangeNarrowBelow} />
 									</Form.Check>
 								</>)}
 								{/*	the keys in the cells, each with its state, instead of their
@@ -3059,6 +3090,7 @@ export default class App extends Component {
 					//	filter nothing else says once it is closed.
 					{ name: 'view', value: this.state.selectedLevelToShow },
 					{ name: 'above', value: this.state.showAbove ? 'on' : 'off' },
+					{ name: 'below', value: this.state.narrowBelow ? 'on' : 'off' },
 					{ name: 'keys', value: this.state.showKeys ? 'on' : 'off' },
 				].map((entry) => ({ ...entry, applied: applied.has(entry.name) }))} />
 				</div>

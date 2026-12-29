@@ -95,6 +95,10 @@ import (
 //     in: query
 //     description: the process generated data is read as - automotive, airborne, railway, medical, industrial or software
 //     type: string
+//   - name: below
+//     in: query
+//     description: true narrows the objects linked below the rows by the filter as well; false or none narrows the rows alone
+//     type: string
 //   - name: above
 //     in: query
 //     description: true writes the requirements above each row's own, up to the roots, with their tests; false or none does not
@@ -208,6 +212,15 @@ func GetRequirements(c *fiber.Ctx) (err error) {
 	filterTrace.Unit = c.Query("unit")
 	filterTrace.Platform = c.Query("platform")
 	filterTrace.Stream = c.Query("stream")
+	//	the filter below the rows as well, asked for: the rows of the table
+	//	alone by default, the user's call of 2026-12-29 - see BelowTheRows
+	switch c.Query("below") {
+	case "true":
+		filterTrace.Below = true
+	case "", "false":
+	default:
+		return c.Status(422).SendString("unknown value on parameter=below")
+	}
 
 	//
 	// get remote ip and log to events

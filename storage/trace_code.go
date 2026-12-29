@@ -252,7 +252,7 @@ func outputOf(code *EdgedbCode) string {
 //	what does this function stand for. The cells count as the requirements
 //	table counts them, so its summary and its csv come out the same way.
 //
-// @implements SR_20@3.1.1, SR_55@1.1.1, SR_57@1.2.1, SR_63@1.1.1, SR_65@1.1.1
+// @implements SR_20@3.1.1, SR_55@1.1.1, SR_57@1.2.1, SR_63@1.1.1, SR_65@1.1.1, SR_66@2.1.1
 func ProcessCode(verbose bool, outputTable *EdgedbTraceTable, codes []*CodeInTrace, filterTrace FilterTrace) {
 
 	for _, entry := range codes {
@@ -260,6 +260,10 @@ func ProcessCode(verbose bool, outputTable *EdgedbTraceTable, codes []*CodeInTra
 		if !OpensCode(entry.Code, filterTrace) {
 			continue
 		}
+
+		//	what is linked to the row, narrowed by the filter only where the
+		//	request asks for it - see BelowTheRows
+		linked := filterTrace.BelowTheRows()
 
 		outputTable.Rows = append(outputTable.Rows, newTraceRow(entry.Code.ObjectKey))
 		at := len(outputTable.Rows) - 1
@@ -307,7 +311,7 @@ func ProcessCode(verbose bool, outputTable *EdgedbTraceTable, codes []*CodeInTra
 			//	of the SYS.1, as the requirements table entered at SYS.1
 			//	shows them. Only SWE.4 until the user missed the rest on
 			//	2026-11-11.
-			_, _ = addTestsTo(verbose, "-", outputTable, &detail, at, r.TestedBy, filterTrace)
+			_, _ = addTestsTo(verbose, "-", outputTable, &detail, at, r.TestedBy, linked)
 		}
 		outputTable.Rows = append(outputTable.Rows, detail)
 	}

@@ -128,6 +128,8 @@ func Test_ATestcaseOfAnotherPlatformIsFilteredAway(t *testing.T) {
 
 	var filterTrace storage.FilterTrace
 	filterTrace.Status = "Status"
+	//	the filter below the rows as well, which is what is asked here
+	filterTrace.Below = true
 	filterTrace.Header = storage.HeaderOf(t, "SYS.3,SYS.4 TC")
 	filterTrace.Platform = "platform-1"
 	filterTrace.Stream = "stream-1"
@@ -354,6 +356,8 @@ func Test_ASweTestcaseOfAnotherStreamIsFilteredAtTheRoot(t *testing.T) {
 
 	var filterTrace storage.FilterTrace
 	filterTrace.Status = "Status"
+	//	the filter below the rows as well, which is what is asked here
+	filterTrace.Below = true
 	filterTrace.Header = storage.HeaderOf(t, "SWE.1,SWE.6 TC")
 	filterTrace.Platform = "platform-1"
 	filterTrace.Stream = "stream-1"

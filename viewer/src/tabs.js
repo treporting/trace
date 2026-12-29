@@ -212,7 +212,7 @@ function urlOfView(mode, view) {
 //	view is the one that travels otherwise: SYS, SWE or both picks the columns
 //	of the three maturity tables, in the viewer, and the charts do not read it.
 //
-// @implements SR_24@1.2.1
+// @implements SR_24@1.2.1, SR_100@2.1.1
 export function appliedFilters(mode, view) {
 
 	const applied = new Set();
@@ -237,6 +237,10 @@ export function appliedFilters(mode, view) {
 	//	the switch of the levels above, which only these two tables send
 	if (view !== "chart" && ["requirements", "testcases"].includes(mode)) {
 		applied.add("above");
+	}
+	//	the switch of the filter below the rows, which the four tables send
+	if (view !== "chart" && ["features", "requirements", "code", "testcases"].includes(mode)) {
+		applied.add("below");
 	}
 	//	the switch of the keys in the cells, which the code table sends too
 	if (view !== "chart" && ["requirements", "code", "testcases"].includes(mode)) {

@@ -36,7 +36,7 @@ func Test_ARequirementOfAnotherPlatformBelowIsNotAnswered(t *testing.T) {
 		MStatus: "approved", MPlatformLaunch: "platform-1 = 1_branch-1\nplatform-2 = 1_branch-1",
 		ParentOf: []*EdgedbRequirement{lh1, lh2}}
 
-	rows := traceOfTwoLevels(t, func(f *FilterTrace) { f.Platform = "platform-1" }, kf1)
+	rows := traceOfTwoLevels(t, func(f *FilterTrace) { f.Platform = "platform-1"; f.Below = true }, kf1)
 
 	if _, there := rows["KF-1"]; !there {
 		t.Fatalf("no row for KF-1, which is of platform-1: %v", subjectNames(rows))

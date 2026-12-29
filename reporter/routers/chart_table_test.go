@@ -229,7 +229,9 @@ func Test_ATestRowCarriesItsOwnTests(t *testing.T) {
 	table := func(level string) (rows int, summary map[string]string) {
 		t.Helper()
 		status, body := get(t, "/api/v1/maturity/requirements", GetRequirements,
-			"format=json&level="+level+scope)
+			//	the objects below a row narrowed as the rows are, so that the
+			//	results below the case rows are the result rows
+			"format=json&below=true&level="+level+scope)
 		if status != http.StatusOK {
 			t.Fatalf("%s: status %d: %s", level, status, body)
 		}

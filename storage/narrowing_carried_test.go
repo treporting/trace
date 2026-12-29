@@ -137,6 +137,7 @@ func Test_ARequirementBelowTheStartIsNarrowedByItsOwn(t *testing.T) {
 				requirement("SWE 2.3", "SWE.2", both, requirement("SWE 2.3.1", "SWE.3", both)))
 
 			filterTrace := filterForTests(t)
+			filterTrace.Below = true
 			filterTrace.Header = headerOf(t, "SWE.1,SWE.2,SWE.3")
 			narrowing.set(&filterTrace, first)
 			names := map[string]bool{}
