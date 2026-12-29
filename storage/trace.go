@@ -439,7 +439,8 @@ func wantedResults(level string, tested []*EdgedbTest, filterTrace FilterTrace, 
 //	mode = {feature, requirement} determines the content of first column
 //	the list of requirements needs to be sorted based on features!
 //
-//	filterTrace.Level, filterTrace.Function, filterTrace.Feature and filterTrace.Launch are only applied on first level
+//	filterTrace.Level and filterTrace.Launch are only applied on first level
+//	filterTrace.Function and filterTrace.Feature on every level, below it by carriedBelowPasses
 //	-- re-check --> filterTrace.Launch, filterTrace.Status, filterTrace.Coverage and filterTrace.Stream are used on all levels
 //	filterTrace.Header is used to input data based on level only for the ones defined at header
 //
@@ -683,6 +684,20 @@ func ProcessRequirements(verbose bool, outputTable *EdgedbTraceTable, requiremen
 	}
 }
 
+// carriedBelowPasses says whether a requirement below the one the trace
+// starts at passes a function or feature filter with what it carries.
+//
+//	By its own entries where it carries any. One carrying none carries its
+//	parent's, and its parent passed, or the trace would not have come down
+//	to it: the data carry them down at import, a tree built in memory need
+//	not.
+//
+// @implements SR_31@1.1.1
+func carriedBelowPasses(own, wanted string) bool {
+
+	return len(ListOf(own)) == 0 || FilterWantedEntry(own, wanted)
+}
+
 // dump requirements to outputTable recursive
 //
 //	works on mstate
@@ -706,8 +721,9 @@ func printRequirement(verbose bool, outputTable *EdgedbTraceTable, prefix string
 	thisRow.Units[filterTrace.Header.KeyOf(r.Level)] = r.Unit
 
 	//
-	// filter based on Vernetzung/Anlauf
-	if processFilterOnRequirements(filterTrace.Header.KeyOf(r.Level), thisRow.States[filterTrace.Header.KeyOf(r.Level)], r.MPlatformLaunch, r.Coverage, r.MPriority, r.MSafety, filterTrace) {
+	// filter based on its own function and feature, then on Vernetzung/Anlauf
+	if carriedBelowPasses(r.MFunction, filterTrace.Function) && carriedBelowPasses(r.MFeature, filterTrace.Feature) &&
+		processFilterOnRequirements(filterTrace.Header.KeyOf(r.Level), thisRow.States[filterTrace.Header.KeyOf(r.Level)], r.MPlatformLaunch, r.Coverage, r.MPriority, r.MSafety, filterTrace) {
 
 		// add requirement
 		outputTable.Rows = append(outputTable.Rows, thisRow)

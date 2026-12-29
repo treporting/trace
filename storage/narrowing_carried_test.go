@@ -104,3 +104,52 @@ func Test_AnObjectIsNarrowedByWhatItCarries(t *testing.T) {
 		})
 	}
 }
+
+// a requirement below the one the trace starts at, carrying a function and
+// feature of its own: it is in the trace when one of its own is the one asked
+// for, and not when none is
+//
+//	The tree of #567, asked for the first value at SWE.1: below SWE 1 one
+//	carrying the first, one carrying the other, and one carrying both.
+//
+//	SWE 1        first
+//	├─ SWE 2.1   first        ├─ SWE 2.1.1 first   └─ SWE 2.1.2 other
+//	├─ SWE 2.2   other        └─ SWE 2.2.1 other
+//	└─ SWE 2.3   first, other └─ SWE 2.3.1 first, other
+//
+// @implements TC_120@1.1.1
+func Test_ARequirementBelowTheStartIsNarrowedByItsOwn(t *testing.T) {
+
+	for _, narrowing := range carriedNarrowings[:2] {
+		t.Run(narrowing.named, func(t *testing.T) {
+
+			first, other, both := narrowing.value, narrowing.other, narrowing.value+"\n"+narrowing.other
+			requirement := func(key, level, carried string, below ...*EdgedbRequirement) *EdgedbRequirement {
+				r := &EdgedbRequirement{ObjectKey: key, ModuleID: "module-" + level, ObjectID: 1, Level: level,
+					MStatus: "approved", ParentOf: below}
+				narrowing.carry(r, carried)
+				return r
+			}
+			root := requirement("SWE 1", "SWE.1", first,
+				requirement("SWE 2.1", "SWE.2", first,
+					requirement("SWE 2.1.1", "SWE.3", first), requirement("SWE 2.1.2", "SWE.3", other)),
+				requirement("SWE 2.2", "SWE.2", other, requirement("SWE 2.2.1", "SWE.3", other)),
+				requirement("SWE 2.3", "SWE.2", both, requirement("SWE 2.3.1", "SWE.3", both)))
+
+			filterTrace := filterForTests(t)
+			filterTrace.Header = headerOf(t, "SWE.1,SWE.2,SWE.3")
+			narrowing.set(&filterTrace, first)
+			names := map[string]bool{}
+			for _, name := range strings.Split(namesOfTrace(t, filterTrace, root), ",") {
+				names[name] = true
+			}
+
+			for key, want := range map[string]bool{"SWE 1": true, "SWE 2.1": true, "SWE 2.1.1": true,
+				"SWE 2.1.2": false, "SWE 2.2": false, "SWE 2.2.1": false, "SWE 2.3": true, "SWE 2.3.1": true} {
+				if names[key] != want {
+					t.Errorf("%s %q asked: %s in the trace %v, want %v", narrowing.named, first, key, names[key], want)
+				}
+			}
+		})
+	}
+}
