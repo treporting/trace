@@ -1,6 +1,6 @@
 import { useCallback, useEffect } from 'react';
 import { SunburstChart, Tooltip } from 'recharts';
-import { useGenerateImage } from 'recharts-to-png';
+import usePicture, { PictureHeading } from './usePicture';
 import FileSaver from 'file-saver';
 import ChartTitle from './ChartTitle';
 import { logError } from '../log';
@@ -98,13 +98,13 @@ export function projectRings(rows, counted) {
     .filter((p) => p.value > 0);
 }
 
-/** @implements SR_26@1.2.1, SR_40@1.2.1, SR_47@1.2.1, SR_59@1.2.1, SR_94@3.1.1 */
-export default function ChartProjects({ rows, counted = 'baselines', onSaver }) {
+/** @implements SR_26@1.2.1, SR_40@1.2.1, SR_47@2.2.1, SR_59@1.2.1, SR_94@3.1.1 */
+export default function ChartProjects({ rows, counted = 'baselines', onSaver, scope }) {
 
   const noun = (projectCounts.find((c) => c.key === counted) || projectCounts[0]).label;
 
   //	the chart as a png - our own div, as on every chart here
-  const [getPng, { ref: chartRef }] = useGenerateImage({ type: 'image/png' });
+  const { ref: chartRef, picturing, take: getPng } = usePicture();
   const save = useCallback(async () => {
     const png = await getPng();
     if (!png) {
@@ -143,6 +143,7 @@ export default function ChartProjects({ rows, counted = 'baselines', onSaver }) 
 
   return (
     <div style={{ width: '100%' }} ref={chartRef}>
+      {picturing && <PictureHeading scope={scope} />}
       <ChartTitle>the projects: rproject, its lprojects - {noun}</ChartTitle>
 
       <div style={{ display: 'flex', justifyContent: 'center' }}>

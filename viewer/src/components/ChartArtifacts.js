@@ -3,7 +3,7 @@ import {
   ResponsiveContainer, BarChart, Bar, XAxis, YAxis,
   CartesianGrid, Tooltip, Legend,
 } from 'recharts';
-import { useGenerateImage } from 'recharts-to-png';
+import usePicture, { PictureHeading } from './usePicture';
 import FileSaver from 'file-saver';
 import ChartTitle from './ChartTitle';
 import { logCountDomain } from './logAxis';
@@ -106,10 +106,10 @@ export function artifactsPerLevel(data) {
   return { chartData, stores };
 }
 
-/** @implements SR_36@2.1.1, SR_47@1.2.1, SR_59@1.2.1 */
-export default function ChartArtifacts({ rows, onSaver }) {
+/** @implements SR_36@2.1.1, SR_47@2.2.1, SR_59@1.2.1 */
+export default function ChartArtifacts({ rows, onSaver, scope }) {
 
-  const [getPng, { ref: chartRef }] = useGenerateImage({ type: 'image/png' });
+  const { ref: chartRef, picturing, take: getPng } = usePicture();
   const save = useCallback(async () => {
     const png = await getPng();
     if (!png) {
@@ -135,6 +135,7 @@ export default function ChartArtifacts({ rows, onSaver }) {
 
   return (
     <div style={{ width: '100%' }} ref={chartRef}>
+      {picturing && <PictureHeading scope={scope} />}
       <ChartTitle>artifacts per level, by the store they are kept in</ChartTitle>
       <ResponsiveContainer width="100%" height={620}>
         <BarChart data={chartData} margin={{ top: 10, right: 40, bottom: 110, left: 40 }}>

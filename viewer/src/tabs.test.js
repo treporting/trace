@@ -16,7 +16,7 @@ import { statesUrl } from "./urls";
 //	every query key is documented, not whether the description is answered.
 describe("the download button", () => {
 
-	// @implements TC_85@1.1.1
+	// @implements TC_85@1.2.1
 	it("hands out a picture on every tab that draws a chart", () => {
 		for (const tab of navTabs.filter((t) => t.chart)) {
 			expect(downloadable(tab.mode, "chart", "feature-1.1"),
@@ -46,7 +46,7 @@ describe("the download button", () => {
 		expect(downloadable("no-such-view", "chart")).toBe(false);
 	});
 
-	// @implements TC_85@1.1.1
+	// @implements TC_85@1.2.1
 	it("hands out their picture in the chart view", () => {
 		expect(downloadable("baselines", "chart")).toBe(true);
 		expect(downloadable("artifacts", "chart")).toBe(true);
@@ -90,7 +90,7 @@ describe("the download button", () => {
 	});
 
 	//	the new tab, which has a csv route and a chart of its own
-	// @implements TC_84@1.3.1, TC_85@1.1.1
+	// @implements TC_84@1.3.1, TC_85@1.2.1
 	it("hands out both on testcases", () => {
 		expect(downloadable("testcases", "table")).toBe(true);
 		expect(downloadable("testcases", "chart")).toBe(true);
@@ -364,7 +364,7 @@ describe("the code tab", () => {
 		expect(modes.indexOf("testcases")).toBe(modes.indexOf("code") + 1);
 	});
 
-	// @implements TC_84@1.3.1, TC_85@1.1.1
+	// @implements TC_84@1.3.1, TC_85@1.2.1
 	it("hands out a csv and a picture", () => {
 		expect(downloadable("code", "table")).toBe(true);
 		expect(downloadable("code", "chart")).toBe(true);

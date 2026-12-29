@@ -839,7 +839,7 @@ export default class App extends Component {
 			this.handleButtonGet();
 		}
 	}
-	/** @implements SR_46@3.1.1, SR_47@1.2.1, SR_63@2.1.1 */
+	/** @implements SR_46@3.1.1, SR_47@2.2.1, SR_63@2.1.1 */
 	handleButtonDownload() {
 		this.setState({isDownloading: true});
 
@@ -870,6 +870,22 @@ export default class App extends Component {
 		}
 
 		this.downloadShown();
+	}
+	//	the scope a chart picture is headed by: the band from the organization to
+	//	the stream, as the band names them - see usePicture
+	//
+	// @implements SR_47@2.2.1
+	scopeOfPicture() {
+		return [
+			{ name: "Organization", value: this.state.selectedOrganization },
+			{ name: "RProject", value: this.state.selectedRProject },
+			{ name: "Release", value: this.state.selectedRelease },
+			{ name: "LProject", value: this.state.selectedLProject },
+			{ name: "Library", value: this.state.selectedLibrary },
+			{ name: "platform", value: this.state.selectedPlatform },
+			{ name: "launch", value: this.state.selectedLaunch },
+			{ name: "stream", value: this.state.selectedStream },
+		];
 	}
 	//	the table on the screen, as csv
 	//
@@ -2809,7 +2825,7 @@ export default class App extends Component {
 						(this.state.selectedMode === "baselines" && this.state.selectedView === "chart") 
 						? 
 							<ChartBaselines rows={this.state.baselines}
-								onSaver={(fn) => { this.chartSave = fn; }} />
+								scope={this.scopeOfPicture()} onSaver={(fn) => { this.chartSave = fn; }} />
 						: 
 						null 
 					}
@@ -2826,7 +2842,7 @@ export default class App extends Component {
 						(this.state.selectedMode === "artifacts" && this.state.selectedView === "chart") 
 						? 
 							<ChartArtifacts rows={this.state.artifacts}
-								onSaver={(fn) => { this.chartSave = fn; }} />
+								scope={this.scopeOfPicture()} onSaver={(fn) => { this.chartSave = fn; }} />
 						: 
 						null 
 					}
@@ -2858,7 +2874,7 @@ export default class App extends Component {
 							//	feature the band is not showing.
 							<ChartFeatureTree tree={chartAllowed ? this.state.featureTree : null}
 								feature={this.state.selectedFeature}
-								onSaver={(fn) => { this.chartSave = fn; }} />
+								scope={this.scopeOfPicture()} onSaver={(fn) => { this.chartSave = fn; }} />
 						: 
 						null 
 					}
@@ -2885,7 +2901,7 @@ export default class App extends Component {
 						(this.state.selectedMode === "projects" && this.state.selectedView === "chart") 
 						? 
 							<ChartProjects rows={this.state.projects} counted={this.state.selectedProjectCount}
-								onSaver={(fn) => { this.chartSave = fn; }} />
+								scope={this.scopeOfPicture()} onSaver={(fn) => { this.chartSave = fn; }} />
 						: 
 						null 
 					}
@@ -2894,7 +2910,7 @@ export default class App extends Component {
 						(this.state.selectedMode === "compliance" && this.state.selectedView === "chart") 
 						? 
 							<ChartCompliance rows={this.state.complianceStates}
-								onSaver={(fn) => { this.chartSave = fn; }} />
+								scope={this.scopeOfPicture()} onSaver={(fn) => { this.chartSave = fn; }} />
 						: 
 						null 
 					}
@@ -2911,7 +2927,7 @@ export default class App extends Component {
 						(this.state.selectedMode === "systems" && this.state.selectedView === "chart") 
 						? 
 							<ChartSystems rows={this.state.systems}
-								onSaver={(fn) => { this.chartSave = fn; }} />
+								scope={this.scopeOfPicture()} onSaver={(fn) => { this.chartSave = fn; }} />
 						: 
 						null 
 					}
@@ -2929,7 +2945,7 @@ export default class App extends Component {
 						? 
 							<ChartComponents rows={this.state.components} counted={this.state.componentsKind}
 								level={this.state.componentsLevel}
-								onSaver={(fn) => { this.chartSave = fn; }} />
+								scope={this.scopeOfPicture()} onSaver={(fn) => { this.chartSave = fn; }} />
 						: 
 						null 
 					}
@@ -2949,7 +2965,7 @@ export default class App extends Component {
 								chosenFeature={this.state.selectedFeature}
 								chosenPriority={this.state.selectedPriority}
 								chosenSafety={this.state.selectedSafety}
-								onSaver={(fn) => { this.chartSave = fn; }} />
+								scope={this.scopeOfPicture()} onSaver={(fn) => { this.chartSave = fn; }} />
 						: 
 						null 
 					}
@@ -2969,7 +2985,7 @@ export default class App extends Component {
 								chosenFeature={this.state.selectedFeature}
 								chosenPriority={this.state.selectedPriority}
 								chosenSafety={this.state.selectedSafety}
-								onSaver={(fn) => { this.chartSave = fn; }} />
+								scope={this.scopeOfPicture()} onSaver={(fn) => { this.chartSave = fn; }} />
 						: 
 						null 
 					}
@@ -2989,7 +3005,7 @@ export default class App extends Component {
 								chosenFeature={this.state.selectedFeature}
 								chosenPriority={this.state.selectedPriority}
 								chosenSafety={this.state.selectedSafety}
-								onSaver={(fn) => { this.chartSave = fn; }} />
+								scope={this.scopeOfPicture()} onSaver={(fn) => { this.chartSave = fn; }} />
 						: 
 						null 
 					}
@@ -3033,14 +3049,7 @@ export default class App extends Component {
 						applied: applied.has('process'),
 					}}
 					items={[
-					{ name: 'Organization', value: this.state.selectedOrganization },
-					{ name: 'RProject', value: this.state.selectedRProject },
-					{ name: 'Release', value: this.state.selectedRelease },
-					{ name: 'LProject', value: this.state.selectedLProject },
-					{ name: 'Library', value: this.state.selectedLibrary },
-					{ name: 'platform', value: this.state.selectedPlatform },
-					{ name: 'launch', value: this.state.selectedLaunch },
-					{ name: 'stream', value: this.state.selectedStream },
+					...this.scopeOfPicture(),
 					//	the level of the offcanvas, and not the one of the band
 					//
 					//	The band shows what is not on screen anyway. priority and

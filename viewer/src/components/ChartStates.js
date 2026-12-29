@@ -3,7 +3,7 @@ import {
   ResponsiveContainer, ComposedChart, Area, Line, XAxis, YAxis,
   CartesianGrid, Tooltip, Legend, Brush, ReferenceLine,
 } from 'recharts';
-import { useGenerateImage } from 'recharts-to-png';
+import usePicture, { PictureHeading } from './usePicture';
 import FileSaver from 'file-saver';
 import ChartTitle from './ChartTitle';
 import { FilterAllLabel, filterChosen } from '../filters';
@@ -105,13 +105,14 @@ function CustomTooltip({ active, payload }) {
   );
 }
 
-/** @implements SR_10@3.1.1, SR_12@2.1.1, SR_17@1.2.1, SR_47@1.2.1, SR_59@1.2.1, SR_98@2.1.1 */
-export default function ChartStates({ rows, column, onSaver, tab = 'requirements',
+/** @implements SR_10@3.1.1, SR_12@2.1.1, SR_17@1.2.1, SR_47@2.2.1, SR_59@1.2.1, SR_98@2.1.1 */
+export default function ChartStates({ rows, column, onSaver, scope, tab = 'requirements',
   chosenFeature = '*', chosenPriority = '*', chosenSafety = '*' }) {
 
   //	the chart as a png
   //
-  //	useGenerateImage and a div of our own, not useCurrentPng on the chart.
+  //	useGenerateImage, through usePicture, and a div of our own, not
+  //	useCurrentPng on the chart.
   //	useCurrentPng reaches for ref.current.parentElement, so its ref has to
   //	land on a DOM node; on a recharts chart it lands on the component, that
   //	reads as undefined, and the hook then returns no image at all - no
@@ -125,7 +126,7 @@ export default function ChartStates({ rows, column, onSaver, tab = 'requirements
   const level = column ? column.name : '';
   const kind = column ? column.kind : '';
 
-  const [getPng, { ref: chartRef }] = useGenerateImage({ type: 'image/png' });
+  const { ref: chartRef, picturing, take: getPng } = usePicture();
   const save = useCallback(async () => {
     const png = await getPng();
     if (!png) {
@@ -211,6 +212,7 @@ export default function ChartStates({ rows, column, onSaver, tab = 'requirements
 
   return (
     <div style={{ width: '100%' }} ref={chartRef}>
+      {picturing && <PictureHeading scope={scope} />}
       <ChartTitle>
         status for {subject} level=<b>'{level}'</b>{' '}
         over {data[0].kind === 'library' ? 'libraries' : data[0].kind === 'day' ? 'days' : 'releases'}{' '}
@@ -259,7 +261,7 @@ export default function ChartStates({ rows, column, onSaver, tab = 'requirements
             recharts puts a Brush at the foot of the drawing area, which is
             where the label of the x axis sits. The bottom margin makes room
             for both and y puts the bar underneath. */}
-          <Brush dataKey="name" y={595} height={22} stroke="#8884d8" />
+          {!picturing && <Brush dataKey="name" y={595} height={22} stroke="#8884d8" />}
 
               {releaseStarts.map((row) => (
                 <ReferenceLine key={row.name} x={row.name} stroke="blue" strokeWidth={1}
