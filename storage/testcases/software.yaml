@@ -904,3 +904,284 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_91
+  object_version: '1.1.1'
+  object_text: 'a requirement without a child on the level below it in the head: it is marked as a
+    missing link'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_1@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_92
+  object_version: '1.1.1'
+  object_text: 'a requirement without a child on the last level of the head: no missing link is
+    marked'
+  design_technique: boundary value analysis
+  target_ids:
+  - SR_1@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_93
+  object_version: '1.1.1'
+  object_text: 'a requirement of the verification method test that no test case verifies: it is
+    marked as a missing test case'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_2@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_94
+  object_version: '1.1.1'
+  object_text: 'a requirement that names no verification method and that no test case verifies: it
+    is marked as a missing test case'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_2@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_95
+  object_version: '1.1.1'
+  object_text: 'a requirement whose verification method names no test, e.g. review, and that no test
+    case verifies: no missing test case is marked'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_2@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_96
+  object_version: '1.1.1'
+  object_text: 'a requirement of the last requirement level that no source code implements: it is
+    marked as a missing implementation and not as a missing link'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_3@2.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_97
+  object_version: '1.1.1'
+  object_text: 'a test case without a test result: it is marked as a missing test result'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_4@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_98
+  object_version: '1.1.1'
+  object_text: 'a place marked as missing: it is counted as not covered'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_5@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_99
+  object_version: '1.1.1'
+  object_text: 'requirements of one level in two libraries of a release: their states are counted
+    per release and per library'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_6@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_100
+  object_version: '1.1.1'
+  object_text: 'a requirement reached on two paths of the trace: its state is counted once'
+  design_technique: boundary value analysis
+  target_ids:
+  - SR_6@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_101
+  object_version: '1.1.1'
+  object_text: 'the trace asked by test case: one row per test case of the level asked for, with its
+    test result and the requirements it verifies on each level'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_7@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_102
+  object_version: '1.1.1'
+  object_text: 'test cases, test procedures and test results of one level: the states of each are
+    counted apart, per release and per library'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_8@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_103
+  object_version: '1.1.1'
+  object_text: 'a hazard or threat without a measure: it is marked as a missing link'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_10@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_104
+  object_version: '1.1.1'
+  object_text: 'a measure that controls no requirement: it is marked as a missing link'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_10@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_105
+  object_version: '1.1.1'
+  object_text: 'a requirement a measure controls: it is handed with that measure and its hazard or
+    threat'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_12@1.2.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_106
+  object_version: '1.1.1'
+  object_text: 'objects of each kind with their links handed in each mode: each is found with its
+    links, the same in every mode'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_19@1.1.2
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_107
+  object_version: '1.1.1'
+  object_text: 'a link handed twice: it is kept once, in every mode'
+  design_technique: boundary value analysis
+  target_ids:
+  - SR_19@1.1.2
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_108
+  object_version: '1.1.1'
+  object_text: 'an object of each kind handed: every value it carries is kept in its own property,
+    none left out'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_19@1.1.2
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_109
+  object_version: '1.1.1'
+  object_text: 'each kind removed in each mode: nothing of it is found after, the same in every
+    mode'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_19@1.1.2
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_110
+  object_version: '1.1.1'
+  object_text: 'an object that carries no function, feature or priority of its own, below a parent
+    that carries them: it is narrowed by those of its parent'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_31@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_111
+  object_version: '1.1.1'
+  object_text: 'an object that carries a function, feature and priority of its own: it is narrowed
+    by its own'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_31@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_112
+  object_version: '1.1.1'
+  object_text: 'one data set read as each process reference model: each answers the levels its head
+    names, over the same objects'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_33@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_113
+  object_version: '1.1.1'
+  object_text: 'the process reference models asked for: automotive, airborne, railway, medical,
+    industrial and software are held, each with its head'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_35@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_114
+  object_version: '1.1.1'
+  object_text: 'a read that fails: it is answered with the error, not as a read that found no data'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_46@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_115
+  object_version: '1.1.1'
+  object_text: 'a scope that names a release the storage does not hold: it is answered with no data
+    and no error'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_46@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_116
+  object_version: '1.1.1'
+  object_text: 'an error or a warning: it is recorded with its time and its cause'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_47@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_117
+  object_version: '1.1.1'
+  object_text: 'a test case read: it is handed with its design technique'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_52@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_118
+  object_version: '1.1.1'
+  object_text: 'negative case: a request to remove a release in the storage written through a
+    running reporter: nothing is removed, and the answer says that the REST API names no removal'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_54@1.1.2
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_119
+  object_version: '1.1.1'
+  object_text: 'negative case: a request to remove a library in the storage written through a
+    running reporter: nothing is removed, and the answer says that the REST API names no removal'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_64@1.1.1
+  status: draft
+  verification_method:
+  - review
