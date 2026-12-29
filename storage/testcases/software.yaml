@@ -1185,3 +1185,14 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_120
+  object_version: '1.1.1'
+  object_text: 'a requirement below the one the trace starts at, carrying a function and feature
+    of its own: it is in the trace when one of its own is the one asked for, and not when none
+    is'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_31@1.1.1
+  status: draft
+  verification_method:
+  - review
