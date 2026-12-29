@@ -876,3 +876,43 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_238
+  object_version: '1.1.1'
+  object_text: 'a configuration that names the views of a level: the head of the project holds that
+    level with its key, its name and those views'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_41@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_239
+  object_version: '1.1.1'
+  object_text: 'a level whose views the configuration does not name: the head holds it with the
+    views of its key'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_41@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_240
+  object_version: '1.1.1'
+  object_text: 'a level of several prefixes: the head holds it as one column with every prefix the
+    configuration names for it'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_41@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_241
+  object_version: '1.1.1'
+  object_text: 'a hazards file of hazards and measures: each is handed with its links as the file
+    holds them, a measure with the hazards it controls and the requirements it asks for'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_42@1.1.2
+  status: approved
+  verification_method:
+  - review
