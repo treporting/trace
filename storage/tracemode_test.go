@@ -3,6 +3,7 @@
 package storage
 
 import (
+	"maps"
 	"strings"
 	"testing"
 )
@@ -58,7 +59,7 @@ func subjectsOf(out EdgedbTraceTable) []string {
 //	carrying three SWE.4 TC was one row naming all three in a cell. The point
 //	of this mode is that each of them is a row of its own.
 //
-// @implements TC_3@1.2.1
+// @implements TC_3@1.2.1, TC_101@1.1.1
 func Test_ModeTestcases_OneRowPerTestcase(t *testing.T) {
 
 	filterTrace := filterForTests(t)
@@ -138,7 +139,7 @@ func statesWanted(name string) string {
 //	They hang from the same requirement and belong in the trace whichever row
 //	it is. Only the level the rows are made of is split.
 //
-// @implements TC_3@1.2.1
+// @implements TC_3@1.2.1, TC_101@1.1.1
 func Test_ModeTestcases_TheOtherLevelsStay(t *testing.T) {
 
 	filterTrace := filterForTests(t)
@@ -164,7 +165,7 @@ func Test_ModeTestcases_TheOtherLevelsStay(t *testing.T) {
 
 // the result of a testcase follows it into its row
 //
-// @implements TC_3@1.2.1
+// @implements TC_3@1.2.1, TC_101@1.1.1
 func Test_ModeTestcases_TheResultFollowsItsTestcase(t *testing.T) {
 
 	filterTrace := filterForTests(t)
@@ -674,5 +675,47 @@ func Test_TestcaseSubjects_AStreamlessTestIsKept(t *testing.T) {
 	}
 	if strings.Join(names, ",") != "TC.1,TC.2" {
 		t.Errorf("stream-1 selects %v, want both - the one with no stream is kept", names)
+	}
+}
+
+// a row of the trace by test case names the design technique of its test case
+//
+//	Under "method", the field a requirement row names its verification method
+//	in, and read back from the answer the viewer reads.
+//
+// @implements TC_117@1.1.1
+func Test_ModeTestcases_EachRowCarriesItsDesignTechnique(t *testing.T) {
+
+	filterTrace := filterForTests(t)
+	filterTrace.TestcaseLevel = "r7tc"
+
+	requirement := &EdgedbRequirement{ObjectKey: "SWE 3.1", Level: "SWE.3", MStatus: "draft",
+		TestedBy: []*EdgedbTest{
+			{ObjectKey: "TC.1", Level: "SWE.4 TC", MStatus: "draft", Stream: "stream-1",
+				DesignTechnique: "boundary value analysis"},
+			{ObjectKey: "TC.2", Level: "SWE.4 TC", MStatus: "review", Stream: "stream-1",
+				DesignTechnique: "equivalence partitioning"},
+		}}
+
+	var out EdgedbTraceTable
+	out.Header = headerOf(t, headerForTests)
+	ProcessRequirements(false, &out, []*EdgedbRequirement{requirement}, filterTrace, "testcases")
+
+	methods := map[string]string{}
+	for _, row := range out.Rows {
+		if row.Mode != "" {
+			methods[row.Mode] = row.Method
+		}
+	}
+	want := map[string]string{"TC.1": "boundary value analysis", "TC.2": "equivalence partitioning"}
+	if !maps.Equal(methods, want) {
+		t.Errorf("design techniques by row: %v, want %v", methods, want)
+	}
+
+	answer := WriteMaturityToObjectJson(&out, out.Header, ShapeTotals)
+	for _, row := range answer.Rows {
+		if technique, there := want[row.ObjectKey]; there && row.Method != technique {
+			t.Errorf("the answer carries %q for %s, want %q", row.Method, row.ObjectKey, technique)
+		}
 	}
 }

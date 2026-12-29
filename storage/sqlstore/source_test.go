@@ -17,7 +17,7 @@ import (
 // names the file and carries the error beneath it, and is not answered as a
 // file that holds nothing
 //
-// @verifies SR_46@1.1.1
+// @implements TC_114@1.1.1
 func Test_Source_AFailedReadIsAReadErrorNamingTheFile(t *testing.T) {
 
 	store, err := Open(sqlite.Open(filepath.Join(t.TempDir(), "trace.db")), false)

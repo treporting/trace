@@ -3,6 +3,7 @@
 package storage
 
 import (
+	"slices"
 	"strings"
 	"testing"
 )
@@ -58,5 +59,79 @@ func Test_EveryProcessHeadIsAHead(t *testing.T) {
 				t.Error("no r7 - the generated data's deepest requirements have no column")
 			}
 		})
+	}
+}
+
+// one data set read as each process reference model: each answers the levels
+// its head names, over the same objects
+//
+//	The chain of five requirement levels, read with the head of each model
+//	over the keys the chain carries: every column of that head names the
+//	object of its key, under the name the model gives the level.
+//
+// @implements TC_112@1.1.1
+func Test_OneDataSetReadsAsEachProcess(t *testing.T) {
+
+	carried := []string{"r1", "r2", "r3", "r4", "r5"}
+	objectOf := map[string]string{"r2": "LH-1", "r3": "PH-1", "r4": "CR-1", "r5": "SR-1"}
+
+	for _, process := range Processes {
+		t.Run(process.Name, func(t *testing.T) {
+
+			over := HeaderOver(process.Header, carried)
+			head, err := ColumnsOfHeader(over)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if len(head) < 2 {
+				t.Fatalf("%d columns over the data set, too few to read a chain through", len(head))
+			}
+			for _, column := range head {
+				if !slices.Contains(carried, column.Key) {
+					t.Errorf("column %s is no level of the data set", column.Key)
+				}
+				own, _ := ProcessHeader(process.Name)
+				if !slices.ContainsFunc(own, func(c NamedColumn) bool { return c.Key == column.Key && c.Name == column.Name }) {
+					t.Errorf("column %s is named %q, not as %s names it", column.Key, column.Name, process.Name)
+				}
+			}
+
+			filterTrace := filterForTests(t)
+			filterTrace.Header = head
+			filterTrace.Platform = ""
+			var out EdgedbTraceTable
+			out.Header = head
+			ProcessRequirements(false, &out, []*EdgedbRequirement{chainOverFiveLevels()}, filterTrace, "requirements")
+			row, there := rowsBySubject(out)["KF-1"]
+			if !there {
+				t.Fatalf("no row for KF-1")
+			}
+			for _, column := range head {
+				if name, below := objectOf[column.Key]; below && !hasName(row.Names[column.Key], name) {
+					t.Errorf("KF-1 names %q under %s, want %s", row.Names[column.Key], column.Key, name)
+				}
+			}
+		})
+	}
+}
+
+// the process reference models held: automotive, airborne, railway, medical,
+// industrial and software, each with its head
+//
+// @implements TC_113@1.1.1
+func Test_TheSixProcessesAreHeld(t *testing.T) {
+
+	want := []string{"automotive", "airborne", "railway", "medical", "industrial", "software"}
+	var names []string
+	for _, process := range Processes {
+		names = append(names, process.Name)
+	}
+	if !slices.Equal(names, want) {
+		t.Errorf("the processes held are %v, want %v", names, want)
+	}
+	for _, name := range want {
+		if head, known := ProcessHeader(name); !known || len(head) == 0 {
+			t.Errorf("%s: known %v with %d columns, want a head", name, known, len(head))
+		}
 	}
 }

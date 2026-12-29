@@ -246,7 +246,7 @@ func Test_AnOlderFileReadsWithoutTheNewColumns(t *testing.T) {
 // a link written twice is kept once, as gel keeps it: each run of an import
 // writes the links of the rproject to its lprojects again
 //
-// @verifies SR_19@1.1.1
+// @implements TC_107@1.1.1
 func Test_ALinkWrittenTwiceIsKeptOnce(t *testing.T) {
 
 	store, err := Open(sqlite.Open(filepath.Join(t.TempDir(), "trace.db")), false)
