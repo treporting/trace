@@ -40,7 +40,8 @@ func importOn(t *testing.T, store model.Import) string {
 // release of a project, a requirement of the project and one of a level
 // below it, a test case with its result and a test procedure, a hazard and
 // a measure that asks for the requirement, a clause the requirement
-// addresses, a component it is allocated to, a piece of code, and the head.
+// addresses, a component it is allocated to, a piece of code and the unit it
+// gives the requirement, and the head.
 func handed(t *testing.T, to model.Import) {
 	t.Helper()
 
@@ -105,6 +106,7 @@ func handed(t *testing.T, to model.Import) {
 		ObjectKey: "check.go@Check", Level: "sc1", Digest: "d2"}
 	must(to.WriteCodeBatch([]*model.EdgedbCode{code}))
 	must(to.InsertLinkRequirementCode(*child, *code))
+	must(to.WriteRequirementUnits([]*model.EdgedbRequirement{{ID: child.ID, ObjectKey: "SYS_1", Unit: "check.go"}}))
 
 	must(to.WriteHeader("o", "p", []model.EdgedbHeader{
 		{Organization: "o", Project: "p", At: 0, Key: "r1", Name: "UN", Prefix: "UN"},
@@ -124,8 +126,8 @@ func kept(t *testing.T, from model.Import) []string {
 			t.Fatal(err)
 		}
 		for _, r := range found {
-			lines = append(lines, fmt.Sprintf("requirement %s@%s %s %s priority=%s", r.ObjectKey, r.Version,
-				r.Level, r.Project, r.Priority))
+			lines = append(lines, fmt.Sprintf("requirement %s@%s %s %s priority=%s unit=%s", r.ObjectKey, r.Version,
+				r.Level, r.Project, r.Priority, r.Unit))
 		}
 	}
 	for what, read := range map[string]func(o, p, r, l string) (map[string]string, error){

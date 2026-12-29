@@ -56,6 +56,7 @@ func RouteImport(router fiber.Router) {
 	router.Put("/api/v1/import/code", WriteImportCode)
 	router.Put("/api/v1/import/head", WriteImportHead)
 	router.Put("/api/v1/import/baselines/filters", WriteImportBaselineFilters)
+	router.Put("/api/v1/import/requirements/unit", WriteImportRequirementUnits)
 	router.Put("/api/v1/import/links/project-project", WriteImportLinksProjectProject)
 	router.Put("/api/v1/import/links/system-project", WriteImportLinksSystemProject)
 	router.Put("/api/v1/import/links/baseline-project", WriteImportLinksBaselineProject)
@@ -278,6 +279,31 @@ func linked(c *fiber.Ctx, kind string) error {
 			}
 		}
 		return model.ImportCount{Count: len(links)}, nil
+	})
+}
+
+// unitsSet sets the unit of the requirements the body names by their ids,
+// and answers how many got it: an id the storage holds no requirement of is
+// refused, and the request keeps none of the units it set.
+func unitsSet(c *fiber.Ctx) error {
+
+	requirements, err := model.UnmarshalStored[*model.EdgedbRequirement](c.Body())
+	if err != nil {
+		return c.Status(422).SendString("the body is no list of objects: " + err.Error())
+	}
+	for _, requirement := range requirements {
+		if requirement.ID == (geltypes.UUID{}) {
+			return c.Status(422).SendString("a requirement of no id")
+		}
+	}
+	return withStore(c, "/import/requirements/unit", func(s model.Import) (any, error) {
+		if err := s.WriteRequirementUnits(requirements); err != nil {
+			if errors.Is(err, model.ErrNoSuchRequirement) {
+				return nil, &refusal{err.Error()}
+			}
+			return nil, err
+		}
+		return model.ImportCount{Count: len(requirements)}, nil
 	})
 }
 

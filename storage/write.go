@@ -3,6 +3,7 @@ package storage
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"strings"
 
@@ -149,6 +150,28 @@ func (s *Storage) WriteRequirement(req *EdgedbRequirement) (err error) {
 	req.ID = edgedbResult.ID
 	return nil
 }
+
+// ErrNoSuchRequirement is the answer of WriteRequirementUnits to an id the
+// storage holds no requirement of.
+var ErrNoSuchRequirement = errors.New("the storage holds no requirement of the id")
+
+// WriteRequirementUnits sets the unit of requirements written already, each
+// named by its id.
+func (s *Storage) WriteRequirementUnits(requirements []*EdgedbRequirement) error {
+
+	for _, requirement := range requirements {
+		var updated []EdgedbResult
+		if err := s.client.Query(s.ctx, updateRequirementUnit, &updated, requirement.ID, requirement.Unit); err != nil {
+			return fmt.Errorf("unit of %s: %w", requirement.ObjectKey, err)
+		}
+		if len(updated) != 1 {
+			return fmt.Errorf("unit of %s %v: %w", requirement.ObjectKey, requirement.ID, ErrNoSuchRequirement)
+		}
+	}
+	return nil
+}
+
+const updateRequirementUnit = "update Requirement filter .id = <uuid>$0 set { unit := <str>$1 }"
 
 // isProcedure says whether a test is written as a Testprocedure.
 //
