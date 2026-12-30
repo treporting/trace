@@ -45,6 +45,7 @@ func Test_Import_ThroughTheRoutesAsIntoTheStorage(t *testing.T) {
 		t.Errorf("through the routes\n%s\n\nwritten directly\n%s", strings.Join(through, "\n"), strings.Join(written, "\n"))
 	}
 	if len(written) < 19 || !slices.Contains(written, "find testprocedures [check_test.go@TestCheck]") ||
+		!slices.Contains(written, "requirement SYS_1@1.1.1 r2 p priority= unit=check.go") ||
 		!slices.Contains(written, "find testcases [TC_1]") ||
 		!slices.Contains(written, "find hazards [HAZ_1 MEAS_1]") || !slices.Contains(written, "find normatives [6.4.1]") ||
 		!slices.Contains(written, "find components [component-1]") || !slices.Contains(written, "code digests map[check.go@Check:d2]") ||
@@ -116,6 +117,11 @@ func Test_Import_RefusedWithTheReason(t *testing.T) {
 		{"PUT", "/links/requirement-code", `[{"from": {"id": "00000000-0000-0000-0000-000000000000"},` +
 			`"to": {"id": "00000000-0000-0000-0000-000000000000"}}]`, 422, "no id"},
 		{"PUT", "/links/requirement-unit", `[]`, 404, ""},
+		{"PUT", "/requirements/unit", `[{"unit": "check.go"}]`, 422, "no id"},
+		{"PUT", "/requirements/unit", `[{"id": "01000000-0000-0000-0000-000000000009", "unit": "check.go"}]`, 422,
+			"no requirement of the id"},
+		{"PUT", "/requirements/unit", `[{"id": "01000000-0000-0000-0000-000000000009", "unt": "check.go"}]`, 422,
+			"not known"},
 		{"GET", "/projects?organization=o&name=p&nam=q", "", 422, "parameter=nam"},
 		{"GET", "/projects?organization=o&key=UN_1", "", 422, "parameter=key"},
 		{"GET", "/projects?organization=o", "", 200, "[]"},

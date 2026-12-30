@@ -45,6 +45,12 @@ type Import interface {
 	WriteCodeBatch(pieces []*EdgedbCode) error
 	WriteHeader(organization, project string, columns []EdgedbHeader) error
 
+	//	WriteRequirementUnits sets the unit of requirements written already,
+	//	each named by its id: the files of the code that implements it, known
+	//	only once that code is linked. An id the storage holds no requirement
+	//	of is ErrNoSuchRequirement.
+	WriteRequirementUnits(requirements []*EdgedbRequirement) error
+
 	InsertLinkProjectProject(rproject, subsystem EdgedbProject) error
 	InsertLinkSystemProject(system EdgedbSystem, project EdgedbProject) error
 	InsertLinkBaselineProject(baseline EdgedbBaseline, project EdgedbProject) error

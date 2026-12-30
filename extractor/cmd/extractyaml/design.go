@@ -137,3 +137,23 @@ func writeDesignTree(storage storages.Import, organization, release string,
 	}
 	return nil
 }
+
+// writeUnits sets the unit of each requirement written already: the files
+// its code stands in, each once and sorted, one per line.
+func writeUnits(storage storages.Import, filesOf map[*storages.EdgedbRequirement][]string) error {
+
+	if len(filesOf) == 0 {
+		return nil
+	}
+	requirements := slices.SortedFunc(maps.Keys(filesOf), func(a, b *storages.EdgedbRequirement) int {
+		return strings.Compare(a.ObjectKey, b.ObjectKey)
+	})
+	for _, requirement := range requirements {
+		files := slices.Sorted(slices.Values(filesOf[requirement]))
+		requirement.Unit = strings.Join(files, "\n")
+	}
+	if err := storage.WriteRequirementUnits(requirements); err != nil {
+		return fmt.Errorf("units of the requirements: %w", err)
+	}
+	return nil
+}

@@ -1739,6 +1739,42 @@ func WriteImportBaselineFilters(c *fiber.Ctx) error {
 	})
 }
 
+// swagger:operation Put /import/requirements/unit import writeImportRequirementUnits
+// Set the unit of requirements written already, as an extractor sets it in the storage once their code is linked.
+// ---
+// parameters:
+//   - name: objects
+//     in: body
+//     description: the requirements, each with its id and its unit
+//     required: true
+//     schema:
+//     type: array
+//     items:
+//     type: object
+//
+// responses:
+//
+//	'200':
+//	  description: how many requirements got their unit
+//	  schema:
+//	    type: object
+//	'422':
+//	  description: an id the storage holds no requirement of, or information it cannot take, with the reason
+//	  schema:
+//	    type: string
+//	'503':
+//	  description: the storage cannot be written, or the reporter keeps its data in memory or in a file
+//	  schema:
+//	    type: string
+//
+//	The unit of a requirement is the files of the code that implements it,
+//	known only once that code is linked: only the unit is set.
+//
+// @implements SR_112@1.1.1
+func WriteImportRequirementUnits(c *fiber.Ctx) error {
+	return unitsSet(c)
+}
+
 // swagger:operation Delete /import/projects import deleteImportProjects
 // Delete the projects.
 // ---
