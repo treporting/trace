@@ -321,16 +321,16 @@ requirements:
   verification_method:
   - test
 - object_key: SR_27
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: narrowing
-  object_text: narrow by function, feature and safety class to the objects that carry the entry
-    asked for, whatever its upper and lower case, never one it is a prefix of; find an object
+  object_text: narrow by function, feature, priority and safety class to the objects that carry the
+    entry asked for, whatever its upper and lower case, never one it is a prefix of; find an object
     carrying several entries under each of them
   source_ids:
   - ARC_155@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_28
