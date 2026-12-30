@@ -800,9 +800,10 @@ func GetFeatures(filterTrace model.FilterTrace) ([]string, error) {
 //	processFilterOnRequirements - so "carries none" is no choice to offer.
 //
 //	In the order of the project, lowest first, since 2026-12-10: they
-//	came in the order they were met.
+//	came in the order they were met. Spelt as the ranking spells them since
+//	2026-12-30, where entriesOfScope made one of high and High.
 //
-// @implements SR_52@3.1.1
+// @implements SR_30@4.1.1, SR_52@3.1.1
 func GetPriorities(filterTrace model.FilterTrace) ([]string, error) {
 	priorities, err := entriesOfScope(filterTrace, func(o model.Carried) []string { return model.ListOf(o.Priority) })
 	if err != nil {
@@ -812,7 +813,7 @@ func GetPriorities(filterTrace model.FilterTrace) ([]string, error) {
 	if err != nil {
 		return nil, err
 	}
-	return model.InRanking(priorities, ranking), nil
+	return model.InRanking(spelledAsRanked(priorities, ranking), ranking), nil
 }
 
 // entriesOfScope is the entries of one field - the function, the feature or
@@ -841,7 +842,15 @@ func GetPriorities(filterTrace model.FilterTrace) ([]string, error) {
 //	function-10 arrived second. EntryEmpty comes along for an object that
 //	carries none, or the select cannot pick it.
 //
-// @implements SR_25@1.2.1, SR_30@3.1.1
+//	Names that differ in upper and lower case alone are one entry since
+//	2026-12-30, as the filter finds them alike - see storage InListAlike:
+//	the user needs carry TRACE and the levels below them Trace, and the
+//	select named both. The entry is the spelling first in sort order: Carried
+//	answers each combination of function, feature and priority once, so how
+//	many objects spell it which way is not known here. GetPriorities spells a
+//	priority as the ranking does.
+//
+// @implements SR_25@1.2.1, SR_30@4.1.1
 func entriesOfScope(filterTrace model.FilterTrace, field func(model.Carried) []string) ([]string, error) {
 
 	var levels []string
@@ -859,16 +868,42 @@ func entriesOfScope(filterTrace model.FilterTrace, field func(model.Carried) []s
 		return nil, err
 	}
 
-	entries := []string{}
+	//	per name in lower case, the spelling first in sort order
+	spelt := map[string]string{}
 	for _, one := range carried {
 		for _, name := range field(one) {
-			if !slices.Contains(entries, name) {
-				entries = append(entries, name)
+			alike := strings.ToLower(name)
+			if first, there := spelt[alike]; !there || name < first {
+				spelt[alike] = name
 			}
 		}
 	}
+
+	entries := []string{}
+	for _, name := range spelt {
+		entries = append(entries, name)
+	}
 	slices.Sort(entries)
 	return entries, nil
+}
+
+// spelledAsRanked is the values, each spelt as the ranking spells it where
+// it names the value in upper or lower case alike.
+//
+// @implements SR_30@4.1.1
+func spelledAsRanked(values, ranking []string) []string {
+
+	spelled := make([]string, 0, len(values))
+	for _, value := range values {
+		for _, rank := range ranking {
+			if strings.EqualFold(rank, value) {
+				value = rank
+				break
+			}
+		}
+		spelled = append(spelled, value)
+	}
+	return spelled
 }
 
 // librariesOfRelease is the libraries a release delivered of one subsystem.

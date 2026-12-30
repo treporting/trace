@@ -44,7 +44,7 @@ func Test_FeaturesOfSplitsOnTheNewline(t *testing.T) {
 //	The function filter compared with HasPrefix until 2026-10-08 and name
 //	switched off, so nobody saw it.
 //
-// @implements TC_19@1.1.1
+// @implements TC_19@1.3.1
 func Test_FilterWantedIsNotAPrefixTest(t *testing.T) {
 
 	field := "feature-1.10\nfeature-2.3"
@@ -135,7 +135,7 @@ func Test_FilterWantedHasThreeCases(t *testing.T) {
 //	on the tiny data, asking the features tab for feature-1.1 answered 140
 //	rows of which 33 carry no feature at all.
 //
-// @implements TC_18@1.1.1, TC_20@1.1.1
+// @implements TC_18@1.3.1, TC_20@1.3.1
 func Test_FilterWantedEntry_AChosenNameMeansThatName(t *testing.T) {
 
 	for _, f := range []struct {

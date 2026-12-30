@@ -13,7 +13,7 @@ import (
 //	- the error comes back beside whatever was read, as the handler's
 //	readFailed expects it.
 //
-// @implements SR_30@3.1.1
+// @implements SR_30@4.1.1
 func GetFeatureTree(filterTrace model.FilterTrace) (*model.EdgedbRequirement, error) {
 
 	root := &model.EdgedbRequirement{
@@ -55,7 +55,7 @@ func keptByPriority(requirements []*model.EdgedbRequirement, wanted string) []*m
 	}
 	var kept []*model.EdgedbRequirement
 	for _, r := range requirements {
-		if model.FilterWanted(r.MPriority, wanted) {
+		if model.FilterWantedAlike(r.MPriority, wanted) {
 			kept = append(kept, r)
 		}
 	}
