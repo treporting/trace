@@ -512,23 +512,23 @@ testcases:
   verification_method:
   - review
 - object_key: TC_53
-  object_version: '1.3.1'
+  object_version: '1.4.1'
   object_text: 'a requirement that carries no function, feature or priority, below one that does: it
     is answered with those of its parent'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_30@3.1.1
-  status: approved
+  - SR_30@4.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_54
-  object_version: '1.3.1'
+  object_version: '1.4.1'
   object_text: 'a test result two levels below a requirement with a feature: it is answered with
     that feature'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_30@3.1.1
-  status: approved
+  - SR_30@4.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_55
@@ -2215,23 +2215,23 @@ testcases:
   verification_method:
   - review
 - object_key: TC_230
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a test procedure that carries out a test case of a requirement of the scope and is
     tested by no requirement itself: its function, feature and priority are answered at its level'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_30@3.1.1
-  status: approved
+  - SR_30@4.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_231
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'object code built from source code that implements a requirement of the scope: its
     function, feature and priority are answered at its level'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_30@3.1.1
-  status: approved
+  - SR_30@4.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_232
@@ -2282,5 +2282,15 @@ testcases:
   target_ids:
   - SR_26@3.2.1
   status: approved
+  verification_method:
+  - review
+- object_key: TC_237
+  object_version: '1.1.1'
+  object_text: 'two objects of a level whose features differ in upper and lower case alone, TRACE
+    and Trace: the feature is answered once'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_30@4.1.1
+  status: draft
   verification_method:
   - review

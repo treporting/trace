@@ -172,40 +172,40 @@ testcases:
   verification_method:
   - review
 - object_key: TC_18
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a narrowing by a feature: the answer holds the objects that carry that feature'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_27@1.1.1
-  status: approved
+  - SR_27@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_19
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a narrowing by a feature that is the prefix of another feature: the answer holds no
     object that carries only the longer one'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_27@1.1.1
-  status: approved
+  - SR_27@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_20
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'an object that carries two functions: a narrowing by either finds it'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_27@1.1.1
-  status: approved
+  - SR_27@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_21
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a narrowing by a safety class no object carries: the answer is empty'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_27@1.1.1
-  status: approved
+  - SR_27@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_22
@@ -1214,5 +1214,15 @@ testcases:
   target_ids:
   - SR_66@2.1.1
   status: approved
+  verification_method:
+  - review
+- object_key: TC_123
+  object_version: '1.1.1'
+  object_text: 'a narrowing by a feature that differs from the one an object carries in upper and
+    lower case alone, TRACE and Trace: the answer holds that object'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_27@2.1.1
+  status: draft
   verification_method:
   - review
