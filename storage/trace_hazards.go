@@ -50,7 +50,7 @@ func passesBelow(hazard *EdgedbHazard, filterTrace FilterTrace) bool {
 //	enters at h2 - the level above it, as above=true names them for a
 //	requirement. A measure's row named nothing above until 2026-12-09.
 //
-// @implements SR_10@1.2.1, SR_20@3.1.1, SR_22@1.1.1, SR_55@1.1.1, SR_63@1.1.1
+// @implements SR_10@1.2.1, SR_20@3.1.1, SR_22@1.1.1, SR_55@1.1.1, SR_63@1.1.1, SR_66@2.1.1
 func ProcessHazards(verbose bool, outputTable *EdgedbTraceTable, hazards []*EdgedbHazard,
 	entry string, below map[string]*EdgedbRequirement, above bool, filterTrace FilterTrace) {
 
@@ -73,6 +73,10 @@ func ProcessHazards(verbose bool, outputTable *EdgedbTraceTable, hazards []*Edge
 			continue
 		}
 
+		//	what is linked below the row, narrowed by the filter only where
+		//	the request asks for it - see BelowTheRows
+		under := filterTrace.BelowTheRows()
+
 		//	the subject's row, which collects everything below it, and the
 		//	row of the subject itself
 		summary := len(outputTable.Rows)
@@ -89,7 +93,7 @@ func ProcessHazards(verbose bool, outputTable *EdgedbTraceTable, hazards []*Edge
 		if entry == "h1" {
 			measures, measureRows = nil, nil
 			for _, measure := range subject.ParentOf {
-				if !passesBelow(measure, filterTrace) {
+				if !passesBelow(measure, under) {
 					continue
 				}
 				measures = append(measures, measure)
@@ -110,7 +114,7 @@ func ProcessHazards(verbose bool, outputTable *EdgedbTraceTable, hazards []*Edge
 					continue
 				}
 				for _, shown := range filterTrace.shownBelow(requirement) {
-					printRequirement(verbose, outputTable, "-", *shown, summary, measureRows[i], filterTrace)
+					printRequirement(verbose, outputTable, "-", *shown, summary, measureRows[i], under)
 				}
 			}
 		}

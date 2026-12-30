@@ -143,6 +143,17 @@ function aboveFilter(p) {
 	return p.above ? [["above", p.above]] : [];
 }
 
+//	the filter below the rows as well, since 2026-12-29
+//
+//	Sent only when switched on, as the levels above: the reporter narrows the
+//	rows of a table by the filter and, with below=true, every object linked
+//	below them as well. Off by default, the user's call of 2026-12-29.
+//
+// @implements SR_100@2.1.1
+function belowFilter(p) {
+	return p.below ? [["below", p.below]] : [];
+}
+
 //	the keys in the cells instead of their count, since 2026-11-18
 //
 //	Sent only when switched on, as the levels above: each cell then says
@@ -199,7 +210,7 @@ export function componentListUrl(base, p) {
 //
 //	By function, feature, priority and safety class, the four the tab offers.
 //
-// @implements SR_8@1.2.1, SR_20@2.2.1, SR_77@1.1.1
+// @implements SR_8@1.2.1, SR_20@2.2.1, SR_77@1.1.1, SR_100@2.1.1
 export function maturityUrl(base, p) {
 	return base + "/api/v1/maturity/features?" + query([
 		["format", "json"],
@@ -210,6 +221,7 @@ export function maturityUrl(base, p) {
 		["feature", p.feature],
 		...priorityFilter(p),
 		...safetyFilter(p),
+		...belowFilter(p),
 		...processFilter(p),
 	]).slice(1);
 }
@@ -228,7 +240,7 @@ export function maturityUrl(base, p) {
 //	answers the row of that key, and the level that holds it where no level
 //	is sent.
 //
-// @implements SR_20@2.2.1, SR_96@1.1.1
+// @implements SR_20@2.2.1, SR_96@1.1.1, SR_100@2.1.1
 export function requirementsUrl(base, p) {
 	const pairs = [
 		["format", "json"],
@@ -243,6 +255,7 @@ export function requirementsUrl(base, p) {
 		...safetyFilter(p),
 		...codeFilter(p),
 		...aboveFilter(p),
+		...belowFilter(p),
 		...keysFilter(p),
 		...processFilter(p),
 	];

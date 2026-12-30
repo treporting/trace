@@ -65,6 +65,15 @@ type FilterTrace struct {
 	Priority string `json:"priority,omitempty"`
 	Safety   string `json:"safety,omitempty"`
 	Coverage string `json:"coverage,omitempty"`
+	//	whether the filter - function, feature, priority, safety, platform,
+	//	launch and stream - narrows the objects linked below the rows of a
+	//	table as well, or the rows alone
+	//
+	//	False by default, the user's call of 2026-12-29: the levels of a
+	//	project carry features of their own, the user needs STATUS and SYS
+	//	Trace, and narrowed on every level nothing was left below them. See
+	//	BelowTheRows.
+	Below bool `json:"below,omitempty"`
 
 	//	the component and the unit of the code tab, since 2026-11-11: a
 	//	function is in the component it carries and in the unit of the
@@ -100,6 +109,29 @@ type FilterTrace struct {
 	//	What the requirements and the tests tab write upward beside a row, as
 	//	the code tab does. Empty, nothing is written there. See writeChain.
 	Chain RequirementsAbove `json:"-"`
+}
+
+// BelowTheRows is the scope the objects linked below the rows of a table are
+// asked with: this one where Below asks for the filter there as well, and
+// otherwise this one without its filter.
+//
+//	The rows are the first level of a table and are always narrowed by the
+//	filter: the requirements the trace starts at, or the test cases of a
+//	table of test cases. Without the filter, every object below them is in
+//	the table whatever function, feature, priority, safety, platform, launch
+//	and stream it carries. The rest stays: the head, the status, the
+//	coverage, the component and the unit, and what is written above a row.
+//
+// @implements SR_66@2.1.1
+func (filterTrace FilterTrace) BelowTheRows() FilterTrace {
+
+	if filterTrace.Below {
+		return filterTrace
+	}
+	below := filterTrace
+	below.Function, below.Feature, below.Priority, below.Safety = "", "", "", ""
+	below.Platform, below.Launch, below.Stream = "", "", ""
+	return below
 }
 
 // Covers says whether this scope's table has a column for that level.
@@ -439,12 +471,13 @@ func wantedResults(level string, tested []*EdgedbTest, filterTrace FilterTrace, 
 //	mode = {feature, requirement} determines the content of first column
 //	the list of requirements needs to be sorted based on features!
 //
-//	filterTrace.Level and filterTrace.Launch are only applied on first level
-//	filterTrace.Function and filterTrace.Feature on every level, below it by carriedBelowPasses
+//	filterTrace.Level is only applied on first level
+//	the filter - function, feature, priority, safety, platform, launch and stream - narrows the
+//	rows, and what is linked below them only where filterTrace.Below asks for it, see BelowTheRows
 //	-- re-check --> filterTrace.Launch, filterTrace.Status, filterTrace.Coverage and filterTrace.Stream are used on all levels
 //	filterTrace.Header is used to input data based on level only for the ones defined at header
 //
-// @implements SR_7@1.2.1, SR_20@3.1.1, SR_25@1.1.1, SR_49@1.1.1, SR_51@1.1.1, SR_55@1.1.1, SR_63@1.1.1
+// @implements SR_7@1.2.1, SR_20@3.1.1, SR_25@1.1.1, SR_49@1.1.1, SR_51@1.1.1, SR_55@1.1.1, SR_63@1.1.1, SR_66@2.1.1
 func ProcessRequirements(verbose bool, outputTable *EdgedbTraceTable, requirements []*EdgedbRequirement, filterTrace FilterTrace, mode string) {
 	GetLogger().Debug(". ProcessRequirements .. mode = " + mode)
 	if verbose {
@@ -490,6 +523,10 @@ func ProcessRequirements(verbose bool, outputTable *EdgedbTraceTable, requiremen
 			}
 			continue
 		}
+
+		//	what is linked below the rows, narrowed by the filter only where
+		//	the request asks for it - see BelowTheRows
+		below := filterTrace.BelowTheRows()
 
 		//	the feature of this requirement, and the name of its row
 		//
@@ -646,12 +683,12 @@ func ProcessRequirements(verbose bool, outputTable *EdgedbTraceTable, requiremen
 			//	their keys is used here - printRequirement writes both into the
 			//	row above it, and this is the row above.
 			_, _ = addTestsTo(verbose, prefix, outputTable,
-				&thisRow, thisFeatureRowCount, subject.tested, filterTrace)
+				&thisRow, thisFeatureRowCount, subject.tested, below)
 
 			//	the code that implements it, as printRequirement writes it
 			//	for every level below
 			addCodeTo(outputTable, &thisRow, thisFeatureRowCount,
-				requirements[i].ImplementedBy, filterTrace)
+				requirements[i].ImplementedBy, below)
 
 			// child requirements
 			for j := 0; j < len(requirements[i].ParentOf); j++ {
@@ -664,7 +701,7 @@ func ProcessRequirements(verbose bool, outputTable *EdgedbTraceTable, requiremen
 				//	through a level the process does not have - see shownBelow
 				shown := filterTrace.shownBelow(requirements[i].ParentOf[j])
 				for _, child := range shown {
-					printRequirement(verbose, outputTable, prefix+"-", *child, thisFeatureRowCount, thisRequirementRowCount, filterTrace)
+					printRequirement(verbose, outputTable, prefix+"-", *child, thisFeatureRowCount, thisRequirementRowCount, below)
 				}
 				if len(shown) == 0 && verbose {
 					GetLogger().Debug(prefix + "- --> FILTER OUT on header/level = " + requirements[i].ParentOf[j].Level)

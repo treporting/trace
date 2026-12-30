@@ -390,7 +390,7 @@ describe("the filters on screen", () => {
 			return bandSelect(key).value;
 		}
 		//	the switches, on in the status band where the request carries them
-		if (key === "above" || key === "keys") {
+		if (key === "above" || key === "below" || key === "keys") {
 			return statusValue(key) === "on" ? "true" : statusValue(key);
 		}
 		return undefined;
@@ -426,6 +426,44 @@ describe("the filters on screen", () => {
 
 		await chooseView("chart");
 		expectEveryFilterShown(await asksFor(asked, "/api/v1/maturity/states"));
+	});
+
+	// the filter chosen for the rows only, then below as well: every request carries the choice made at the time
+	// @implements TC_165@2.2.1
+	it("sends the filter below the rows with every table, as chosen at the time", async () => {
+		const asked = reporter(requirements);
+		await renderApp();
+		await chooseTab("requirements");
+
+		//	the rows only, the choice the viewer starts with
+		const rowsOnly = await asksFor(asked, "/api/v1/maturity/requirements");
+		expect(rowsOnly.query.has("below")).toBe(false);
+		expect(statusValue("below")).toBe("off");
+
+		//	below as well
+		if (!screen.queryByRole("dialog")) {
+			fireEvent.click(screen.getByTitle("filter"));
+		}
+		fireEvent.click(screen.getByLabelText("filter below"));
+		await pressMagnifier();
+		const belowToo = await asksFor(asked, "/api/v1/maturity/requirements", 2);
+		expect(belowToo.query.get("below")).toBe("true");
+		expectEveryFilterShown(belowToo);
+
+		//	and the table of the feature tab with it
+		await chooseTab("maturity");
+		expect((await asksFor(asked, "/api/v1/maturity/features")).query.get("below")).toBe("true");
+
+		//	the rows only again
+		await chooseTab("requirements");
+		const before = requestsTo(asked, "/api/v1/maturity/requirements").length;
+		if (!screen.queryByRole("dialog")) {
+			fireEvent.click(screen.getByTitle("filter"));
+		}
+		fireEvent.click(screen.getByLabelText("filter below"));
+		await pressMagnifier();
+		const again = await asksFor(asked, "/api/v1/maturity/requirements", before + 1);
+		expect(again.query.has("below")).toBe(false);
 	});
 });
 

@@ -159,7 +159,7 @@ describe("the filters a tab applies", () => {
 	// @implements TC_51@1.1.1
 	it("in the requirements and tests tables, every one and the view", () => {
 		for (const mode of ["requirements", "code", "testcases"]) {
-			expect(names(mode, "table")).toEqual([...all, "view", "keys", ...(mode === "code" ? [] : ["above"])].sort());
+			expect(names(mode, "table")).toEqual([...all, "view", "keys", "below", ...(mode === "code" ? [] : ["above"])].sort());
 		}
 	});
 
@@ -174,7 +174,7 @@ describe("the filters a tab applies", () => {
 
 	// @implements TC_51@1.1.1
 	it("in the maturity table every one and the view, in its chart no view", () => {
-		expect(names("features", "table")).toEqual([...all, "view"].sort());
+		expect(names("features", "table")).toEqual([...all, "view", "below"].sort());
 		//	the feature tree reads no head, so it is asked for no process
 		expect(names("features", "chart")).toEqual(all.filter((name) => name !== "process").sort());
 	});
