@@ -31,7 +31,26 @@ const colors = {
   approved: 'green',
   failed: '#ff6347',
   passed: 'green',
+  //	the change of the code against the library before, in the colours of
+  //	the states above as ChartStates draws them: new as draft, changed as
+  //	review, unchanged as approved
+  new: '#ff6347',
+  changed: '#FAF884',
+  unchanged: 'green',
 };
+
+//	what hangs below a node of the tree: the requirements below a
+//	requirement, the source code that implements it, and the object code
+//	built from a source code
+//
+//	The reporter answers the object code under the source code it is built
+//	from (builtInto), and that under the requirement (implementedBy), so
+//	the tree reaches below the requirements to the code, each with its state.
+//
+// @implements SR_85@3.1.1
+export function childrenOf(data) {
+  return [...(data.parentOf ?? []), ...(data.implementedBy ?? []), ...(data.builtInto ?? [])];
+}
 
 const separation = {
   nonSiblings: 0.2,
@@ -89,7 +108,7 @@ export function featureOf(data) {
 //	Each is compared whole: a part of a line matched before, and a node of
 //	feature-10 was taken to carry feature-1 and showed nothing.
 //
-// @implements SR_85@2.1.1
+// @implements SR_85@3.1.1
 export function otherFeatures(data, chosen) {
   const features = String(featureOf(data) ?? '').split('\n').map((f) => f.trim()).filter((f) => f !== '');
   if (features.length === 0 || features.includes(chosen)) {
@@ -162,7 +181,7 @@ export default function ChartFeatureTree({ tree, feature, onSaver, scope }) {
 
       {/*	the legend: react-d3-tree has none, and the colour is the point */}
       <div style={{ display: 'flex', gap: '1.5rem', padding: '0.5rem 1rem', fontSize: '0.9rem' }}>
-        {['draft', 'review', 'approved', 'failed', 'passed'].map((name) => (
+        {['draft', 'review', 'approved', 'failed', 'passed', 'new', 'changed', 'unchanged'].map((name) => (
           <span key={name}>
             <span style={{ background: colors[name], padding: '0 0.8rem', marginRight: '0.4rem' }} />
             {name}

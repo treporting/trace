@@ -1,6 +1,8 @@
 package model
 
 import (
+	"encoding/json"
+
 	model "github.com/treporting/trace/storage"
 )
 
@@ -60,4 +62,107 @@ func keptByPriority(requirements []*model.EdgedbRequirement, wanted string) []*m
 		}
 	}
 	return kept
+}
+
+// FeatureTreeAnswer is the tree of a feature as the route answers it: each
+// requirement with its children under parentOf, the source code that
+// implements it under implementedBy, and the object code built from that
+// source code under builtInto of the source code.
+//
+//	The read puts the object code under the requirement beside its source
+//	code - see storage ThroughSourceCode - which is what the trace and the
+//	states count by. The tree draws it below the source code it is built
+//	from, so the answer takes it from there: an object code below each source
+//	code it is built from that implements the requirement, and below the
+//	requirement itself only where none of them does. builtFrom and builtInto
+//	are not written by the model's json, each end naming the other, so the
+//	answer is built as maps; every other field as the model writes it.
+//
+// @implements SR_121@1.1.1
+func FeatureTreeAnswer(root *model.EdgedbRequirement) (map[string]any, error) {
+	return requirementAnswer(root)
+}
+
+// requirementAnswer is one requirement of the tree with what hangs below it.
+func requirementAnswer(r *model.EdgedbRequirement) (map[string]any, error) {
+
+	own := *r
+	own.ParentOf, own.ImplementedBy = nil, nil
+	answer, err := asMap(own)
+	if err != nil {
+		return nil, err
+	}
+
+	if len(r.ParentOf) > 0 {
+		children := make([]any, 0, len(r.ParentOf))
+		for _, child := range r.ParentOf {
+			one, err := requirementAnswer(child)
+			if err != nil {
+				return nil, err
+			}
+			children = append(children, one)
+		}
+		answer["parentOf"] = children
+	}
+
+	//	the source code of the requirement, each with the object code built
+	//	from it that the requirement holds
+	sources := map[*model.EdgedbCode]bool{}
+	for _, code := range r.ImplementedBy {
+		if len(code.BuiltFrom) == 0 {
+			sources[code] = true
+		}
+	}
+	builtInto := map[*model.EdgedbCode][]any{}
+	var below []any
+	for _, code := range r.ImplementedBy {
+		if sources[code] {
+			continue
+		}
+		object, err := asMap(code)
+		if err != nil {
+			return nil, err
+		}
+		placed := false
+		for _, source := range code.BuiltFrom {
+			if sources[source] {
+				builtInto[source] = append(builtInto[source], object)
+				placed = true
+			}
+		}
+		if !placed {
+			below = append(below, object)
+		}
+	}
+	for _, code := range r.ImplementedBy {
+		if !sources[code] {
+			continue
+		}
+		source, err := asMap(code)
+		if err != nil {
+			return nil, err
+		}
+		if objects := builtInto[code]; len(objects) > 0 {
+			source["builtInto"] = objects
+		}
+		below = append(below, source)
+	}
+	if len(below) > 0 {
+		answer["implementedBy"] = below
+	}
+	return answer, nil
+}
+
+// asMap is a value as its json writes it, as a map to add to.
+func asMap(value any) (map[string]any, error) {
+
+	written, err := json.Marshal(value)
+	if err != nil {
+		return nil, err
+	}
+	var answer map[string]any
+	if err := json.Unmarshal(written, &answer); err != nil {
+		return nil, err
+	}
+	return answer, nil
 }

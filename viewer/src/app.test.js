@@ -548,7 +548,7 @@ describe("loading", () => {
 describe("the feature tree", () => {
 
 	// negative case: no feature chosen: no tree is asked for, and the chart says to choose a feature
-	// @implements TC_133@1.2.1
+	// @implements TC_133@1.3.1
 	it("asks for no tree without a feature and says to choose one", async () => {
 		const asked = reporter();
 		await renderApp();
