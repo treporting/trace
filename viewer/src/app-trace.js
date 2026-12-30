@@ -23,7 +23,7 @@ import TableSystems from './components/TableSystems';
 import ChartSystems from './components/ChartSystems';
 import ChartBaselines from './components/ChartBaselines';
 import ChartArtifacts from './components/ChartArtifacts';
-import ChartFeatureTree from './components/ChartFeatureTree';
+import ChartFeatureTree, { childrenOf } from './components/ChartFeatureTree';
 import TableCompliance from './components/TableCompliance';
 import ChartCompliance from './components/ChartCompliance';
 import * as d3 from 'd3v4';
@@ -1674,15 +1674,17 @@ export default class App extends Component {
 		const json = await response.json();
 
 		if (json != null) {
-			//	the api answers a requirement with its children under parentOf;
-			//	d3 turns that into the hierarchy react-d3-tree draws, and the
-			//	name of a node is the name of the object it stands for
+			//	the api answers a requirement with its children under parentOf,
+			//	the source code under implementedBy and the object code built
+			//	from it under builtInto - see childrenOf; d3 turns that into
+			//	the hierarchy react-d3-tree draws, and the name of a node is the
+			//	name of the object it stands for
 			//	the name of a node is what the object is called
 			//
 			//	object_key - "SYS1:1" - and not name: a requirement has no name
 			//	field, and reading one gave every node an empty label. The root
 			//	is the feature itself and has only its key either.
-			const nodes = d3.hierarchy(json, (d) => d.parentOf);
+			const nodes = d3.hierarchy(json, childrenOf);
 			nodes.each((d) => {
 				d.name = d.data.name || d.data.object_key || d.data.level || '';
 			});

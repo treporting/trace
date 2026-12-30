@@ -150,7 +150,14 @@ func GetRequirementsForFeature(c *fiber.Ctx) (err error) {
 		}
 	}
 
+	//	the object code below the source code it is built from - see
+	//	localmodel.FeatureTreeAnswer
+	answer, err := localmodel.FeatureTreeAnswer(requirement)
+	if err != nil {
+		return c.Status(500).SendString(err.Error())
+	}
+
 	//
 	// return output
-	return c.JSON(requirement)
+	return c.JSON(answer)
 }
