@@ -1,6 +1,6 @@
 // Command extractor-trace reads the libraries of one repository through the
 // connector of the system that holds it, and hands their files to its
-// packages - programs of their own, extractYaml for one.
+// packages - programs of their own: extractyaml, extractcode and extractmd.
 //
 // The system and the address of the repository come from the configuration
 // (SR_40, ARC_20 since 2026-12-11); the access from the environment, never
@@ -14,6 +14,8 @@
 //
 //	extractor-trace -config <file> -repo <repository> [-lproject <subsystem>]
 //	    -t <library>|'*' [-at <folder>[@<revision>]] [-release <release>]
+//	    [-delete] [-delete-release <release>] [-delete-library <lproject>@<library>]
+//	    [-fo <file> [-branch <branch>]]
 //	    -plugin "<program> <args>" [-plugin ...] [-v]
 //
 // -at names where the library lies, below the url of the repository, e.g.
@@ -21,6 +23,19 @@
 // out, the library is the tag or folder of its name
 // (SR_33). -release names the release a library of a subsystem is delivered
 // into, where the configuration names none for it (SR_36).
+//
+// -delete empties the storage the configuration names, -delete-release removes
+// a release of the rproject - the release, the libraries it delivers and what
+// they hold -, and -delete-library a library of an lproject, named by both,
+// e.g. connector/svn@P0521.0: before any package is started, so that a
+// release or a library imported again is held once (SR_43, SR_54), and its
+// packages only add. A running reporter removes no release and no library:
+// the run then ends before any file is read. -fo and -branch name the
+// instance and the branch where that storage is gel, as for the packages.
+//
+// The packages of the extractor are extractyaml, extractcode and extractmd, in
+// this order: each finds in the storage what the ones before it wrote, and
+// the run closes them in the order of -plugin.
 //
 // A run ends with an error after the last library where a library or a
 // package failed (SR_39), and goes on past it until then.
@@ -39,6 +54,7 @@ import (
 	"github.com/treporting/connector/jfrog"
 	"github.com/treporting/connector/process"
 	"github.com/treporting/connector/svn"
+	extraction "github.com/treporting/trace/extractor/extract"
 )
 
 // connectors are the systems extractor-trace has a connector for.
@@ -64,6 +80,8 @@ func main() {
 	var configFile, repository, lproject, library, at, release string
 	var programs plugins
 	var verbose bool
+	var removal extraction.Removal
+	var options, branch string
 	flags := flag.NewFlagSet("extractor-trace", flag.ExitOnError)
 	flags.StringVar(&configFile, "config", "", "the configuration of the project")
 	flags.StringVar(&repository, "repo", "", "the repository the run reads")
@@ -72,6 +90,11 @@ func main() {
 	flags.StringVar(&at, "at", "", "where the library lies below the url of the repository: <folder>@<revision>, e.g. trunk@1234; in JFROG and FILE <folder>")
 	flags.StringVar(&release, "release", "", "the release the library is delivered into, where the configuration names none")
 	flags.Var(&programs, "plugin", "a package: the program and its arguments; once per package")
+	flags.BoolVar(&removal.All, "delete", false, "empty the storage first")
+	flags.StringVar(&removal.Release, "delete-release", "", "remove this release of the rproject first")
+	flags.StringVar(&removal.Library, "delete-library", "", "remove this library first: <lproject>@<library>")
+	flags.StringVar(&options, "fo", "", "the file of the options of the gel instance, where the storage is gel")
+	flags.StringVar(&branch, "branch", "", "the branch of gel, where the storage is gel")
 	flags.BoolVar(&verbose, "v", false, "verbose")
 	_ = flags.Parse(os.Args[1:])
 	if configFile == "" || repository == "" || library == "" || len(programs) == 0 {
@@ -80,7 +103,8 @@ func main() {
 	}
 
 	n := named{library: library, at: at, release: release}
-	if err := extract(configFile, repository, lproject, n, programs, verbose); err != nil {
+	first := removing{Removal: removal, options: options, branch: branch}
+	if err := extract(configFile, repository, lproject, n, first, programs, verbose); err != nil {
 		sayError(err.Error())
 		os.Exit(1)
 	}
@@ -96,12 +120,24 @@ type named struct {
 	release string
 }
 
-// extract is one run: everything checked before any file is read, then the
-// libraries read.
-func extract(configFile, repository, lproject string, n named, programs []string, verbose bool) error {
+// removing is what the command line asks to remove first, and the gel
+// instance and branch where the storage is gel.
+type removing struct {
+	extraction.Removal
+	options, branch string
+}
+
+// extract is one run: everything checked before any file is read, what the
+// command line names removed, then the libraries read.
+//
+// @implements SR_43@1.1.1, SR_54@1.1.1
+func extract(configFile, repository, lproject string, n named, r removing, programs []string, verbose bool) error {
 
 	config, content, err := configuration.Read(configFile)
 	if err != nil {
+		return err
+	}
+	if err := extraction.Removable(config, r.Removal); err != nil {
 		return err
 	}
 	s, err := prepare(config, repository, lproject, n.release, accessOf)
@@ -112,6 +148,9 @@ func extract(configFile, repository, lproject string, n named, programs []string
 		return err
 	}
 	if err := releasesNamed(s.plan); err != nil {
+		return err
+	}
+	if err := extraction.Remove(config, r.options, r.branch, verbose, r.Removal); err != nil {
 		return err
 	}
 

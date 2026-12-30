@@ -5,7 +5,7 @@ import (
 	"github.com/treporting/connector/process"
 )
 
-// program is a package that runs as a program of its own - extractYaml, for
+// program is a package that runs as a program of its own - extractyaml, for
 // instance - spoken to over the protocol of connector/process.
 type program struct {
 	extractor *process.Extractor
