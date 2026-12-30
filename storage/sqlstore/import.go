@@ -602,6 +602,26 @@ func (s *Store) DeleteSystem() (int, error)    { return s.remove(tableSystem, ni
 func (s *Store) DeleteProject() (int, error)   { return s.remove(tableProject, nil) }
 func (s *Store) DeleteHeader() (int, error)    { return s.remove(tableHeader, nil) }
 
+// WriteRequirementUnits sets the unit of requirements written already, each
+// named by its id, as Storage.WriteRequirementUnits.
+func (s *Store) WriteRequirementUnits(requirements []*storage.EdgedbRequirement) error {
+
+	for _, requirement := range requirements {
+		row, err := rowIDOf(tableRequirement, requirement.ID)
+		if err != nil {
+			return fmt.Errorf("unit of %s: %w: %w", requirement.ObjectKey, storage.ErrNoSuchRequirement, err)
+		}
+		updated := s.db.Table(tableRequirement.name).Where("id = ?", row).Updates(map[string]any{"unit": requirement.Unit})
+		if updated.Error != nil {
+			return updated.Error
+		}
+		if updated.RowsAffected != 1 {
+			return fmt.Errorf("unit of %s %v: %w", requirement.ObjectKey, requirement.ID, storage.ErrNoSuchRequirement)
+		}
+	}
+	return nil
+}
+
 // WriteBaselineFilters writes the filter values of a baseline that is there,
 // as Storage.WriteBaselineFilters: what summarizeBaselines works out after
 // the last run of an import.

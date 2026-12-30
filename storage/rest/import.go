@@ -531,6 +531,36 @@ func (r *Reporter) WriteReleaseFilters(organization, rproject, release string) (
 	return written.Count, nil
 }
 
+// WriteRequirementUnits sets the unit of requirements written already, each
+// named by its id, in requests of objectsPerRequest each: of each
+// requirement only its id and its unit go over the API.
+func (r *Reporter) WriteRequirementUnits(requirements []*storage.EdgedbRequirement) error {
+
+	for start := 0; start < len(requirements); start += objectsPerRequest {
+		some := requirements[start:min(start+objectsPerRequest, len(requirements))]
+		units := make([]map[string]any, 0, len(some))
+		for _, requirement := range some {
+			units = append(units, map[string]any{"id": requirement.ID, "unit": requirement.Unit})
+		}
+		body, err := json.Marshal(units)
+		if err != nil {
+			return err
+		}
+		answer, err := r.send(http.MethodPut, "/requirements/unit", nil, body)
+		if err != nil {
+			return err
+		}
+		var written storage.ImportCount
+		if err := json.Unmarshal(answer, &written); err != nil {
+			return fmt.Errorf("PUT /requirements/unit: %w", err)
+		}
+		if written.Count != len(some) {
+			return fmt.Errorf("PUT /requirements/unit: %d units set, want %d", written.Count, len(some))
+		}
+	}
+	return nil
+}
+
 // ErrNoReleaseRemoval is the answer of a running reporter to the removal of
 // a release: rest-api-trace.json names no operation for it.
 var ErrNoReleaseRemoval = fmt.Errorf("the REST API of the reporter removes no release: " +

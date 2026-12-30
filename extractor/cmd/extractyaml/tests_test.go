@@ -571,24 +571,6 @@ func Test_CodesOf_TheTextOfAFunctionMakesItsChange(t *testing.T) {
 	}
 }
 
-// A requirement's units are every file its code stands in.
-func Test_UnitsOfRequirements_EveryFileOfItsCode(t *testing.T) {
-
-	files := []*document{
-		{modulePath: "annotation/cmd/annotationcheck/main.go", codes: []code{{name: "m", implements: []string{"SR_24"}}}},
-		{modulePath: "annotation/check/check.go", codes: []code{
-			{name: "a", implements: []string{"SR_24", "SR_35"}}, {name: "b", implements: []string{"SR_24"}}}},
-	}
-	got := unitsOfRequirements(files)
-	want := map[string][]string{
-		"SR_24": {"annotation/check/check.go", "annotation/cmd/annotationcheck/main.go"},
-		"SR_35": {"annotation/check/check.go"},
-	}
-	if !reflect.DeepEqual(got, want) {
-		t.Errorf("unitsOfRequirements = %v, want %v", got, want)
-	}
-}
-
 // A tag that names a release is a library delivered into it: the files that
 // follow are that release's, with the tag as their library, each library a
 // label of its own; the next tag without one is a release of its own name.

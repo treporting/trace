@@ -1430,11 +1430,6 @@ func (e *extractor) writeBaseline(storage storages.Import, current *label,
 	}
 
 	//	the requirements, and the links between them
-	//
-	//	A requirement's unit is derived, the files its code stands in
-	//	(formats.md, Breakdown): every one of them, so a requirement counts
-	//	under each unit that realizes it - the user's call 2026-11-14.
-	unitsOfKey := unitsOfRequirements(current.files)
 	requirements := map[string]*storages.EdgedbRequirement{}
 	sources := map[string][]string{}
 	for _, document := range current.files {
@@ -1451,7 +1446,6 @@ func (e *extractor) writeBaseline(storage storages.Import, current *label,
 	for _, document := range current.files {
 		for _, requirement := range document.requirements {
 			requirement.Revision = document.revision
-			requirement.Unit = strings.Join(unitsOfKey[requirement.ObjectKey], "\n")
 			if err := storage.WriteRequirement(requirement); err != nil {
 				return written, fmt.Errorf("%s in %s: %w", requirement.ObjectKey, current.name, err)
 			}
@@ -1765,7 +1759,14 @@ func (e *extractor) writeBaseline(storage storages.Import, current *label,
 	if err != nil {
 		return written, err
 	}
+	//
+	//	A requirement's unit is derived, the files its code stands in
+	//	(formats.md, Breakdown): every one of them, so a requirement counts
+	//	under each unit that realizes it - the user's call 2026-11-14. Known
+	//	once its code is linked, so it is set on the requirement written
+	//	already.
 	units := map[string]*designOfSubsystem{}
+	filesOf := map[*storages.EdgedbRequirement][]string{}
 	for _, document := range current.files {
 		var pieces []*storages.EdgedbCode
 		var implemented [][]*storages.EdgedbRequirement
@@ -1851,6 +1852,9 @@ func (e *extractor) writeBaseline(storage storages.Import, current *label,
 				if err := storage.InsertLinkRequirementCode(*requirement, *piece); err != nil {
 					return written, err
 				}
+				if !slices.Contains(filesOf[requirement], document.modulePath) {
+					filesOf[requirement] = append(filesOf[requirement], document.modulePath)
+				}
 			}
 		}
 		written.codes += len(pieces)
@@ -1868,6 +1872,9 @@ func (e *extractor) writeBaseline(storage storages.Import, current *label,
 			return written, err
 		}
 		written.codes += len(objects)
+	}
+	if err := writeUnits(storage, filesOf); err != nil {
+		return written, err
 	}
 	if err := writeDesignTree(storage, e.organization, current.name, units); err != nil {
 		return written, err

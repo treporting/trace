@@ -338,23 +338,3 @@ func added(codes []code, name string, implements []string) []code {
 	}
 	return append(codes, code{name: name, implements: implements})
 }
-
-// unitsOfRequirements is the files the code of each requirement stands in,
-// by its key, each once and sorted
-func unitsOfRequirements(files []*document) map[string][]string {
-
-	units := map[string][]string{}
-	for _, document := range files {
-		for _, c := range document.codes {
-			for _, key := range c.implements {
-				if !slices.Contains(units[key], document.modulePath) {
-					units[key] = append(units[key], document.modulePath)
-				}
-			}
-		}
-	}
-	for key := range units {
-		slices.Sort(units[key])
-	}
-	return units
-}
