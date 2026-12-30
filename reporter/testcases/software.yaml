@@ -2294,3 +2294,14 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_238
+  object_version: '1.1.1'
+  object_text: 'a requirement of the feature implemented by a source code that an object code is
+    built from: the tree answers the source code below the requirement and the object code below the
+    source code, each with its state'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_121@1.1.1
+  status: draft
+  verification_method:
+  - review
