@@ -672,15 +672,15 @@ requirements:
   verification_method:
   - test
 - object_key: SR_56
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: configuration
-  object_text: take the level of each file from the paths each level of the head names in the
-    configuration; process no file whose path no level of the configuration names, and say it as a
-    warning, with the file and the label
+  object_text: Hand each file as a work product on the level d1. Take the level of what it holds from
+    the paths of the head. Process no file whose path no level names, and warn with the file and the
+    label.
   source_ids:
-  - ARC_353@1.1.1
+  - ARC_353@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
