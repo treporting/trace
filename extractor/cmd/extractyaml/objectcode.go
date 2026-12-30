@@ -182,6 +182,32 @@ func (c coverage) on(code *storages.EdgedbCode) {
 	code.Coverage, code.CoverageCalled, code.CoverageStatements, code.CoverageStatementsRun = c.text, c.called, c.statements, c.run
 }
 
+// writeCoverage sets the coverage the coverage reports give on the source code
+// written already, each piece by its key; a piece they do not name keeps
+// none.
+//
+//	Once the code is written and not with it: the storage sets the coverage
+//	of a piece it holds, so the reports may be read after the code.
+//
+// @implements SR_48@3.1.1, SR_53@1.1.1
+func writeCoverage(storage storages.Import, pieces []*storages.EdgedbCode, measured map[string]coverage) error {
+
+	var covered []*storages.EdgedbCode
+	for _, piece := range pieces {
+		if c, ok := measured[piece.ObjectKey]; ok {
+			c.on(piece)
+			covered = append(covered, piece)
+		}
+	}
+	if len(covered) == 0 {
+		return nil
+	}
+	if err := storage.WriteCodeCoverage(covered); err != nil {
+		return fmt.Errorf("coverage of the source code: %w", err)
+	}
+	return nil
+}
+
 // coverageText is the coverage of a row in one text: whether the tests call
 // the function, and the statements they run of all - "called; 7/15"; "" where
 // both columns hold -, as nothing measured it (attributes.md 25.1.1, coverage)

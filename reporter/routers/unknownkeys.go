@@ -64,6 +64,7 @@ var routeKeys = map[string][]string{
 	"/api/v1/import/head":                          {"organization", "project", "name"},
 	"/api/v1/import/baselines/filters":             {"organization", "project", "release"},
 	"/api/v1/import/requirements/unit":             {},
+	"/api/v1/import/code/coverage":                 {},
 	"/api/v1/import/links/project-project":         {},
 	"/api/v1/import/links/system-project":          {},
 	"/api/v1/import/links/baseline-project":        {},

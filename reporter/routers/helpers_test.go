@@ -40,8 +40,8 @@ func importOn(t *testing.T, store model.Import) string {
 // release of a project, a requirement of the project and one of a level
 // below it, a test case with its result and a test procedure, a hazard and
 // a measure that asks for the requirement, a clause the requirement
-// addresses, a component it is allocated to, a piece of code and the unit it
-// gives the requirement, and the head.
+// addresses, a component it is allocated to, a piece of code with its
+// coverage and the unit it gives the requirement, and the head.
 func handed(t *testing.T, to model.Import) {
 	t.Helper()
 
@@ -107,6 +107,8 @@ func handed(t *testing.T, to model.Import) {
 	must(to.WriteCodeBatch([]*model.EdgedbCode{code}))
 	must(to.InsertLinkRequirementCode(*child, *code))
 	must(to.WriteRequirementUnits([]*model.EdgedbRequirement{{ID: child.ID, ObjectKey: "SYS_1", Unit: "check.go"}}))
+	must(to.WriteCodeCoverage([]*model.EdgedbCode{{ID: code.ID, ObjectKey: "check.go@Check", Coverage: "called; 7/15",
+		CoverageCalled: true, CoverageStatements: 15, CoverageStatementsRun: 7}}))
 
 	must(to.WriteHeader("o", "p", []model.EdgedbHeader{
 		{Organization: "o", Project: "p", At: 0, Key: "r1", Name: "UN", Prefix: "UN"},
@@ -137,6 +139,14 @@ func kept(t *testing.T, from model.Import) []string {
 			t.Fatal(err)
 		}
 		lines = append(lines, fmt.Sprintf("%s digests %v", what, digests))
+	}
+	var code []model.EdgedbCode
+	if err := from.Find("code", model.Narrowing{Organization: "o"}, &code); err != nil {
+		t.Fatal(err)
+	}
+	for _, piece := range code {
+		lines = append(lines, fmt.Sprintf("code %s coverage=%q called=%v statements=%d run=%d", piece.ObjectKey,
+			piece.Coverage, piece.CoverageCalled, piece.CoverageStatements, piece.CoverageStatementsRun))
 	}
 	head, err := from.ReadHeader("o", "p")
 	if err != nil {

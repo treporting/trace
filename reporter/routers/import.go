@@ -57,6 +57,7 @@ func RouteImport(router fiber.Router) {
 	router.Put("/api/v1/import/head", WriteImportHead)
 	router.Put("/api/v1/import/baselines/filters", WriteImportBaselineFilters)
 	router.Put("/api/v1/import/requirements/unit", WriteImportRequirementUnits)
+	router.Put("/api/v1/import/code/coverage", WriteImportCodeCoverage)
 	router.Put("/api/v1/import/links/project-project", WriteImportLinksProjectProject)
 	router.Put("/api/v1/import/links/system-project", WriteImportLinksSystemProject)
 	router.Put("/api/v1/import/links/baseline-project", WriteImportLinksBaselineProject)
@@ -304,6 +305,31 @@ func unitsSet(c *fiber.Ctx) error {
 			return nil, err
 		}
 		return model.ImportCount{Count: len(requirements)}, nil
+	})
+}
+
+// coverageSet sets the coverage of the pieces of code the body names by their
+// ids, and answers how many got it: an id the storage holds no piece of code
+// of is refused, and the request keeps none of the coverage it set.
+func coverageSet(c *fiber.Ctx) error {
+
+	pieces, err := model.UnmarshalStored[*model.EdgedbCode](c.Body())
+	if err != nil {
+		return c.Status(422).SendString("the body is no list of objects: " + err.Error())
+	}
+	for _, piece := range pieces {
+		if piece.ID == (geltypes.UUID{}) {
+			return c.Status(422).SendString("a piece of code of no id")
+		}
+	}
+	return withStore(c, "/import/code/coverage", func(s model.Import) (any, error) {
+		if err := s.WriteCodeCoverage(pieces); err != nil {
+			if errors.Is(err, model.ErrNoSuchCode) {
+				return nil, &refusal{err.Error()}
+			}
+			return nil, err
+		}
+		return model.ImportCount{Count: len(pieces)}, nil
 	})
 }
 

@@ -622,6 +622,28 @@ func (s *Store) WriteRequirementUnits(requirements []*storage.EdgedbRequirement)
 	return nil
 }
 
+// WriteCodeCoverage sets the coverage of pieces of code written already, each
+// named by its id, as Storage.WriteCodeCoverage.
+func (s *Store) WriteCodeCoverage(pieces []*storage.EdgedbCode) error {
+
+	for _, piece := range pieces {
+		row, err := rowIDOf(tableCode, piece.ID)
+		if err != nil {
+			return fmt.Errorf("coverage of %s: %w: %w", piece.ObjectKey, storage.ErrNoSuchCode, err)
+		}
+		updated := s.db.Table(tableCode.name).Where("id = ?", row).Updates(map[string]any{
+			"coverage": piece.Coverage, "coverage_called": piece.CoverageCalled,
+			"coverage_statements": piece.CoverageStatements, "coverage_statements_run": piece.CoverageStatementsRun})
+		if updated.Error != nil {
+			return updated.Error
+		}
+		if updated.RowsAffected != 1 {
+			return fmt.Errorf("coverage of %s %v: %w", piece.ObjectKey, piece.ID, storage.ErrNoSuchCode)
+		}
+	}
+	return nil
+}
+
 // WriteBaselineFilters writes the filter values of a baseline that is there,
 // as Storage.WriteBaselineFilters: what summarizeBaselines works out after
 // the last run of an import.

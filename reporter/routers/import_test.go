@@ -46,6 +46,7 @@ func Test_Import_ThroughTheRoutesAsIntoTheStorage(t *testing.T) {
 	}
 	if len(written) < 19 || !slices.Contains(written, "find testprocedures [check_test.go@TestCheck]") ||
 		!slices.Contains(written, "requirement SYS_1@1.1.1 r2 p priority= unit=check.go") ||
+		!slices.Contains(written, `code check.go@Check coverage="called; 7/15" called=true statements=15 run=7`) ||
 		!slices.Contains(written, "find testcases [TC_1]") ||
 		!slices.Contains(written, "find hazards [HAZ_1 MEAS_1]") || !slices.Contains(written, "find normatives [6.4.1]") ||
 		!slices.Contains(written, "find components [component-1]") || !slices.Contains(written, "code digests map[check.go@Check:d2]") ||
@@ -121,6 +122,11 @@ func Test_Import_RefusedWithTheReason(t *testing.T) {
 		{"PUT", "/requirements/unit", `[{"id": "01000000-0000-0000-0000-000000000009", "unit": "check.go"}]`, 422,
 			"no requirement of the id"},
 		{"PUT", "/requirements/unit", `[{"id": "01000000-0000-0000-0000-000000000009", "unt": "check.go"}]`, 422,
+			"not known"},
+		{"PUT", "/code/coverage", `[{"coverage": "called; 7/15"}]`, 422, "no id"},
+		{"PUT", "/code/coverage", `[{"id": "01000000-0000-0000-0000-000000000009", "coverage": "called; 7/15"}]`, 422,
+			"no piece of code of the id"},
+		{"PUT", "/code/coverage", `[{"id": "01000000-0000-0000-0000-000000000009", "coverag": "called"}]`, 422,
 			"not known"},
 		{"GET", "/projects?organization=o&name=p&nam=q", "", 422, "parameter=nam"},
 		{"GET", "/projects?organization=o&key=UN_1", "", 422, "parameter=key"},

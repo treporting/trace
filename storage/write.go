@@ -173,6 +173,30 @@ func (s *Storage) WriteRequirementUnits(requirements []*EdgedbRequirement) error
 
 const updateRequirementUnit = "update Requirement filter .id = <uuid>$0 set { unit := <str>$1 }"
 
+// ErrNoSuchCode is the answer of WriteCodeCoverage to an id the storage holds
+// no piece of code of.
+var ErrNoSuchCode = errors.New("the storage holds no piece of code of the id")
+
+// WriteCodeCoverage sets the coverage of pieces of code written already, each
+// named by its id.
+func (s *Storage) WriteCodeCoverage(pieces []*EdgedbCode) error {
+
+	for _, piece := range pieces {
+		var updated []EdgedbResult
+		if err := s.client.Query(s.ctx, updateCodeCoverage, &updated, piece.ID, piece.Coverage,
+			piece.CoverageCalled, piece.CoverageStatements, piece.CoverageStatementsRun); err != nil {
+			return fmt.Errorf("coverage of %s: %w", piece.ObjectKey, err)
+		}
+		if len(updated) != 1 {
+			return fmt.Errorf("coverage of %s %v: %w", piece.ObjectKey, piece.ID, ErrNoSuchCode)
+		}
+	}
+	return nil
+}
+
+const updateCodeCoverage = "update Code filter .id = <uuid>$0 set { coverage := <str>$1, " +
+	"coverage_called := <bool>$2, coverage_statements := <int64>$3, coverage_statements_run := <int64>$4 }"
+
 // isProcedure says whether a test is written as a Testprocedure.
 //
 //	By the kind of its level: r<n>tp is a test procedure, anything else a
