@@ -4,6 +4,7 @@ package model
 
 import (
 	"slices"
+	"strings"
 	"testing"
 
 	model "github.com/treporting/trace/storage"
@@ -154,18 +155,20 @@ func Test_GetPriorities_TheOnesTheObjectsCarry(t *testing.T) {
 	if err != nil {
 		t.Fatalf("GetPriorities: %v", err)
 	}
+	//	by the name in lower case: high and High are one entry - see
+	//	entriesOfScope - and the generated data spell one priority both ways
 	offered := map[string]bool{}
 	for _, p := range priorities {
-		if offered[p] {
+		if offered[strings.ToLower(p)] {
 			t.Errorf("%s offered twice: %v", p, priorities)
 		}
-		offered[p] = true
+		offered[strings.ToLower(p)] = true
 		if !carried[p] {
 			t.Errorf("%s offered, but no r5 requirement carries it", p)
 		}
 	}
 	for p := range carried {
-		if !offered[p] {
+		if !offered[strings.ToLower(p)] {
 			t.Errorf("%s carried, but not offered: %v", p, priorities)
 		}
 	}

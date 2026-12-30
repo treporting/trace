@@ -40,7 +40,7 @@ func carriedTrace(t *testing.T) []*model.EdgedbRequirement {
 //	with its parent's three, mapped as they are. One with several parents
 //	carries those of each and is left out here.
 //
-// @implements TC_53@1.3.1
+// @implements TC_53@1.4.1
 func Test_ARequirementIsAnsweredWithWhatItsParentCarries(t *testing.T) {
 
 	roots := carriedTrace(t)
@@ -96,7 +96,7 @@ func Test_ARequirementIsAnsweredWithWhatItsParentCarries(t *testing.T) {
 //
 //	The requirement, its test case, and the result of that.
 //
-// @implements TC_54@1.3.1
+// @implements TC_54@1.4.1
 func Test_ATestResultIsAnsweredWithTheFeatureOfItsRequirement(t *testing.T) {
 
 	roots := carriedTrace(t)
@@ -214,7 +214,7 @@ func answeredAt(t *testing.T, scope model.FilterTrace, carried model.Carried) {
 //	feature and priority no other object carries. Over sqlite, whose read
 //	hangs a procedure on the requirements of its test cases.
 //
-// @implements TC_230@1.1.1
+// @implements TC_230@1.2.1
 func Test_AProcedureOnlyItsTestCaseHangsOnIsAnsweredAtItsLevel(t *testing.T) {
 
 	freshData(t, "tiny")
@@ -269,7 +269,7 @@ func Test_AProcedureOnlyItsTestCaseHangsOnIsAnsweredAtItsLevel(t *testing.T) {
 //	object carries. Over sqlite, whose read hangs object code on the
 //	requirements of its source code.
 //
-// @implements TC_231@1.1.1
+// @implements TC_231@1.2.1
 func Test_ObjectCodeIsAnsweredAtItsLevel(t *testing.T) {
 
 	freshData(t, "tiny")

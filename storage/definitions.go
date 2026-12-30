@@ -806,6 +806,25 @@ func InList(field, wanted string) bool {
 	return false
 }
 
+// InListAlike says whether a newline-separated field holds this entry, in
+// upper or lower case alike.
+//
+//	The filter by function, feature and safety class asks it: the levels of a
+//	project write the same name as TRACE on one and as Trace on another, and
+//	a narrowing by the one found nothing of the other until 2026-12-30.
+//	InList stays exact, for what writes a field and must keep its entries.
+//
+// @implements SR_27@3.1.1
+func InListAlike(field, wanted string) bool {
+
+	for _, e := range ListOf(field) {
+		if strings.EqualFold(e, wanted) {
+			return true
+		}
+	}
+	return false
+}
+
 // AddedToList is the field with entry appended, or unchanged if it is in already.
 //
 //	The order is the order entries arrived, so the first parent of a requirement
@@ -858,6 +877,27 @@ func FilterWanted(field, wanted string) bool {
 	return InList(field, wanted)
 }
 
+// FilterWantedAlike is FilterWanted with the entry found in upper or lower
+// case alike, for the priority.
+//
+//	The selects name entries alike in case once, the priority among them: a
+//	select offering high has to find the objects that carry High, which the
+//	generated data spell on purpose - see buildSpellingThatDiffers. The
+//	stream keeps FilterWanted.
+//
+// @implements SR_27@3.1.1
+func FilterWantedAlike(field, wanted string) bool {
+
+	if !FilterChosen(wanted) {
+		return true
+	}
+	if field == "" {
+		return true
+	}
+
+	return InListAlike(field, wanted)
+}
+
 // FilterWantedEntry is FilterWanted where the gui offers EntryEmpty.
 //
 //	feature and function are offered with EMPTY at the head of the list, so
@@ -870,10 +910,12 @@ func FilterWanted(field, wanted string) bool {
 //	object carrying no priority would otherwise be reachable through no filter
 //	value at all, and dropping it loses the row rather than narrowing it.
 //
-//	EntryEmpty is answered here rather than left to InList, which knows nothing
-//	of that name: picking it selects exactly the objects whose field is empty.
+//	EntryEmpty is answered here rather than left to InListAlike, which knows
+//	nothing of that name: picking it selects exactly the objects whose field is
+//	empty. A chosen name finds its entry in upper or lower case alike - see
+//	InListAlike.
 //
-// @implements SR_27@1.1.1
+// @implements SR_27@3.1.1
 func FilterWantedEntry(field, wanted string) bool {
 
 	if !FilterChosen(wanted) {
@@ -883,7 +925,7 @@ func FilterWantedEntry(field, wanted string) bool {
 		return len(ListOf(field)) == 0
 	}
 
-	return InList(field, wanted)
+	return InListAlike(field, wanted)
 }
 
 // FilterChosen says whether this filter value names something.

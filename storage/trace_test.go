@@ -256,7 +256,7 @@ func Test_AResultIsOnItsTestcasesPlatform(t *testing.T) {
 //	1823 of 5300 requirements in one baseline carry more than one, and in the
 //	generated data none does, which is why it never showed.
 //
-// @implements TC_14@1.1.1, TC_20@1.1.1, TC_55@1.1.1
+// @implements TC_14@1.1.1, TC_20@1.3.1, TC_55@1.1.1
 func Test_ARequirementWithTwoFeaturesIsFoundUnderBoth(t *testing.T) {
 
 	build := func() []*storage.EdgedbRequirement {
@@ -303,7 +303,7 @@ func Test_ARequirementWithTwoFeaturesIsFoundUnderBoth(t *testing.T) {
 //
 //	feature-1.1 is a prefix of feature-1.10, and the generated data holds both.
 //
-// @implements TC_19@1.1.1
+// @implements TC_19@1.3.1
 func Test_APrefixOfAFeatureFindsNothing(t *testing.T) {
 
 	requirement := &storage.EdgedbRequirement{

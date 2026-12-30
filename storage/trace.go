@@ -210,7 +210,7 @@ func (filterTrace FilterTrace) shownBelow(child *EdgedbRequirement) []*EdgedbReq
 //	Then processFilterOnRequirements: priority, the states that drop an
 //	object, the platform and launch of its platform_launch, and the coverage.
 //
-// @implements SR_26@1.1.1, SR_27@1.1.1, SR_31@1.1.1
+// @implements SR_26@1.1.1, SR_27@3.1.1, SR_31@1.1.1
 func OpensRows(requirement *EdgedbRequirement, filterTrace FilterTrace) bool {
 
 	key := filterTrace.Header.KeyOf(requirement.Level)
@@ -256,7 +256,7 @@ func WantedTestcases(level string, tested []*EdgedbTest, filterTrace FilterTrace
 		}
 		if !FilterWantedEntry(tc.MFeature, filterTrace.Feature) ||
 			!FilterWantedEntry(tc.MFunction, filterTrace.Function) ||
-			!FilterWanted(tc.MPriority, filterTrace.Priority) ||
+			!FilterWantedAlike(tc.MPriority, filterTrace.Priority) ||
 			!FilterWantedEntry(tc.MSafety, filterTrace.Safety) {
 			continue
 		}
@@ -450,7 +450,7 @@ func wantedResults(level string, tested []*EdgedbTest, filterTrace FilterTrace, 
 	for _, test := range tested {
 		if !FilterWantedEntry(test.MFeature, filterTrace.Feature) ||
 			!FilterWantedEntry(test.MFunction, filterTrace.Function) ||
-			!FilterWanted(test.MPriority, filterTrace.Priority) ||
+			!FilterWantedAlike(test.MPriority, filterTrace.Priority) ||
 			!FilterWantedEntry(test.MSafety, filterTrace.Safety) {
 			continue
 		}
@@ -1038,7 +1038,7 @@ func StreamFilterFor(key string, filterTrace FilterTrace) string {
 //
 //	 @todo: 'filter out BSM-ZZ' is fixed to 'SYS.1'
 //
-// @implements SR_27@1.1.1, SR_28@1.1.1, SR_29@1.1.1, SR_30@1.1.1, SR_31@1.1.1, SR_32@1.1.1
+// @implements SR_27@3.1.1, SR_28@1.1.1, SR_29@1.1.1, SR_30@1.1.1, SR_31@1.1.1, SR_32@1.1.1
 func processFilterOnRequirements(key, state, vernetzungAnlauf, coverage, priority, safety string, filterTrace FilterTrace) (result bool) {
 
 	//
@@ -1050,7 +1050,7 @@ func processFilterOnRequirements(key, state, vernetzungAnlauf, coverage, priorit
 	//	level carries it, and the real data sets it where it sets it - a
 	//	requirement with none makes no claim and is not the one to drop.
 	//	"*" is every priority, the way it is every library
-	if !FilterWanted(priority, filterTrace.Priority) {
+	if !FilterWantedAlike(priority, filterTrace.Priority) {
 		return false
 	}
 
