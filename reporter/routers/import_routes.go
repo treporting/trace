@@ -1775,6 +1775,43 @@ func WriteImportRequirementUnits(c *fiber.Ctx) error {
 	return unitsSet(c)
 }
 
+// swagger:operation Put /import/code/coverage import writeImportCodeCoverage
+// Set the coverage of code written already, as an extractor sets it in the storage once the coverage report is read.
+// ---
+// parameters:
+//   - name: objects
+//     in: body
+//     description: the pieces of code, each with its id and its coverage
+//     required: true
+//     schema:
+//     type: array
+//     items:
+//     type: object
+//
+// responses:
+//
+//	'200':
+//	  description: how many pieces of code got their coverage
+//	  schema:
+//	    type: object
+//	'422':
+//	  description: an id the storage holds no piece of code of, or information it cannot take, with the reason
+//	  schema:
+//	    type: string
+//	'503':
+//	  description: the storage cannot be written, or the reporter keeps its data in memory or in a file
+//	  schema:
+//	    type: string
+//
+//	The coverage of a piece of code comes from the coverage reports, read
+//	after the code is written: only coverage, coverage_called,
+//	coverage_statements and coverage_statements_run are set.
+//
+// @implements SR_112@1.1.1
+func WriteImportCodeCoverage(c *fiber.Ctx) error {
+	return coverageSet(c)
+}
+
 // swagger:operation Delete /import/projects import deleteImportProjects
 // Delete the projects.
 // ---

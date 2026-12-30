@@ -1767,6 +1767,9 @@ func (e *extractor) writeBaseline(storage storages.Import, current *label,
 	//	already.
 	units := map[string]*designOfSubsystem{}
 	filesOf := map[*storages.EdgedbRequirement][]string{}
+	//	the source code written, which the coverage reports give their
+	//	coverage once it is
+	var measured []*storages.EdgedbCode
 	for _, document := range current.files {
 		var pieces []*storages.EdgedbCode
 		var implemented [][]*storages.EdgedbRequirement
@@ -1839,14 +1842,10 @@ func (e *extractor) writeBaseline(storage storages.Import, current *label,
 				}
 			}
 		}
-		//	the coverage the coverage reports give, on the source code it
-		//	was measured on
-		for _, piece := range pieces {
-			current.coverage[piece.ObjectKey].on(piece)
-		}
 		if err := storage.WriteCodeBatch(pieces); err != nil {
 			return written, fmt.Errorf("code of %s in %s: %w", document.modulePath, current.name, err)
 		}
+		measured = append(measured, pieces...)
 		for i, piece := range pieces {
 			for _, requirement := range implemented[i] {
 				if err := storage.InsertLinkRequirementCode(*requirement, *piece); err != nil {
@@ -1874,6 +1873,9 @@ func (e *extractor) writeBaseline(storage storages.Import, current *label,
 		written.codes += len(objects)
 	}
 	if err := writeUnits(storage, filesOf); err != nil {
+		return written, err
+	}
+	if err := writeCoverage(storage, measured, current.coverage); err != nil {
 		return written, err
 	}
 	if err := writeDesignTree(storage, e.organization, current.name, units); err != nil {

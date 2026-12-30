@@ -561,6 +561,38 @@ func (r *Reporter) WriteRequirementUnits(requirements []*storage.EdgedbRequireme
 	return nil
 }
 
+// WriteCodeCoverage sets the coverage of pieces of code written already, each
+// named by its id, in requests of objectsPerRequest each: of each piece only
+// its id and its coverage go over the API.
+func (r *Reporter) WriteCodeCoverage(pieces []*storage.EdgedbCode) error {
+
+	for start := 0; start < len(pieces); start += objectsPerRequest {
+		some := pieces[start:min(start+objectsPerRequest, len(pieces))]
+		coverages := make([]map[string]any, 0, len(some))
+		for _, piece := range some {
+			coverages = append(coverages, map[string]any{"id": piece.ID, "coverage": piece.Coverage,
+				"coverage_called": piece.CoverageCalled, "coverage_statements": piece.CoverageStatements,
+				"coverage_statements_run": piece.CoverageStatementsRun})
+		}
+		body, err := json.Marshal(coverages)
+		if err != nil {
+			return err
+		}
+		answer, err := r.send(http.MethodPut, "/code/coverage", nil, body)
+		if err != nil {
+			return err
+		}
+		var written storage.ImportCount
+		if err := json.Unmarshal(answer, &written); err != nil {
+			return fmt.Errorf("PUT /code/coverage: %w", err)
+		}
+		if written.Count != len(some) {
+			return fmt.Errorf("PUT /code/coverage: %d coverages set, want %d", written.Count, len(some))
+		}
+	}
+	return nil
+}
+
 // ErrNoReleaseRemoval is the answer of a running reporter to the removal of
 // a release: rest-api-trace.json names no operation for it.
 var ErrNoReleaseRemoval = fmt.Errorf("the REST API of the reporter removes no release: " +

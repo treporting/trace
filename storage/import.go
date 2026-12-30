@@ -50,6 +50,12 @@ type Import interface {
 	//	only once that code is linked. An id the storage holds no requirement
 	//	of is ErrNoSuchRequirement.
 	WriteRequirementUnits(requirements []*EdgedbRequirement) error
+	//	WriteCodeCoverage sets the coverage of pieces of code written
+	//	already, each named by its id: coverage, coverage_called,
+	//	coverage_statements and coverage_statements_run, known only once the
+	//	coverage report is read. An id the storage holds no piece of code of
+	//	is ErrNoSuchCode.
+	WriteCodeCoverage(pieces []*EdgedbCode) error
 
 	InsertLinkProjectProject(rproject, subsystem EdgedbProject) error
 	InsertLinkSystemProject(system EdgedbSystem, project EdgedbProject) error
