@@ -359,15 +359,15 @@ requirements:
   verification_method:
   - test
 - object_key: SR_30
-  object_version: '3.1.1'
+  object_version: '4.1.1'
   component: filters
   object_text: answer the function, feature and priority each object of a level carries, those the
-    data carry down from its parents
+    data carry down from its parents, and entries that differ in upper and lower case alone as one
   source_ids:
   - ARC_171@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_31
