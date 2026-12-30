@@ -917,72 +917,82 @@ testcases:
   verification_method:
   - review
 - object_key: TC_242
-  object_version: '1.1.1'
-  object_text: 'a file whose path from the folder of the lproject is a path a level names,
-    testcases/software.yaml of r5tc: its artifact is at r5tc'
+  object_version: '2.1.1'
+  object_text: 'A file testcases/software.yaml, a path r5tc names from the folder of the lproject.
+    Its artifact is at d1. The test cases it holds are at r5tc.'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_56@1.1.1
-  status: approved
+  - SR_56@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_243
-  object_version: '1.1.1'
-  object_text: 'a level naming the path testcases/software.yaml: a file x/testcases/software.yaml
-    is not of that level'
+  object_version: '2.1.1'
+  object_text: 'A level names the path testcases/software.yaml. What a file
+    x/testcases/software.yaml holds is not of that level.'
   design_technique: boundary value analysis
   target_ids:
-  - SR_56@1.1.1
-  status: approved
+  - SR_56@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_244
-  object_version: '1.1.1'
-  object_text: 'a level naming the pattern *_test.go, without /: a file model/carried_test.go is of
-    that level'
+  object_version: '2.1.1'
+  object_text: 'A level names the pattern *_test.go, without /. What a file model/carried_test.go
+    holds is of that level.'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_56@1.1.1
-  status: approved
+  - SR_56@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_245
-  object_version: '1.1.1'
-  object_text: 'a level naming the pattern *!(_test).go: a file model/carried.go is of that level,
-    and model/carried_test.go is not'
+  object_version: '2.1.1'
+  object_text: 'A level names the pattern *!(_test).go. What a file model/carried.go holds is of
+    that level. What model/carried_test.go holds is not.'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_56@1.1.1
-  status: approved
+  - SR_56@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_246
-  object_version: '1.1.1'
-  object_text: 'a test report whose table "Test execution" is empty, at a path of r5tr: its artifact
-    is at r5tr'
+  object_version: '2.1.1'
+  object_text: 'A test report at a path of r5tr, its table "Test execution" empty. Its artifact is
+    at d1. It holds no test result.'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_56@1.1.1
-  status: approved
+  - SR_56@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_247
-  object_version: '1.1.1'
-  object_text: 'testreports/object-code.md at a path of oc1 and testreports/coverage.md at a path of
-    r5tr: each is an artifact at its level'
+  object_version: '2.1.1'
+  object_text: 'testreports/object-code.md at a path of oc1, and testreports/coverage.md at a path
+    of r5tr. Each is an artifact at d1. The object code is at oc1.'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_56@1.1.1
-  status: approved
+  - SR_56@2.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_248
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a file whose path no level of the configuration names: no artifact and no object of
     it is written, and the run says a warning naming the file and the label'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_56@1.1.1
+  - SR_56@2.1.1
   status: approved
+  verification_method:
+  - review
+- object_key: TC_249
+  object_version: '1.1.1'
+  object_text: 'README.md at a path of d1, holding nothing that is read. Its artifact is at d1. No
+    object of it is written.'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_56@2.1.1
+  status: draft
   verification_method:
   - review
