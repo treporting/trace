@@ -422,9 +422,10 @@ requirements:
   verification_method:
   - test
 - object_key: SR_36
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: charts
-  object_text: show the work products counted per level and per store, each once
+  object_text: Show the work products counted per store and per level, each once. A switch counts
+    them per category instead of per level.
   source_ids:
   - ARC_238@1.1.1
   priority: 'medium'
@@ -972,10 +973,10 @@ requirements:
   verification_method:
   - test
 - object_key: SR_84
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: charts
-  object_text: show the stores of a project, each with its category and how many artifacts of each
-    level it holds
+  object_text: Show the stores of a project, each with its category and how many artifacts of each
+    level it holds. A switch counts them per category of the artifact instead of per level.
   source_ids:
   - ARC_238@1.1.1
   priority: 'medium'
