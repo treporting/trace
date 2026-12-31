@@ -114,16 +114,16 @@ requirements:
   verification_method:
   - test
 - object_key: SR_10
-  object_version: '3.1.1'
+  object_version: '4.1.1'
   component: charts
-  object_text: show the counted states of the requirements of a level as a chart over the releases,
-    libraries or days, the states stacked on each other, one point per release, library or day, a day
-    labelled `yy-mm-dd`
+  object_text: Show the counted states of the requirements of a level as a chart over time, the states
+    stacked on each other. Place one point per release, library or day at its date. Label a release
+    or a library with its name, a day with `yy-mm-dd`.
   source_ids:
   - ARC_229@1.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_11
