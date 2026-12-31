@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   ResponsiveContainer, BarChart, Bar, XAxis, YAxis,
   CartesianGrid, Tooltip, Legend,
@@ -6,6 +6,7 @@ import {
 import usePicture, { PictureHeading, Pictured, animation } from './usePicture';
 import FileSaver from 'file-saver';
 import ChartTitle from './ChartTitle';
+import CountedBy from './CountedBy';
 import { logCountDomain } from './logAxis';
 import { logError } from '../log';
 import { fileName } from '../tabs';
@@ -58,20 +59,23 @@ function CustomTooltip({ active, payload, label }) {
   );
 }
 
-//	the artifacts counted per level, split by the store each is kept in
+//	the artifacts counted per level, or per category, split by the store each
+//	is kept in
 //
-//	One row per level that has any, with a count per store; and the stores in
-//	the order the stack is drawn in. Apart from the component so it can be held
-//	by a test without drawing a chart, which jsdom cannot size.
+//	One row per level - or per category - that has any, with a count per
+//	store; and the stores in the order the stack is drawn in. Apart from the
+//	component so it can be held by a test without drawing a chart, which jsdom
+//	cannot size.
 //
-// @implements SR_36@2.1.1
-export function artifactsPerLevel(data) {
+// @implements SR_36@3.1.1
+export function artifactsPerLevel(data, by = 'level') {
 
-  //	counted per level, split by the store each artifact is kept in
+  //	counted per level or per category, split by the store each artifact is
+  //	kept in
   const perLevel = new Map();
   const stores = [];
   data.forEach((a) => {
-    const level = a.level || '(no level)';
+    const level = by === 'category' ? (a.category || '(no category)') : (a.level || '(no level)');
     const store = a.system || '(no store)';
 
     let row = perLevel.get(level);
@@ -106,10 +110,11 @@ export function artifactsPerLevel(data) {
   return { chartData, stores };
 }
 
-/** @implements SR_36@2.1.1, SR_47@2.2.1, SR_59@1.2.1 */
+/** @implements SR_36@3.1.1, SR_47@2.2.1, SR_59@1.2.1 */
 export default function ChartArtifacts({ rows, onSaver, scope }) {
 
   const pictured = usePicture();
+  const [by, setBy] = useState('level');
   const getPng = pictured.take;
   const save = useCallback(async () => {
     const png = await getPng();
@@ -132,12 +137,13 @@ export default function ChartArtifacts({ rows, onSaver, scope }) {
     return <EmptyChart text="no artifacts - press the magnifier" />;
   }
 
-  const { chartData, stores } = artifactsPerLevel(data);
+  const { chartData, stores } = artifactsPerLevel(data, by);
 
   const drawing = (picture) => (
     <>
       {picture && <PictureHeading scope={scope} />}
-      <ChartTitle>artifacts per level, by the store they are kept in</ChartTitle>
+      <ChartTitle>artifacts per {by}, by the store they are kept in</ChartTitle>
+      {!picture && <CountedBy by={by} onChange={setBy} />}
       <ResponsiveContainer width="100%" height={620} initialDimension={pictured.initial(picture)}>
         <BarChart data={chartData} margin={{ top: 10, right: 40, bottom: 110, left: 40 }}>
 

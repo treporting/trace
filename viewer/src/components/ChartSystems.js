@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   ResponsiveContainer, BarChart, Bar, XAxis, YAxis,
   CartesianGrid, Tooltip, Legend, LabelList,
@@ -6,6 +6,7 @@ import {
 import usePicture, { PictureHeading, Pictured, animation } from './usePicture';
 import FileSaver from 'file-saver';
 import ChartTitle from './ChartTitle';
+import CountedBy from './CountedBy';
 import { logCountDomain } from './logAxis';
 import { logError } from '../log';
 import { fileName } from '../tabs';
@@ -56,10 +57,11 @@ function CustomTooltip({ active, payload, label }) {
   );
 }
 
-/** @implements SR_47@2.2.1, SR_59@1.2.1, SR_84@1.1.1 */
+/** @implements SR_47@2.2.1, SR_59@1.2.1, SR_84@2.1.1 */
 export default function ChartSystems({ rows, onSaver, scope }) {
 
   const pictured = usePicture();
+  const [by, setBy] = useState('level');
   const getPng = pictured.take;
   const save = useCallback(async () => {
     const png = await getPng();
@@ -83,11 +85,18 @@ export default function ChartSystems({ rows, onSaver, scope }) {
   }
 
   //	one row per store, one field per level it holds
+  //	per level the counts the store has of each level, per category those of
+  //	each category of the artifact - the category beside the name is the
+  //	store's own, GITHUB or gel
   const levels = [];
   const chartData = data.map((store) => {
-    const row = { name: store.name, category: store.category, total: store.total || 0 };
-    (store.levels || []).forEach((l) => {
+    const counts = by === 'category'
+      ? (store.categories || []).map((c) => ({ level: c.category || '(no category)', count: c.count }))
+      : (store.levels || []);
+    const row = { name: store.name, category: store.category, total: 0 };
+    counts.forEach((l) => {
       row[l.level] = l.count;
+      row.total += l.count;
       if (!levels.includes(l.level)) {
         levels.push(l.level);
       }
@@ -95,14 +104,17 @@ export default function ChartSystems({ rows, onSaver, scope }) {
     return row;
   });
 
+  const switched = <CountedBy by={by} onChange={setBy} />;
   if (levels.length === 0) {
-    return <EmptyChart text="the stores hold nothing" />;
+    return <>{switched}<EmptyChart text="the stores hold nothing" /></>;
   }
 
   const drawing = (picture) => (
     <>
       {picture && <PictureHeading scope={scope} />}
-      <ChartTitle>artifacts per store, by the level that made them</ChartTitle>
+      <ChartTitle>{by === 'category' ? 'artifacts per store, by their category'
+        : 'artifacts per store, by the level that made them'}</ChartTitle>
+      {!picture && switched}
       <ResponsiveContainer width="100%" height={620} initialDimension={pictured.initial(picture)}>
         {/*	top 30 for the label above the tallest bar
 

@@ -88,7 +88,7 @@ function combineComparisonFunctions(compareFunctions) {
   };
 }
 
-// @implements SR_84@1.1.1
+// @implements SR_84@2.1.1
 export default function TableSystems ({ initialRows, height, onShown }) {
 
 	const [sortColumns, setSortColumns] = useState([]);

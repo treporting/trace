@@ -1911,6 +1911,44 @@ type SystemState struct {
 	//	themselves, in the order the level table lists the levels.
 	Levels []LevelCount `json:"levels"`
 	Total  int          `json:"total"`
+
+	//	the same artifacts counted by what they hold, the category of the
+	//	artifact, by name: every artifact of the store once, whatever its level
+	Categories []CategoryCount `json:"categories"`
+}
+
+// CategoryCount is how many artifacts of one category a store holds.
+type CategoryCount struct {
+	Category string `json:"category"`
+	Count    int    `json:"count"`
+}
+
+// categoriesPerStore is how many artifacts of each category each store
+// holds, by the name of the store, each category in the order of its name.
+//
+//	An artifact with no category is counted as "", so that every artifact of
+//	a store is counted once.
+//
+// @implements SR_114@2.1.1
+func categoriesPerStore(artifacts []*model.EdgedbArtifact) map[string][]CategoryCount {
+
+	counted := map[string]map[string]int{}
+	for _, a := range artifacts {
+		if a.System == "" {
+			continue
+		}
+		if counted[a.System] == nil {
+			counted[a.System] = map[string]int{}
+		}
+		counted[a.System][a.Category]++
+	}
+	perStore := map[string][]CategoryCount{}
+	for store, categories := range counted {
+		for _, category := range slices.Sorted(maps.Keys(categories)) {
+			perStore[store] = append(perStore[store], CategoryCount{Category: category, Count: categories[category]})
+		}
+	}
+	return perStore
 }
 
 // LevelCount is how many artifacts of one level a store holds.
@@ -1929,7 +1967,7 @@ type LevelCount struct {
 //	kept in it through consistOf, and answering with those turned six rows into
 //	11.8 MB of json. Nothing in the table reads them.
 //
-// @implements SR_114@1.1.1
+// @implements SR_114@2.1.1
 func GetSystems(filterTrace model.FilterTrace) ([]*SystemState, error) {
 
 	artifacts, err := model.Data.Artifacts(filterTrace.Organization)
@@ -1982,6 +2020,8 @@ func GetSystems(filterTrace model.FilterTrace) ([]*SystemState, error) {
 		}
 	}
 
+	categories := categoriesPerStore(artifacts)
+
 	var systems []*SystemState
 	for _, s := range ofOrganization {
 
@@ -2009,7 +2049,7 @@ func GetSystems(filterTrace model.FilterTrace) ([]*SystemState, error) {
 
 		systems = append(systems, &SystemState{
 			Name: s.Name, Category: s.Category, Text: strings.Join(text, ", "),
-			Levels: levels, Total: total,
+			Levels: levels, Total: total, Categories: categories[s.Name],
 		})
 	}
 
