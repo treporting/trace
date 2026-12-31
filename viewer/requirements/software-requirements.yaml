@@ -479,15 +479,16 @@ requirements:
   verification_method:
   - test
 - object_key: SR_41
-  object_version: '2.1.1'
+  object_version: '3.1.1'
   component: provenance
-  object_text: show on every view the version of the viewer and the revision of the reporter, when
-    the reporter was built, and which data set it answers from
+  object_text: 'show on every view the version, when the reporter was built and which data set it
+    answers from: the tag alone where the reporter answers one, the version of the viewer with the
+    revision of the reporter otherwise'
   source_ids:
   - ARC_241@1.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_42
