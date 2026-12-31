@@ -983,12 +983,13 @@ requirements:
   verification_method:
   - test
 - object_key: SR_85
-  object_version: '3.1.1'
+  object_version: '4.1.1'
   component: charts
-  object_text: show the requirements of the feature chosen as a tree down the levels, below each
-    requirement the source code that implements it and below that the object code built from it,
-    each with its state, and beside a requirement that does not carry the feature chosen the
-    features it carries
+  object_text: Show the requirements of the feature chosen as a tree down the levels. Below each
+    requirement, show the source code that implements it. Below the source code, show the object
+    code built from it. Show the state of each code. Name the code by its function. Name the
+    object code also by its program. Beside a requirement that does not carry the feature chosen,
+    show the features it carries.
   source_ids:
   - ARC_271@1.1.1
   priority: 'medium'
