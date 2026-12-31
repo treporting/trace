@@ -1057,11 +1057,11 @@ testcases:
   verification_method:
   - review
 - object_key: TC_110
-  object_version: '1.1.1'
-  object_text: 'any view: it shows the version of treporting in use'
+  object_version: '2.1.1'
+  object_text: 'a reporter that answers a tag: the version shown is the tag alone'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_69@1.2.1
+  - SR_69@2.2.1
   status: approved
   verification_method:
   - review
@@ -1630,6 +1630,16 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_85@4.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_168
+  object_version: '1.1.1'
+  object_text: 'a reporter that answers an empty tag: the version shown is the version of the viewer
+    with the revision of the reporter'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_69@2.2.1
   status: approved
   verification_method:
   - review

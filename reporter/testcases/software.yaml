@@ -2305,3 +2305,21 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_239
+  object_version: '1.1.1'
+  object_text: 'a reporter built from a library of trace: its tag answers that library'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_122@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_240
+  object_version: '1.1.1'
+  object_text: 'a reporter built from a commit no library holds: its tag answers empty'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_122@1.1.1
+  status: approved
+  verification_method:
+  - review
