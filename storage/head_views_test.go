@@ -25,3 +25,22 @@ func Test_HeadStandsInItsOwnViews(t *testing.T) {
 		}
 	}
 }
+
+// A head that names d1 and no view for it: d1 stands in none of the views.
+//
+// @implements TC_125@1.1.1
+func Test_TheDocumentsStandInNoView(t *testing.T) {
+
+	head, err := ColumnsOfHeader([]NamedColumn{{Key: "d1", Name: "DOC"}, {Key: "r5", Name: "SWE.1"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, view := range []string{"sys", "swe", "risk"} {
+		if Head(head).StandsIn("d1", view) {
+			t.Errorf("d1 stands in %s", view)
+		}
+	}
+	if !Head(head).StandsIn("r5", "swe") {
+		t.Errorf("r5 stands in no swe; the check would pass on nothing")
+	}
+}

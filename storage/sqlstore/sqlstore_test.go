@@ -327,6 +327,42 @@ func Test_TheHeadIsAnsweredInItsOrder(t *testing.T) {
 	}
 }
 
+// a head that names d1 beside r1 and r5: it is written and read back, with d1
+// as the level of the documents
+//
+// @implements TC_124@1.1.1
+func Test_AHeadWithTheDocumentsIsReadBack(t *testing.T) {
+
+	store, err := Open(sqlite.Open(filepath.Join(t.TempDir(), "trace.db")), false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = store.Close() })
+
+	written, err := storage.ColumnsOfHeader([]storage.NamedColumn{
+		{Key: "d1", Name: "DOC"}, {Key: "r1", Name: "SYS.1"}, {Key: "r5", Name: "SWE.1"},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := store.WriteHeader("org-a", "project-a", written); err != nil {
+		t.Fatal(err)
+	}
+
+	head, err := Source{Store: store}.Header("org-a", "project-a")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var read []string
+	for _, column := range head {
+		read = append(read, column.Key+"="+column.Name+"/"+column.Kind)
+	}
+	want := []string{"d1=DOC/document", "r1=SYS.1/requirement", "r5=SWE.1/requirement"}
+	if !slices.Equal(read, want) {
+		t.Errorf("the head reads %q, want %q", read, want)
+	}
+}
+
 // the reviews have tables of their own, and the link from a criterion to its
 // results a column for passed or failed
 func Test_TheReviewsHaveTablesOfTheirOwn(t *testing.T) {

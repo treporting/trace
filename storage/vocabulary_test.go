@@ -17,6 +17,7 @@ var allColumns = []NamedColumn{
 	{Key: "h1", Name: "Hazard"},
 	{Key: "h2", Name: "Measure"},
 	{Key: "n1", Name: "Normative"},
+	{Key: "d1", Name: "DOC"},
 	{Key: "r1", Name: "SYS.1"},
 	{Key: "r2", Name: "SYS.2"},
 	{Key: "r3", Name: "SYS.3"},
