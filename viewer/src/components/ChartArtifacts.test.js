@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { artifactsPerLevel } from "./ChartArtifacts";
+import { artifactsPerLevel, coloursOf } from "./ChartArtifacts";
 import { logCountDomain, oneHasHeight } from "./logAxis";
 import answer from "./testdata/artifacts-release-1.1.1.json";
 
@@ -69,6 +69,17 @@ describe("artifactsPerLevel per category", () => {
 
 		const perLevel = artifactsPerLevel(data).chartData;
 		expect(perLevel.map((r) => [r.name, r.total, r[store]])).toEqual([["d1", 3, 3]]);
+	});
+});
+
+//	each store its own colour, also one of no generated name
+describe("coloursOf", () => {
+
+	it("gives the generated stores their colours and every other store one of its own", () => {
+		const colour = coloursOf(["GITHUB/treporting/connector", "GITHUB/treporting/tools", "GITHUB/treporting/trace", "s-1"]);
+		expect(colour["s-1"]).toBe("#4e79a7");
+		const others = ["GITHUB/treporting/connector", "GITHUB/treporting/tools", "GITHUB/treporting/trace"].map((s) => colour[s]);
+		expect(new Set(others).size).toBe(3);
 	});
 });
 

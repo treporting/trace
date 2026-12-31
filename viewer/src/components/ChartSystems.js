@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect } from 'react';
 import {
   ResponsiveContainer, BarChart, Bar, XAxis, YAxis,
   CartesianGrid, Tooltip, Legend, LabelList,
@@ -6,7 +6,6 @@ import {
 import usePicture, { PictureHeading, Pictured, animation } from './usePicture';
 import FileSaver from 'file-saver';
 import ChartTitle from './ChartTitle';
-import CountedBy from './CountedBy';
 import { logCountDomain } from './logAxis';
 import { logError } from '../log';
 import { fileName } from '../tabs';
@@ -22,7 +21,7 @@ import { fileName } from '../tabs';
 //	level would be one segment tall everywhere.
 
 //	a colour per level, kept stable by walking the level names as they come
-const palette = [
+export const palette = [
   '#4e79a7', '#f28e2b', '#e15759', '#76b7b2', '#59a14f',
   '#edc948', '#b07aa1', '#ff9da7', '#9c755f', '#bab0ac',
   '#86bcb6', '#d37295', '#a0cbe8', '#ffbe7d', '#8cd17d',
@@ -58,10 +57,9 @@ function CustomTooltip({ active, payload, label }) {
 }
 
 /** @implements SR_47@2.2.1, SR_59@1.2.1, SR_84@2.1.1 */
-export default function ChartSystems({ rows, onSaver, scope }) {
+export default function ChartSystems({ rows, onSaver, scope, by = 'level' }) {
 
   const pictured = usePicture();
-  const [by, setBy] = useState('level');
   const getPng = pictured.take;
   const save = useCallback(async () => {
     const png = await getPng();
@@ -104,9 +102,8 @@ export default function ChartSystems({ rows, onSaver, scope }) {
     return row;
   });
 
-  const switched = <CountedBy by={by} onChange={setBy} />;
   if (levels.length === 0) {
-    return <>{switched}<EmptyChart text="the stores hold nothing" /></>;
+    return <EmptyChart text="the stores hold nothing" />;
   }
 
   const drawing = (picture) => (
@@ -114,7 +111,6 @@ export default function ChartSystems({ rows, onSaver, scope }) {
       {picture && <PictureHeading scope={scope} />}
       <ChartTitle>{by === 'category' ? 'artifacts per store, by their category'
         : 'artifacts per store, by the level that made them'}</ChartTitle>
-      {!picture && switched}
       <ResponsiveContainer width="100%" height={620} initialDimension={pictured.initial(picture)}>
         {/*	top 30 for the label above the tallest bar
 
