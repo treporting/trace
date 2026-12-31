@@ -1337,14 +1337,15 @@ requirements:
   verification_method:
   - test
 - object_key: SR_114
-  object_version: '1.1.1'
+  object_version: '2.1.1'
   component: baselines
-  object_text: answer the stores of a baseline, each with how many artifacts of each level it holds
+  object_text: Answer the stores of a baseline, each with how many artifacts of each level it holds.
+    Answer as well how many of each category of the artifact it holds.
   source_ids:
   - ARC_174@2.1.1
   priority: 'medium'
   safety: ''
-  status: approved
+  status: draft
   verification_method:
   - test
 - object_key: SR_115
