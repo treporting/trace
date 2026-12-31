@@ -38,6 +38,44 @@ function entriesOf(name) {
 	return entries;
 }
 
+describe("the version at the foot", () => {
+
+	//	the foot's label, once the version is answered: the one build button
+	//	that carries text - the mark at the head of Rail is the glyph alone
+	async function footLabel(expected) {
+		let label;
+		await vi.waitFor(() => {
+			label = screen.getAllByRole("button", { name: "build" }).find((button) => button.textContent !== "");
+			expect(label.textContent).toMatch(expected);
+		});
+		return label;
+	}
+
+	// a reporter that answers a tag: the foot shows the tag alone, the panel
+	// under it the version of the viewer and the revision of the reporter
+	// @implements TC_110@2.1.1
+	it("shows the tag alone where the reporter answers one", async () => {
+		reporter({ "/api/v1/version": { ...answered["/api/v1/version"], revision: "P053.0", tag: "P053.0" } });
+		await renderApp();
+
+		const label = await footLabel(/^P053\.0$/);
+
+		fireEvent.focus(label);
+		const panel = await screen.findByRole("tooltip");
+		expect(panel.textContent).toMatch(/version.*\.P053\.0/);
+	});
+
+	// a reporter that answers an empty tag: the version of the viewer with the
+	// revision of the reporter
+	// @implements TC_168@1.1.1
+	it("shows the version of the viewer with the revision where the tag is empty", async () => {
+		reporter({ "/api/v1/version": { ...answered["/api/v1/version"], tag: "" } });
+		await renderApp();
+
+		await footLabel(/^vtest\.c0ffee1$/);
+	});
+});
+
 describe("the scope", () => {
 
 	// the lists of organization, project, subsystem, release and library: exactly the ones the reporter answers
