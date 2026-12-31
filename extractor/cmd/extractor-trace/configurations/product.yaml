@@ -115,6 +115,7 @@ rproject:
       system: GITHUB
       url: https://api.github.com/repos/treporting/specs-and-deploy-product
       head:
+        - {key: d1, name: DOC, paths: ['*.md']}
         - {key: h1, name: HAZ/THR, paths: [safety/hazards.yaml]}
         - {key: h2, name: HAZC/THRC}
         - {key: r1, name: UN, prefix: UN, paths: ['requirements/user-needs/*.yaml']}
@@ -151,6 +152,7 @@ lproject:
     url: https://api.github.com/repos/treporting/trace
     path: extractor
     head:
+      - {key: d1, name: DOC, paths: ['*.md']}
       - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml]}
       - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile]}
       - {key: oc1, name: OC, paths: [object-code.md]}
@@ -163,6 +165,7 @@ lproject:
     url: https://api.github.com/repos/treporting/trace
     path: generator
     head:
+      - {key: d1, name: DOC, paths: ['*.md']}
       - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml]}
       - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile]}
       - {key: oc1, name: OC, paths: [object-code.md]}
@@ -175,6 +178,7 @@ lproject:
     url: https://api.github.com/repos/treporting/trace
     path: storage
     head:
+      - {key: d1, name: DOC, paths: ['*.md']}
       - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml]}
       - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile]}
       - {key: oc1, name: OC, paths: [object-code.md]}
@@ -187,6 +191,7 @@ lproject:
     url: https://api.github.com/repos/treporting/trace
     path: reporter
     head:
+      - {key: d1, name: DOC, paths: ['*.md']}
       - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml]}
       - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile]}
       - {key: oc1, name: OC, paths: [object-code.md]}
@@ -199,6 +204,7 @@ lproject:
     url: https://api.github.com/repos/treporting/trace
     path: viewer
     head:
+      - {key: d1, name: DOC, paths: ['*.md']}
       - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml]}
       - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile]}
       - {key: oc1, name: OC, paths: [object-code.md]}
@@ -211,6 +217,7 @@ lproject:
     url: https://api.github.com/repos/treporting/trace
     path: mcp
     head:
+      - {key: d1, name: DOC, paths: ['*.md']}
       - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml]}
       - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile]}
       - {key: oc1, name: OC, paths: [object-code.md]}
@@ -226,6 +233,7 @@ lproject:
     url: https://api.github.com/repos/treporting/connector
     path: bitbucket
     head:
+      - {key: d1, name: DOC, paths: ['*.md']}
       - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml]}
       - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile]}
       - {key: oc1, name: OC, paths: [object-code.md]}
@@ -238,6 +246,7 @@ lproject:
     url: https://api.github.com/repos/treporting/connector
     path: configuration
     head:
+      - {key: d1, name: DOC, paths: ['*.md']}
       - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml]}
       - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile]}
       - {key: oc1, name: OC, paths: [object-code.md]}
@@ -250,6 +259,7 @@ lproject:
     url: https://api.github.com/repos/treporting/connector
     path: confluence
     head:
+      - {key: d1, name: DOC, paths: ['*.md']}
       - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml]}
       - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile]}
       - {key: oc1, name: OC, paths: [object-code.md]}
@@ -262,6 +272,7 @@ lproject:
     url: https://api.github.com/repos/treporting/connector
     path: file
     head:
+      - {key: d1, name: DOC, paths: ['*.md']}
       - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml]}
       - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile]}
       - {key: oc1, name: OC, paths: [object-code.md]}
@@ -274,6 +285,7 @@ lproject:
     url: https://api.github.com/repos/treporting/connector
     path: github
     head:
+      - {key: d1, name: DOC, paths: ['*.md']}
       - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml]}
       - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile]}
       - {key: oc1, name: OC, paths: [object-code.md]}
@@ -286,6 +298,7 @@ lproject:
     url: https://api.github.com/repos/treporting/connector
     path: jfrog
     head:
+      - {key: d1, name: DOC, paths: ['*.md']}
       - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml]}
       - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile]}
       - {key: oc1, name: OC, paths: [object-code.md]}
@@ -298,6 +311,7 @@ lproject:
     url: https://api.github.com/repos/treporting/connector
     path: jira
     head:
+      - {key: d1, name: DOC, paths: ['*.md']}
       - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml]}
       - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile]}
       - {key: oc1, name: OC, paths: [object-code.md]}
@@ -310,6 +324,7 @@ lproject:
     url: https://api.github.com/repos/treporting/connector
     path: process
     head:
+      - {key: d1, name: DOC, paths: ['*.md']}
       - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml]}
       - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile]}
       - {key: oc1, name: OC, paths: [object-code.md]}
@@ -322,6 +337,7 @@ lproject:
     url: https://api.github.com/repos/treporting/connector
     path: reporter
     head:
+      - {key: d1, name: DOC, paths: ['*.md']}
       - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml]}
       - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile]}
       - {key: oc1, name: OC, paths: [object-code.md]}
@@ -334,6 +350,7 @@ lproject:
     url: https://api.github.com/repos/treporting/connector
     path: svn
     head:
+      - {key: d1, name: DOC, paths: ['*.md']}
       - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml]}
       - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile]}
       - {key: oc1, name: OC, paths: [object-code.md]}
@@ -346,6 +363,7 @@ lproject:
     url: https://api.github.com/repos/treporting/connector
     path: viewer
     head:
+      - {key: d1, name: DOC, paths: ['*.md']}
       - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml]}
       - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile]}
       - {key: oc1, name: OC, paths: [object-code.md]}
