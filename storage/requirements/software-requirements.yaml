@@ -799,3 +799,15 @@ requirements:
   status: approved
   verification_method:
   - test
+- object_key: SR_67
+  object_version: '1.1.1'
+  component: process
+  object_text: Take d1 as a level of the head, the level of the documents. It stands in no view of the
+    trace table.
+  source_ids:
+  - ARC_46@4.2.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
