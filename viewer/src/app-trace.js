@@ -19,6 +19,7 @@ import TableComponents from './components/TableComponents';
 import ChartComponents from './components/ChartComponents';
 import TableProjects from './components/TableProjects';
 import ChartProjects, { projectCounts } from './components/ChartProjects';
+import { countedBys } from './components/CountedBy';
 import TableSystems from './components/TableSystems';
 import ChartSystems from './components/ChartSystems';
 import ChartBaselines from './components/ChartBaselines';
@@ -78,6 +79,9 @@ import iconObjectcode from './icon-objectcode.svg';
 //	nothing.
 /* global VIEWER_BUILD */
 const viewerBuild = VIEWER_BUILD;
+
+//	the tabs whose chart counts artifacts, per level or per category
+const countsArtifacts = (mode) => mode === "artifacts" || mode === "systems";
 
 //	the line that says the backend is away
 //
@@ -328,6 +332,7 @@ export default class App extends Component {
 			//	what the projects chart counts, baselines or artifacts - both
 			//	are columns of the table it draws, so the switch draws at once
 			selectedProjectCount: "baselines",
+			selectedCountedBy: "level",
 			//	what the code tab shows: SC, and later sc2 and the object code
 			selectedCodeKind: "SC",
 			//	the component and the unit the code tab narrows to, a star for
@@ -497,6 +502,7 @@ export default class App extends Component {
 		this.handleChangeSelectedTestKind = this.handleChangeSelectedTestKind.bind(this);
 		this.handleChangeSelectedComponentKind = this.handleChangeSelectedComponentKind.bind(this);
 		this.handleChangeSelectedProjectCount = this.handleChangeSelectedProjectCount.bind(this);
+		this.handleChangeSelectedCountedBy = this.handleChangeSelectedCountedBy.bind(this);
 		this.handleChangeSelectedCodeKind = this.handleChangeSelectedCodeKind.bind(this);
 		this.handleChangeSelectedComponent = this.handleChangeSelectedComponent.bind(this);
 		this.handleChangeSelectedUnit = this.handleChangeSelectedUnit.bind(this);
@@ -1145,6 +1151,9 @@ export default class App extends Component {
 	//	nothing to fetch: the rows on screen carry both counts
 	//
 	// @implements SR_26@1.2.1
+	handleChangeSelectedCountedBy(eventkey) {
+		this.setState({selectedCountedBy: eventkey});
+	}
 	handleChangeSelectedProjectCount(eventkey) {
 		this.setState({selectedProjectCount: eventkey});
 	}
@@ -2586,7 +2595,8 @@ export default class App extends Component {
 	band keeps its shape. */}
 <Navbar.Text className={this.state.selectedMode === "testcases" || this.state.selectedMode === "code" ||
 		(this.state.selectedMode === "components") ||
-		(this.state.selectedMode === "projects" && this.state.selectedView === "chart") ? "" : "me-auto"}
+		(this.state.selectedMode === "projects" && this.state.selectedView === "chart") ||
+		(countsArtifacts(this.state.selectedMode) && this.state.selectedView === "chart") ? "" : "me-auto"}
 	style={{ marginLeft: bandGap, padding: 0, fontSize: '0.875rem', fontWeight: 600 }}>
 	{tabLabel(this.state.selectedMode)}
 </Navbar.Text>
@@ -2675,6 +2685,29 @@ export default class App extends Component {
 				</Nav.Item>
 			);
 		})}
+	</Nav>
+	:
+	null
+}
+
+{/*	what the artifacts and the systems chart count: per level or per category
+
+	The place of the switch of the projects chart, in the chart view alone -
+	the tables list each artifact with both. Words and not marks: the two are
+	ways of counting, not kinds of object. */}
+{(countsArtifacts(this.state.selectedMode) && this.state.selectedView === "chart")
+	?
+	<Nav className="me-auto" style={{ marginLeft: bandGap, alignItems: 'center' }} onSelect={this.handleChangeSelectedCountedBy}>
+		{/*	per, as text, and the two ways of counting as the switch */}
+		<Navbar.Text style={{ padding: 0, marginRight: '0.25rem', fontSize: '0.875rem' }}>per</Navbar.Text>
+		{countedBys.map((entry) => (
+			<Nav.Item key={entry.key}>
+				<Nav.Link eventKey={entry.key} title={"count the artifacts per " + entry.label}
+					style={{ ...viewStyle(this.state.selectedCountedBy === entry.key), fontSize: '0.875rem' }}>
+					{entry.label}
+				</Nav.Link>
+			</Nav.Item>
+		))}
 	</Nav>
 	:
 	null
@@ -2885,7 +2918,7 @@ export default class App extends Component {
 					{ 
 						(this.state.selectedMode === "artifacts" && this.state.selectedView === "chart") 
 						? 
-							<ChartArtifacts rows={this.state.artifacts}
+							<ChartArtifacts rows={this.state.artifacts} by={this.state.selectedCountedBy}
 								scope={this.scopeOfPicture()} onSaver={(fn) => { this.chartSave = fn; }} />
 						: 
 						null 
@@ -2970,7 +3003,7 @@ export default class App extends Component {
 					{ 
 						(this.state.selectedMode === "systems" && this.state.selectedView === "chart") 
 						? 
-							<ChartSystems rows={this.state.systems}
+							<ChartSystems rows={this.state.systems} by={this.state.selectedCountedBy}
 								scope={this.scopeOfPicture()} onSaver={(fn) => { this.chartSave = fn; }} />
 						: 
 						null 

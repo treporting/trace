@@ -75,8 +75,7 @@ describe("ChartSystems", () => {
 	// A project with two stores holding artifacts of two categories. Switched per category, each store is shown with its count per category of the artifact.
 	// @implements TC_170@1.1.1
 	it("shows each store with its count per category of the artifact, switched per category", () => {
-		const { container } = render(<ChartSystems rows={rows} />);
-		fireEvent.click([...container.querySelectorAll("button")].find((b) => b.textContent === "per category"));
+		const { container } = render(<ChartSystems rows={rows} by="category" />);
 
 		expect(legendOf(container)).toEqual(["Requirement", "Sourcecode", "Testspecification"]);
 		const colour = legendColoursOf(container);

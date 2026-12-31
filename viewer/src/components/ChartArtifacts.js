@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect } from 'react';
 import {
   ResponsiveContainer, BarChart, Bar, XAxis, YAxis,
   CartesianGrid, Tooltip, Legend,
@@ -6,7 +6,7 @@ import {
 import usePicture, { PictureHeading, Pictured, animation } from './usePicture';
 import FileSaver from 'file-saver';
 import ChartTitle from './ChartTitle';
-import CountedBy from './CountedBy';
+import { palette as sequence } from './ChartSystems';
 import { logCountDomain } from './logAxis';
 import { logError } from '../log';
 import { fileName } from '../tabs';
@@ -32,7 +32,21 @@ const palette = {
   's-6': '#e15759',
   's-7': '#b07aa1',
 };
-const fallback = '#bab0ac';
+//	a store of no such name - a repository of extracted data - takes the next
+//	colour of the systems chart's, in the order the stack draws the stores; it
+//	was one grey for all of them, so three repositories read as one
+//
+// @implements SR_36@3.1.1
+export function coloursOf(stores) {
+
+  let next = 0;
+  return Object.fromEntries(stores.map((store) => {
+    if (palette[store]) {
+      return [store, palette[store]];
+    }
+    return [store, sequence[next++ % sequence.length]];
+  }));
+}
 
 function EmptyChart({ text }) {
   return <div style={{ padding: '2rem', color: '#6c757d' }}>{text}</div>;
@@ -111,10 +125,9 @@ export function artifactsPerLevel(data, by = 'level') {
 }
 
 /** @implements SR_36@3.1.1, SR_47@2.2.1, SR_59@1.2.1 */
-export default function ChartArtifacts({ rows, onSaver, scope }) {
+export default function ChartArtifacts({ rows, onSaver, scope, by = 'level' }) {
 
   const pictured = usePicture();
-  const [by, setBy] = useState('level');
   const getPng = pictured.take;
   const save = useCallback(async () => {
     const png = await getPng();
@@ -138,12 +151,12 @@ export default function ChartArtifacts({ rows, onSaver, scope }) {
   }
 
   const { chartData, stores } = artifactsPerLevel(data, by);
+  const colour = coloursOf(stores);
 
   const drawing = (picture) => (
     <>
       {picture && <PictureHeading scope={scope} />}
       <ChartTitle>artifacts per {by}, by the store they are kept in</ChartTitle>
-      {!picture && <CountedBy by={by} onChange={setBy} />}
       <ResponsiveContainer width="100%" height={620} initialDimension={pictured.initial(picture)}>
         <BarChart data={chartData} margin={{ top: 10, right: 40, bottom: 110, left: 40 }}>
 
@@ -162,7 +175,7 @@ export default function ChartArtifacts({ rows, onSaver, scope }) {
 
           {stores.map((store) => (
             <Bar isAnimationActive={animation(picture)} key={store} stackId="level" dataKey={store} name={store}
-              fill={palette[store] || fallback} />
+              fill={colour[store]} />
           ))}
 
         </BarChart>
