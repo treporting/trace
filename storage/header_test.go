@@ -443,7 +443,9 @@ func Test_WhatTheKeysAre(t *testing.T) {
 		{"h1", LevelHazard},
 		{"h2", LevelHazard},
 		{"n1", LevelNormative},
+		{"d1", LevelDocument},
 		{"n", LevelUnknown},
+		{"d", LevelUnknown},
 		{"h", LevelUnknown},
 		{"hx1", LevelUnknown},
 		{"h1tr", LevelUnknown},
@@ -506,6 +508,7 @@ func Test_EachKindReadsItsTable(t *testing.T) {
 		{"h1", LevelHazard, TypeHazard},
 		{"h2", LevelHazard, TypeHazard},
 		{"n1", LevelNormative, TypeNormative},
+		{"d1", LevelDocument, TypeNone},
 	} {
 		if kind := KindOfColumn(each.key); kind != each.kind {
 			t.Errorf("%s is %s, want %s", each.key, kind, each.kind)

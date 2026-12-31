@@ -498,6 +498,10 @@ const (
 	//	a clause of a normative document, n1 - its own type since
 	//	2026-10-18, see Normative in default.gel
 	LevelNormative
+
+	//	the documents, d1: every file is a work product on it, and what a
+	//	file holds is on the level its paths name. No objects of its own.
+	LevelDocument
 )
 
 // String is the kind as it is written down.
@@ -518,6 +522,8 @@ func (kind LevelKind) String() string {
 		return "hazard"
 	case LevelNormative:
 		return "normative"
+	case LevelDocument:
+		return "document"
 	}
 	return "unknown"
 }
@@ -539,12 +545,15 @@ func (kind LevelKind) String() string {
 //	                what was built
 //	    h<n>        a hazard or a measure that controls one
 //	    n<n>        a clause of a normative document
+//	    d<n>        the documents, the files themselves
 //
 //	Anything else is unknown, the empty key too. Until 2026-10-18 a key was
 //	searched for tr, ts and ti anywhere in it and taken for what was built
 //	where none was found, so a key nobody had thought of was something: risk1
 //	a requirement, hl1 and epic1 built, matrix1 a result. A key that is to
 //	mean something new is a new line here.
+//
+// @implements SR_67@1.1.1
 func KindOfKey(key string) LevelKind {
 
 	if number, found := strings.CutPrefix(key, "h"); found && allDigits(number) {
@@ -552,6 +561,9 @@ func KindOfKey(key string) LevelKind {
 	}
 	if number, found := strings.CutPrefix(key, "n"); found && allDigits(number) {
 		return LevelNormative
+	}
+	if number, found := strings.CutPrefix(key, "d"); found && allDigits(number) {
+		return LevelDocument
 	}
 
 	verified, mark, built := partsOfKey(key)
@@ -701,6 +713,10 @@ var keyColumns = map[string]keyColumn{
 	//	addressed by columns of any side. norm is a view no trace table
 	//	offers - the compliance tab reads its clauses.
 	"n1": {Views: "norm"},
+
+	//	the documents, which the extractor writes each file to: no view, so
+	//	no trace table has a column of them
+	"d1": {},
 
 	//	down the left of the V: the requirements
 	"r1": {Views: "sys", Prefix: "KuFu"},
