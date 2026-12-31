@@ -29,12 +29,14 @@ function storeOf(container, name) {
 describe("ChartSystems", () => {
 
 	const rows = [
-		{ name: "s-1", category: "gel", total: 30, levels: [{ level: "SYS.2", count: 10 }, { level: "SWE.1", count: 20 }] },
-		{ name: "s-2", category: "sqlite", total: 15, levels: [{ level: "SWE.6 TC", count: 15 }] },
+		{ name: "s-1", category: "gel", total: 30, levels: [{ level: "SYS.2", count: 10 }, { level: "SWE.1", count: 20 }],
+			categories: [{ category: "Requirement", count: 30 }] },
+		{ name: "s-2", category: "sqlite", total: 15, levels: [{ level: "SWE.6 TC", count: 15 }],
+			categories: [{ category: "Sourcecode", count: 5 }, { category: "Testspecification", count: 10 }] },
 	];
 
 	// a project with two stores holding artifacts of three levels: each store is shown with its category and its count per level
-	// @implements TC_129@1.1.1
+	// @implements TC_129@1.2.1
 	it("shows each store with its category and a count per level", () => {
 		const { container } = render(<ChartSystems rows={rows} />);
 
@@ -55,7 +57,7 @@ describe("ChartSystems", () => {
 	});
 
 	// a store that holds artifacts of one level only: it is shown with that level and no other
-	// @implements TC_130@1.1.1
+	// @implements TC_130@1.2.1
 	it("shows a store of one level with that level alone", () => {
 		const { container } = render(<ChartSystems rows={rows} />);
 		const colour = legendColoursOf(container);
@@ -68,5 +70,27 @@ describe("ChartSystems", () => {
 		expect(store.tooltip).toContain("SWE.6 TC: 15");
 		expect(store.tooltip).not.toContain("SYS.2");
 		expect(store.tooltip).not.toContain("SWE.1");
+	});
+
+	// A project with two stores holding artifacts of two categories. Switched per category, each store is shown with its count per category of the artifact.
+	// @implements TC_170@1.1.1
+	it("shows each store with its count per category of the artifact, switched per category", () => {
+		const { container } = render(<ChartSystems rows={rows} />);
+		fireEvent.click([...container.querySelectorAll("button")].find((b) => b.textContent === "per category"));
+
+		expect(legendOf(container)).toEqual(["Requirement", "Sourcecode", "Testspecification"]);
+		const colour = legendColoursOf(container);
+
+		const first = storeOf(container, "s-1");
+		expect(first.category).toBe("gel");
+		expect(first.fills).toEqual([colour["Requirement"]]);
+		expect(first.tooltip).toContain("Requirement: 30");
+
+		const second = storeOf(container, "s-2");
+		expect(second.category).toBe("sqlite");
+		expect(second.fills).toEqual([colour["Sourcecode"], colour["Testspecification"]]);
+		expect(second.tooltip).toContain("Sourcecode: 5");
+		expect(second.tooltip).toContain("Testspecification: 10");
+		expect(second.tooltip).not.toContain("SWE.6 TC");
 	});
 });

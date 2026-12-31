@@ -890,9 +890,10 @@ func GetProjects(c *fiber.Ctx) (err error) {
 //	  schema:
 //	    type: string
 //
-// The stores the objects are kept apart in, with the levels each holds.
+// The stores the objects are kept apart in, with the levels and the
+// categories of the artifacts each holds.
 //
-// @implements SR_114@1.1.1
+// @implements SR_114@2.1.1
 func GetSystems(c *fiber.Ctx) (err error) {
 
 	var filterTrace model.FilterTrace
