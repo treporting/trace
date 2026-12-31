@@ -1226,3 +1226,23 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_124
+  object_version: '1.1.1'
+  object_text: 'A head that names d1 beside r1 and r5. It is written and read back, with d1 as the
+    level of the documents.'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_67@1.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_125
+  object_version: '1.1.1'
+  object_text: 'A head that names d1 and no view for it. d1 stands in none of the views sys, swe and
+    risk.'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_67@1.1.1
+  status: approved
+  verification_method:
+  - review
