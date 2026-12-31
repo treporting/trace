@@ -799,9 +799,10 @@ requirements:
   verification_method:
   - test
 - object_key: SR_69
-  object_version: '1.2.1'
+  object_version: '2.2.1'
   component: provenance
-  object_text: show the version of treporting in use
+  object_text: 'Show the version of trace in use: the tag alone where the reporter answers one, the
+    version of the viewer with the revision of the reporter otherwise.'
   source_ids:
   - ARC_276@1.1.1
   priority: 'medium'

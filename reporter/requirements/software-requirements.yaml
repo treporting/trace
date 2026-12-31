@@ -1435,3 +1435,15 @@ requirements:
   status: approved
   verification_method:
   - test
+- object_key: SR_122
+  object_version: '1.1.1'
+  component: delivery
+  object_text: Answer as its tag the library of trace it was built from. Answer the tag empty where
+    it was built from none.
+  source_ids:
+  - ARC_219@2.1.1
+  priority: 'medium'
+  safety: ''
+  status: approved
+  verification_method:
+  - test
