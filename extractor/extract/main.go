@@ -163,10 +163,13 @@ type document struct {
 	modulePath string
 	// the system of the repository the file is in, and its project: the
 	// rproject, or a subsystem with the label as its library
-	system   string
-	project  string
-	library  string
+	system  string
+	project string
+	library string
+	// the level of the file, d1, and the level of what it holds, the one
+	// its path has
 	level    string
+	holds    string
 	category string
 	revision string
 
@@ -537,8 +540,9 @@ func (e *extractor) open(release, library string, date time.Time) {
 	e.labels = append(e.labels, e.current)
 }
 
-// extract keeps what one file holds, if it holds anything read here and
-// its path has a level
+// extract keeps one file as a work product on d1, if a level of the head
+// names its path, and what it holds, if it holds anything read here at the
+// level its path has
 //
 //	What it holds its content says, not its name or folder: a yaml file by
 //	its type - tools/software-requirements.yaml is one as much as
@@ -546,7 +550,12 @@ func (e *extractor) open(release, library string, date time.Time) {
 //	report by its table Test execution. Its level is the one of the paths of
 //	the configuration that match its path; a file of none is not read.
 //
-// @implements SR_56@1.1.1
+//	A file that holds nothing read here is a work product all the same,
+//	e.g. README.md, once a level names its path. One program keeps it, the
+//	one of its kind: extractyaml a yaml, extractcode code and tests,
+//	extractmd a markdown file.
+//
+// @implements SR_56@2.1.1
 func (e *extractor) extract(request process.Request) (bool, error) {
 
 	if e.current == nil {
@@ -567,8 +576,25 @@ func (e *extractor) extract(request process.Request) (bool, error) {
 	//	the level of the file is the one its path has in the configuration;
 	//	a file whose path no level names is not read, and where it holds
 	//	what is read here, that is said
-	level, placed := levelOfPath(e.heads[e.system], fromFolder(document.modulePath, e.folders[e.system]))
+	inFolder := fromFolder(document.modulePath, e.folders[e.system])
+	level, placed := levelOfPath(e.heads[e.system], inFolder)
+	documented := namedByDocuments(e.heads[e.system], inFolder)
+	//	a file that holds nothing read here: a work product of no content
+	//	where a level names its path, else passed over
+	bare := func() (bool, error) {
+		if !placed && !documented {
+			return false, nil
+		}
+		return e.keep(request.Path, current, bareOf(document)), nil
+	}
+	//	what a file holds, at a path no level but d1 names: not read, and
+	//	said; the file itself is a work product where d1 names it
 	unplaced := func() (bool, error) {
+		if documented {
+			sayWarning("%s in %s: no level of the configuration but %s names its path, what it holds is not read",
+				document.modulePath, walkedUnder, levelOfDocuments)
+			return bare()
+		}
 		sayWarning("%s in %s: no level of the configuration names its path, not read", document.modulePath, walkedUnder)
 		return false, nil
 	}
@@ -581,7 +607,7 @@ func (e *extractor) extract(request process.Request) (bool, error) {
 	case isTestFile(request.Path):
 		document.procedures = proceduresOf(document.modulePath, request.Content)
 		if len(document.procedures) == 0 {
-			return false, nil
+			return bare()
 		}
 		if !placed {
 			return unplaced()
@@ -622,7 +648,7 @@ func (e *extractor) extract(request process.Request) (bool, error) {
 		}
 		verdicts, isReport := verdictsOf(request.Content)
 		if !isReport {
-			return false, nil
+			return bare()
 		}
 		if !placed {
 			return unplaced()
@@ -634,7 +660,7 @@ func (e *extractor) extract(request process.Request) (bool, error) {
 
 	case !isYAML:
 		if !e.codeOf(document, request.Content, current.name, placed) {
-			return false, nil
+			return bare()
 		}
 		if !placed {
 			return unplaced()
@@ -648,11 +674,16 @@ func (e *extractor) extract(request process.Request) (bool, error) {
 			//	passed over
 			if e.kind == YAML {
 				sayWarning("%s is not read: %v", request.Path, err)
+				return bare()
 			}
 			return false, nil
 		}
 		if file.Type == "" {
-			//	a yaml of no type of ours - a workflow, say - is code
+			//	a yaml of no type of ours - a workflow, say - is code; one of
+			//	no code is a work product extractyaml keeps
+			if e.kind == YAML && len(codesOf(document.modulePath, request.Content)) == 0 {
+				return bare()
+			}
 			if e.kind != Code || !e.codeOf(document, request.Content, current.name, placed) {
 				return false, nil
 			}
@@ -661,9 +692,11 @@ func (e *extractor) extract(request process.Request) (bool, error) {
 			}
 			break
 		}
-		if e.kind != YAML ||
-			!slices.Contains([]string{"requirements", "architecture", "hazards", "rules", "testcases"}, file.Type) {
+		if e.kind != YAML {
 			return false, nil
+		}
+		if !slices.Contains([]string{"requirements", "architecture", "hazards", "rules", "testcases"}, file.Type) {
+			return bare()
 		}
 		if !placed {
 			return unplaced()
@@ -689,10 +722,28 @@ func (e *extractor) extract(request process.Request) (bool, error) {
 		}
 	}
 
-	document.level = level
+	document.holds = level
+	return e.keep(request.Path, current, document), nil
+}
+
+// bareOf is a file as a work product of no content: what was read of it
+// before it was found to hold nothing is left behind
+func bareOf(read *document) *document {
+
+	return &document{modulePath: read.modulePath, system: read.system, project: read.project,
+		library: read.library, category: "Document"}
+}
+
+// keep keeps a file as a work product on d1 of the label it was walked
+// under
+//
+// @implements SR_56@2.1.1
+func (e *extractor) keep(path string, current *label, document *document) bool {
+
+	document.level = levelOfDocuments
 	current.files = append(current.files, document)
-	e.kept[request.Path] = document
-	return true, nil
+	e.kept[path] = document
+	return true
 }
 
 // codeOf keeps the code of a file, and says whether it has any; the line
@@ -1256,10 +1307,8 @@ func (c counts) String() string {
 func (e *extractor) keepTheRepositorysLevels(current *label) (skipped map[string]int) {
 
 	skipped = map[string]int{}
-	var files []*document
 	for _, document := range current.files {
 		reads, columnOf := e.reads[document.system], e.columnOfPrefix[document.system]
-		held := len(document.requirements) + len(document.testcases) + len(document.codes)
 		var requirements []*storages.EdgedbRequirement
 		for _, requirement := range document.requirements {
 			if key, ok := columnOf[prefix(requirement.ObjectKey)]; ok {
@@ -1281,18 +1330,11 @@ func (e *extractor) keepTheRepositorysLevels(current *label) (skipped map[string
 			delete(document.targets, tc.ObjectKey)
 		}
 		document.requirements, document.testcases = requirements, testcases
-		if len(document.codes) > 0 && !reads[document.level] {
-			skipped[document.level] += len(document.codes)
+		if len(document.codes) > 0 && !reads[document.holds] {
+			skipped[document.holds] += len(document.codes)
 			document.codes = nil
 		}
-		//	a file that held something and holds nothing of the repository's
-		//	now is no artifact of it either
-		if held > 0 && len(document.requirements)+len(document.testcases)+len(document.codes) == 0 {
-			continue
-		}
-		files = append(files, document)
 	}
-	current.files = files
 	return skipped
 }
 

@@ -7,28 +7,62 @@ import (
 	configuration "github.com/treporting/connector/configuration"
 )
 
-// the level of a file comes from its path: the first level of the head
-// whose paths match it, as the configuration names them
+// every file is a work product on the level d1, and what it holds is of the
+// level its path has: the first level of the head other than d1 whose paths
+// match it, as the configuration names them
 //
 //	Each path is a pattern of the path from the folder of the lproject, in
 //	the form configuration.schema.json gives: testcases/software.yaml,
 //	*_test.go, *!(_test).go. A pattern without / matches the name of a file
 //	in any folder, !(...) anything but what it holds.
 
-// levelOfPath is the level whose paths match the path of a file from the
-// folder of its lproject, and whether one does
+// levelOfDocuments is the level every file is a work product on, whatever it
+// holds
+const levelOfDocuments = "d1"
+
+// levelOfPath is the level of what a file holds: the first level of the head
+// but d1 whose paths match the path of the file from the folder of its
+// lproject, and whether one does
 //
-// @implements SR_56@1.1.1
+// @implements SR_56@2.1.1
 func levelOfPath(head []configuration.Column, file string) (string, bool) {
 
 	for _, column := range head {
-		for _, pattern := range column.Paths {
-			if matches(pattern, file) {
-				return column.Key, true
-			}
+		if column.Key == levelOfDocuments {
+			continue
+		}
+		if namesPath(column, file) {
+			return column.Key, true
 		}
 	}
 	return "", false
+}
+
+// namedByDocuments says whether the paths of d1 name the path of a file from
+// the folder of its lproject: a file that is a work product even where it
+// holds nothing read, e.g. README.md
+//
+// @implements SR_56@2.1.1
+func namedByDocuments(head []configuration.Column, file string) bool {
+
+	for _, column := range head {
+		if column.Key == levelOfDocuments && namesPath(column, file) {
+			return true
+		}
+	}
+	return false
+}
+
+// namesPath says whether one of the paths of a level matches the path of a
+// file
+func namesPath(column configuration.Column, file string) bool {
+
+	for _, pattern := range column.Paths {
+		if matches(pattern, file) {
+			return true
+		}
+	}
+	return false
 }
 
 // matches says whether a pattern of the configuration matches the path of a

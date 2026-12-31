@@ -196,6 +196,7 @@ lproject:
       - {key: r5tp, name: SwVal TP, paths: ['*_test.go', '*.test.js', '*.test.jsx']}
       - {key: r5tr, name: SwVal TR, paths: [reports/software.md, testreports/software.md, coverage.md]}
       - {key: sc1, name: SC, paths: ['*!(_test).go']}
+      - {key: d1, name: DOC, paths: ['*.md']}
 releases:
   T046:
     tools: [T046.0]
