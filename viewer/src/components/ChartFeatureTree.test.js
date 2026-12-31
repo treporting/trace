@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { render } from "@testing-library/react";
 import * as d3 from "d3v4";
-import ChartFeatureTree, { childrenOf } from "./ChartFeatureTree";
+import ChartFeatureTree, { childrenOf, nameOf } from "./ChartFeatureTree";
 import { sizeSvgs, unsizeSvgs } from "./testdata/recharts";
 
 //	the feature tree as it is drawn
@@ -17,7 +17,7 @@ afterAll(unsizeSvgs);
 function treeOf(json) {
 	const nodes = d3.hierarchy(json, childrenOf);
 	nodes.each((d) => {
-		d.name = d.data.name || d.data.object_key || d.data.level || "";
+		d.name = nameOf(d.data);
 	});
 	return nodes;
 }
@@ -55,7 +55,7 @@ describe("ChartFeatureTree", () => {
 	};
 
 	// a feature chosen whose requirements reach down three levels: they are shown as a tree down those levels, each in the colour of its state
-	// @implements TC_131@1.3.1
+	// @implements TC_131@1.4.1
 	it("draws the requirements of a feature as a tree coloured by state", () => {
 		const { container } = render(<ChartFeatureTree tree={treeOf(answer)} feature="feature-1" />);
 
@@ -85,7 +85,7 @@ describe("ChartFeatureTree", () => {
 	});
 
 	// a requirement of the tree implemented by a source code that an object code is built from: the source code is shown below the requirement and the object code below the source code, each in the colour of its state
-	// @implements TC_166@1.1.1
+	// @implements TC_166@1.2.1
 	it("draws the source code below a requirement and the object code below the source code", () => {
 		const withCode = {
 			object_key: "feature-1", feature: "feature-1", level: "feature", parentOf: [
@@ -116,8 +116,32 @@ describe("ChartFeatureTree", () => {
 		}
 	});
 
+	// a source code of the tree and two object codes built from it into two programs: the source code is named by its function, each object code by its function and its program
+	// @implements TC_167@1.1.1
+	it("names the code by its function and the object code also by its program", () => {
+		const twoPrograms = {
+			object_key: "feature-1", feature: "feature-1", level: "feature", parentOf: [
+				{ object_key: "SR_104", level: "SWE.1", mstatus: "approved", mfeature: "feature-1", implementedBy: [
+					{ object_key: "sbom/create/originals.go@OriginalYAML", level: "sc1", module_id: "0674fa98",
+						mstatus: "unchanged", mfeature: "feature-1", builtInto: [
+						{ object_key: "sbom/create/originals.go@OriginalYAML", level: "oc1", module_id: "sbom",
+							mstatus: "unchanged", mfeature: "feature-1" },
+						{ object_key: "sbom/create/originals.go@OriginalYAML", level: "oc1", module_id: "testreport",
+							mstatus: "unchanged", mfeature: "feature-1" },
+					] },
+				] },
+			],
+		};
+		const { container } = render(<ChartFeatureTree tree={treeOf(twoPrograms)} feature="feature-1" />);
+
+		//	the requirement by its key, the source code by its function, each
+		//	object code by its function and the program it is built into
+		expect(nodesOf(container).map((n) => n.name)).toEqual(
+			["feature-1", "SR_104", "OriginalYAML", "OriginalYAML (sbom)", "OriginalYAML (testreport)"]);
+	});
+
 	// a requirement of the tree that does not carry the feature chosen: the features it carries are named beside it
-	// @implements TC_132@2.2.1
+	// @implements TC_132@2.3.1
 	it("names the features beside a requirement that does not carry the one chosen", () => {
 		const mixed = {
 			object_key: "feature-1", feature: "feature-1", level: "feature", parentOf: [

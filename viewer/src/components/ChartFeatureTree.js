@@ -5,7 +5,7 @@ import * as print from 'save-svg-as-png';
 import { headingOf } from './usePicture';
 import ChartTitle from './ChartTitle';
 import { logWarning } from '../log';
-import { fileName } from '../tabs';
+import { codeKinds, fileName } from '../tabs';
 
 //	the requirements of one feature as a tree
 //
@@ -47,9 +47,47 @@ const colors = {
 //	from (builtInto), and that under the requirement (implementedBy), so
 //	the tree reaches below the requirements to the code, each with its state.
 //
-// @implements SR_85@3.1.1
+// @implements SR_85@4.1.1
 export function childrenOf(data) {
   return [...(data.parentOf ?? []), ...(data.implementedBy ?? []), ...(data.builtInto ?? [])];
+}
+
+//	the kind of code a node is - "SC" or "OC" - and undefined for a
+//	requirement, by the column of the head its level is
+function codeKindOf(data) {
+  return codeKinds.find((k) => k.key === data.level)?.kind;
+}
+
+//	the name a node is drawn with
+//
+//	A requirement by its key. The code by its function: the key of the code
+//	is the file and the function, e.g. sbom/create/originals.go@OriginalYAML,
+//	and is longer than the distance between the levels, so the name of a
+//	source code ran into the object code below it. The object code also by
+//	the program it is built into, its module_id: one function is built into
+//	more than one program, and each is an object code of its own below the
+//	same source code. The whole key is in the tooltip.
+//
+// @implements SR_85@4.1.1
+export function nameOf(data) {
+  const key = data.name || data.object_key || data.level || '';
+  const kind = codeKindOf(data);
+  if (kind === undefined) {
+    return key;
+  }
+  const at = key.lastIndexOf('@');
+  const name = at < 0 ? key : key.substring(at + 1);
+  return kind === 'OC' && data.module_id ? `${name} (${data.module_id})` : name;
+}
+
+//	the text of the tooltip of a node: of a requirement its text, of the code
+//	its whole key - the text of a source code is all of its lines
+function tooltipOf(nodeDatum) {
+  const data = nodeDatum.data;
+  if (codeKindOf(data) !== undefined) {
+    return data.object_key || nodeDatum.name;
+  }
+  return data.object_text || data.object_key || nodeDatum.name;
 }
 
 const separation = {
@@ -74,7 +112,7 @@ const renderNode = ({ nodeDatum, toggleNode, foreignObjectProps }) => {
 
     <OverlayTrigger placement="bottom" delay={{ show: 400, hide: 100 }} overlay={
       <Tooltip id={`tooltip-${nodeDatum.name}`} width="450px">
-        {nodeDatum.data.object_text || nodeDatum.data.object_key || nodeDatum.name}
+        {tooltipOf(nodeDatum)}
       </Tooltip>
     }>
       <text className="rd3t-label__title" x="20" y="4" fill="black">
@@ -108,7 +146,7 @@ export function featureOf(data) {
 //	Each is compared whole: a part of a line matched before, and a node of
 //	feature-10 was taken to carry feature-1 and showed nothing.
 //
-// @implements SR_85@3.1.1
+// @implements SR_85@4.1.1
 export function otherFeatures(data, chosen) {
   const features = String(featureOf(data) ?? '').split('\n').map((f) => f.trim()).filter((f) => f !== '');
   if (features.length === 0 || features.includes(chosen)) {
