@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { versionOf, answered } from "./version";
+import { versionOf, shownVersion, answered } from "./version";
 
 //	the version the foot shows, and what the reporter answers about itself
 describe("versionOf", () => {
@@ -15,6 +15,21 @@ describe("versionOf", () => {
 		expect(versionOf("687", "c5fdbfe")).toBe("v687.c5fdbfe");
 		expect(versionOf("687")).toBe("v687.unknown");
 		expect(versionOf("687", "")).toBe("v687.unknown");
+	});
+});
+
+describe("shownVersion", () => {
+
+	// @implements TC_110@2.1.1
+	it("shows the tag alone where the reporter answers one", () => {
+		expect(shownVersion("1040", "P053.0", "P053.0")).toBe("P053.0");
+		expect(shownVersion("unknown", "P053.0", "P053.0")).toBe("P053.0");
+	});
+
+	// @implements TC_168@1.1.1
+	it("shows the version of the viewer with the revision of the reporter where the tag is empty", () => {
+		expect(shownVersion("1040", "01b1af6", "")).toBe("v1040.01b1af6");
+		expect(shownVersion("1040", "01b1af6")).toBe("v1040.01b1af6");
 	});
 });
 

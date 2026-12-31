@@ -31,6 +31,21 @@ var (
 	built    = "unknown"
 )
 
+// the library of trace the build was made of, stamped like revision
+//
+//	-X github.com/treporting/trace/reporter/routers.tag=..., from tag.sh:
+//	the library where the build is made of exactly one, and empty otherwise.
+//	revision answers the same library in the one case and the commit in the
+//	other, which a reader cannot tell apart; the tag can be.
+//
+//	Empty and not "unknown" where nothing is stamped, so it is not stamped()
+//	as revision and built are: empty is the answer "no library", and a build
+//	that forgot the flag shows what a build of a commit shows - the version
+//	of the viewer with the revision.
+//
+// @implements SR_122@1.1.1
+var tag = ""
+
 // stamped is a value the build stamped, "unknown" where it stamped nothing
 //
 //	The defaults above hold only where the flag is left out: -X with an empty
@@ -50,7 +65,10 @@ func stamped(value string) string {
 type buildInfo struct {
 	Service  string `json:"service"`
 	Revision string `json:"revision"`
-	Built    string `json:"built"`
+	//	the library the build was made of, empty where it was made of none -
+	//	the key is there either way, so empty says "no library"
+	Tag   string `json:"tag"`
+	Built string `json:"built"`
 
 	//	which data this process answers from
 	//
@@ -122,7 +140,7 @@ func BuildLine() string {
 //	  schema:
 //	    "$ref": "#/definitions/buildInfo"
 //
-// @implements SR_48@2.2.1, SR_49@1.2.1, SR_97@2.1.1
+// @implements SR_48@2.2.1, SR_49@1.2.1, SR_97@2.1.1, SR_122@1.1.1
 func GetVersion(c *fiber.Ctx) error {
 
 	//	"pending" rather than what the source would say
@@ -145,6 +163,7 @@ func GetVersion(c *fiber.Ctx) error {
 		Data:     data,
 		Counts:   counts,
 		Revision: stamped(revision),
+		Tag:      tag,
 		Built:    stamped(built),
 	})
 }

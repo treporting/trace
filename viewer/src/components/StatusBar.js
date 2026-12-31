@@ -138,7 +138,7 @@ function Entry({ entry }) {
 //	its height moves with the window and with the tab in view. A number written
 //	down somewhere else would be wrong at the first wrap.
 //
-// @implements SR_23@1.2.1, SR_33@1.2.1, SR_41@2.1.1, SR_69@1.2.1
+// @implements SR_23@1.2.1, SR_33@1.2.1, SR_41@2.1.1, SR_69@2.2.1
 const StatusBar = React.forwardRef(function StatusBar({ items, build, process }, ref) {
   const filters = items || [];
 

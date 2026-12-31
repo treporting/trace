@@ -4,6 +4,7 @@
 #
 #	docker image build -t trace-demo -f deploy/container/Dockerfile \
 #	  --build-arg REVISION=$(sh reporter/cmd/reporter-trace/revision.sh) \
+#	  --build-arg TAG=$(sh reporter/cmd/reporter-trace/tag.sh) \
 #	  --build-arg BUILT=$(date -u +%Y-%m-%dT%H:%MZ) \
 #	  --build-arg VIEWER_BUILD=$(git rev-list --count HEAD) .
 #
@@ -11,8 +12,9 @@
 #
 #	docker run --rm -p 8187:80 --memory 512m trace-demo
 #
-#	The three build args say what is running, as in reporter/docker-compose.yml:
-#	/api/v1/version answers the first two, the viewer shows the third.
+#	The four build args say what is running, as in reporter/docker-compose.yml:
+#	/api/v1/version answers the first three, the viewer shows the fourth.
+#	TAG is empty where the build is made of no library.
 #
 #	The context is the root of trace, because go.mod is there. The
 #	.dockerignore of the root keeps the viewer out, which this image needs;
@@ -58,11 +60,13 @@ COPY go.mod go.sum ./
 RUN go mod download
 COPY . .
 ARG REVISION=unknown
+ARG TAG=
 ARG BUILT=unknown
 ENV CGO_ENABLED=0 GOOS=linux
 RUN go build \
 	-ldflags="-s -w \
 		-X github.com/treporting/trace/reporter/routers.revision=${REVISION} \
+		-X github.com/treporting/trace/reporter/routers.tag=${TAG} \
 		-X github.com/treporting/trace/reporter/routers.built=${BUILT}" \
 	-o /bin/server ./reporter/cmd/reporter-trace
 RUN go build -ldflags="-s -w" -o /bin/mcp-trace ./mcp/cmd/mcp-trace

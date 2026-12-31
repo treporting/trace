@@ -37,7 +37,7 @@ import { FilterAll, FilterAllLabel, keptOrAll, keptOrFirst, standsInView, platfo
 	launchAfter, platformAfter, choicesOf } from './filters';
 import { countsLines } from './counts';
 import { isConfiguration, awayReason, refusalReason } from './configuration';
-import { versionOf, answered } from './version';
+import { versionOf, shownVersion, answered } from './version';
 import { logError, logWarning } from './log';
 import { csvOfTable } from './csv';
 import { apiBase, maturityUrl, requirementsUrl, statesUrl, featureTreeUrl, versionUrl,
@@ -160,9 +160,20 @@ const backendAwayStyle = {
 //	mark instead, for the same reason: the foot carries what one reads at a
 //	glance, the mark what one goes looking for.
 //
-// @implements SR_41@2.1.1, SR_42@3.2.1, SR_69@1.2.1
+// @implements SR_41@2.1.1, SR_42@3.2.1
 function buildVersion(apiRevision) {
   return versionOf(viewerBuild, apiRevision);
+}
+
+//	the version at the foot: the tag alone where the api answers one, the
+//	build otherwise - see shownVersion
+//
+//	The mark's panel keeps buildVersion: what it shows on hover is the version
+//	of the viewer and the revision of the reporter, tag or not.
+//
+// @implements SR_69@2.2.1
+function footVersion(apiRevision, apiTag) {
+  return shownVersion(viewerBuild, apiRevision, apiTag);
 }
 
 // app
@@ -179,6 +190,9 @@ export default class App extends Component {
 			//	leaves the dot off, and BuildMark drops a row with no value,
 			//	so neither shows a placeholder.
 			apiRevision: '',
+			//	the library the reporter was built of, empty where it was
+			//	built of none - the foot then shows the tag alone
+			apiTag: '',
 			builtAt: '',
 			//	which data the api answers from: mem=medium, file=... or
 			//	db:branch
@@ -514,7 +528,7 @@ export default class App extends Component {
 	//	404. The two fields then stay empty and both places leave them out,
 	//	which is what they did before this route existed.
 	//
-	// @implements SR_41@2.1.1, SR_44@1.2.1, SR_69@1.2.1
+	// @implements SR_41@2.1.1, SR_44@1.2.1, SR_69@2.2.1
 	async loadVersion() {
 		try {
 			const response = await this.ask(versionUrl(apiBase(window.location)));
@@ -524,6 +538,7 @@ export default class App extends Component {
 			const json = await response.json();
 			this.setState({
 				apiRevision: json.revision || '',
+				apiTag: json.tag || '',
 				builtAt: json.built || '',
 				apiData: json.data || '',
 				apiCounts: json.counts || null,
@@ -2089,7 +2104,7 @@ export default class App extends Component {
 			this.setState(() => ({ codeStates: json }));
 		}
 	}
-	/** @implements SR_2@1.2.1, SR_3@1.2.1, SR_4@1.2.1, SR_5@1.2.1, SR_11@1.2.1, SR_15@1.2.1, SR_18@3.1.1, SR_19@2.1.1, SR_23@1.2.1, SR_24@1.2.1, SR_27@1.2.1, SR_41@2.1.1, SR_44@1.2.1, SR_52@2.1.1, SR_54@1.2.1, SR_56@1.2.1, SR_69@1.2.1, SR_77@1.1.1, SR_78@3.1.1, SR_96@1.1.1 */
+	/** @implements SR_2@1.2.1, SR_3@1.2.1, SR_4@1.2.1, SR_5@1.2.1, SR_11@1.2.1, SR_15@1.2.1, SR_18@3.1.1, SR_19@2.1.1, SR_23@1.2.1, SR_24@1.2.1, SR_27@1.2.1, SR_41@2.1.1, SR_44@1.2.1, SR_52@2.1.1, SR_54@1.2.1, SR_56@1.2.1, SR_69@2.2.1, SR_77@1.1.1, SR_78@3.1.1, SR_96@1.1.1 */
 	render() {
 
 		const { configuration, platforms, streams, functions, features, priorities } = this.state;
@@ -3062,7 +3077,7 @@ export default class App extends Component {
 				<StatusBar
 					ref={this.statusRef}
 					build={<BuildMark
-						label={buildVersion(this.state.apiRevision)}
+						label={footVersion(this.state.apiRevision, this.state.apiTag)}
 						entries={[
 							{ name: 'version', value: buildVersion(this.state.apiRevision) },
 							{ name: 'built', value: answered(this.state.builtAt) },

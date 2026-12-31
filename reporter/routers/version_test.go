@@ -92,9 +92,38 @@ func Test_GetVersion_KeysTheViewerReads(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	for _, key := range []string{"service", "revision", "built", "data"} {
+	for _, key := range []string{"service", "revision", "tag", "built", "data"} {
 		if _, ok := keys[key]; !ok {
 			t.Error("Assert: the answer carries no key ", key, "; got ", keys)
+		}
+	}
+}
+
+// the route answers the tag the build stamped, and an empty tag where it
+// stamped none
+//
+//	Empty and not unknown: empty is the answer "made of no library", and the
+//	key is in the answer either way, so the viewer reads an empty tag rather
+//	than a missing one.
+//
+// @implements TC_239@1.1.1, TC_240@1.1.1
+func Test_GetVersion_AnswersTheTag(t *testing.T) {
+
+	savedTag := tag
+	t.Cleanup(func() { tag = savedTag })
+
+	for _, stamped := range []string{"P053.0", ""} {
+		tag = stamped
+		status, body := get(t, "/api/v1/version", GetVersion, "")
+		if status != http.StatusOK {
+			t.Fatalf("tag %q: status %d", stamped, status)
+		}
+		var keys map[string]any
+		if err := json.Unmarshal([]byte(body), &keys); err != nil {
+			t.Fatalf("tag %q: %v", stamped, err)
+		}
+		if got, ok := keys["tag"]; !ok || got != stamped {
+			t.Errorf("stamped with tag %q, answers %v (present %v)", stamped, got, ok)
 		}
 	}
 }

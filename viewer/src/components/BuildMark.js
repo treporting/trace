@@ -103,7 +103,7 @@ const rowValueStyle = { fontFamily: 'monospace' };
 //	It does nothing to the label form - the foot of Rail carries the version,
 //	and a red version would say the version is wrong.
 //
-// @implements SR_41@2.1.1, SR_44@1.2.1, SR_56@1.2.1, SR_69@1.2.1
+// @implements SR_41@2.1.1, SR_44@1.2.1, SR_56@1.2.1, SR_69@2.2.1
 export default function BuildMark({ entries, size = 20, label, alarm }) {
   //	a value may be a list - the counts, one type a line - and an empty
   //	list is no value, the way an empty string is none

@@ -2,14 +2,17 @@
 # reporter-trace and viewer-trace together, from this directory:
 #
 #	REVISION=$(sh cmd/reporter-trace/revision.sh) \
+#	TAG=$(sh cmd/reporter-trace/tag.sh) \
 #	BUILT=$(date -u +%Y-%m-%dT%H:%MZ) \
 #	VIEWER_BUILD=$(git rev-list --count HEAD) \
 #	docker compose -f docker-compose.yml up -d --build
 #
-#	Three, because both sides say what they are: the api its revision and
-#	build time, the viewer its count. The foot of the viewer reads
+#	Four, because both sides say what they are: the api its revision, its
+#	tag and its build time, the viewer its count. The foot of the viewer reads
 #	"v551.f44d7a4" - a counter that only grows beside the revision it was
-#	served with. Without them the api answers "unknown" for both, on purpose.
+#	served with - and the tag alone, "P053.0", where the build is made of a
+#	library. Without them the api answers "unknown" for the revision and the
+#	time, on purpose, and an empty tag.
 #	git cannot be read inside the build - .git is not in the context - so it
 #	has to come from here.
 #
@@ -50,6 +53,7 @@ services:
       context: ..
       args:
         REVISION: ${REVISION:-unknown}
+        TAG: ${TAG:-}
         BUILT: ${BUILT:-unknown}
     #	the size of the data generated at startup, small unless TRACE_FORMAT
     #	says otherwise: small builds in seconds and holds every kind of object,

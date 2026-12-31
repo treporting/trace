@@ -39,19 +39,22 @@ COPY . .
 #
 #	-s -w drops the symbol table and the DWARF info.
 #
-#	-X stamps the revision and the build time into the binary, which
-#	/api/v1/version answers and the viewer shows at its foot. Both are
-#	"unknown" where nothing is passed, so a build without them says so.
+#	-X stamps the revision, the tag and the build time into the binary, which
+#	/api/v1/version answers and the viewer shows at its foot. The revision
+#	and the time are "unknown" where nothing is passed, so a build without
+#	them says so; the tag is empty, as for a build made of no library.
 #
 #	They have to be passed in: .git is not in the context, so go's own vcs
 #	stamping finds no repository here. docker-compose.yml reads them from the
 #	environment; the command is in its header.
 ARG REVISION=unknown
+ARG TAG=
 ARG BUILT=unknown
 ENV CGO_ENABLED=1 GOOS=linux
 RUN go build \
 	-ldflags="-s -w \
 		-X github.com/treporting/trace/reporter/routers.revision=${REVISION} \
+		-X github.com/treporting/trace/reporter/routers.tag=${TAG} \
 		-X github.com/treporting/trace/reporter/routers.built=${BUILT}" \
 	-o /bin/server ./reporter/cmd/reporter-trace
 
