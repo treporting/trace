@@ -685,11 +685,11 @@ testcases:
   verification_method:
   - review
 - object_key: TC_71
-  object_version: '2.1.1'
+  object_version: '2.2.1'
   object_text: 'work products counted per level and per store: each counted once'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_36@2.1.1
+  - SR_36@3.1.1
   status: approved
   verification_method:
   - review
@@ -1243,22 +1243,22 @@ testcases:
   verification_method:
   - review
 - object_key: TC_129
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a project with two stores holding artifacts of three levels: each store is shown
     with its category and its count per level'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_84@1.1.1
+  - SR_84@2.1.1
   status: approved
   verification_method:
   - review
 - object_key: TC_130
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a store that holds artifacts of one level only: it is shown with that level and no
     other'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_84@1.1.1
+  - SR_84@2.1.1
   status: approved
   verification_method:
   - review
@@ -1640,6 +1640,26 @@ testcases:
   design_technique: equivalence partitioning
   target_ids:
   - SR_69@2.2.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_169
+  object_version: '1.1.1'
+  object_text: 'Work products of two categories at one level, in one store. Switched per category,
+    each category is counted once. Per level, the one level is counted.'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_36@3.1.1
+  status: approved
+  verification_method:
+  - review
+- object_key: TC_170
+  object_version: '1.1.1'
+  object_text: 'A project with two stores holding artifacts of two categories. Switched per category,
+    each store is shown with its count per category of the artifact.'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_84@2.1.1
   status: approved
   verification_method:
   - review
