@@ -13,10 +13,10 @@ import ReactDataGrid from 'react-data-grid';
 //	because the two are spans of time and neither contains the other.
 //
 //	system, level and category come first: which store the artifact is kept in,
-//	which level made it, and what kind of thing that level makes. name is last
-//	because it says the same three things in the words a reader uses -
-//	"Requirements SYS.1", "Testresults SYS.4 HiL" - so it is the column to
-//	read rather than the one to narrow by.
+//	which level made it, and what kind of thing that level makes. name is last:
+//	the name the artifact is kept with, e.g. configuration_test for a file of
+//	the extractor, "Requirements r1" in generated data - the column to read
+//	rather than the one to narrow by.
 //
 //	It was empty from 2026-09-17 to 2026-10-12. The string the generator had
 //	put there was split into category and level that day and the name was left

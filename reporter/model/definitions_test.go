@@ -835,7 +835,7 @@ func Test_GetStatesCountsTheTestStates(t *testing.T) {
 //	hidden it everywhere, so the release and the library went from the
 //	route and the table narrows to a delivery by its own filter.
 //
-// @implements TC_73@2.1.1, TC_201@1.1.1
+// @implements TC_73@3.1.1, TC_201@1.2.1
 func Test_GetArtifactsAreThoseOfTheProjects(t *testing.T) {
 
 	readOnlyData(t, "small")
@@ -870,10 +870,12 @@ func Test_GetArtifactsAreThoseOfTheProjects(t *testing.T) {
 		return a.Project + "|" + a.System + "|" + a.ModuleID + "|" + a.Baseline + "|" + a.Revision
 	}
 	want := map[string]bool{}
+	kept := map[string]string{}
 	unlabelled := 0
 	for _, a := range ofOrganization {
 		if a.Project == rproject.Name || a.Project == lproject.Name {
 			want[identity(a)] = true
+			kept[identity(a)] = a.Name
 			if a.Baseline == "" {
 				unlabelled++
 			}
@@ -888,6 +890,10 @@ func Test_GetArtifactsAreThoseOfTheProjects(t *testing.T) {
 		seen[identity(a)]++
 		if !want[identity(a)] {
 			t.Errorf("%s of %s is not an artifact of the two projects", a.Name, a.Project)
+		}
+		//	with its name as it is kept
+		if a.Name != kept[identity(a)] {
+			t.Errorf("%s is listed as %q, kept as %q", identity(a), a.Name, kept[identity(a)])
 		}
 	}
 	for key := range want {
@@ -909,6 +915,45 @@ func Test_GetArtifactsAreThoseOfTheProjects(t *testing.T) {
 	}
 	t.Logf("%d artifacts of %s and %s, %d without a baseline",
 		len(artifacts), rproject.Name, lproject.Name, unlabelled)
+}
+
+// oneArtifact is a source of one artifact and a head of d1 alone, the rest
+// what Memory answers
+type oneArtifact struct {
+	model.Memory
+	artifact *model.EdgedbArtifact
+}
+
+func (s oneArtifact) Artifacts(string) ([]*model.EdgedbArtifact, error) {
+	return []*model.EdgedbArtifact{s.artifact}, nil
+}
+
+func (s oneArtifact) Header(organization, project string) ([]model.EdgedbHeader, error) {
+	return []model.EdgedbHeader{{Organization: organization, Project: project, Key: "d1", Name: "DOC"}}, nil
+}
+
+// A work product of the kind Testprocedure on d1, kept as configuration_test:
+// it is listed as configuration_test, its level under the name of its head.
+//
+// @implements TC_242@1.1.1
+func Test_GetArtifactsListTheNameAsItIsKept(t *testing.T) {
+
+	was := model.Data
+	model.Data = oneArtifact{artifact: &model.EdgedbArtifact{Organization: "o", Project: "p",
+		Name: "configuration_test", Level: "d1", Category: "Testprocedure",
+		ModulePath: "configuration/configuration_test.go"}}
+	t.Cleanup(func() { model.Data = was })
+
+	artifacts, err := GetArtifacts(model.FilterTrace{Organization: "o", RProject: "p", LProject: "p"})
+	if err != nil {
+		t.Fatalf("GetArtifacts: %v", err)
+	}
+	if len(artifacts) != 1 {
+		t.Fatalf("%d artifacts listed, want 1", len(artifacts))
+	}
+	if got := artifacts[0]; got.Name != "configuration_test" || got.Level != "DOC" {
+		t.Errorf("listed as %q at %q, want configuration_test at DOC", got.Name, got.Level)
+	}
 }
 
 // An obsolete requirement or test has its own band, so the total is what the

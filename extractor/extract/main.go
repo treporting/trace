@@ -166,8 +166,8 @@ type document struct {
 	system  string
 	project string
 	library string
-	// the level of the file, d1, and the level of what it holds, the one
-	// its path has
+	// the level of the file, the one its path has or d1, and the level of
+	// what it holds, the one its path has
 	level    string
 	holds    string
 	category string
@@ -540,22 +540,23 @@ func (e *extractor) open(release, library string, date time.Time) {
 	e.labels = append(e.labels, e.current)
 }
 
-// extract keeps one file as a work product on d1, if a level of the head
-// names its path, and what it holds, if it holds anything read here at the
-// level its path has
+// extract keeps one file as a work product on the level its path has, on d1
+// where no other level names it, and what it holds, if it holds anything read
+// here at the level its path has
 //
 //	What it holds its content says, not its name or folder: a yaml file by
 //	its type - tools/software-requirements.yaml is one as much as
 //	requirements/user-needs.yaml - a file of tests by its annotations, a test
 //	report by its table Test execution. Its level is the one of the paths of
-//	the configuration that match its path; a file of none is not read.
+//	the configuration that match its path; what a file of none holds is not
+//	read, and the file is a work product on d1.
 //
 //	A file that holds nothing read here is a work product all the same,
-//	e.g. README.md, once a level names its path. One program keeps it, the
-//	one of its kind: extractyaml a yaml, extractcode code and tests,
-//	extractmd a markdown file.
+//	e.g. README.md, of the kind of its level. One program keeps it, the one
+//	of its kind: extractyaml a yaml, extractcode code and tests, extractmd a
+//	markdown file.
 //
-// @implements SR_56@2.1.1
+// @implements SR_56@3.1.1
 func (e *extractor) extract(request process.Request) (bool, error) {
 
 	if e.current == nil {
@@ -573,30 +574,22 @@ func (e *extractor) extract(request process.Request) (bool, error) {
 	}
 	document := &document{modulePath: modulePathOf(request.Path, walkedUnder), system: e.system, project: e.project,
 		library: current.library}
-	//	the level of the file is the one its path has in the configuration;
-	//	a file whose path no level names is not read, and where it holds
-	//	what is read here, that is said
+	//	the level of the file is the one its path has in the configuration,
+	//	d1 where no other level names it; what a file of d1 holds is not
+	//	read, and where it holds what is read here, that is said
 	inFolder := fromFolder(document.modulePath, e.folders[e.system])
 	level, placed := levelOfPath(e.heads[e.system], inFolder)
-	documented := namedByDocuments(e.heads[e.system], inFolder)
-	//	a file that holds nothing read here: a work product of no content
-	//	where a level names its path, else passed over
+	//	a file that holds nothing read here: a work product of no content,
+	//	of the kind of its level
 	bare := func() (bool, error) {
-		if !placed && !documented {
-			return false, nil
-		}
-		return e.keep(request.Path, current, bareOf(document)), nil
+		return e.keep(request.Path, current, bareOf(document, level, placed)), nil
 	}
 	//	what a file holds, at a path no level but d1 names: not read, and
-	//	said; the file itself is a work product where d1 names it
+	//	said; the file itself is a work product on d1
 	unplaced := func() (bool, error) {
-		if documented {
-			sayWarning("%s in %s: no level of the configuration but %s names its path, what it holds is not read",
-				document.modulePath, walkedUnder, levelOfDocuments)
-			return bare()
-		}
-		sayWarning("%s in %s: no level of the configuration names its path, not read", document.modulePath, walkedUnder)
-		return false, nil
+		sayWarning("%s in %s: no level of the configuration but %s names its path, what it holds is not read",
+			document.modulePath, walkedUnder, levelOfDocuments)
+		return bare()
 	}
 
 	isYAML := strings.HasSuffix(request.Path, ".yaml") || strings.HasSuffix(request.Path, ".yml")
@@ -723,24 +716,29 @@ func (e *extractor) extract(request process.Request) (bool, error) {
 	}
 
 	document.holds = level
+	document.level = level
 	return e.keep(request.Path, current, document), nil
 }
 
-// bareOf is a file as a work product of no content: what was read of it
-// before it was found to hold nothing is left behind
-func bareOf(read *document) *document {
+// bareOf is a file as a work product of no content, on the level its path
+// has and of the kind of that level, or a document on d1 where no other
+// level names its path: what was read of it before it was found to hold
+// nothing is left behind
+//
+// @implements SR_56@3.1.1
+func bareOf(read *document, level string, placed bool) *document {
 
-	return &document{modulePath: read.modulePath, system: read.system, project: read.project,
-		library: read.library, category: "Document"}
+	bare := &document{modulePath: read.modulePath, system: read.system, project: read.project,
+		library: read.library, level: levelOfDocuments, category: "Document"}
+	if placed {
+		bare.level, bare.category = level, categoryOfLevel(level)
+	}
+	return bare
 }
 
-// keep keeps a file as a work product on d1 of the label it was walked
-// under
-//
-// @implements SR_56@2.1.1
+// keep keeps a file as a work product of the label it was walked under
 func (e *extractor) keep(path string, current *label, document *document) bool {
 
-	document.level = levelOfDocuments
 	current.files = append(current.files, document)
 	e.kept[path] = document
 	return true
