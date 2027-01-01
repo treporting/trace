@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   ResponsiveContainer, ComposedChart, Area, Line, XAxis, YAxis,
   CartesianGrid, Tooltip, Legend, Brush, ReferenceLine,
@@ -14,8 +14,10 @@ import { fileName } from '../tabs';
 //
 //	The same picture viewer-requirements and viewer-tests draw: a stacked area
 //	over time, so the work maturing is a shape rather than a table to read. The
-//	x axis is the library, which is the subsystem's own clock - one library is
-//	two weeks, or less where a release has no room for them.
+//	x axis is time, each point at the date of its library, release or day and
+//	labelled with its name: two libraries a day apart lie close, two a month
+//	apart far. It was one step per entry until 2027-01-01, which drew both
+//	gaps alike.
 //
 //	Which bands are drawn follows the data: a requirement level fills draft,
 //	review and approved, a testcase level the same - stable until
@@ -63,10 +65,25 @@ function percentOf(part, whole) {
 //	yyyy-mm-dd, of kind "day", since 2026-12-29; the century says nothing on
 //	an axis of days that lie weeks apart.
 //
-// @implements SR_10@3.1.1
+// @implements SR_10@4.1.1
 function labelled(row) {
   return row.kind === 'day' && typeof row.name === 'string' && row.name.length === 'yyyy-mm-dd'.length
     ? { ...row, name: row.name.slice('yy'.length) } : row;
+}
+
+//	the moment an entry stands for on the time axis, in milliseconds
+//
+//	Its end: a library or a release is counted as it was delivered, and a day
+//	starts and ends on itself. The reporter answers a date, or a date and a
+//	time without a zone; both are read as UTC, so a date and a time on the same
+//	day do not lie apart by the zone of the browser.
+//
+// @implements SR_10@4.1.1
+function placed(row) {
+  const end = typeof row.end_at === 'string' ? row.end_at : '';
+  const utc = end.length === 'yyyy-mm-dd'.length ? end + 'T00:00:00Z'
+    : /[zZ]|[+-]\d\d:\d\d$/.test(end) ? end : end + 'Z';
+  return { ...row, at: Date.parse(utc) };
 }
 
 function withCoverage(row) {
@@ -105,7 +122,7 @@ function CustomTooltip({ active, payload }) {
   );
 }
 
-/** @implements SR_10@3.1.1, SR_12@2.1.1, SR_17@1.2.1, SR_47@2.2.1, SR_59@1.2.1, SR_98@2.1.1 */
+/** @implements SR_10@4.1.1, SR_12@2.1.1, SR_17@1.2.1, SR_47@2.2.1, SR_59@1.2.1, SR_98@2.1.1 */
 export default function ChartStates({ rows, column, onSaver, scope, tab = 'requirements',
   chosenFeature = '*', chosenPriority = '*', chosenSafety = '*' }) {
 
@@ -152,7 +169,16 @@ export default function ChartStates({ rows, column, onSaver, scope, tab = 'requi
     }
   }, [onSaver, save]);
 
-  const data = (Array.isArray(rows) ? rows : []).map(withCoverage).map(labelled);
+  //	the span the zoom bar leaves, as the indices of its first and last entry
+  //
+  //	The ticks of the time axis are the entries themselves, and recharts
+  //	draws every tick it is given, also those the zoom bar has cut away. So
+  //	the span is kept here and the ticks are taken from it. Kept with the rows
+  //	it was chosen on: new rows start the bar over the whole way again. A
+  //	saved picture has no bar and shows the whole way.
+  const [span, setSpan] = useState(null);
+
+  const data = (Array.isArray(rows) ? rows : []).map(withCoverage).map(labelled).map(placed);
   if (data.length === 0) {
     return <EmptyChart text="no data to show - press the magnifier" />;
   }
@@ -168,8 +194,8 @@ export default function ChartStates({ rows, column, onSaver, scope, tab = 'requi
 
   //	where a release begins
   //
-  //	The x axis is the library, which is the lproject's own clock, and the
-  //	releases of the rproject run beside it - a library belongs to the
+  //	The x axis is the time of the libraries, and the releases of the
+  //	rproject run beside it - a library belongs to the
   //	release its dates fall in. A line at the first library of each release
   //	says where one ended and the next began, which the library names alone do
   //	not: l-2 and l-3 look alike and lie four months apart.
@@ -211,6 +237,15 @@ export default function ChartStates({ rows, column, onSaver, scope, tab = 'requi
   //	asking it here keeps the one answer in the one place.
   const reads = (value) => (filterChosen(value) ? value : FilterAllLabel);
 
+  //	the name a tick of the time axis is labelled with
+  //
+  //	A tick stands at the moment of an entry and reads its name. Two entries of
+  //	the same moment share one tick, which reads the first of them.
+  const nameAt = new Map();
+  data.forEach((row) => { if (!nameAt.has(row.at)) { nameAt.set(row.at, row.name); } });
+  const kept = span !== null && span.rows === rows;
+  const spanned = kept ? data.slice(span.start, span.end + 1) : data;
+
   const drawing = (picture) => (
     <>
       {picture && <PictureHeading scope={scope} />}
@@ -246,7 +281,12 @@ export default function ChartStates({ rows, column, onSaver, scope, tab = 'requi
             many as it must. interval={0} would draw every one of them and let
             them overlap into a grey band. */}
           <XAxis
-            dataKey="name"
+            dataKey="at"
+            type="number"
+            scale="time"
+            domain={['dataMin', 'dataMax']}
+            ticks={(picture ? data : spanned).map((row) => row.at)}
+            tickFormatter={(at) => nameAt.get(at)}
             tick={{ fontSize: 10 }}
             label={{ value: data[0].kind, position: 'insideBottomRight', offset: -5 }}
           />
@@ -262,10 +302,12 @@ export default function ChartStates({ rows, column, onSaver, scope, tab = 'requi
             recharts puts a Brush at the foot of the drawing area, which is
             where the label of the x axis sits. The bottom margin makes room
             for both and y puts the bar underneath. */}
-          {!picture && <Brush dataKey="name" y={595} height={22} stroke="#8884d8" />}
+          {!picture && <Brush dataKey="name" y={595} height={22} stroke="#8884d8"
+            startIndex={kept ? span.start : 0} endIndex={kept ? span.end : data.length - 1}
+            onChange={({ startIndex, endIndex }) => setSpan({ rows, start: startIndex, end: endIndex })} />}
 
               {releaseStarts.map((row) => (
-                <ReferenceLine key={row.name} x={row.name} stroke="blue" strokeWidth={1}
+                <ReferenceLine key={row.name} x={row.at} stroke="blue" strokeWidth={1}
                   label={{ value: row.release, position: 'top', fill: 'blue', fontSize: 11 }} />
               ))}
 
