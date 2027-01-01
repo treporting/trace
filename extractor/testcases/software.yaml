@@ -917,93 +917,163 @@ testcases:
   verification_method:
   - review
 - object_key: TC_242
-  object_version: '3.1.1'
+  object_version: '3.2.1'
   object_text: 'A file testcases/software.yaml, a path r5tc names from the folder of the lproject.
     Its artifact and the test cases it holds are at r5tc.'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_56@3.1.1
+  - SR_56@4.1.1
   status: approved
   verification_method:
   - review
 - object_key: TC_243
-  object_version: '2.2.1'
+  object_version: '2.3.1'
   object_text: 'A level names the path testcases/software.yaml. What a file
     x/testcases/software.yaml holds is not of that level.'
   design_technique: boundary value analysis
   target_ids:
-  - SR_56@3.1.1
+  - SR_56@4.1.1
   status: approved
   verification_method:
   - review
 - object_key: TC_244
-  object_version: '2.2.1'
+  object_version: '2.3.1'
   object_text: 'A level names the pattern *_test.go, without /. What a file model/carried_test.go
     holds is of that level.'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_56@3.1.1
+  - SR_56@4.1.1
   status: approved
   verification_method:
   - review
 - object_key: TC_245
-  object_version: '2.2.1'
+  object_version: '2.3.1'
   object_text: 'A level names the pattern *!(_test).go. What a file model/carried.go holds is of
     that level. What model/carried_test.go holds is not.'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_56@3.1.1
+  - SR_56@4.1.1
   status: approved
   verification_method:
   - review
 - object_key: TC_246
-  object_version: '3.1.1'
+  object_version: '3.2.1'
   object_text: 'A test report at a path of r5tr, its table "Test execution" empty. Its artifact is
     at r5tr, of the kind Testreport. It holds no test result.'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_56@3.1.1
+  - SR_56@4.1.1
   status: approved
   verification_method:
   - review
 - object_key: TC_247
-  object_version: '3.1.1'
+  object_version: '3.2.1'
   object_text: 'testreports/object-code.md at a path of oc1, and testreports/coverage.md at a path
     of r5tr. The artifact of the first is at oc1, the one of the second at r5tr. The object code is at
     oc1.'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_56@3.1.1
+  - SR_56@4.1.1
   status: approved
   verification_method:
   - review
 - object_key: TC_248
-  object_version: '2.1.1'
+  object_version: '2.2.1'
   object_text: 'A file whose path no level of the configuration names. Its artifact is at d1, of
     the kind Document. No object of it is written.'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_56@3.1.1
+  - SR_56@4.1.1
   status: approved
   verification_method:
   - review
 - object_key: TC_249
-  object_version: '1.2.1'
+  object_version: '1.3.1'
   object_text: 'README.md at a path of d1, holding nothing that is read. Its artifact is at d1. No
     object of it is written.'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_56@3.1.1
+  - SR_56@4.1.1
   status: approved
   verification_method:
   - review
 - object_key: TC_250
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'A file model/carried_test.go at a path of r5tp, its tests naming no requirement. Its
     artifact is at r5tp, of the kind Testprocedure.'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_56@3.1.1
+  - SR_56@4.1.1
   status: approved
+  verification_method:
+  - review
+- object_key: TC_251
+  object_version: '1.1.1'
+  object_text: A file reviews/results/one.yaml at no path but d1, of the type review. Its artifact is
+    at d1, of the category Reviewresult.
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_56@4.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_252
+  object_version: '1.1.1'
+  object_text: A file reviews/criteria-r5.yaml at no path but d1, of the type criteria. Its artifact is at
+    d1, of the category Reviewcriteria.
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_56@4.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_253
+  object_version: '1.1.1'
+  object_text: A file verifications/one.yaml at no path but d1, of the type verification. Its artifact is
+    at d1, of the category Verificationresult.
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_56@4.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_254
+  object_version: '1.1.1'
+  object_text: A file regulatory/one.yaml at no path but d1, of the type normative. Its artifact is at d1,
+    of the category Normative.
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_56@4.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_255
+  object_version: '1.1.1'
+  object_text: A file verifications/one.jpg at no path but d1, whose path d1 names under the category
+    Verificationresult. Its artifact is at d1, of the category Verificationresult.
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_56@4.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_256
+  object_version: '1.1.1'
+  object_text: A file reviews/results/one.yaml of the type review, whose path d1 names under the category
+    Verificationresult. Its artifact is at d1, of the category Reviewresult.
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_56@4.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_257
+  object_version: '1.1.1'
+  object_text: A file documents.yaml at no path but d1, of the type documents, whose path d1 names under no
+    category. Its artifact is at d1, of the category Document.
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_56@4.1.1
+  status: draft
   verification_method:
   - review
