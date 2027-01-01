@@ -25,13 +25,13 @@ describe("ChartStates over releases", () => {
 
 	const states = ["draft", "review", "approved"];
 	const rows = [
-		{ name: "release-1", kind: "release", draft: 3, review: 2, approved: 1, total: 6 },
-		{ name: "release-2", kind: "release", draft: 1, review: 2, approved: 4, total: 7 },
-		{ name: "release-3", kind: "release", draft: 2, review: 1, approved: 8, total: 11 },
+		{ name: "release-1", kind: "release", end_at: "2026-01-01", draft: 3, review: 2, approved: 1, total: 6 },
+		{ name: "release-2", kind: "release", end_at: "2026-02-01", draft: 1, review: 2, approved: 4, total: 7 },
+		{ name: "release-3", kind: "release", end_at: "2026-03-01", draft: 2, review: 1, approved: 8, total: 11 },
 	];
 
 	// a level with requirements in three releases: the chart has one point per release, with its counted states stacked
-	// @implements TC_22@2.2.1
+	// @implements TC_22@2.3.1
 	it("draws a point per release with the states stacked", () => {
 		const { container } = render(<ChartStates rows={rows} column={{ name: "SYS.2", kind: "requirement" }} />);
 
@@ -69,7 +69,7 @@ describe("ChartStates over days", () => {
 	];
 
 	// a view over days: the chart has one point per day, each labelled with its day as yy-mm-dd
-	// @implements TC_161@1.1.1
+	// @implements TC_161@1.2.1
 	it("draws a point per day, labelled yy-mm-dd", () => {
 		const { container } = render(<ChartStates rows={rows} column={{ name: "SR", kind: "requirement" }} />);
 
@@ -87,11 +87,11 @@ describe("ChartStates over days", () => {
 describe("ChartStates without states", () => {
 
 	// a level whose requirements carry no state: the chart says that nothing of that level carries a state
-	// @implements TC_23@1.3.1
+	// @implements TC_23@1.4.1
 	it("says that nothing of the level carries a state", () => {
 		const rows = [
-			{ name: "release-1", kind: "release", draft: 0, review: 0, approved: 0, total: 0 },
-			{ name: "release-2", kind: "release", total: 0 },
+			{ name: "release-1", kind: "release", end_at: "2026-01-01", draft: 0, review: 0, approved: 0, total: 0 },
+			{ name: "release-2", kind: "release", end_at: "2026-02-01", total: 0 },
 		];
 		const { container } = render(<ChartStates rows={rows} column={{ name: "SYS.2", kind: "requirement" }} />);
 
@@ -108,8 +108,8 @@ describe("ChartStates over libraries", () => {
 	// @implements TC_26@2.1.1
 	it("shows the code states per library with its release", () => {
 		const rows = [
-			{ name: "library-1.1", kind: "library", release: "release-1", new: 5, changed: 0, unchanged: 0, total: 5 },
-			{ name: "library-1.2", kind: "library", release: "release-1", new: 1, changed: 3, unchanged: 4, total: 8 },
+			{ name: "library-1.1", kind: "library", end_at: "2026-01-01", release: "release-1", new: 5, changed: 0, unchanged: 0, total: 5 },
+			{ name: "library-1.2", kind: "library", end_at: "2026-01-02", release: "release-1", new: 1, changed: 3, unchanged: 4, total: 8 },
 		];
 		const { container } = render(<ChartStates rows={rows} column={{ name: "SWE.4", kind: "implementation" }} />);
 
@@ -141,10 +141,10 @@ describe("ChartStates over libraries", () => {
 	// @implements TC_155@2.1.1
 	it("draws the coverage as two lines in percent on the right", () => {
 		const rows = [
-			{ name: "library-1.1", kind: "library", release: "release-1", new: 4, total: 4,
+			{ name: "library-1.1", kind: "library", end_at: "2026-01-01", release: "release-1", new: 4, total: 4,
 				coverage_functions: 4, coverage_functions_called: 2, coverage_statements: 40, coverage_statements_run: 10 },
-			{ name: "library-1.2", kind: "library", release: "release-1", new: 1, unchanged: 3, total: 4 },
-			{ name: "library-1.3", kind: "library", release: "release-1", unchanged: 4, total: 4,
+			{ name: "library-1.2", kind: "library", end_at: "2026-01-02", release: "release-1", new: 1, unchanged: 3, total: 4 },
+			{ name: "library-1.3", kind: "library", end_at: "2026-01-03", release: "release-1", unchanged: 4, total: 4,
 				coverage_functions: 4, coverage_functions_called: 4, coverage_statements: 40, coverage_statements_run: 30 },
 		];
 		const { container } = render(<ChartStates rows={rows} tab="code" column={{ name: "SWE.4", kind: "implementation" }} />);
@@ -189,8 +189,8 @@ describe("ChartStates over libraries", () => {
 	// @implements TC_155@2.1.1
 	it("draws no coverage where none is measured", () => {
 		const rows = [
-			{ name: "library-1.1", kind: "library", release: "release-1", new: 2, total: 2 },
-			{ name: "library-1.2", kind: "library", release: "release-1", unchanged: 2, total: 2 },
+			{ name: "library-1.1", kind: "library", end_at: "2026-01-01", release: "release-1", new: 2, total: 2 },
+			{ name: "library-1.2", kind: "library", end_at: "2026-01-02", release: "release-1", unchanged: 2, total: 2 },
 		];
 		const { container } = render(<ChartStates rows={rows} tab="code" column={{ name: "SWE.4", kind: "implementation" }} />);
 
@@ -203,10 +203,10 @@ describe("ChartStates over libraries", () => {
 	// @implements TC_148@1.1.1
 	it("marks where the second release begins and not the first", () => {
 		const rows = [
-			{ name: "library-1.1", kind: "library", release: "release-1", new: 2, total: 2 },
-			{ name: "library-1.2", kind: "library", release: "release-1", new: 1, changed: 1, total: 2 },
-			{ name: "library-2.1", kind: "library", release: "release-2", changed: 2, unchanged: 1, total: 3 },
-			{ name: "library-2.2", kind: "library", release: "release-2", unchanged: 3, total: 3 },
+			{ name: "library-1.1", kind: "library", end_at: "2026-01-01", release: "release-1", new: 2, total: 2 },
+			{ name: "library-1.2", kind: "library", end_at: "2026-01-02", release: "release-1", new: 1, changed: 1, total: 2 },
+			{ name: "library-2.1", kind: "library", end_at: "2026-02-01", release: "release-2", changed: 2, unchanged: 1, total: 3 },
+			{ name: "library-2.2", kind: "library", end_at: "2026-02-02", release: "release-2", unchanged: 3, total: 3 },
 		];
 		const { container } = render(<ChartStates rows={rows} column={{ name: "SWE.4", kind: "implementation" }} />);
 
@@ -241,7 +241,7 @@ describe("ChartStates handed out", () => {
 describe("ChartStates over a span of baselines", () => {
 
 	const rows = [1, 2, 3, 4, 5].map((i) => (
-		{ name: "release-" + i, kind: "release", draft: i, review: 1, approved: 2, total: i + 3 }));
+		{ name: "release-" + i, kind: "release", end_at: "2026-0" + i + "-01", draft: i, review: 1, approved: 2, total: i + 3 }));
 	const column = { name: "SYS.2", kind: "requirement" };
 
 	// a span from the first to the third of five baselines: the view over time shows those three, and none of the other two
@@ -268,5 +268,53 @@ describe("ChartStates over a span of baselines", () => {
 		closeBrush(container);
 
 		expect(ticksOf(container, "xAxis").map((t) => t.text)).toEqual(["release-3"]);
+	});
+});
+
+describe("ChartStates over time", () => {
+
+	//	how far apart two points lie, against how far apart their dates are
+	const gaps = (points) => points.slice(1).map((p, i) => p.x - points[i].x);
+
+	// three libraries, the second a day after the first and the third a month after the second: each point lies at the date of its library, so the gap before the third is the wider; each point is labelled with the name of its library
+	// @implements TC_171@1.1.1
+	it("places a library at its date and labels it with its name", () => {
+		const rows = [
+			{ name: "P048.0", kind: "library", release: "P048", end_at: "2026-11-01T10:00:00", new: 2, changed: 0, unchanged: 0, total: 2 },
+			{ name: "P048.1", kind: "library", release: "P048", end_at: "2026-11-02T10:00:00", new: 1, changed: 1, unchanged: 0, total: 2 },
+			{ name: "P048.2", kind: "library", release: "P048", end_at: "2026-12-02T10:00:00", new: 0, changed: 0, unchanged: 3, total: 3 },
+		];
+		const { container } = render(<ChartStates rows={rows} column={{ name: "SWE.4", kind: "implementation" }} />);
+
+		const ticks = ticksOf(container, "xAxis");
+		expect(ticks.map((t) => t.text)).toEqual(["P048.0", "P048.1", "P048.2"]);
+
+		//	a point of every band at the tick of its library
+		for (const band of stackOf(container, ["new", "changed", "unchanged"]).bands) {
+			expect(band.top.map((p) => p.x)).toEqual(ticks.map((t) => t.x));
+		}
+
+		//	the gaps as wide as the time between the libraries: one day, then thirty
+		const [short, long] = gaps(ticks);
+		expect(long).toBeGreaterThan(short);
+		expect(long / short).toBeCloseTo(30, 6);
+	});
+
+	// three days, the second a day after the first and the third a month after the second: each point lies at its day, so the gap before the third is the wider
+	// @implements TC_172@1.1.1
+	it("places a day at its day", () => {
+		const rows = ["2026-11-01", "2026-11-02", "2026-12-02"].map((d, i) => (
+			{ name: d, kind: "day", start_at: d, end_at: d, release: "", draft: 1 + i, approved: 1, total: 2 + i }));
+		const { container } = render(<ChartStates rows={rows} column={{ name: "SR", kind: "requirement" }} />);
+
+		const ticks = ticksOf(container, "xAxis");
+		expect(ticks.map((t) => t.text)).toEqual(["26-11-01", "26-11-02", "26-12-02"]);
+		for (const band of stackOf(container, ["draft", "approved"]).bands) {
+			expect(band.top.map((p) => p.x)).toEqual(ticks.map((t) => t.x));
+		}
+
+		const [short, long] = gaps(ticks);
+		expect(long).toBeGreaterThan(short);
+		expect(long / short).toBeCloseTo(30, 6);
 	});
 });
