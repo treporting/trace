@@ -91,9 +91,8 @@ func InNoBaseline(level, library string) bool {
 // ArtifactName is what an artifact of a level is called: what it holds and
 // the name of its level - "Requirements SYS.1", "Testresults SWE.4 TR MiL".
 //
-//	The generator writes it with the key, "Requirements r1", and the reporter
-//	writes the name of the chosen process over it at the answer. The level
-//	table held one per level until 2026-10-17, in ASPICE's words.
+//	The generator writes it with the key, "Requirements r1". The level table
+//	held one per level until 2026-10-17, in ASPICE's words.
 func ArtifactName(category, level string) string {
 	return category + "s " + level
 }

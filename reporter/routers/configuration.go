@@ -207,7 +207,7 @@ func GetBaselines(c *fiber.Ctx) (err error) {
 //	  schema:
 //	    type: string
 //
-// @implements SR_42@2.1.1
+// @implements SR_42@3.1.1
 func GetArtefacts(c *fiber.Ctx) (err error) {
 
 	var filterTrace model.FilterTrace

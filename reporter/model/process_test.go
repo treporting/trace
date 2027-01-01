@@ -101,8 +101,10 @@ func Test_TheGeneratedSetReadsAsEachProcess(t *testing.T) {
 				if key == "" || key == a.Level {
 					t.Fatalf("artifact %q is at level %q, which %s does not name", a.Name, a.Level, process.Name)
 				}
-				if a.Name != model.ArtifactName(a.Category, a.Level) {
-					t.Fatalf("artifact %q at level %q is not named after it", a.Name, a.Level)
+				//	and its own name as it is kept, the one the generator
+				//	gives it with the key
+				if a.Name != model.ArtifactName(a.Category, key) {
+					t.Fatalf("artifact %q at level %q is not listed with the name it is kept with", a.Name, a.Level)
 				}
 			}
 			if len(artifacts) == 0 {

@@ -18,7 +18,7 @@ import (
 // pattern without / the name of a file in any folder, and !(...) anything
 // but what it holds
 //
-// @implements TC_243@2.1.1, TC_244@2.1.1, TC_245@2.1.1
+// @implements TC_243@2.2.1, TC_244@2.2.1, TC_245@2.2.1
 func Test_LevelOfPath_ThePatternsOfTheConfiguration(t *testing.T) {
 
 	head := []configuration.Column{
@@ -44,13 +44,13 @@ func Test_LevelOfPath_ThePatternsOfTheConfiguration(t *testing.T) {
 	}
 }
 
-// every file whose path a level names is an artifact at d1, the level of the
-// documents - a test report with no test run in it, the object code report,
-// the coverage report and a README holding nothing read too - and what it
-// holds is at the level its path names; a file whose path no level names is
-// not read, and the run says so with the file and the label
+// every file is an artifact at the level its path names, and what it holds
+// too - a test report with no test run in it, the object code report and the
+// coverage report as well; a README holding nothing read is at d1, the level
+// of the documents, and so is a file whose path no other level names, a
+// document whose content is not read
 //
-// @implements TC_242@2.1.1, TC_246@2.1.1, TC_247@2.1.1, TC_248@1.2.1, TC_249@1.1.1
+// @implements TC_242@3.1.1, TC_246@3.1.1, TC_247@3.1.1, TC_248@2.1.1, TC_249@1.2.1
 func Test_Extract_EachFileAtTheLevelOfItsPath(t *testing.T) {
 
 	var out bytes.Buffer
@@ -65,11 +65,9 @@ func Test_Extract_EachFileAtTheLevelOfItsPath(t *testing.T) {
 			Content: reportOf(map[string][]string{"check": {"| check/check.go@Check | main.Check | yes | 1 | yes | 7/15 |"}})},
 		process.Request{Op: "content", Path: "/tag/T046.0/testreports/coverage.md",
 			Content: coverageReportFor("| check/check.go@Check | yes | 7/15 |")},
-		process.Request{Op: "content", Path: "/tag/T046.0/README.md", Content: []byte("# tools\n\nA readme.\n")})
-	//	a file of requirements in a folder no path names, handed without its
-	//	revision, as the connector hands a file not kept
-	runs[1].requests = append(runs[1].requests, process.Request{Op: "content",
-		Path: "/tag/T046.0/notes/requirements.yaml", Content: []byte(`type: requirements
+		process.Request{Op: "content", Path: "/tag/T046.0/README.md", Content: []byte("# tools\n\nA readme.\n")},
+		//	a file of requirements in a folder no path names
+		process.Request{Op: "content", Path: "/tag/T046.0/notes/requirements.yaml", Content: []byte(`type: requirements
 level: r5
 requirements:
 - object_key: SR_9
@@ -91,23 +89,23 @@ requirements:
 	if err != nil {
 		t.Fatal(err)
 	}
-	levels := map[string]string{}
+	levels, categories := map[string]string{}, map[string]string{}
 	for _, artifact := range artifacts {
 		levels[artifact.ModulePath] = artifact.Level
+		categories[artifact.ModulePath] = artifact.Category
 	}
-	for _, path := range []string{"testcases/software.yaml", "testreports/software.md",
-		"testreports/object-code.md", "testreports/coverage.md", "README.md"} {
-		if got, ok := levels[path]; !ok || got != "d1" {
-			t.Errorf("%s is an artifact at %q, %v, want d1", path, got, ok)
+	for path, want := range map[string]string{"testcases/software.yaml": "r5tc", "testreports/software.md": "r5tr",
+		"testreports/object-code.md": "oc1", "testreports/coverage.md": "r5tr", "README.md": "d1",
+		"notes/requirements.yaml": "d1"} {
+		if got, ok := levels[path]; !ok || got != want {
+			t.Errorf("%s is an artifact at %q, %v, want %s", path, got, ok, want)
 		}
 	}
-	if level, ok := levels["notes/requirements.yaml"]; ok {
-		t.Errorf("notes/requirements.yaml is an artifact at %q", level)
+	if got := categories["testreports/software.md"]; got != "Testreport" {
+		t.Errorf("the empty test report is of the kind %q, want Testreport", got)
 	}
-	for _, artifact := range artifacts {
-		if artifact.Level != "d1" {
-			t.Errorf("%s is an artifact at %q, want d1", artifact.ModulePath, artifact.Level)
-		}
+	if got := categories["notes/requirements.yaml"]; got != "Document" {
+		t.Errorf("notes/requirements.yaml is of the kind %q, want Document", got)
 	}
 
 	kept := strings.Join(keptIn(t, source), "\n")
@@ -129,7 +127,41 @@ requirements:
 		t.Errorf("no object code at oc1:\n%s", code)
 	}
 	if warned := out.String(); !strings.Contains(warned,
-		"warning: "+name+": notes/requirements.yaml in T046.0: no level of the configuration names its path, not read") {
+		"warning: "+name+": notes/requirements.yaml in T046.0: no level of the configuration but d1 names its path, what it holds is not read") {
 		t.Errorf("the file not read is not said:\n%s", warned)
 	}
+}
+
+// a file of tests at a path of r5tp whose tests name no requirement is an
+// artifact at r5tp, a test procedure, though it holds no test procedure read
+//
+// @implements TC_250@1.1.1
+func Test_Extract_AFileOfTestsNamingNoRequirementIsATestProcedure(t *testing.T) {
+
+	runs := runsWith(process.Request{Op: "content", Path: "/tag/T046.0/model/carried_test.go",
+		Content: []byte("package model\n\nimport \"testing\"\n\nfunc Test_Carried(t *testing.T) {}\n")})
+
+	file := filepath.Join(t.TempDir(), "trace.db")
+	extractRunsInto(t, runs, sqliteOf(file), "", "", false)
+
+	store, err := sqlstore.Open(sqlite.Open(file), false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = store.Close() })
+	artifacts, err := sqlstore.Source{Store: store, Name: "sqlite:" + file}.Artifacts("treporting")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, artifact := range artifacts {
+		if artifact.ModulePath != "model/carried_test.go" {
+			continue
+		}
+		if artifact.Level != "r5tp" || artifact.Category != "Testprocedure" {
+			t.Errorf("model/carried_test.go is an artifact at %q of the kind %q, want r5tp, Testprocedure",
+				artifact.Level, artifact.Category)
+		}
+		return
+	}
+	t.Errorf("model/carried_test.go is no artifact")
 }

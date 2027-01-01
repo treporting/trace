@@ -5,11 +5,12 @@ import (
 	"strings"
 
 	configuration "github.com/treporting/connector/configuration"
+	storages "github.com/treporting/trace/storage"
 )
 
-// every file is a work product on the level d1, and what it holds is of the
-// level its path has: the first level of the head other than d1 whose paths
-// match it, as the configuration names them
+// every file is a work product on the level its path has, and what it holds
+// is of that level: the first level of the head other than d1 whose paths
+// match it, as the configuration names them; a file of none is on d1
 //
 //	Each path is a pattern of the path from the folder of the lproject, in
 //	the form configuration.schema.json gives: testcases/software.yaml,
@@ -24,7 +25,7 @@ const levelOfDocuments = "d1"
 // but d1 whose paths match the path of the file from the folder of its
 // lproject, and whether one does
 //
-// @implements SR_56@2.1.1
+// @implements SR_56@3.1.1
 func levelOfPath(head []configuration.Column, file string) (string, bool) {
 
 	for _, column := range head {
@@ -38,19 +39,28 @@ func levelOfPath(head []configuration.Column, file string) (string, bool) {
 	return "", false
 }
 
-// namedByDocuments says whether the paths of d1 name the path of a file from
-// the folder of its lproject: a file that is a work product even where it
-// holds nothing read, e.g. README.md
+// categoryOfLevel is the kind of the work products of a level, as the
+// extractor names it where a file tells nothing by what it holds: a file of
+// tests whose tests name no requirement is a test procedure all the same
 //
-// @implements SR_56@2.1.1
-func namedByDocuments(head []configuration.Column, file string) bool {
+// @implements SR_56@3.1.1
+func categoryOfLevel(level string) string {
 
-	for _, column := range head {
-		if column.Key == levelOfDocuments && namesPath(column, file) {
-			return true
-		}
+	switch storages.KindOfKey(level) {
+	case storages.LevelRequirement:
+		return "Requirement"
+	case storages.LevelTestcase:
+		return "Testspecification"
+	case storages.LevelTestprocedure:
+		return "Testprocedure"
+	case storages.LevelTestresult:
+		return "Testreport"
+	case storages.LevelImplementation:
+		return "Sourcecode"
+	case storages.LevelHazard:
+		return "Hazard"
 	}
-	return false
+	return "Document"
 }
 
 // namesPath says whether one of the paths of a level matches the path of a

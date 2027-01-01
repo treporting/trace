@@ -2395,7 +2395,7 @@ func GetBaselines(filterTrace model.FilterTrace) ([]*BaselineState, error) {
 //
 //	@todo: on selected release and library .. here baseline = baseline-1 is used
 //
-// @implements SR_42@2.1.1
+// @implements SR_42@3.1.1
 func GetArtifacts(filterTrace model.FilterTrace) ([]*model.EdgedbArtifact, error) {
 
 	ofOrganization, err := model.Data.Artifacts(filterTrace.Organization)
@@ -2424,11 +2424,12 @@ func GetArtifacts(filterTrace model.FilterTrace) ([]*model.EdgedbArtifact, error
 	//	with an empty baseline, and a reader who wants one delivery narrows
 	//	the table by its baseline column. The user's call on 2026-10-17.
 	//
-	//	Each under the name its project's head gives its level - a process's,
-	//	where the request names one and the source holds generated data - and
-	//	none at all where that head has no column for the level: the process
-	//	does not have it. A copy where the name changes, never the source's
-	//	own artifact, which the next request reads as another process.
+	//	Each with its level under the name its project's head gives it - a
+	//	process's, where the request names one and the source holds generated
+	//	data - and none at all where that head has no column for the level:
+	//	the process does not have it. A copy where the name of the level
+	//	changes, never the source's own artifact, which the next request reads
+	//	as another process. The artifact's own name stays as it is kept.
 	heads := headsOf(filterTrace)
 	headOf := map[string]model.Head{}
 	var artifacts []*model.EdgedbArtifact
@@ -2461,7 +2462,6 @@ func GetArtifacts(filterTrace model.FilterTrace) ([]*model.EdgedbArtifact, error
 		if name != a.Level {
 			named := *a
 			named.Level = name
-			named.Name = model.ArtifactName(named.Category, name)
 			a = &named
 		}
 		artifacts = append(artifacts, a)
