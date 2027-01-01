@@ -705,13 +705,13 @@ testcases:
   verification_method:
   - review
 - object_key: TC_73
-  object_version: '2.1.1'
-  object_text: 'a project with three work products: the list holds each once, with its revision,
-    baseline, level, kind and store'
+  object_version: '3.1.1'
+  object_text: 'A project with three work products. The list holds each once, with its name as it is
+    kept, its revision, baseline, level, kind and store.'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_42@2.1.1
-  status: approved
+  - SR_42@3.1.1
+  status: draft
   verification_method:
   - review
 - object_key: TC_74
@@ -1926,11 +1926,11 @@ testcases:
   verification_method:
   - review
 - object_key: TC_201
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a work product no baseline holds: listed, without a baseline'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_42@2.1.1
+  - SR_42@3.1.1
   status: approved
   verification_method:
   - review
@@ -2331,5 +2331,15 @@ testcases:
   target_ids:
   - SR_114@2.1.1
   status: approved
+  verification_method:
+  - review
+- object_key: TC_242
+  object_version: '1.1.1'
+  object_text: 'A work product of the kind Testprocedure on the level d1, kept with the name
+    configuration_test. It is listed with the name configuration_test.'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_42@3.1.1
+  status: draft
   verification_method:
   - review
