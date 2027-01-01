@@ -672,12 +672,15 @@ requirements:
   verification_method:
   - test
 - object_key: SR_56
-  object_version: '3.1.1'
+  object_version: '4.1.1'
   component: configuration
   object_text: Hand each file as a work product on the first level of the head but d1 whose paths name
-    its path, of the kind of that level. Hand a file whose path no other level names on d1.
+    its path, of the kind of that level. Hand a file whose path no other level names on d1. Give a
+    file on d1 whose type is review the category Reviewresult, criteria Reviewcriteria, verification
+    Verificationresult and normative Normative. Give a file on d1 of no such type the category the
+    configuration names for its path. Give any other file on d1 the category Document.
   source_ids:
-  - ARC_353@3.1.1
+  - ARC_353@4.1.1
   priority: 'medium'
   safety: ''
   status: approved
