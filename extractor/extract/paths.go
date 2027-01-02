@@ -158,3 +158,36 @@ func fromFolder(modulePath, folder string) string {
 	}
 	return modulePath
 }
+
+// nameOf is the name of a work product, derived from its file: the first
+// heading of a Markdown file, else the file name with its extension. The
+// path stays as read beside it.
+//
+//	A heading is a line of one to six # and a space before its text, as
+//	Markdown has it; a line in a fenced block of code is none.
+//
+// @implements SR_57@1.1.1
+func nameOf(modulePath string, content []byte) string {
+
+	if strings.HasSuffix(modulePath, ".md") {
+		fenced := false
+		for _, line := range strings.Split(string(content), "\n") {
+			line = strings.TrimRight(line, "\r")
+			if strings.HasPrefix(strings.TrimSpace(line), "```") {
+				fenced = !fenced
+				continue
+			}
+			if fenced {
+				continue
+			}
+			marks := len(line) - len(strings.TrimLeft(line, "#"))
+			if marks < 1 || marks > 6 || !strings.HasPrefix(line[marks:], " ") {
+				continue
+			}
+			if title := strings.TrimSpace(strings.TrimRight(strings.TrimSpace(line[marks:]), "#")); title != "" {
+				return title
+			}
+		}
+	}
+	return path.Base(modulePath)
+}

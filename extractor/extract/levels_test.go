@@ -288,3 +288,52 @@ func Test_Extract_AFileIsOfTheCategoryItsLevelNamesForItsPath(t *testing.T) {
 		t.Errorf("the piece of code of .github/workflows/build.yml is not read at sc1 with SR_1: %q", codeIn(t, file))
 	}
 }
+
+// a work product of a Markdown file is named by its first heading, one of no
+// heading and any other by its file name with its extension; its path is
+// handed as read beside the name
+//
+// @implements TC_262@1.1.1, TC_263@1.1.1, TC_264@1.1.1, TC_265@1.1.1
+func Test_Extract_AWorkProductIsNamedByItsFirstHeadingElseByItsFileName(t *testing.T) {
+
+	files := map[string]string{
+		"requirements/software-requirements.md": "# Software requirements of extractor-trace (r5)\n\nWhat it does.\n",
+		"README.md":                             "# trace\n\nThe product.\n\n# More\n",
+		"notes.md":                              "No heading here.\n",
+		"model/model.go":                        "package model\n\nfunc Model() {}\n",
+	}
+	want := map[string]string{
+		"requirements/software-requirements.md": "Software requirements of extractor-trace (r5)",
+		"README.md":                             "trace",
+		"notes.md":                              "notes.md",
+		"model/model.go":                        "model.go",
+	}
+	var requests []process.Request
+	for path, content := range files {
+		requests = append(requests, process.Request{Op: "content", Path: "/tag/T046.0/" + path, Content: []byte(content)})
+	}
+
+	file := filepath.Join(t.TempDir(), "trace.db")
+	extractRunsInto(t, runsWith(requests...), sqliteOf(file), "", "", false)
+
+	store, err := sqlstore.Open(sqlite.Open(file), false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = store.Close() })
+	artifacts, err := sqlstore.Source{Store: store, Name: "sqlite:" + file}.Artifacts("treporting")
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := map[string]string{}
+	for _, artifact := range artifacts {
+		if _, ours := want[artifact.ModulePath]; ours {
+			got[artifact.ModulePath] = artifact.Name
+		}
+	}
+	for path, name := range want {
+		if got[path] != name {
+			t.Errorf("the work product of %s is named %q, want %q", path, got[path], name)
+		}
+	}
+}
