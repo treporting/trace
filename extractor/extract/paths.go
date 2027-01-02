@@ -25,7 +25,7 @@ const levelOfDocuments = "d1"
 // but d1 whose paths match the path of the file from the folder of its
 // lproject, and whether one does
 //
-// @implements SR_56@4.1.1
+// @implements SR_56@5.1.1
 func levelOfPath(head []configuration.Column, file string) (string, bool) {
 
 	for _, column := range head {
@@ -43,7 +43,7 @@ func levelOfPath(head []configuration.Column, file string) (string, bool) {
 // extractor names it where a file tells nothing by what it holds: a file of
 // tests whose tests name no requirement is a test procedure all the same
 //
-// @implements SR_56@4.1.1
+// @implements SR_56@5.1.1
 func categoryOfLevel(level string) string {
 
 	switch storages.KindOfKey(level) {
@@ -75,23 +75,35 @@ var categoriesOfTypes = map[string]string{
 // categoryOnDocuments is the category of a file on d1: the one its own type
 // names, else the first d1 of the head names for its path, else Document
 //
-// @implements SR_56@4.1.1
+// @implements SR_56@5.1.1
 func categoryOnDocuments(head []configuration.Column, file, ownType string) string {
 
 	if category, named := categoriesOfTypes[ownType]; named {
 		return category
 	}
+	if category, named := categoryNamed(head, levelOfDocuments, file); named {
+		return category
+	}
+	return "Document"
+}
+
+// categoryNamed is the first category a level of the head names for the
+// path of a file, and whether it names one
+//
+// @implements SR_56@5.1.1
+func categoryNamed(head []configuration.Column, level, file string) (string, bool) {
+
 	for _, column := range head {
-		if column.Key != levelOfDocuments {
+		if column.Key != level {
 			continue
 		}
 		for _, category := range column.Categories {
 			if namesPath(configuration.Column{Paths: category.Paths}, file) {
-				return category.Category
+				return category.Category, true
 			}
 		}
 	}
-	return "Document"
+	return "", false
 }
 
 // namesPath says whether one of the paths of a level matches the path of a
