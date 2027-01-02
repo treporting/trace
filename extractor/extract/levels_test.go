@@ -18,7 +18,7 @@ import (
 // pattern without / the name of a file in any folder, and !(...) anything
 // but what it holds
 //
-// @implements TC_243@2.3.1, TC_244@2.3.1, TC_245@2.3.1
+// @implements TC_243@2.4.1, TC_244@2.4.1, TC_245@2.4.1
 func Test_LevelOfPath_ThePatternsOfTheConfiguration(t *testing.T) {
 
 	head := []configuration.Column{
@@ -50,7 +50,7 @@ func Test_LevelOfPath_ThePatternsOfTheConfiguration(t *testing.T) {
 // of the documents, and so is a file whose path no other level names, a
 // document whose content is not read
 //
-// @implements TC_242@3.2.1, TC_246@3.2.1, TC_247@3.2.1, TC_248@2.2.1, TC_249@1.3.1
+// @implements TC_242@3.3.1, TC_246@3.3.1, TC_247@3.3.1, TC_248@2.3.1, TC_249@1.4.1
 func Test_Extract_EachFileAtTheLevelOfItsPath(t *testing.T) {
 
 	var out bytes.Buffer
@@ -135,7 +135,7 @@ requirements:
 // a file of tests at a path of r5tp whose tests name no requirement is an
 // artifact at r5tp, a test procedure, though it holds no test procedure read
 //
-// @implements TC_250@1.2.1
+// @implements TC_250@1.3.1
 func Test_Extract_AFileOfTestsNamingNoRequirementIsATestProcedure(t *testing.T) {
 
 	runs := runsWith(process.Request{Op: "content", Path: "/tag/T046.0/model/carried_test.go",
@@ -171,7 +171,7 @@ func Test_Extract_AFileOfTestsNamingNoRequirementIsATestProcedure(t *testing.T) 
 // names under a category gives that one, after the type, and a file of
 // neither is a Document
 //
-// @implements TC_251@1.1.1, TC_252@1.1.1, TC_253@1.1.1, TC_254@1.1.1, TC_256@1.1.1, TC_257@1.1.1
+// @implements TC_251@1.2.1, TC_252@1.2.1, TC_253@1.2.1, TC_254@1.2.1, TC_256@1.2.1, TC_257@1.2.1
 func Test_Extract_AFileOnD1IsOfTheCategoryOfItsTypeElseOfItsPath(t *testing.T) {
 
 	files := map[string]string{
@@ -228,5 +228,63 @@ func Test_Extract_AFileOnD1IsOfTheCategoryOfItsTypeElseOfItsPath(t *testing.T) {
 		if got[path] != category {
 			t.Errorf("%s is of the category %q, want %q", path, got[path], category)
 		}
+	}
+}
+
+// a level names categories for the paths of its files: a workflow on sc1
+// named under Configuration is of that category, and its piece of code is
+// read at sc1 all the same; a file on sc1 named under none is Sourcecode;
+// the first category that names a path counts
+//
+// @implements TC_258@1.1.1, TC_259@1.1.1, TC_260@1.1.1, TC_261@1.1.1
+func Test_Extract_AFileIsOfTheCategoryItsLevelNamesForItsPath(t *testing.T) {
+
+	runs := runsWith(
+		process.Request{Op: "content", Path: "/tag/T046.0/.github/workflows/build.yml",
+			Content: []byte(annotated("# the build\n# {at}implements SR_1@1.1.1\nname: build\n"))},
+		process.Request{Op: "content", Path: "/tag/T046.0/model/model.go",
+			Content: []byte("package model\n\nfunc Model() {}\n")})
+
+	file := filepath.Join(t.TempDir(), "trace.db")
+	config := strings.Replace(sqliteOf(file), "{key: sc1, name: SC, paths: ['*!(_test).go']}",
+		"{key: sc1, name: SC, paths: ['*!(_test).go', '*.yml'], categories: [{category: Configuration, paths: ['*.yml']}, "+
+			"{category: Testreport, paths: [.github/workflows/build.yml]}]}", 1)
+	extractRunsInto(t, runs, config, "", "", false)
+
+	store, err := sqlstore.Open(sqlite.Open(file), false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = store.Close() })
+	artifacts, err := sqlstore.Source{Store: store, Name: "sqlite:" + file}.Artifacts("treporting")
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := map[string]string{".github/workflows/build.yml": "Configuration", "model/model.go": "Sourcecode"}
+	got := map[string]string{}
+	for _, artifact := range artifacts {
+		if _, ours := want[artifact.ModulePath]; !ours {
+			continue
+		}
+		if artifact.Level != "sc1" {
+			t.Errorf("%s is at %q, want sc1", artifact.ModulePath, artifact.Level)
+		}
+		got[artifact.ModulePath] = artifact.Category
+	}
+	for path, category := range want {
+		if got[path] != category {
+			t.Errorf("%s is of the category %q, want %q", path, got[path], category)
+		}
+	}
+
+	read := false
+	for _, line := range codeIn(t, file) {
+		if strings.Contains(line, ".github/workflows/build.yml") && strings.HasPrefix(line, "sc1 ") &&
+			strings.Contains(line, "SR_1") {
+			read = true
+		}
+	}
+	if !read {
+		t.Errorf("the piece of code of .github/workflows/build.yml is not read at sc1 with SR_1: %q", codeIn(t, file))
 	}
 }
