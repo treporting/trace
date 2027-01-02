@@ -36,11 +36,14 @@ rproject:
       url: https://api.github.com/repos/treporting/specs-and-deploy-process
       head:
         - {key: d1, name: DOC, paths: ['*.md'],
-           categories: [{category: Verificationresult, paths: ['verifications/*.md', 'verifications/*.jpg']}]}
+           categories: [{category: Verificationresult, paths: ['verifications/*.md', 'verifications/*.jpg']},
+                        {category: Configuration, paths: [documents.yaml, levels.yaml, kinds.yaml]},
+                        {category: Sbom, paths: [sbom/sbom.md, sbom.md]}]}
         - {key: n1, name: REG, prefix: REG}
         - {key: r1, name: PROC, prefix: PROC, level: rules, verification_method: false, paths: [rules.yaml, harness.md]}
         - {key: r2, name: TOOL, prefix: TOOL, paths: [requirements/tool-requirements.yaml, requirements/tool-requirements.md]}
-        - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', '*.yml', testreports/coverage.md]}
+        - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', '*.yml', testreports/coverage.md],
+           categories: [{category: Configuration, paths: ['*.yml', '*.config.js']}]}
         - {key: r5tp, name: SwVal TP, paths: ['*_test.go', '*.test.js']}
 # the subsystems, each in a repository of its own
 lproject:
@@ -50,9 +53,12 @@ lproject:
     url: https://api.github.com/repos/treporting/tools
     head:
       - {key: d1, name: DOC, paths: ['*.md'],
-         categories: [{category: Verificationresult, paths: ['verifications/*.md', 'verifications/*.jpg']}]}
+         categories: [{category: Verificationresult, paths: ['verifications/*.md', 'verifications/*.jpg']},
+                      {category: Configuration, paths: [documents.yaml, levels.yaml, kinds.yaml]},
+                      {category: Sbom, paths: [sbom/sbom.md, sbom.md]}]}
       - {key: r5, name: SR, prefix: SR, paths: [software-requirements.yaml, README.md]}
-      - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', '*.yml', testreports/coverage.md]}
+      - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', '*.yml', testreports/coverage.md],
+         categories: [{category: Configuration, paths: ['*.yml', '*.config.js']}]}
       - {key: oc1, name: OC, paths: [object-code.md]}
       - {key: r5tc, name: SwVal, prefix: TC, paths: [testcases/software.yaml]}
       - {key: r5tp, name: SwVal TP, paths: ['*_test.go', '*.test.js']}
