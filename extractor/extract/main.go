@@ -90,7 +90,6 @@ import (
 	"hash/fnv"
 	"maps"
 	"os"
-	"path"
 	"slices"
 	"strconv"
 	"strings"
@@ -161,6 +160,9 @@ type label struct {
 // filled, and category says which
 type document struct {
 	modulePath string
+	// the name of the work product, derived from the file: the first
+	// heading of a Markdown file, else its file name with its extension
+	name string
 	// the system of the repository the file is in, and its project: the
 	// rproject, or a subsystem with the label as its library
 	system  string
@@ -576,6 +578,7 @@ func (e *extractor) extract(request process.Request) (bool, error) {
 	}
 	document := &document{modulePath: modulePathOf(request.Path, walkedUnder), system: e.system, project: e.project,
 		library: current.library}
+	document.name = nameOf(document.modulePath, request.Content)
 	//	the level of the file is the one its path has in the configuration,
 	//	d1 where no other level names it; what a file of d1 holds is not
 	//	read, and where it holds what is read here, that is said
@@ -745,7 +748,7 @@ func (e *extractor) extract(request process.Request) (bool, error) {
 // @implements SR_56@5.1.1
 func bareOf(read *document, level string, placed bool, category string) *document {
 
-	bare := &document{modulePath: read.modulePath, system: read.system, project: read.project,
+	bare := &document{modulePath: read.modulePath, name: read.name, system: read.system, project: read.project,
 		library: read.library, level: levelOfDocuments, category: category}
 	if placed {
 		bare.level = level
@@ -1864,7 +1867,7 @@ func (e *extractor) writeBaseline(storage storages.Import, current *label,
 	//	the artifacts, one per file
 	for _, document := range current.files {
 		artifact := &storages.EdgedbArtifact{
-			Name:         strings.TrimSuffix(path.Base(document.modulePath), path.Ext(document.modulePath)),
+			Name:         document.name,
 			Organization: e.organization,
 			Project:      document.project,
 			System:       document.system,
