@@ -115,7 +115,9 @@ rproject:
       system: GITHUB
       url: https://api.github.com/repos/treporting/specs-and-deploy-product
       head:
-        - {key: d1, name: DOC, paths: ['*.md']}
+        - {key: d1, name: DOC, paths: ['*.md'],
+           categories: [{category: Configuration, paths: ['.github/workflows/*.yml', '.github/ISSUE_TEMPLATE/*.yml', 'docker-compose*.yml', 'cmd/extractor-trace/configurations/*.yaml', configuration/configuration.yaml, documents.yaml, levels.yaml, kinds.yaml]},
+                        {category: Sbom, paths: [sbom/sbom.md, sbom.md]}]}
         - {key: h1, name: HAZ/THR, paths: [safety/hazards.yaml, safety/hazard-and-risk-analysis.md]}
         - {key: h2, name: HAZC/THRC}
         - {key: r1, name: UN, prefix: UN, paths: ['requirements/user-needs/*.yaml', requirements/user-needs.md]}
@@ -152,7 +154,9 @@ lproject:
     url: https://api.github.com/repos/treporting/trace
     path: extractor
     head:
-      - {key: d1, name: DOC, paths: ['*.md']}
+      - {key: d1, name: DOC, paths: ['*.md'],
+         categories: [{category: Configuration, paths: ['.github/workflows/*.yml', '.github/ISSUE_TEMPLATE/*.yml', 'docker-compose*.yml', 'cmd/extractor-trace/configurations/*.yaml', configuration/configuration.yaml, documents.yaml, levels.yaml, kinds.yaml]},
+                      {category: Sbom, paths: [sbom/sbom.md, sbom.md]}]}
       - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml, requirements/software-requirements.md]}
       - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile, testreports/coverage.md]}
       - {key: oc1, name: OC, paths: [object-code.md]}
@@ -165,7 +169,9 @@ lproject:
     url: https://api.github.com/repos/treporting/trace
     path: generator
     head:
-      - {key: d1, name: DOC, paths: ['*.md']}
+      - {key: d1, name: DOC, paths: ['*.md'],
+         categories: [{category: Configuration, paths: ['.github/workflows/*.yml', '.github/ISSUE_TEMPLATE/*.yml', 'docker-compose*.yml', 'cmd/extractor-trace/configurations/*.yaml', configuration/configuration.yaml, documents.yaml, levels.yaml, kinds.yaml]},
+                      {category: Sbom, paths: [sbom/sbom.md, sbom.md]}]}
       - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml, requirements/software-requirements.md]}
       - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile, testreports/coverage.md]}
       - {key: oc1, name: OC, paths: [object-code.md]}
@@ -178,7 +184,9 @@ lproject:
     url: https://api.github.com/repos/treporting/trace
     path: storage
     head:
-      - {key: d1, name: DOC, paths: ['*.md']}
+      - {key: d1, name: DOC, paths: ['*.md'],
+         categories: [{category: Configuration, paths: ['.github/workflows/*.yml', '.github/ISSUE_TEMPLATE/*.yml', 'docker-compose*.yml', 'cmd/extractor-trace/configurations/*.yaml', configuration/configuration.yaml, documents.yaml, levels.yaml, kinds.yaml]},
+                      {category: Sbom, paths: [sbom/sbom.md, sbom.md]}]}
       - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml, requirements/software-requirements.md]}
       - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile, testreports/coverage.md]}
       - {key: oc1, name: OC, paths: [object-code.md]}
@@ -191,7 +199,9 @@ lproject:
     url: https://api.github.com/repos/treporting/trace
     path: reporter
     head:
-      - {key: d1, name: DOC, paths: ['*.md']}
+      - {key: d1, name: DOC, paths: ['*.md'],
+         categories: [{category: Configuration, paths: ['.github/workflows/*.yml', '.github/ISSUE_TEMPLATE/*.yml', 'docker-compose*.yml', 'cmd/extractor-trace/configurations/*.yaml', configuration/configuration.yaml, documents.yaml, levels.yaml, kinds.yaml]},
+                      {category: Sbom, paths: [sbom/sbom.md, sbom.md]}]}
       - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml, requirements/software-requirements.md]}
       - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile, testreports/coverage.md]}
       - {key: oc1, name: OC, paths: [object-code.md]}
@@ -204,7 +214,9 @@ lproject:
     url: https://api.github.com/repos/treporting/trace
     path: viewer
     head:
-      - {key: d1, name: DOC, paths: ['*.md']}
+      - {key: d1, name: DOC, paths: ['*.md'],
+         categories: [{category: Configuration, paths: ['.github/workflows/*.yml', '.github/ISSUE_TEMPLATE/*.yml', 'docker-compose*.yml', 'cmd/extractor-trace/configurations/*.yaml', configuration/configuration.yaml, documents.yaml, levels.yaml, kinds.yaml]},
+                      {category: Sbom, paths: [sbom/sbom.md, sbom.md]}]}
       - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml, requirements/software-requirements.md]}
       - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile, testreports/coverage.md]}
       - {key: oc1, name: OC, paths: [object-code.md]}
@@ -217,7 +229,9 @@ lproject:
     url: https://api.github.com/repos/treporting/trace
     path: mcp
     head:
-      - {key: d1, name: DOC, paths: ['*.md']}
+      - {key: d1, name: DOC, paths: ['*.md'],
+         categories: [{category: Configuration, paths: ['.github/workflows/*.yml', '.github/ISSUE_TEMPLATE/*.yml', 'docker-compose*.yml', 'cmd/extractor-trace/configurations/*.yaml', configuration/configuration.yaml, documents.yaml, levels.yaml, kinds.yaml]},
+                      {category: Sbom, paths: [sbom/sbom.md, sbom.md]}]}
       - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml, requirements/software-requirements.md]}
       - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile, testreports/coverage.md]}
       - {key: oc1, name: OC, paths: [object-code.md]}
@@ -233,7 +247,9 @@ lproject:
     url: https://api.github.com/repos/treporting/connector
     path: bitbucket
     head:
-      - {key: d1, name: DOC, paths: ['*.md']}
+      - {key: d1, name: DOC, paths: ['*.md'],
+         categories: [{category: Configuration, paths: ['.github/workflows/*.yml', '.github/ISSUE_TEMPLATE/*.yml', 'docker-compose*.yml', 'cmd/extractor-trace/configurations/*.yaml', configuration/configuration.yaml, documents.yaml, levels.yaml, kinds.yaml]},
+                      {category: Sbom, paths: [sbom/sbom.md, sbom.md]}]}
       - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml, requirements/software-requirements.md]}
       - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile, testreports/coverage.md]}
       - {key: oc1, name: OC, paths: [object-code.md]}
@@ -246,7 +262,9 @@ lproject:
     url: https://api.github.com/repos/treporting/connector
     path: configuration
     head:
-      - {key: d1, name: DOC, paths: ['*.md']}
+      - {key: d1, name: DOC, paths: ['*.md'],
+         categories: [{category: Configuration, paths: ['.github/workflows/*.yml', '.github/ISSUE_TEMPLATE/*.yml', 'docker-compose*.yml', 'cmd/extractor-trace/configurations/*.yaml', configuration/configuration.yaml, documents.yaml, levels.yaml, kinds.yaml]},
+                      {category: Sbom, paths: [sbom/sbom.md, sbom.md]}]}
       - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml, requirements/software-requirements.md]}
       - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile, testreports/coverage.md]}
       - {key: oc1, name: OC, paths: [object-code.md]}
@@ -259,7 +277,9 @@ lproject:
     url: https://api.github.com/repos/treporting/connector
     path: confluence
     head:
-      - {key: d1, name: DOC, paths: ['*.md']}
+      - {key: d1, name: DOC, paths: ['*.md'],
+         categories: [{category: Configuration, paths: ['.github/workflows/*.yml', '.github/ISSUE_TEMPLATE/*.yml', 'docker-compose*.yml', 'cmd/extractor-trace/configurations/*.yaml', configuration/configuration.yaml, documents.yaml, levels.yaml, kinds.yaml]},
+                      {category: Sbom, paths: [sbom/sbom.md, sbom.md]}]}
       - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml, requirements/software-requirements.md]}
       - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile, testreports/coverage.md]}
       - {key: oc1, name: OC, paths: [object-code.md]}
@@ -272,7 +292,9 @@ lproject:
     url: https://api.github.com/repos/treporting/connector
     path: file
     head:
-      - {key: d1, name: DOC, paths: ['*.md']}
+      - {key: d1, name: DOC, paths: ['*.md'],
+         categories: [{category: Configuration, paths: ['.github/workflows/*.yml', '.github/ISSUE_TEMPLATE/*.yml', 'docker-compose*.yml', 'cmd/extractor-trace/configurations/*.yaml', configuration/configuration.yaml, documents.yaml, levels.yaml, kinds.yaml]},
+                      {category: Sbom, paths: [sbom/sbom.md, sbom.md]}]}
       - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml, requirements/software-requirements.md]}
       - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile, testreports/coverage.md]}
       - {key: oc1, name: OC, paths: [object-code.md]}
@@ -285,7 +307,9 @@ lproject:
     url: https://api.github.com/repos/treporting/connector
     path: github
     head:
-      - {key: d1, name: DOC, paths: ['*.md']}
+      - {key: d1, name: DOC, paths: ['*.md'],
+         categories: [{category: Configuration, paths: ['.github/workflows/*.yml', '.github/ISSUE_TEMPLATE/*.yml', 'docker-compose*.yml', 'cmd/extractor-trace/configurations/*.yaml', configuration/configuration.yaml, documents.yaml, levels.yaml, kinds.yaml]},
+                      {category: Sbom, paths: [sbom/sbom.md, sbom.md]}]}
       - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml, requirements/software-requirements.md]}
       - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile, testreports/coverage.md]}
       - {key: oc1, name: OC, paths: [object-code.md]}
@@ -298,7 +322,9 @@ lproject:
     url: https://api.github.com/repos/treporting/connector
     path: jfrog
     head:
-      - {key: d1, name: DOC, paths: ['*.md']}
+      - {key: d1, name: DOC, paths: ['*.md'],
+         categories: [{category: Configuration, paths: ['.github/workflows/*.yml', '.github/ISSUE_TEMPLATE/*.yml', 'docker-compose*.yml', 'cmd/extractor-trace/configurations/*.yaml', configuration/configuration.yaml, documents.yaml, levels.yaml, kinds.yaml]},
+                      {category: Sbom, paths: [sbom/sbom.md, sbom.md]}]}
       - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml, requirements/software-requirements.md]}
       - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile, testreports/coverage.md]}
       - {key: oc1, name: OC, paths: [object-code.md]}
@@ -311,7 +337,9 @@ lproject:
     url: https://api.github.com/repos/treporting/connector
     path: jira
     head:
-      - {key: d1, name: DOC, paths: ['*.md']}
+      - {key: d1, name: DOC, paths: ['*.md'],
+         categories: [{category: Configuration, paths: ['.github/workflows/*.yml', '.github/ISSUE_TEMPLATE/*.yml', 'docker-compose*.yml', 'cmd/extractor-trace/configurations/*.yaml', configuration/configuration.yaml, documents.yaml, levels.yaml, kinds.yaml]},
+                      {category: Sbom, paths: [sbom/sbom.md, sbom.md]}]}
       - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml, requirements/software-requirements.md]}
       - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile, testreports/coverage.md]}
       - {key: oc1, name: OC, paths: [object-code.md]}
@@ -324,7 +352,9 @@ lproject:
     url: https://api.github.com/repos/treporting/connector
     path: process
     head:
-      - {key: d1, name: DOC, paths: ['*.md']}
+      - {key: d1, name: DOC, paths: ['*.md'],
+         categories: [{category: Configuration, paths: ['.github/workflows/*.yml', '.github/ISSUE_TEMPLATE/*.yml', 'docker-compose*.yml', 'cmd/extractor-trace/configurations/*.yaml', configuration/configuration.yaml, documents.yaml, levels.yaml, kinds.yaml]},
+                      {category: Sbom, paths: [sbom/sbom.md, sbom.md]}]}
       - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml, requirements/software-requirements.md]}
       - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile, testreports/coverage.md]}
       - {key: oc1, name: OC, paths: [object-code.md]}
@@ -337,7 +367,9 @@ lproject:
     url: https://api.github.com/repos/treporting/connector
     path: reporter
     head:
-      - {key: d1, name: DOC, paths: ['*.md']}
+      - {key: d1, name: DOC, paths: ['*.md'],
+         categories: [{category: Configuration, paths: ['.github/workflows/*.yml', '.github/ISSUE_TEMPLATE/*.yml', 'docker-compose*.yml', 'cmd/extractor-trace/configurations/*.yaml', configuration/configuration.yaml, documents.yaml, levels.yaml, kinds.yaml]},
+                      {category: Sbom, paths: [sbom/sbom.md, sbom.md]}]}
       - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml, requirements/software-requirements.md]}
       - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile, testreports/coverage.md]}
       - {key: oc1, name: OC, paths: [object-code.md]}
@@ -350,7 +382,9 @@ lproject:
     url: https://api.github.com/repos/treporting/connector
     path: svn
     head:
-      - {key: d1, name: DOC, paths: ['*.md']}
+      - {key: d1, name: DOC, paths: ['*.md'],
+         categories: [{category: Configuration, paths: ['.github/workflows/*.yml', '.github/ISSUE_TEMPLATE/*.yml', 'docker-compose*.yml', 'cmd/extractor-trace/configurations/*.yaml', configuration/configuration.yaml, documents.yaml, levels.yaml, kinds.yaml]},
+                      {category: Sbom, paths: [sbom/sbom.md, sbom.md]}]}
       - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml, requirements/software-requirements.md]}
       - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile, testreports/coverage.md]}
       - {key: oc1, name: OC, paths: [object-code.md]}
@@ -363,7 +397,9 @@ lproject:
     url: https://api.github.com/repos/treporting/connector
     path: viewer
     head:
-      - {key: d1, name: DOC, paths: ['*.md']}
+      - {key: d1, name: DOC, paths: ['*.md'],
+         categories: [{category: Configuration, paths: ['.github/workflows/*.yml', '.github/ISSUE_TEMPLATE/*.yml', 'docker-compose*.yml', 'cmd/extractor-trace/configurations/*.yaml', configuration/configuration.yaml, documents.yaml, levels.yaml, kinds.yaml]},
+                      {category: Sbom, paths: [sbom/sbom.md, sbom.md]}]}
       - {key: r5, name: SR, prefix: SR, paths: [requirements/software-requirements.yaml, requirements/software-requirements.md]}
       - {key: sc1, name: SC, paths: ['*!(_test).go', '*!(.test).js', '*.sh', Dockerfile, testreports/coverage.md]}
       - {key: oc1, name: OC, paths: [object-code.md]}
