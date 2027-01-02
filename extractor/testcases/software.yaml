@@ -391,12 +391,12 @@ testcases:
   verification_method:
   - review
 - object_key: TC_40
-  object_version: '1.1.1'
+  object_version: '1.2.1'
   object_text: 'a file of a kind one package reads and another does not: it is handed to the first
     and not to the second'
   design_technique: equivalence partitioning
   target_ids:
-  - SR_6@1.3.1
+  - SR_6@2.1.1
   status: approved
   verification_method:
   - review
@@ -1157,5 +1157,34 @@ testcases:
   target_ids:
   - SR_57@1.1.1
   status: approved
+  verification_method:
+  - review
+- object_key: TC_266
+  object_version: '1.1.1'
+  object_text: A file verifications/one.jpg is of a kind no package wants. It is handed to the default
+    package. Its work product is kept, of no content.
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_6@2.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_267
+  object_version: '1.1.1'
+  object_text: A file README.md is of the kind of extractmd. It is not handed to the default package.
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_6@2.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_268
+  object_version: '1.1.1'
+  object_text: A file notes.txt is of a kind no package wants. It holds a line that names a requirement it
+    implements. Its work product holds no piece of code.
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_6@2.1.1
+  status: draft
   verification_method:
   - review
