@@ -1119,3 +1119,43 @@ testcases:
   status: approved
   verification_method:
   - review
+- object_key: TC_262
+  object_version: '1.1.1'
+  object_text: 'A file requirements/software-requirements.md has the first heading "Software requirements
+    of extractor-trace (r5)". Its work product is named "Software requirements of extractor-trace
+    (r5)".'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_57@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_263
+  object_version: '1.1.1'
+  object_text: 'A file README.md has the heading "trace" and then the heading "More". Its work product is
+    named "trace".'
+  design_technique: boundary value analysis
+  target_ids:
+  - SR_57@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_264
+  object_version: '1.1.1'
+  object_text: 'A file notes.md has no heading. Its work product is named "notes.md".'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_57@1.1.1
+  status: draft
+  verification_method:
+  - review
+- object_key: TC_265
+  object_version: '1.1.1'
+  object_text: 'A file model/model.go is read. Its work product is named "model.go". Its path
+    "model/model.go" is handed beside the name.'
+  design_technique: equivalence partitioning
+  target_ids:
+  - SR_57@1.1.1
+  status: draft
+  verification_method:
+  - review
