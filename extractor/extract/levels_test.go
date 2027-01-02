@@ -18,7 +18,7 @@ import (
 // pattern without / the name of a file in any folder, and !(...) anything
 // but what it holds
 //
-// @implements TC_243@2.2.1, TC_244@2.2.1, TC_245@2.2.1
+// @implements TC_243@2.3.1, TC_244@2.3.1, TC_245@2.3.1
 func Test_LevelOfPath_ThePatternsOfTheConfiguration(t *testing.T) {
 
 	head := []configuration.Column{
@@ -50,7 +50,7 @@ func Test_LevelOfPath_ThePatternsOfTheConfiguration(t *testing.T) {
 // of the documents, and so is a file whose path no other level names, a
 // document whose content is not read
 //
-// @implements TC_242@3.1.1, TC_246@3.1.1, TC_247@3.1.1, TC_248@2.1.1, TC_249@1.2.1
+// @implements TC_242@3.2.1, TC_246@3.2.1, TC_247@3.2.1, TC_248@2.2.1, TC_249@1.3.1
 func Test_Extract_EachFileAtTheLevelOfItsPath(t *testing.T) {
 
 	var out bytes.Buffer
@@ -135,7 +135,7 @@ requirements:
 // a file of tests at a path of r5tp whose tests name no requirement is an
 // artifact at r5tp, a test procedure, though it holds no test procedure read
 //
-// @implements TC_250@1.1.1
+// @implements TC_250@1.2.1
 func Test_Extract_AFileOfTestsNamingNoRequirementIsATestProcedure(t *testing.T) {
 
 	runs := runsWith(process.Request{Op: "content", Path: "/tag/T046.0/model/carried_test.go",
@@ -164,4 +164,69 @@ func Test_Extract_AFileOfTestsNamingNoRequirementIsATestProcedure(t *testing.T) 
 		return
 	}
 	t.Errorf("model/carried_test.go is no artifact")
+}
+
+// a file on d1 is of the category its own type names, review, criteria,
+// verification or normative; a type of no such kind gives none; a path d1
+// names under a category gives that one, after the type, and a file of
+// neither is a Document
+//
+// @implements TC_251@1.1.1, TC_252@1.1.1, TC_253@1.1.1, TC_254@1.1.1, TC_256@1.1.1, TC_257@1.1.1
+func Test_Extract_AFileOnD1IsOfTheCategoryOfItsTypeElseOfItsPath(t *testing.T) {
+
+	files := map[string]string{
+		"reviews/results/one.yaml":   "type: review\nlevel: r5\n",
+		"reviews/criteria-r5.yaml":   "type: criteria\nlevel: r5\n",
+		"verifications/one.yaml":     "type: verification\nlevel: r5\n",
+		"regulatory/one.yaml":        "type: normative\nlevel: n1\n",
+		"documents.yaml":             "type: documents\n",
+		"verifications/one.md":       "# The demonstration of SR_1\n",
+		"verifications/elsewhere.md": "# Not named by a category\n",
+	}
+	want := map[string]string{
+		"reviews/results/one.yaml":   "Reviewresult",
+		"reviews/criteria-r5.yaml":   "Reviewcriteria",
+		"verifications/one.yaml":     "Verificationresult",
+		"regulatory/one.yaml":        "Normative",
+		"documents.yaml":             "Document",
+		"verifications/one.md":       "Verificationresult",
+		"verifications/elsewhere.md": "Document",
+	}
+	var requests []process.Request
+	for path, content := range files {
+		requests = append(requests, process.Request{Op: "content", Path: "/tag/T046.0/" + path, Content: []byte(content)})
+	}
+
+	file := filepath.Join(t.TempDir(), "trace.db")
+	//	d1 names reviews/results too, under another category: the type of
+	//	the file comes first
+	config := strings.Replace(sqliteOf(file), "{key: d1, name: DOC, paths: ['*.md']}",
+		"{key: d1, name: DOC, paths: ['*.md'], categories: [{category: Verificationresult, "+
+			"paths: ['reviews/results/*.yaml', verifications/one.md]}]}", 1)
+	extractRunsInto(t, runsWith(requests...), config, "", "", false)
+
+	store, err := sqlstore.Open(sqlite.Open(file), false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = store.Close() })
+	artifacts, err := sqlstore.Source{Store: store, Name: "sqlite:" + file}.Artifacts("treporting")
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := map[string]string{}
+	for _, artifact := range artifacts {
+		if _, ours := want[artifact.ModulePath]; !ours {
+			continue
+		}
+		if artifact.Level != "d1" {
+			t.Errorf("%s is at %q, want d1", artifact.ModulePath, artifact.Level)
+		}
+		got[artifact.ModulePath] = artifact.Category
+	}
+	for path, category := range want {
+		if got[path] != category {
+			t.Errorf("%s is of the category %q, want %q", path, got[path], category)
+		}
+	}
 }

@@ -67,12 +67,8 @@ github.com/sigurn/crc16 v0.0.0-20240131213347-83fcde1e29d1 h1:NVK+OqnavpyFmUiKfU
 github.com/sigurn/crc16 v0.0.0-20240131213347-83fcde1e29d1/go.mod h1:9/etS5gpQq9BJsJMWg1wpLbfuSnkm8dPF6FdW2JXVhA=
 github.com/stretchr/testify v1.9.0 h1:HtqpIVDClZ4nwg75+f6Lvsy/wHu+3BoSGCbBAcpTsTg=
 github.com/stretchr/testify v1.9.0/go.mod h1:r2ic/lqez/lEtzL7wO/rwa5dbSLXVDPFyf8C91i36aY=
-github.com/treporting/connector v0.0.0-20261212105729-fe2f2c677669 h1:ldzRvsYnwp4FOHD7UkrCM5dNXHs6ZddTyVlHsAz8NmY=
-github.com/treporting/connector v0.0.0-20261212105729-fe2f2c677669/go.mod h1:SdGpaNhBB6NBcg+W3CJx/+WkoN2tfXv3ShECzuv53xw=
-github.com/treporting/connector v0.0.0-20261218222855-c84229e88e41 h1:cwWmXcNbSBSnxR81SErhXfldopfR2iYcbTy6z65noHQ=
-github.com/treporting/connector v0.0.0-20261218222855-c84229e88e41/go.mod h1:/ib24D7JydV4IKATaATid1EsAoQhUwc2trKQMfGaSA8=
-github.com/treporting/connector v0.0.0-20261229172325-c78a825b2adc h1:U3cXK78Jej5FoARsXwHbh7LF7QnX1watPuwAn3fe76g=
-github.com/treporting/connector v0.0.0-20261229172325-c78a825b2adc/go.mod h1:/ib24D7JydV4IKATaATid1EsAoQhUwc2trKQMfGaSA8=
+github.com/treporting/connector v0.0.0-20270101223801-0e78ec9d6ff0 h1:RbltZMyDbuAsOAr5aJ8R61qOL4U1Hjn0AG/vQL/3wuk=
+github.com/treporting/connector v0.0.0-20270101223801-0e78ec9d6ff0/go.mod h1:/ib24D7JydV4IKATaATid1EsAoQhUwc2trKQMfGaSA8=
 github.com/valyala/bytebufferpool v1.0.0 h1:GqA5TC/0021Y/b9FG4Oi9Mr3q7XYx6KllzawFIhcdPw=
 github.com/valyala/bytebufferpool v1.0.0/go.mod h1:6bBcMArwyJ5K/AmCkWv1jt77kVWyCJ6HpOuEn7z0Csc=
 github.com/valyala/fasthttp v1.51.0 h1:8b30A5JlZ6C7AS81RsWjYMQmrZG6feChmgAolCl1SqA=

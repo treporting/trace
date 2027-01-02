@@ -7,7 +7,7 @@ require (
 	github.com/gofiber/fiber/v2 v2.52.15
 	github.com/modelcontextprotocol/go-sdk v1.8.0
 	github.com/samber/slog-fiber v1.15.0
-	github.com/treporting/connector v0.0.0-20261229172325-c78a825b2adc
+	github.com/treporting/connector v0.0.0-20270101223801-0e78ec9d6ff0
 	gopkg.in/yaml.v3 v3.0.1
 	gorm.io/driver/sqlite v1.5.6
 	gorm.io/gorm v1.25.11
