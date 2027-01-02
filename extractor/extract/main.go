@@ -552,11 +552,12 @@ func (e *extractor) open(release, library string, date time.Time) {
 //	read, and the file is a work product on d1.
 //
 //	A file that holds nothing read here is a work product all the same,
-//	e.g. README.md, of the kind of its level. One program keeps it, the one
-//	of its kind: extractyaml a yaml, extractcode code and tests, extractmd a
-//	markdown file.
+//	e.g. README.md, of the kind of its level; on d1 of the category its own
+//	type names, else of the one d1 names for its path, else a Document. One
+//	program keeps it, the one of its kind: extractyaml a yaml, extractcode
+//	code and tests, extractmd a markdown file.
 //
-// @implements SR_56@3.1.1
+// @implements SR_56@4.1.1
 func (e *extractor) extract(request process.Request) (bool, error) {
 
 	if e.current == nil {
@@ -579,10 +580,14 @@ func (e *extractor) extract(request process.Request) (bool, error) {
 	//	read, and where it holds what is read here, that is said
 	inFolder := fromFolder(document.modulePath, e.folders[e.system])
 	level, placed := levelOfPath(e.heads[e.system], inFolder)
+	//	the type a yaml file names of itself, once it is read
+	ownType := ""
 	//	a file that holds nothing read here: a work product of no content,
-	//	of the kind of its level
+	//	of the kind of its level, or on d1 of the category of its type or
+	//	its path
 	bare := func() (bool, error) {
-		return e.keep(request.Path, current, bareOf(document, level, placed)), nil
+		category := categoryOnDocuments(e.heads[e.system], inFolder, ownType)
+		return e.keep(request.Path, current, bareOf(document, level, placed, category)), nil
 	}
 	//	what a file holds, at a path no level but d1 names: not read, and
 	//	said; the file itself is a work product on d1
@@ -671,6 +676,7 @@ func (e *extractor) extract(request process.Request) (bool, error) {
 			}
 			return false, nil
 		}
+		ownType = file.Type
 		if file.Type == "" {
 			//	a yaml of no type of ours - a workflow, say - is code; one of
 			//	no code is a work product extractyaml keeps
@@ -721,15 +727,15 @@ func (e *extractor) extract(request process.Request) (bool, error) {
 }
 
 // bareOf is a file as a work product of no content, on the level its path
-// has and of the kind of that level, or a document on d1 where no other
-// level names its path: what was read of it before it was found to hold
-// nothing is left behind
+// has and of the kind of that level, or on d1, of the category given, where
+// no other level names its path: what was read of it before it was found to
+// hold nothing is left behind
 //
-// @implements SR_56@3.1.1
-func bareOf(read *document, level string, placed bool) *document {
+// @implements SR_56@4.1.1
+func bareOf(read *document, level string, placed bool, category string) *document {
 
 	bare := &document{modulePath: read.modulePath, system: read.system, project: read.project,
-		library: read.library, level: levelOfDocuments, category: "Document"}
+		library: read.library, level: levelOfDocuments, category: category}
 	if placed {
 		bare.level, bare.category = level, categoryOfLevel(level)
 	}
